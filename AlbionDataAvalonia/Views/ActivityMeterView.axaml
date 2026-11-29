@@ -3,6 +3,7 @@
              xmlns:vm="clr-namespace:AlbionDataAvalonia.ViewModels"
              xmlns:items="clr-namespace:AlbionDataAvalonia.Items"
              xmlns:controls="using:AlbionDataAvalonia.Views.Controls"
+             xmlns:views="clr-namespace:AlbionDataAvalonia.Views"
              x:Class="AlbionDataAvalonia.Views.ActivityMeterView"
              x:DataType="vm:ActivityMeterViewModel" x:Name="Root">
     <!-- The damage meter card on the Current tab: choices and actions on top, the ranked players, then the party's total. -->
@@ -38,8 +39,18 @@
                 </WrapPanel>
             </controls:ActionRow>
             <controls:EmptyState Classes="Inline" Message="{Binding EmptyText}" IsVisible="{Binding !HasRows}" Margin="4,4,4,8" />
-            <DataGrid x:Name="MeterTable" ItemsSource="{Binding Rows}" Classes="Compact" RowHeight="40" MaxHeight="420" IsVisible="{Binding HasRows}"
-                      VerticalScrollBarVisibility="Auto" IsReadOnly="True" SelectionMode="Single">
+            <DataGrid x:Name="MeterTable" ItemsSource="{Binding Rows}" Classes="Compact" RowHeight="40" MaxHeight="640" IsVisible="{Binding HasRows}"
+                      VerticalScrollBarVisibility="Auto" IsReadOnly="True" SelectionMode="Single"
+                      SelectedItem="{Binding SelectedRow, Mode=TwoWay}" RowDetailsVisibilityMode="VisibleWhenSelected">
+                <!-- The chosen player's numbers by spell open under their row. The meter keeps one breakdown, for that player. -->
+                <DataGrid.RowDetailsTemplate>
+                    <DataTemplate x:DataType="vm:ActivityMeterRow">
+                        <Border Classes="UiCard Sunken" Margin="12,4,12,10">
+                            <views:SpellBreakdownView DataContext="{Binding $parent[UserControl].((vm:ActivityMeterViewModel)DataContext).Detail}"
+                                                      CloseCommand="{Binding $parent[UserControl].((vm:ActivityMeterViewModel)DataContext).CloseDetailCommand}" />
+                        </Border>
+                    </DataTemplate>
+                </DataGrid.RowDetailsTemplate>
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="#" Binding="{Binding RankText}" SortMemberPath="Rank" />
                     <DataGridTemplateColumn Header="Player" Width="*" MinWidth="180" SortMemberPath="Name">
@@ -70,6 +81,8 @@
                     <DataGridTextColumn Header="Damage" Binding="{Binding AmountText}" SortMemberPath="Amount" Tag="Amount" />
                     <DataGridTextColumn Header="DPS" Binding="{Binding RateText}" SortMemberPath="Rate" FontWeight="SemiBold" Tag="Rate" />
                     <DataGridTextColumn Header="Fight time" Binding="{Binding FightTimeText}" SortMemberPath="FightSeconds" />
+                    <!-- Shown with Healing only. -->
+                    <DataGridTextColumn Header="Overheal" Binding="{Binding OverhealText}" SortMemberPath="Overheal" Tag="Overheal" IsVisible="False" />
                 </DataGrid.Columns>
             </DataGrid>
             <controls:ActionRow IsVisible="{Binding HasRows}">

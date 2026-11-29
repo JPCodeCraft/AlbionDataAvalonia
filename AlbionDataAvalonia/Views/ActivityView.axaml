@@ -495,7 +495,7 @@
                                         <WrapPanel>
                                             <ComboBox ItemsSource="{Binding PlayerTargets}" SelectedItem="{Binding SelectedPlayerTarget, Mode=TwoWay}" MinWidth="160" MaxWidth="260"
                                                       AutomationProperties.Name="Target" Margin="0,0,12,4" ToolTip.Tip="Count only the damage on, and from, one mob, such as a world boss" />
-                                            <TextBlock Classes="UiLabel" Text="DPS and HPS use each player's own fight time. Copy for chat puts your party's top 5 by DPS on one line." TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,0,4" />
+                                            <TextBlock Classes="UiLabel" Text="DPS and HPS use each player's own fight time. Click a player to see their spells. Copy for chat puts your party's top 5 by DPS on one line." TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,0,4" />
                                         </WrapPanel>
                                         <Button Classes="UiAction" Content="{Binding ChatCopy.Label}" HorizontalAlignment="Right" IsVisible="{Binding ChatCopy.IsAvailable}">
                                             <Button.Flyout>
@@ -536,6 +536,15 @@
                                             <DataGridTextColumn Header="Deaths" Binding="{Binding Deaths}" SortMemberPath="Source.Deaths" Tag="Deaths" IsVisible="False" />
                                         </DataGrid.Columns>
                                     </DataGrid>
+                                    <!-- The chosen player's numbers by spell; choosing a player also narrows the other tabs to them. -->
+                                    <Border Classes="UiCard Sunken" IsVisible="{Binding PlayerBreakdown, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                        <StackPanel Spacing="8">
+                                            <controls:SegmentedSelector ItemsSource="{Binding BreakdownMetricOptions}" SelectedItem="{Binding SelectedBreakdownMetric, Mode=TwoWay}"
+                                                                        AutomationProperties.Name="What the breakdown shows" HorizontalAlignment="Left" />
+                                            <views:SpellBreakdownView DataContext="{Binding PlayerBreakdown}"
+                                                                      CloseCommand="{Binding $parent[TabItem].((vm:ActivityHistoryViewModel)DataContext).ClearPlayerCommand}" />
+                                        </StackPanel>
+                                    </Border>
                                 </StackPanel>
                             </TabItem>
                             <TabItem Header="Maps" IsEnabled="{Binding Detail.HasDetailedHistory}">

@@ -1,4 +1,6 @@
+using AlbionDataAvalonia.Activity.Models;
 using AlbionDataAvalonia.Ui;
+using AlbionDataAvalonia.ViewModels;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml.Styling;
@@ -21,6 +23,11 @@ public partial class UiKitWindow : Window
     }
 
     public IReadOnlyList<Option<int>> Choices { get; } = [new(0, "First"), new(1, "Second"), new(2, "Third")];
+    // A sample of what opens under a player on the damage meter.
+    public ActivitySpellBreakdown SpellBreakdown { get; } = ActivitySpellBreakdown.From("sample", "Player", ActivityMeterMetric.Damage,
+        new ActivityPlayerDetail(new ActivityCombatDetail(
+            [new ActivitySpellTotal(0, 4200, 21, 310), new ActivitySpellTotal(1, 18400, 12, 2900), new ActivitySpellTotal(2, 9100, 3, 4100)],
+            4100, 2, "Old White", 3120, 2480), ActivityCombatDetail.Empty, ActivityCombatDetail.Empty), null);
     public IReadOnlyList<string> RailChips { get; } = Enumerable.Range(1, 12).Select(number => $"ScrollRail chip {number}").ToList();
 
     // The tokens dictionary is the one that defines UiTextColor.

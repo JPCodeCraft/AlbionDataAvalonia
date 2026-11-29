@@ -107,6 +107,7 @@ public partial class App : Application
         collection.AddCommonServices();
         var services = collection.BuildServiceProvider();
         LazyItemImage.Configure(services.GetRequiredService<ItemImageService>());
+        LazySpellImage.Configure(services.GetRequiredService<ItemImageService>());
         LazyMobImage.Configure(services.GetRequiredService<MobImageService>());
 
         //LOGGING
@@ -608,6 +609,7 @@ public static class ServiceCollectionExtensions
         collection.AddSingleton<PlayerIdentityService>();
         collection.AddSingleton<ActivityPersistence>();
         collection.AddSingleton<ActivityItemValuationService>();
+        collection.AddSingleton<ActivitySpellCatalog>();
         collection.AddSingleton<ActivityTrackerService>();
         collection.AddSingleton<ActivityStreamerWindowService>();
         collection.AddSingleton<MapDataService>();

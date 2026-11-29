@@ -32,7 +32,7 @@ public static class ActivityMeterPresentation
 
 /// <summary>One player on the meter, ranked by their rate (DPS, HPS or damage taken per second).</summary>
 public sealed class ActivityMeterRow(int rank, ActivityMeterPlayer player, ActivityMeterWeapon? weapon, double amount, double total,
-    double topAmount, double rate, double topRate)
+    double topAmount, double rate, double topRate, bool isExpanded = false)
 {
     public int Rank { get; } = rank;
     public string ActorId => player.ActorId;
@@ -47,6 +47,10 @@ public sealed class ActivityMeterRow(int rank, ActivityMeterPlayer player, Activ
     public double RateBar { get; } = topRate > 0 ? rate / topRate : 0;
     public double Rate { get; } = rate;
     public double FightSeconds => player.FightSeconds;
+    // The row whose breakdown by spell is open.
+    public bool IsExpanded { get; } = isExpanded;
+    public double Overheal => player.Overheal;
+    public string OverhealText => player.Healing > 0 ? $"{UiFormat.Compact(player.Overheal)} · {UiFormat.Percent(player.Overheal / player.Healing)}" : "";
     public string RankText => UiFormat.Whole(Rank);
     public string RankedName => $"{RankText}. {Name}";
     public string AmountText => UiFormat.Compact(Amount);
@@ -61,7 +65,8 @@ public sealed class ActivityMeterRow(int rank, ActivityMeterPlayer player, Activ
 /// The damage meter: you and your party ranked by DPS (or HPS, or damage taken per second), each over their own
 /// fight time, with damage, share and time. It shows on the Current tab and in its own window. This fight and Since
 /// reset update every second from the tracker's live meter; the third choice reads the saved hits of a period.
-/// A target keeps only the hits on, and from, one mob, such as a world boss.
+/// A target keeps only the hits on, and from, one mob, such as a world boss. Choosing a player opens their numbers
+/// by spell (<see cref="ActivitySpellBreakdown"/>) under their row.
 /// </summary>
 public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposable
 {
@@ -73,7 +78,11 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
     private readonly DispatcherTimer? timer;
     private readonly CancellationTokenSource cancellation = new();
     private object? shownKey;
-    private (ActivityQuery Query, string Label)? periodKey;
+    private (ActivityQuery Query, string Label, string? Expanded)? periodKey;
+    private (string ActorId, ActivityPlayerDetail Detail)? periodDetail;
+    // The player whose breakdown is open; it stays theirs while the rows refill every second.
+    private string? expandedActorId;
+    private bool applyingSelection;
     private long periodReadVersion = -1;
     private DateTime periodReadAtUtc;
     private ActivityMeterSnapshot periodSnapshot = ActivityMeterSnapshot.Empty;
@@ -94,6 +103,8 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
     [ObservableProperty] private string youText = "";
     [ObservableProperty] private bool hasRows;
     [ObservableProperty] private string emptyText = "";
+    [ObservableProperty] private ActivityMeterRow? selectedRow;
+    [ObservableProperty] private ActivitySpellBreakdown? detail;
 
     public ActivityMeterViewModel() : this(null, null, null, _ => null) { }
 
@@ -109,7 +120,11 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
         RangeOptions.ReplaceAll([new(ActivityMeterRange.Fight, "This fight"), new(ActivityMeterRange.SinceReset, "Since reset"),
             new(ActivityMeterRange.Period, "Session")]);
         selectedRange = RangeOptions[1];
-        if (tracker is not null) tracker.Meter.WasReset += OnMeterReset;
+        if (tracker is not null)
+        {
+            tracker.Meter.WasReset += OnMeterReset;
+            tracker.Spells.Loaded += OnSpellsLoaded;
+        }
         if (windowSettings is not null)
         {
             windowSettings.PropertyChanged += OnSettingsChanged;
@@ -144,7 +159,7 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
     }
     public bool IsLarge => !IsCompact;
     public string SizeButtonText => IsCompact ? "Large" : "Compact";
-    public string FootnoteText => "Fight time counts each player's own hits, heals and hits taken. Pauses longer than 7 seconds don't count.";
+    public string FootnoteText => "Click a player to see their spells. Fight time counts each player's own hits, heals and hits taken. Pauses longer than 7 seconds don't count.";
 
     public void Start()
     {
@@ -164,11 +179,13 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
         if (Range == ActivityMeterRange.Period)
         {
             _ = ReadPeriodAsync(periodChoice, target, nowUtc);
-            Show(periodSnapshot, periodSnapshotVersion, periodChoice?.Label ?? "Session", target);
+            Show(periodSnapshot, periodSnapshotVersion, periodChoice?.Label ?? "Session", target,
+                actor => periodDetail is { } read && read.ActorId == actor ? read.Detail : null);
             return;
         }
         var span = Range == ActivityMeterRange.Fight ? ActivityMeterSpan.Fight : ActivityMeterSpan.SinceReset;
-        Show(tracker.Meter.Snapshot(span, target), tracker.Meter.Version, SelectedRange?.Label ?? "", target);
+        Show(tracker.Meter.Snapshot(span, target), tracker.Meter.Version, SelectedRange?.Label ?? "", target,
+            actor => tracker.Meter.Detail(span, actor, target));
     }
 
     // The third choice is named after what it reads: "Session", "Current run" or "Last 3 hours".
@@ -193,14 +210,16 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
         {
             if (periodKey is null && periodSnapshot.Players.Count == 0) return;
             periodKey = null;
+            periodDetail = null;
             periodSnapshot = ActivityMeterSnapshot.Empty;
             periodSnapshotVersion++;
             return;
         }
         // A time range moves every second, so its start and end are left out of what decides when to read again:
-        // the period (its label tells "Last 3 hours" from "Last 12 hours"), the target and new hits do.
+        // the period (its label tells "Last 3 hours" from "Last 12 hours"), the target, the open player and new hits do.
         var query = choice.Query with { Scope = ActivityScope.Party, ActorKey = null, CombatTarget = target };
-        var key = (query with { FromUtc = null, ToUtc = null }, choice.Label);
+        var expanded = expandedActorId;
+        var key = (query with { FromUtc = null, ToUtc = null }, choice.Label, expanded);
         var version = tracker.CurrentReadVersion;
         if (key == periodKey && (version == periodReadVersion || nowUtc - periodReadAtUtc < PeriodReadInterval)) return;
         readingPeriod = true;
@@ -215,10 +234,13 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
             var targets = await persistence.GetCombatTargetsAsync(query with { CombatTarget = null }, token);
             var seconds = target is null ? await persistence.GetCombatDurationSecondsAsync(query, token)
                 : totals.Count == 0 ? 0 : totals.Max(x => x.FightSeconds);
+            // The open player's spells are read with the rows, so both show the same hits.
+            var opened = expanded is null ? null : await persistence.GetPlayerDetailAsync(query, expanded, token);
             if (isDisposed) return;
+            periodDetail = opened is null ? null : (expanded!, opened);
             periodSnapshot = new ActivityMeterSnapshot(seconds,
                 totals.Where(x => x.Relationship is ActorRelationship.Self or ActorRelationship.Party)
-                    .Select(x => new ActivityMeterPlayer(x.ActorId, x.Name, x.Relationship, x.DamageDealt, x.HealingDone, x.DamageReceived, x.FightSeconds))
+                    .Select(x => new ActivityMeterPlayer(x.ActorId, x.Name, x.Relationship, x.DamageDealt, x.HealingDone, x.DamageReceived, x.FightSeconds, x.Overheal))
                     .ToArray(), targets);
             periodSnapshotVersion++;
         }
@@ -234,12 +256,12 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
         if (!isDisposed && Range == ActivityMeterRange.Period) Tick(DateTime.UtcNow);
     }
 
-    private void Show(ActivityMeterSnapshot snapshot, long version, string rangeLabel, string? target)
+    private void Show(ActivityMeterSnapshot snapshot, long version, string rangeLabel, string? target, Func<string, ActivityPlayerDetail?> detailOf)
     {
         shownSeconds = snapshot.PartySeconds;
         ClockText = UiFormat.Clock(TimeSpan.FromSeconds(snapshot.PartySeconds));
-        // Rows are rebuilt only when the counts, a weapon or a choice changed.
-        var key = (version, tracker?.Meter.WeaponVersion ?? 0, Metric, Range, rangeLabel, target);
+        // Rows are rebuilt only when the counts, a weapon, a choice or the open player changed, or the spell names arrived.
+        var key = (version, tracker?.Meter.WeaponVersion ?? 0, Metric, Range, rangeLabel, target, expandedActorId, tracker?.Spells.IsLoaded ?? false);
         if (Equals(key, shownKey)) return;
         shownKey = key;
         ApplyTargets(snapshot.Targets, target);
@@ -252,8 +274,23 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
         var topAmount = players.Length == 0 ? 0 : players.Max(x => x.Amount);
         var topRate = players.Length == 0 ? 0 : players.Max(x => x.Rate);
         var rows = players.Select((x, index) => new ActivityMeterRow(index + 1, x.Player, tracker?.Meter.Weapon(x.Player.ActorId),
-            x.Amount, total, topAmount, x.Rate, topRate)).ToArray();
-        Rows.ReplaceAll(rows);
+            x.Amount, total, topAmount, x.Rate, topRate, x.Player.ActorId == expandedActorId)).ToArray();
+        // The table drops its selection when the rows refill; that is not the player closing the breakdown.
+        applyingSelection = true;
+        try
+        {
+            Rows.ReplaceAll(rows);
+            SelectedRow = rows.FirstOrDefault(x => x.IsExpanded);
+        }
+        finally { applyingSelection = false; }
+        // A period's spells arrive a moment after its rows; until then the breakdown already open stays.
+        if (SelectedRow is not { } open) Detail = null;
+        else
+        {
+            var numbers = detailOf(open.ActorId);
+            if (numbers is not null || Detail?.ActorId != open.ActorId || Detail.Metric != Metric)
+                Detail = ActivitySpellBreakdown.From(open.ActorId, open.Name, Metric, numbers, tracker?.Spells);
+        }
         var you = rows.FirstOrDefault(x => x.IsYou);
         TopRows.ReplaceAll(you is null || you.Rank <= CompactPlayers ? rows.Take(CompactPlayers)
             : rows.Take(CompactPlayers - 1).Append(you));
@@ -326,6 +363,36 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
         if (tracker is not null && !isDisposed) Tick(DateTime.UtcNow);
     }
 
+    partial void OnSelectedRowChanged(ActivityMeterRow? value)
+    {
+        if (applyingSelection || value?.ActorId == expandedActorId) return;
+        expandedActorId = value?.ActorId;
+        // After the table has finished changing its selection.
+        Dispatcher.UIThread.Post(Refresh);
+    }
+
+    // The meter window's rows open and close on a click; the table opens the row it selects.
+    [RelayCommand]
+    private void ToggleDetail(ActivityMeterRow? row)
+    {
+        if (row is null) return;
+        expandedActorId = expandedActorId == row.ActorId ? null : row.ActorId;
+        Refresh();
+    }
+
+    [RelayCommand]
+    private void CloseDetail()
+    {
+        expandedActorId = null;
+        Refresh();
+    }
+
+    private void OnSpellsLoaded(object? sender, EventArgs args)
+    {
+        if (UiDispatch.Repost(() => OnSpellsLoaded(sender, args))) return;
+        Refresh();
+    }
+
     private void OnMeterReset(object? sender, EventArgs args)
     {
         if (UiDispatch.Repost(() => OnMeterReset(sender, args))) return;
@@ -365,7 +432,11 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
         timer?.Stop();
         cancellation.Cancel();
         cancellation.Dispose();
-        if (tracker is not null) tracker.Meter.WasReset -= OnMeterReset;
+        if (tracker is not null)
+        {
+            tracker.Meter.WasReset -= OnMeterReset;
+            tracker.Spells.Loaded -= OnSpellsLoaded;
+        }
         if (Settings is not null) Settings.PropertyChanged -= OnSettingsChanged;
     }
 }

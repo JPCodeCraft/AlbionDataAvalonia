@@ -3,6 +3,7 @@
         xmlns:vm="clr-namespace:AlbionDataAvalonia.ViewModels"
         xmlns:items="clr-namespace:AlbionDataAvalonia.Items"
         xmlns:controls="using:AlbionDataAvalonia.Views.Controls"
+        xmlns:views="clr-namespace:AlbionDataAvalonia.Views"
         x:Class="AlbionDataAvalonia.Views.ActivityMeterWindow"
         x:DataType="vm:ActivityMeterViewModel"
         Title="AFM Damage meter" Icon="/Assets/logo.ico"
@@ -10,9 +11,13 @@
         WindowStartupLocation="CenterScreen"
         Background="{DynamicResource UiWindowBrush}" Classes="AppPage">
     <Window.Resources>
-        <!-- Large: weapon, rank and name over a bar of the player's rate against the top player's, then amount, share and time. -->
+        <!-- Large: weapon, rank and name over a bar of the player's rate against the top player's, then amount, share and time.
+             A click opens the player's numbers by spell under the row, and closes them again. -->
         <DataTemplate x:Key="LargeRow" x:DataType="vm:ActivityMeterRow">
             <Border Classes="MeterRow" Classes.You="{Binding IsYou}">
+                <StackPanel Spacing="6">
+                <Button Classes="MeterRowButton" Command="{Binding $parent[Window].((vm:ActivityMeterViewModel)DataContext).ToggleDetailCommand}" CommandParameter="{Binding}"
+                        ToolTip.Tip="Show or hide this player's spells">
                 <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
                     <Image Width="34" Height="34" Stretch="Uniform" VerticalAlignment="Center" items:LazyItemImage.ItemUniqueName="{Binding Weapon}" ToolTip.Tip="{Binding WeaponName}" />
                     <StackPanel Grid.Column="1" Spacing="3">
@@ -28,6 +33,11 @@
                         </Grid>
                     </StackPanel>
                 </Grid>
+                </Button>
+                <Border Classes="UiCard Sunken" Padding="10,8" IsVisible="{Binding IsExpanded}" Margin="0,0,0,2">
+                    <views:SpellBreakdownView IsCompact="True" DataContext="{Binding $parent[Window].((vm:ActivityMeterViewModel)DataContext).Detail}" />
+                </Border>
+                </StackPanel>
             </Border>
         </DataTemplate>
         <!-- Compact: name, bar and rate on one line. -->
@@ -49,6 +59,18 @@
             <Setter Property="CornerRadius" Value="{DynamicResource UiRadiusCard}" />
             <Setter Property="BorderThickness" Value="3,0,0,0" />
             <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+        <!-- The clickable part of a row: a button without the button look, so the row reads as before. -->
+        <Style Selector="Button.MeterRowButton">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.MeterRowButton:pointerover /template/ ContentPresenter, Button.MeterRowButton:pressed /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
         </Style>
         <Style Selector="Border.MeterRow.Compact">
             <Setter Property="Padding" Value="8,4" />

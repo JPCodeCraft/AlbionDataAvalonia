@@ -15,6 +15,7 @@ public sealed class ItemImageService : IDisposable
 {
     private const string AlbionImageBaseDomain = "https://cdn.albionfreemarket.com";
     private const string AlbionImageItemPath = "/item/";
+    private const string AlbionImageSpellPath = "/spell/";
     private const int MaxConcurrentDownloads = 4;
     // Icons arrive at 217 pixels and show at 64 or less; 128 stays sharp at 200% scaling and keeps each cached icon
     // at about a third of the memory.
@@ -43,6 +44,16 @@ public sealed class ItemImageService : IDisposable
             this).Value;
     }
 
+    /// <summary>A spell's icon by its file name (MULTISHOT2), from the same cache as item icons.</summary>
+    public Task<Bitmap?> GetSpellImageAsync(string spellUniqueName)
+    {
+        if (string.IsNullOrWhiteSpace(spellUniqueName)) return Task.FromResult<Bitmap?>(null);
+        return imageCache.GetOrAdd(
+            new ItemImageKey(spellUniqueName, 0, IsSpell: true),
+            static (cacheKey, service) => new Lazy<Task<Bitmap?>>(() => service.LoadItemImageAsync(cacheKey)),
+            this).Value;
+    }
+
     public void Dispose()
     {
         downloadSemaphore.Dispose();
@@ -62,7 +73,9 @@ public sealed class ItemImageService : IDisposable
             await downloadSemaphore.WaitAsync();
             try
             {
-                var url = $"{AlbionImageBaseDomain}{AlbionImageItemPath}{Uri.EscapeDataString(key.ItemUniqueName)}.png?quality={key.Quality}";
+                var url = key.IsSpell
+                    ? $"{AlbionImageBaseDomain}{AlbionImageSpellPath}{Uri.EscapeDataString(key.ItemUniqueName)}.png"
+                    : $"{AlbionImageBaseDomain}{AlbionImageItemPath}{Uri.EscapeDataString(key.ItemUniqueName)}.png?quality={key.Quality}";
                 var bytes = await httpClient.GetByteArrayAsync(url);
                 await SaveDiskCacheAsync(key, bytes);
                 return CreateBitmap(bytes);
@@ -129,7 +142,7 @@ public sealed class ItemImageService : IDisposable
 
     private static string GetCacheFileName(ItemImageKey key)
     {
-        var normalizedKey = $"{key.ItemUniqueName.Trim().ToUpperInvariant()}|{key.Quality}";
+        var normalizedKey = $"{(key.IsSpell ? "SPELL|" : "")}{key.ItemUniqueName.Trim().ToUpperInvariant()}|{key.Quality}";
         var bytes = SHA256.HashData(Encoding.UTF8.GetBytes(normalizedKey));
         return Convert.ToHexString(bytes);
     }
@@ -140,5 +153,5 @@ public sealed class ItemImageService : IDisposable
         return Bitmap.DecodeToWidth(stream, DecodedWidth, BitmapInterpolationMode.HighQuality);
     }
 
-    private readonly record struct ItemImageKey(string ItemUniqueName, int Quality);
+    private readonly record struct ItemImageKey(string ItemUniqueName, int Quality, bool IsSpell = false);
 }

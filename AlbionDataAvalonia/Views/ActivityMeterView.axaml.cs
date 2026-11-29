@@ -78,11 +78,14 @@ public partial class ActivityMeterView : UserControl
     {
         if (viewModel is null) return;
         foreach (var column in MeterTable.Columns)
+        {
             column.Header = column.Tag switch
             {
                 "Amount" => viewModel.AmountHeader,
                 "Rate" => viewModel.RateHeader,
                 _ => column.Header
             };
+            if (column.Tag is "Overheal") column.IsVisible = viewModel.IsHealing;
+        }
     }
 }
