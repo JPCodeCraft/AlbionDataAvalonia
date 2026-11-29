@@ -19,8 +19,6 @@ public sealed class ActivityFightClock
 
     public static long SecondOf(DateTime utc) => utc.Ticks / TimeSpan.TicksPerSecond;
 
-    public void Add(DateTime utc) => Add(SecondOf(utc));
-
     // Seconds arrive in order; one a little late still belongs to the stretch it falls in.
     public void Add(long second)
     {

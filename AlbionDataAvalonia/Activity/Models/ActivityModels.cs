@@ -301,7 +301,7 @@ public sealed record ActivityQuery
     public ActivityItemSources ItemSources { get; init; } = ActivityItemSources.All;
     public ActivityTags ContainsTags { get; init; }
     public ActivityCategories ShowCategories { get; init; } = ActivityCategories.All;
-    // The damage meter's target: only hits on, and from, actors with this name count, for the players list.
+    // The damage meter's target: only hits on, and from, mobs with this name count, for the players list.
     public string? CombatTarget { get; init; }
 }
 
@@ -316,7 +316,7 @@ public sealed record ActivityActorTotal(string ActorId, string Name, ActorRelati
     double DamageDealt, double DamageReceived, double HealingDone, double HealingReceived,
     double Fame = 0, long SilverRaw = 0, long LootItems = 0, long LootValue = 0,
     long GatheredItems = 0, long GatheredValue = 0, long Deaths = 0, long NonLethalDeaths = 0, double FightSeconds = 0);
-// A mob (or player) the party fought, with the damage the party did to it: the damage meter's target choices.
+// A mob the party fought, by name, with the damage the party did to it: the damage meter's target choices.
 public sealed record ActivityCombatTarget(string Name, double Damage);
 public sealed record ActivityMobTotal(string MobId, string Name, long Kills, long InferredKills = 0);
 public sealed record ActivityRecordingStatus(bool IsSuspended, int PendingChanges, string? Error);

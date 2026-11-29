@@ -31,15 +31,15 @@ public static class ActivityMeterPresentation
 }
 
 /// <summary>One player on the meter, ranked by their rate (DPS, HPS or damage taken per second).</summary>
-public sealed class ActivityMeterRow(int rank, ActivityMeterPlayer player, string? weapon, double amount, double total,
+public sealed class ActivityMeterRow(int rank, ActivityMeterPlayer player, ActivityMeterWeapon? weapon, double amount, double total,
     double topAmount, double rate, double topRate)
 {
     public int Rank { get; } = rank;
     public string ActorId => player.ActorId;
     public string Name { get; } = ActivityDisplay.ActorName(player.Name);
     public bool IsYou => player.Relationship == ActorRelationship.Self;
-    public string? Weapon { get; } = weapon;
-    public bool HasWeapon => !string.IsNullOrEmpty(Weapon);
+    public string? Weapon { get; } = weapon?.UniqueName;
+    public string? WeaponName { get; } = weapon?.Name;
     public double Amount { get; } = amount;
     public double Share { get; } = total > 0 ? amount / total : 0;
     // Bars compare each player with the top one: the table by amount, the window by rate.
@@ -47,8 +47,8 @@ public sealed class ActivityMeterRow(int rank, ActivityMeterPlayer player, strin
     public double RateBar { get; } = topRate > 0 ? rate / topRate : 0;
     public double Rate { get; } = rate;
     public double FightSeconds => player.FightSeconds;
-    public string RankText => Rank.ToString(System.Globalization.CultureInfo.CurrentCulture);
-    public string RankedName => $"{Rank}. {Name}";
+    public string RankText => UiFormat.Whole(Rank);
+    public string RankedName => $"{RankText}. {Name}";
     public string AmountText => UiFormat.Compact(Amount);
     public string ShareText => UiFormat.Percent(Share);
     public string RateText => FightSeconds > 0 ? UiFormat.Whole(Rate) : UiText.None;
@@ -73,14 +73,15 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
     private readonly DispatcherTimer? timer;
     private readonly CancellationTokenSource cancellation = new();
     private object? shownKey;
-    private long shownVersion = -1;
-    private ActivityQuery? periodKey;
+    private (ActivityQuery Query, string Label)? periodKey;
     private long periodReadVersion = -1;
     private DateTime periodReadAtUtc;
     private ActivityMeterSnapshot periodSnapshot = ActivityMeterSnapshot.Empty;
     private long periodSnapshotVersion;
     private bool readingPeriod;
     private double shownSeconds;
+    private bool applyingRanges;
+    private bool applyingTargets;
     private bool isDisposed;
 
     [ObservableProperty] private Option<ActivityMeterMetric> selectedMetric;
@@ -176,8 +177,13 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
         var label = choice?.Label ?? "Session";
         if (RangeOptions.Count == 3 && RangeOptions[2].Label == label) return;
         var selected = Range;
-        RangeOptions.ReplaceAll([RangeOptions[0], RangeOptions[1], new(ActivityMeterRange.Period, label)]);
-        SelectedRange = RangeOptions.First(x => x.Value == selected);
+        applyingRanges = true;
+        try
+        {
+            RangeOptions.ReplaceAll([RangeOptions[0], RangeOptions[1], new(ActivityMeterRange.Period, label)]);
+            SelectedRange = RangeOptions.First(x => x.Value == selected);
+        }
+        finally { applyingRanges = false; }
     }
 
     private async Task ReadPeriodAsync(ActivityMeterPeriod? choice, string? target, DateTime nowUtc)
@@ -191,45 +197,50 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
             periodSnapshotVersion++;
             return;
         }
-        // A time range moves every second, so only its kind, target and new hits decide when to read again.
+        // A time range moves every second, so its start and end are left out of what decides when to read again:
+        // the period (its label tells "Last 3 hours" from "Last 12 hours"), the target and new hits do.
         var query = choice.Query with { Scope = ActivityScope.Party, ActorKey = null, CombatTarget = target };
-        var key = query with { FromUtc = null, ToUtc = null };
+        var key = (query with { FromUtc = null, ToUtc = null }, choice.Label);
         var version = tracker.CurrentReadVersion;
         if (key == periodKey && (version == periodReadVersion || nowUtc - periodReadAtUtc < PeriodReadInterval)) return;
         readingPeriod = true;
+        // Stamped before reading, so a read that fails is tried again after the interval, not on every tick.
+        periodKey = key;
+        periodReadVersion = version;
+        periodReadAtUtc = nowUtc;
         try
         {
-            var totals = await persistence.GetPlayersAsync(query, cancellation.Token);
-            var targets = await persistence.GetCombatTargetsAsync(query with { CombatTarget = null }, cancellation.Token);
-            var seconds = target is null ? await persistence.GetCombatDurationSecondsAsync(query, cancellation.Token)
+            var token = cancellation.Token;
+            var totals = await persistence.GetPlayersAsync(query, token);
+            var targets = await persistence.GetCombatTargetsAsync(query with { CombatTarget = null }, token);
+            var seconds = target is null ? await persistence.GetCombatDurationSecondsAsync(query, token)
                 : totals.Count == 0 ? 0 : totals.Max(x => x.FightSeconds);
             if (isDisposed) return;
-            periodSnapshot = new ActivityMeterSnapshot(query.FromUtc, query.ToUtc, seconds,
+            periodSnapshot = new ActivityMeterSnapshot(seconds,
                 totals.Where(x => x.Relationship is ActorRelationship.Self or ActorRelationship.Party)
                     .Select(x => new ActivityMeterPlayer(x.ActorId, x.Name, x.Relationship, x.DamageDealt, x.HealingDone, x.DamageReceived, x.FightSeconds))
                     .ToArray(), targets);
             periodSnapshotVersion++;
-            periodKey = key;
-            periodReadVersion = version;
-            periodReadAtUtc = nowUtc;
         }
         catch (OperationCanceledException) { return; }
         catch (Exception error)
         {
+            periodReadVersion = -1;
             Log.Warning(error, "Could not read the damage meter's period.");
             return;
         }
         finally { readingPeriod = false; }
-        if (Range == ActivityMeterRange.Period) Show(periodSnapshot, periodSnapshotVersion, choice.Label, target);
+        // Shows the result; a choice made while this was reading starts its own read.
+        if (!isDisposed && Range == ActivityMeterRange.Period) Tick(DateTime.UtcNow);
     }
 
     private void Show(ActivityMeterSnapshot snapshot, long version, string rangeLabel, string? target)
     {
-        var key = (Metric, Range, rangeLabel, target);
         shownSeconds = snapshot.PartySeconds;
         ClockText = UiFormat.Clock(TimeSpan.FromSeconds(snapshot.PartySeconds));
-        if (version == shownVersion && Equals(key, shownKey)) return;
-        shownVersion = version;
+        // Rows are rebuilt only when the counts, a weapon or a choice changed.
+        var key = (version, tracker?.Meter.WeaponVersion ?? 0, Metric, Range, rangeLabel, target);
+        if (Equals(key, shownKey)) return;
         shownKey = key;
         ApplyTargets(snapshot.Targets, target);
 
@@ -283,8 +294,6 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
         finally { applyingTargets = false; }
     }
 
-    private bool applyingTargets;
-
     partial void OnSelectedMetricChanged(Option<ActivityMeterMetric> value)
     {
         OnPropertyChanged(nameof(Metric));
@@ -299,8 +308,8 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
 
     partial void OnSelectedRangeChanged(Option<ActivityMeterRange>? value)
     {
-        // The list refilling clears the selector's choice for a moment.
-        if (value is null) return;
+        // The list refilling clears the selector's choice for a moment; that is not the player's choice.
+        if (value is null || applyingRanges) return;
         OnPropertyChanged(nameof(Range));
         Refresh();
     }
@@ -313,7 +322,7 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
 
     private void Refresh()
     {
-        shownVersion = -1;
+        shownKey = null;
         if (tracker is not null && !isDisposed) Tick(DateTime.UtcNow);
     }
 
@@ -334,7 +343,7 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
 
     [RelayCommand] private void ToggleSize() => IsCompact = !IsCompact;
 
-    // The top five as shown, ranked by rate, for the game chat.
+    // The top five as shown (damage, healing or damage taken), ranked by rate, for the game chat.
     [RelayCommand]
     private Task CopyForChat() => ChatCopy.CopyAsync(() => Task.FromResult(ActivityChatCopy.Line(AmountHeader, RateName, TitleText,
         shownSeconds, Rows.Select(x => (x.Name, x.Amount, x.Rate)).ToArray())));

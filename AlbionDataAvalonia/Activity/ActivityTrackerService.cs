@@ -38,6 +38,7 @@ public sealed partial class ActivityTrackerService : IDisposable
     private readonly ActivityFameCollector fameCollector;
     private readonly ActivityItemValuationService valuations;
     private readonly PlayerIdentityService identities;
+    private readonly ItemsIdsService itemNames;
     private readonly Timer timer;
     private readonly Dictionary<string, DateTime> origins = new(StringComparer.Ordinal);
     private readonly Queue<string> originOrder = new();
@@ -112,7 +113,6 @@ public sealed partial class ActivityTrackerService : IDisposable
     public Guid? CurrentSessionId { get { lock (sync) return session?.Id; } }
     /// <summary>The live damage meter, counted from the hits this tracker records.</summary>
     public ActivityDamageMeter Meter { get; } = new();
-    private readonly ItemsIdsService itemNames;
     public Guid? CurrentEncounterId { get { lock (sync) return encounter?.Id; } }
     public bool IsRecordingEnabled { get { lock (sync) return enabled; } }
     public bool IsAwaitingContext { get { lock (sync) return awaitingContext; } }
@@ -693,8 +693,11 @@ public sealed partial class ActivityTrackerService : IDisposable
         if (objectId is not > 0) return;
         var actor = actors.Resolve(objectId);
         if (actor.Kind != ActivityActorKind.Player || actor.CharacterId is null) return;
-        var weapon = mainHandItemIndex is { } index && itemNames.IsInitialized ? itemNames.GetItemById(index).UniqueName : null;
-        Meter.SetWeapon(actor.Id, weapon is null or "Unknown Item" ? null : weapon);
+        // Until the item list has loaded an index can't be named; keep what is known.
+        if (!itemNames.IsInitialized) return;
+        var item = mainHandItemIndex is { } index ? itemNames.GetItemById(index) : default;
+        var weapon = item.UniqueName is null or "Unknown Item" ? null : new ActivityMeterWeapon(item.UniqueName, item.UsName);
+        Meter.SetWeapon(actor.Id, weapon, Tracked(actor));
     }
 
     private void EnsureEncounter(DateTime at, ActivityEncounterKind kind)

@@ -8,14 +8,17 @@ namespace AlbionDataAvalonia.Activity;
 // What the live meter counts from: the fight in progress (or the last one), or everything since Reset meter.
 public enum ActivityMeterSpan { Fight, SinceReset }
 
+/// <summary>A player's main-hand weapon: its item id for the icon and its name for the tooltip.</summary>
+public sealed record ActivityMeterWeapon(string UniqueName, string Name);
+
 public sealed record ActivityMeterPlayer(string ActorId, string Name, ActorRelationship Relationship,
     double Damage, double Healing, double DamageTaken, double FightSeconds);
 
 // PartySeconds is the party's fight time: the same rule as a player's, over everyone's hits.
-public sealed record ActivityMeterSnapshot(DateTime? StartedAtUtc, DateTime? LastCombatAtUtc, double PartySeconds,
+public sealed record ActivityMeterSnapshot(double PartySeconds,
     IReadOnlyList<ActivityMeterPlayer> Players, IReadOnlyList<ActivityCombatTarget> Targets)
 {
-    public static readonly ActivityMeterSnapshot Empty = new(null, null, 0, [], []);
+    public static readonly ActivityMeterSnapshot Empty = new(0, [], []);
 }
 
 /// <summary>
@@ -30,13 +33,19 @@ public sealed class ActivityDamageMeter
     private const int MaximumTargets = 20;
     private const int MaximumWeapons = 4096;
     private readonly object sync = new();
-    private readonly Dictionary<string, string> weapons = new();
+    private readonly Dictionary<string, ActivityMeterWeapon> weapons = new();
     private Tally fight = new();
+    // A fight that has only healing so far; it becomes the fight on show with its first hit.
+    private Tally? next;
     private Tally sinceReset = new();
     private long version;
+    private long weaponVersion;
 
-    /// <summary>Changes whenever a count or a weapon changes, so readers can skip unchanged snapshots.</summary>
+    /// <summary>Changes whenever a count changes, so readers can skip unchanged snapshots.</summary>
     public long Version { get { lock (sync) return version; } }
+
+    /// <summary>Changes whenever the weapon of you or a party member changes.</summary>
+    public long WeaponVersion { get { lock (sync) return weaponVersion; } }
 
     /// <summary>When Reset meter was last pressed; null until then, when the count runs since the client started.</summary>
     public DateTime? ResetAtUtc { get { lock (sync) return sinceReset.ResetAtUtc; } }
@@ -49,8 +58,18 @@ public sealed class ActivityDamageMeter
             value.Kind is not (ActivityEventKind.Damage or ActivityEventKind.Healing)) return;
         lock (sync)
         {
-            if (fight.EncounterId != value.EncounterId) fight = new Tally { EncounterId = value.EncounterId };
-            fight.Add(value);
+            if (fight.EncounterId == value.EncounterId) fight.Add(value);
+            else
+            {
+                // Healing alone opens a fight too (topping up after a boss); it must not clear the last fight's numbers.
+                if (next?.EncounterId != value.EncounterId) next = new Tally { EncounterId = value.EncounterId };
+                next.Add(value);
+                if (next.HasHits || !fight.HasHits)
+                {
+                    fight = next;
+                    next = null;
+                }
+            }
             sinceReset.Add(value);
             version++;
         }
@@ -66,24 +85,30 @@ public sealed class ActivityDamageMeter
         WasReset?.Invoke(this, EventArgs.Empty);
     }
 
-    /// <summary>The weapon (main hand) a player last wore; none clears it.</summary>
-    internal void SetWeapon(string actorId, string? uniqueName)
+    /// <summary>
+    /// The weapon (main hand) a player last wore; none clears it. Everyone seen is kept, so a player who joins the
+    /// party later already has theirs; <paramref name="shown"/> is true for you and party members, whose rows show it.
+    /// </summary>
+    internal void SetWeapon(string actorId, ActivityMeterWeapon? weapon, bool shown = true)
     {
         lock (sync)
         {
-            if (string.IsNullOrWhiteSpace(uniqueName))
+            if (weapon is null)
             {
-                if (weapons.Remove(actorId)) version++;
+                if (weapons.Remove(actorId) && shown) weaponVersion++;
                 return;
             }
-            if (weapons.TryGetValue(actorId, out var current) && current == uniqueName) return;
-            if (weapons.Count >= MaximumWeapons && !weapons.ContainsKey(actorId)) weapons.Clear();
-            weapons[actorId] = uniqueName;
-            version++;
+            if (weapons.TryGetValue(actorId, out var current) && current == weapon) return;
+            // When full, only the players on the meter keep their weapon; the others send theirs again when next seen.
+            if (weapons.Count >= MaximumWeapons && !weapons.ContainsKey(actorId))
+                foreach (var id in weapons.Keys.Where(id => !sinceReset.Players.ContainsKey(id) && !fight.Players.ContainsKey(id)).ToArray())
+                    weapons.Remove(id);
+            weapons[actorId] = weapon;
+            if (shown) weaponVersion++;
         }
     }
 
-    public string? Weapon(string actorId)
+    public ActivityMeterWeapon? Weapon(string actorId)
     {
         lock (sync) return weapons.GetValueOrDefault(actorId);
     }
@@ -97,7 +122,7 @@ public sealed class ActivityDamageMeter
             var on = string.IsNullOrWhiteSpace(target) ? null : tally.Targets.GetValueOrDefault(target);
             var players = string.IsNullOrWhiteSpace(target) ? tally.Players : on?.Players ?? new Dictionary<string, PlayerTally>();
             var partySeconds = string.IsNullOrWhiteSpace(target) ? tally.Clock.Seconds : on?.Clock.Seconds ?? 0;
-            return new ActivityMeterSnapshot(tally.StartedAtUtc, tally.LastCombatAtUtc, partySeconds,
+            return new ActivityMeterSnapshot(partySeconds,
                 players.Select(x => new ActivityMeterPlayer(x.Key, x.Value.Name, x.Value.Relationship,
                     x.Value.Damage, x.Value.Healing, x.Value.Taken, x.Value.Clock.Seconds)).ToArray(),
                 tally.Targets.OrderByDescending(x => x.Value.Damage).Take(MaximumTargets)
@@ -112,21 +137,19 @@ public sealed class ActivityDamageMeter
     {
         public Guid? EncounterId { get; init; }
         public DateTime? ResetAtUtc { get; init; }
-        public DateTime? StartedAtUtc { get; private set; }
-        public DateTime? LastCombatAtUtc { get; private set; }
+        // False while the fight has only healing or self-damage: nobody has hit or been hit yet.
+        public bool HasHits { get; private set; }
         public Dictionary<string, PlayerTally> Players { get; } = new();
         public Dictionary<string, TargetTally> Targets { get; } = new(StringComparer.Ordinal);
         public ActivityFightClock Clock { get; } = new();
 
         public void Add(ActivityEvent value)
         {
-            var at = value.CapturedAtUtc;
-            if (StartedAtUtc is null || at < StartedAtUtc) StartedAtUtc = at;
-            if (LastCombatAtUtc is null || at > LastCombatAtUtc) LastCombatAtUtc = at;
-            var second = ActivityFightClock.SecondOf(at);
+            var second = ActivityFightClock.SecondOf(value.CapturedAtUtc);
             var damage = value.Kind == ActivityEventKind.Damage;
             // Damage a player does to themselves (health-cost spells) is not damage dealt, as in History.
             var selfDamage = damage && value.SourceActorId == value.TargetActorId;
+            if (damage && !selfDamage) HasHits = true;
             if (IsMember(value.SourceActorId, value.SourceKind, value.SourceRelationship))
             {
                 var source = Player(Players, value.SourceActorId!, value.SourceName, value.SourceRelationship);
