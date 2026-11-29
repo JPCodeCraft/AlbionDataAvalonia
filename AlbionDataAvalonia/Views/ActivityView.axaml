@@ -513,7 +513,8 @@
                                             <DataGridTemplateColumn Header="Share" MinWidth="150" SortMemberPath="Share">
                                                 <DataGridTemplateColumn.CellTemplate>
                                                     <DataTemplate x:DataType="vm:ActivityPlayerRow">
-                                                        <Grid ColumnDefinitions="80,Auto" ColumnSpacing="8" Margin="12,0" VerticalAlignment="Center" IsVisible="{Binding HasShare}">
+                                                        <!-- A fixed width for the number: the column sizes once and would cut a later, wider value. -->
+                                                        <Grid ColumnDefinitions="80,52" ColumnSpacing="8" Margin="12,0" VerticalAlignment="Center" IsVisible="{Binding HasShare}">
                                                             <ProgressBar Classes="UiMeterBar" Value="{Binding ShareBar}" />
                                                             <TextBlock Grid.Column="1" Text="{Binding ShareText}" VerticalAlignment="Center" />
                                                         </Grid>

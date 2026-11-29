@@ -14,7 +14,7 @@
         <DataTemplate x:Key="LargeRow" x:DataType="vm:ActivityMeterRow">
             <Border Classes="MeterRow" Classes.You="{Binding IsYou}">
                 <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
-                    <Image Width="34" Height="34" Stretch="Uniform" VerticalAlignment="Center" items:LazyItemImage.ItemUniqueName="{Binding Weapon}" ToolTip.Tip="{Binding Weapon}" />
+                    <Image Width="34" Height="34" Stretch="Uniform" VerticalAlignment="Center" items:LazyItemImage.ItemUniqueName="{Binding Weapon}" ToolTip.Tip="{Binding WeaponName}" />
                     <StackPanel Grid.Column="1" Spacing="3">
                         <Grid ColumnDefinitions="*,Auto">
                             <TextBlock Text="{Binding RankedName}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
@@ -101,7 +101,7 @@
             <Button Content="{Binding SizeButtonText}" Command="{Binding ToggleSizeCommand}" Margin="6,0,0,6" ToolTip.Tip="Large lists everyone with the choices; compact shows the top 5 and you" />
             <Button Content="Reset" Command="{Binding ResetMeterCommand}" Margin="6,0,0,6" ToolTip.Tip="Starts a new count from now. Nothing is deleted." />
             <Button Content="{Binding ChatCopy.Label}" Command="{Binding CopyForChatCommand}" IsVisible="{Binding ChatCopy.IsAvailable}" Margin="6,0,0,6"
-                    ToolTip.Tip="Copies the top 5 by DPS as one line for the game chat" />
+                    ToolTip.Tip="Copies the top 5 as shown here, as one line for the game chat" />
         </WrapPanel>
     </Grid>
 </Window>

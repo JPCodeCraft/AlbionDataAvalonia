@@ -12,8 +12,8 @@ public partial class ActivityMeterView : UserControl
     public static readonly StyledProperty<ICommand?> PopOutCommandProperty =
         AvaloniaProperty.Register<ActivityMeterView, ICommand?>(nameof(PopOutCommand));
 
-    public static readonly StyledProperty<string?> PopOutTextProperty =
-        AvaloniaProperty.Register<ActivityMeterView, string?>(nameof(PopOutText));
+    public static readonly StyledProperty<string> PopOutTextProperty =
+        AvaloniaProperty.Register<ActivityMeterView, string>(nameof(PopOutText), "Pop out");
 
     private ActivityMeterViewModel? viewModel;
 
@@ -29,24 +29,13 @@ public partial class ActivityMeterView : UserControl
         set => SetValue(PopOutCommandProperty, value);
     }
 
-    public string? PopOutText
+    public string PopOutText
     {
         get => GetValue(PopOutTextProperty);
         set => SetValue(PopOutTextProperty, value);
     }
 
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
-    {
-        base.OnPropertyChanged(change);
-        if (change.Property == PopOutCommandProperty)
-        {
-            PopOutButton.Command = PopOutCommand;
-            PopOutButton.IsVisible = PopOutCommand is not null;
-        }
-        else if (change.Property == PopOutTextProperty) PopOutButton.Content = PopOutText ?? "Pop out";
-    }
-
-    // Column headers name what the meter shows; they are not in the visual tree, so the view sets them.
+    // Column headers name what the meter shows; columns are outside the visual tree, so the view sets them.
     protected override void OnDataContextChanged(System.EventArgs e)
     {
         base.OnDataContextChanged(e);
@@ -88,7 +77,12 @@ public partial class ActivityMeterView : UserControl
     private void ApplyHeaders()
     {
         if (viewModel is null) return;
-        MeterTable.Columns[3].Header = viewModel.AmountHeader;
-        MeterTable.Columns[4].Header = viewModel.RateHeader;
+        foreach (var column in MeterTable.Columns)
+            column.Header = column.Tag switch
+            {
+                "Amount" => viewModel.AmountHeader,
+                "Rate" => viewModel.RateHeader,
+                _ => column.Header
+            };
     }
 }
