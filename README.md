@@ -174,11 +174,13 @@ Fight time is each player's own: the seconds they hit, healed or were hit, witho
 - **Since reset** keeps counting until you press **Reset meter**, for long fights with pauses. Reset starts a new count and deletes nothing.
 - The third choice follows the period above it: the **Session**, the **Current run** or the **Last X hours**.
 
+**Click a player** to see their damage by spell: each spell's share, hits, average and biggest hit, plus the player's biggest hit and their best 5 and 10 seconds. With **Healing** it lists the heals and how much of the healing was overheal, which is healing that landed on someone with no room for it. Click the player again, or **Hide**, to close it.
+
 **Pop out** opens the meter in its own window, a normal window that is never drawn over the game. **Compact** shows only the top 5 and you.
 
 ### History
 
-**History** lists every saved session with its zones, length and silver. Pick one to see the same totals, then choose a run to see only that part. The tabs below break the session down into charts, loot (each pickup, or grouped by item), gathering (fishing included), mobs, players, the maps you visited, encounters, your party and a timeline. **Players** lists each player's share, damage, DPS, fight time and healing, for all targets or one mob, and **Copy for chat** does the same as on Current for the session, run or fight you picked.
+**History** lists every saved session with its zones, length and silver. Pick one to see the same totals, then choose a run to see only that part. The tabs below break the session down into charts, loot (each pickup, or grouped by item), gathering (fishing included), mobs, players, the maps you visited, encounters, your party and a timeline. **Players** lists each player's share, damage, DPS, fight time and healing, for all targets or one mob, and **Copy for chat** does the same as on Current for the session, run or fight you picked. Click a player there to see their spells for that session, as on the damage meter. Overheal is counted for fights recorded after the update that added it; older sessions show 0.
 
 Ctrl-click or Shift-click sessions to combine them, and use **Delete session…** to remove one.
 
