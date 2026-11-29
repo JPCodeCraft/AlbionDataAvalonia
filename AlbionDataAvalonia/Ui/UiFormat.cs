@@ -22,6 +22,9 @@ public static class UiFormat
     /// <summary>A whole number with group separators: "12,480".</summary>
     public static string Whole(double value) => value.ToString("N0", Culture);
 
+    /// <summary>A share with one decimal: "24.6%".</summary>
+    public static string Percent(double fraction) => (fraction * 100).ToString("0.0", Culture) + "%";
+
     /// <summary>
     /// A short number as on the AFM website: 5.6, 845, 12.3k, 345k, 12.3M, 345M, 1.2B. Whole numbers under 10 stay whole.
     /// </summary>

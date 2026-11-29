@@ -361,6 +361,57 @@ public class UserSettings : INotifyPropertyChanged
         }
     }
 
+    private bool meterWindowOpen;
+    // Remembered so the damage meter window reopens on the next start; quitting the app keeps it set.
+    public bool MeterWindowOpen
+    {
+        get => meterWindowOpen;
+        set
+        {
+            if (meterWindowOpen == value) return;
+            meterWindowOpen = value;
+            OnPropertyChanged(nameof(MeterWindowOpen));
+        }
+    }
+
+    private WindowPlacement? meterWindowPlacement;
+    public WindowPlacement? MeterWindowPlacement
+    {
+        get => meterWindowPlacement;
+        set
+        {
+            if (meterWindowPlacement == value) return;
+            meterWindowPlacement = value;
+            OnPropertyChanged(nameof(MeterWindowPlacement));
+        }
+    }
+
+    // The damage meter window lists everyone (large) or the top five and you (compact).
+    private bool meterWindowCompact;
+    public bool MeterWindowCompact
+    {
+        get => meterWindowCompact;
+        set
+        {
+            if (meterWindowCompact == value) return;
+            meterWindowCompact = value;
+            OnPropertyChanged(nameof(MeterWindowCompact));
+        }
+    }
+
+    // The damage meter window stays above the game unless unpinned.
+    private bool meterWindowOnTop = true;
+    public bool MeterWindowOnTop
+    {
+        get => meterWindowOnTop;
+        set
+        {
+            if (meterWindowOnTop == value) return;
+            meterWindowOnTop = value;
+            OnPropertyChanged(nameof(MeterWindowOnTop));
+        }
+    }
+
     private bool mapWindowOpen;
     // Remembered so the map window reopens on the next start; quitting the app keeps it set.
     public bool MapWindowOpen

@@ -16,6 +16,7 @@ internal static class ActivityPacketSubscriptions
     public static void Register(ReceiverBuilder builder, ActivityTrackerService activity)
     {
         Event<NewCharacterEvent>(builder, EventCodes.NewCharacter, activity);
+        Event<CharacterEquipmentChangedEvent>(builder, EventCodes.CharacterEquipmentChanged, activity);
         Event<NewMobEvent>(builder, EventCodes.NewMob, activity);
         Event<LeaveEvent>(builder, EventCodes.Leave, activity);
         Event<NewRandomDungeonExitEvent>(builder, EventCodes.NewRandomDungeonExit, activity);

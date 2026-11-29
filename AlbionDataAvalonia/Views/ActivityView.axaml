@@ -136,6 +136,8 @@
                                                 AutomationProperties.Name="Activity scope" VerticalAlignment="Center" />
                 </WrapPanel>
                 <WrapPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Button Classes="UiAction" Content="{Binding MeterWindowButtonText}" Command="{Binding ToggleMeterWindowCommand}" IsVisible="{Binding CanOpenMeterWindow}"
+                            ToolTip.Tip="Damage meter in its own window that can stay on top of the game" Margin="10,0,0,4" />
                     <Button Classes="UiAction" Content="{Binding StreamerWindowButtonText}" Command="{Binding ToggleStreamerWindowCommand}" IsVisible="{Binding CanOpenStreamerWindow}"
                             ToolTip.Tip="Compact window for streaming. Set it up in Settings › Streamer." Margin="10,0,0,4" />
                     <Button Classes="UiAction" Content="{Binding MapWindowButtonText}" Command="{Binding ToggleMapWindowCommand}" IsVisible="{Binding CanOpenMapWindow}"
@@ -257,6 +259,9 @@
                             </Grid>
                         </StackPanel>
                         <ContentControl Content="{Binding CurrentSummary}" ContentTemplate="{StaticResource SummaryTemplate}" />
+                        <views:ActivityMeterView DataContext="{Binding Meter}"
+                                                 PopOutCommand="{Binding $parent[views:ActivityView].((vm:ActivityViewModel)DataContext).ToggleMeterWindowCommand}"
+                                                 PopOutText="{Binding $parent[views:ActivityView].((vm:ActivityViewModel)DataContext).MeterPopOutText}" />
                         <!-- A tile list in a scroller that sizes to it needs a row of minimum height: with none, the list sees no room and one row of tiles shows nothing. -->
                         <Expander Header="Gathered" IsExpanded="False" HorizontalAlignment="Stretch" Padding="0">
                             <StackPanel Margin="8,8,8,2"><controls:EmptyState Classes="Inline" Message="No items gathered yet." IsVisible="{Binding !HasCurrentResources}" Margin="4,4,4,8" /><ScrollViewer MinHeight="56" MaxHeight="144" HorizontalScrollBarVisibility="Disabled" IsVisible="{Binding HasCurrentResources}"><ItemsRepeater ItemsSource="{Binding CurrentResources}" ItemTemplate="{StaticResource ActivityResourceTileTemplate}"><ItemsRepeater.Layout><UniformGridLayout MinItemWidth="236" MinItemHeight="56" ItemsStretch="None" /></ItemsRepeater.Layout></ItemsRepeater></ScrollViewer></StackPanel>
@@ -486,9 +491,13 @@
                             </TabItem>
                             <TabItem Header="Players" IsEnabled="{Binding Detail.HasDetailedHistory}">
                                 <StackPanel Spacing="8">
-                                    <controls:ActionRow IsVisible="{Binding ChatCopy.IsAvailable}">
-                                        <TextBlock Classes="UiLabel" Text="Copy for chat puts your party's top 5 on one line for the game chat." TextWrapping="Wrap" VerticalAlignment="Center" />
-                                        <Button Classes="UiAction" Content="{Binding ChatCopy.Label}" HorizontalAlignment="Right">
+                                    <controls:ActionRow>
+                                        <WrapPanel>
+                                            <ComboBox ItemsSource="{Binding PlayerTargets}" SelectedItem="{Binding SelectedPlayerTarget, Mode=TwoWay}" MinWidth="160" MaxWidth="260"
+                                                      AutomationProperties.Name="Target" Margin="0,0,12,4" ToolTip.Tip="Count only the damage on, and from, one mob, such as a world boss" />
+                                            <TextBlock Classes="UiLabel" Text="DPS and HPS use each player's own fight time. Copy for chat puts your party's top 5 by DPS on one line." TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,0,4" />
+                                        </WrapPanel>
+                                        <Button Classes="UiAction" Content="{Binding ChatCopy.Label}" HorizontalAlignment="Right" IsVisible="{Binding ChatCopy.IsAvailable}">
                                             <Button.Flyout>
                                                 <MenuFlyout>
                                                     <MenuItem Header="Damage" Command="{Binding CopyForChatCommand}" CommandParameter="{x:Static vm:ActivityChatMetric.Damage}" />
@@ -501,9 +510,22 @@
                                         <DataGrid.Columns>
                                             <DataGridTextColumn Header="Player" Binding="{Binding Name}" Width="*" MinWidth="160" />
                                             <DataGridTextColumn Header="Group" Binding="{Binding Relationship}" />
+                                            <DataGridTemplateColumn Header="Share" MinWidth="150" SortMemberPath="Share">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate x:DataType="vm:ActivityPlayerRow">
+                                                        <Grid ColumnDefinitions="80,Auto" ColumnSpacing="8" Margin="12,0" VerticalAlignment="Center" IsVisible="{Binding HasShare}">
+                                                            <ProgressBar Classes="UiMeterBar" Value="{Binding ShareBar}" />
+                                                            <TextBlock Grid.Column="1" Text="{Binding ShareText}" VerticalAlignment="Center" />
+                                                        </Grid>
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
                                             <DataGridTextColumn Header="Damage dealt" Binding="{Binding DamageDealt}" SortMemberPath="Source.DamageDealt" />
+                                            <DataGridTextColumn Header="DPS" Binding="{Binding DamageRateText}" SortMemberPath="DamagePerSecond" FontWeight="SemiBold" />
+                                            <DataGridTextColumn Header="Fight time" Binding="{Binding FightTimeText}" SortMemberPath="Source.FightSeconds" />
                                             <DataGridTextColumn Header="Damage received" Binding="{Binding DamageReceived}" SortMemberPath="Source.DamageReceived" />
                                             <DataGridTextColumn Header="Healing done" Binding="{Binding HealingDone}" SortMemberPath="Source.HealingDone" />
+                                            <DataGridTextColumn Header="HPS" Binding="{Binding HealingRateText}" SortMemberPath="HealingPerSecond" />
                                             <DataGridTextColumn Header="Healing received" Binding="{Binding HealingReceived}" SortMemberPath="Source.HealingReceived" />
                                             <!-- Earnings columns appear only when the session recorded them. -->
                                             <DataGridTextColumn Header="Fame" Binding="{Binding Fame}" SortMemberPath="Source.Fame" Tag="Fame" IsVisible="False" />

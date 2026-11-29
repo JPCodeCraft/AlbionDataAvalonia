@@ -96,6 +96,9 @@ public partial class ActivityHistoryViewModel : ObservableObject, IDisposable
     // one list that is refilled, so the grid keeps the column the player sorted by (a new list resets the sort).
     public ReplaceableCollection<ActivityPlayerRow> Players { get; } = new();
     [ObservableProperty] private ActivityPlayerColumns playerColumns = ActivityPlayerColumns.None;
+    // The Players tab can keep only the damage on, and from, one mob (such as a world boss).
+    public ReplaceableCollection<Option<string?>> PlayerTargets { get; } = new() { ActivityMeterPresentation.AllTargets };
+    [ObservableProperty] private Option<string?>? selectedPlayerTarget = ActivityMeterPresentation.AllTargets;
     public ReplaceableCollection<ActivityMobRow> Mobs { get; } = new();
     [ObservableProperty] private ObservableCollection<ActivityLootRow> sessionLoot = new();
     // History › Loot lists each pickup, or one row per item when grouped.
@@ -397,14 +400,18 @@ public partial class ActivityHistoryViewModel : ObservableObject, IDisposable
         else if (detailTab == ActivityDetailTab.Charts && combined is null) await LoadChartAsync(version, query);
         else if (detailTab == ActivityDetailTab.Players)
         {
-            var totals = await persistence.GetPlayersAsync(query with { ActorKey = null }, cancellationToken);
-            if (!IsCurrentDetail(version, playSessionId) || DetailQuery() != query || SelectedDetailTab != detailTab) return;
+            var target = SelectedPlayerTarget?.Value;
+            var targets = await persistence.GetCombatTargetsAsync(query with { ActorKey = null }, cancellationToken);
+            var totals = await persistence.GetPlayersAsync(query with { ActorKey = null, CombatTarget = target }, cancellationToken);
+            if (!IsCurrentDetail(version, playSessionId) || DetailQuery() != query || SelectedDetailTab != detailTab ||
+                SelectedPlayerTarget?.Value != target) return;
             var actorId = SelectedPlayer?.ActorId;
             applyingSelection = true;
             try
             {
+                ApplyPlayerTargets(targets, target);
                 PlayerColumns = ActivityPlayerColumns.From(totals);
-                Players.ReplaceAll(totals.Select(total => new ActivityPlayerRow(total)));
+                Players.ReplaceAll(ActivityPlayerColumns.Rows(totals));
                 SelectedPlayer = actorId is null ? null : Players.FirstOrDefault(player => player.ActorId == actorId);
             }
             finally { applyingSelection = false; }
@@ -673,6 +680,25 @@ public partial class ActivityHistoryViewModel : ObservableObject, IDisposable
     partial void OnSelectedEncounterChanged(ActivityEncounterRow? value) => OnFilterSelectionChanged();
     partial void OnSelectedPlayerChanged(ActivityPlayerRow? value) => OnFilterSelectionChanged();
 
+    // A target that is no longer listed (another session) stays chosen, so its table doesn't jump back to all targets.
+    private void ApplyPlayerTargets(IReadOnlyList<ActivityCombatTarget> targets, string? selected)
+    {
+        var names = targets.Select(x => x.Name).ToList();
+        if (selected is not null && !names.Contains(selected)) names.Add(selected);
+        if (PlayerTargets.Skip(1).Select(x => x.Value).SequenceEqual(names)) return;
+        PlayerTargets.ReplaceAll([ActivityMeterPresentation.AllTargets, .. names.Select(ActivityMeterPresentation.TargetOption)]);
+        SelectedPlayerTarget = PlayerTargets.FirstOrDefault(x => x.Value == selected) ?? ActivityMeterPresentation.AllTargets;
+    }
+
+    partial void OnSelectedPlayerTargetChanged(Option<string?>? value)
+    {
+        // The list refilling clears the box's choice for a moment; that is not the player's choice.
+        if (value is null || applyingSelection) return;
+        ++detailChangeVersion; ++detailVersion;
+        if (page.IsShowing(ActivityTab.History) && SelectedDetailTab == ActivityDetailTab.Players)
+            _ = page.RunSafelyAsync(RefreshDetailsAsync);
+    }
+
     // An encounter or player narrows the details already on view.
     private void OnFilterSelectionChanged()
     {
@@ -731,10 +757,12 @@ public partial class ActivityHistoryViewModel : ObservableObject, IDisposable
     private Task CopyForChat(ActivityChatMetric metric) => ChatCopy.CopyAsync(async () =>
     {
         if (page.Persistence is not { } persistence || SelectedPlaySession is null) return null;
-        var query = DetailQuery() with { ActorKey = null, Scope = ActivityScope.Party };
+        var target = SelectedPlayerTarget?.Value;
+        var query = DetailQuery() with { ActorKey = null, Scope = ActivityScope.Party, CombatTarget = target };
         var title = SelectedEncounter is { } fight
             ? $"Fight {fight.Source.Number}" + (string.IsNullOrWhiteSpace(fight.Source.LocationName) ? "" : $", {fight.Source.LocationName}")
             : SelectedSession?.Title ?? (IsCombined ? $"{selectedPlaySessions.Count} sessions" : SelectedPlaySession.Title);
+        if (target is not null) title += $" · {target}";
         var totals = persistence.GetPlayersAsync(query);
         var seconds = persistence.GetCombatDurationSecondsAsync(query);
         await Task.WhenAll(totals, seconds);

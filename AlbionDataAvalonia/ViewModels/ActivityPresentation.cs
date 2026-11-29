@@ -228,12 +228,24 @@ public sealed class ActivityEncounterRow : ObservableObject
     public string StateText => ActivityDisplay.State(Source.State, Source.EndReason);
 }
 
-public sealed class ActivityPlayerRow(ActivityActorTotal source)
+// totalDamage is everyone's damage in the table and topDamage the most one player did, for the share and its bar.
+public sealed class ActivityPlayerRow(ActivityActorTotal source, double totalDamage = 0, double topDamage = 0)
 {
     public ActivityActorTotal Source { get; } = source;
     public string ActorId => Source.ActorId;
     public string Name => ActivityDisplay.ActorName(Source.Name);
     public string Relationship => ActivityDisplay.Relationship(Source.Relationship);
+    public bool IsYou => Source.Relationship == ActorRelationship.Self;
+    public double Share => totalDamage > 0 ? Source.DamageDealt / totalDamage : 0;
+    public double ShareBar => topDamage > 0 ? Source.DamageDealt / topDamage : 0;
+    public bool HasShare => Share > 0;
+    public string ShareText => HasShare ? UiFormat.Percent(Share) : "";
+    // Rates divide by the player's own fight time (ActivityFightClock), as whole numbers so close players differ.
+    public double DamagePerSecond => Source.FightSeconds > 0 ? Source.DamageDealt / Source.FightSeconds : 0;
+    public double HealingPerSecond => Source.FightSeconds > 0 ? Source.HealingDone / Source.FightSeconds : 0;
+    public string DamageRateText => Source.DamageDealt > 0 && Source.FightSeconds > 0 ? UiFormat.Whole(DamagePerSecond) : "";
+    public string HealingRateText => Source.HealingDone > 0 && Source.FightSeconds > 0 ? UiFormat.Whole(HealingPerSecond) : "";
+    public string FightTimeText => Source.FightSeconds > 0 ? UiFormat.Duration(Source.FightSeconds) : "";
     public string DamageDealt => UiFormat.Compact(Source.DamageDealt);
     public string DamageReceived => UiFormat.Compact(Source.DamageReceived);
     public string HealingDone => UiFormat.Compact(Source.HealingDone);
@@ -251,6 +263,14 @@ public sealed class ActivityPlayerRow(ActivityActorTotal source)
 // Players-table columns with at least one recorded value.
 public sealed record ActivityPlayerColumns(bool Fame, bool Silver, bool Loot, bool Gathered, bool Deaths)
 {
+    /// <summary>Rows with each player's share of the damage in the table.</summary>
+    public static IEnumerable<ActivityPlayerRow> Rows(IReadOnlyList<ActivityActorTotal> totals)
+    {
+        var total = totals.Sum(x => x.DamageDealt);
+        var top = totals.Count == 0 ? 0 : totals.Max(x => x.DamageDealt);
+        return totals.Select(x => new ActivityPlayerRow(x, total, top));
+    }
+
     public static readonly ActivityPlayerColumns None = new(false, false, false, false, false);
     public static ActivityPlayerColumns From(IEnumerable<ActivityActorTotal> totals)
     {

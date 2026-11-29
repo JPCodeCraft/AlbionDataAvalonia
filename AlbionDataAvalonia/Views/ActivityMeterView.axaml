@@ -1,0 +1,78 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:AlbionDataAvalonia.ViewModels"
+             xmlns:items="clr-namespace:AlbionDataAvalonia.Items"
+             xmlns:controls="using:AlbionDataAvalonia.Views.Controls"
+             x:Class="AlbionDataAvalonia.Views.ActivityMeterView"
+             x:DataType="vm:ActivityMeterViewModel">
+    <!-- The damage meter card on the Current tab: choices and actions on top, the ranked players, then the party's total. -->
+    <Border Classes="UiCard">
+        <StackPanel Spacing="8">
+            <controls:ActionRow>
+                <WrapPanel>
+                    <TextBlock Classes="UiCaption" Text="DAMAGE METER" VerticalAlignment="Center" Margin="0,0,12,4" />
+                    <controls:SegmentedSelector ItemsSource="{Binding MetricOptions}" SelectedItem="{Binding SelectedMetric, Mode=TwoWay}"
+                                                AutomationProperties.Name="What the meter shows" Margin="0,0,8,4" />
+                    <controls:SegmentedSelector ItemsSource="{Binding RangeOptions}" SelectedItem="{Binding SelectedRange, Mode=TwoWay}"
+                                                AutomationProperties.Name="What the meter counts from" Margin="0,0,8,4"
+                                                ToolTip.Tip="This fight ends after 7 seconds without combat. Since reset counts from Reset meter, for long fights with pauses." />
+                    <ComboBox ItemsSource="{Binding Targets}" SelectedItem="{Binding SelectedTarget, Mode=TwoWay}" IsVisible="{Binding CanChooseTarget}"
+                              MinWidth="150" MaxWidth="240" Margin="0,0,8,4" AutomationProperties.Name="Target"
+                              ToolTip.Tip="Count only the hits on, and from, one mob, such as a world boss" />
+                </WrapPanel>
+                <WrapPanel HorizontalAlignment="Right">
+                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" Margin="0,0,12,4"
+                                ToolTip.Tip="The party's fight time: everyone's hits, heals and hits taken, without pauses longer than 7 seconds">
+                        <Ellipse Classes="UiStatusDot" Classes.Ok="{Binding IsFighting}" VerticalAlignment="Center" />
+                        <TextBlock Text="Fight time" Classes="UiLabel" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding ClockText}" Classes="UiValue" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <Button Classes="UiAction" Content="Reset meter" Command="{Binding ResetMeterCommand}" Margin="0,0,8,4"
+                            ToolTip.Tip="Starts a new count from now, here and in the meter window. Nothing is deleted." />
+                    <Button Classes="UiAction" Content="{Binding ChatCopy.Label}" Command="{Binding CopyForChatCommand}" IsVisible="{Binding ChatCopy.IsAvailable}" Margin="0,0,8,4"
+                            ToolTip.Tip="Copies the top 5 by DPS as one line for the game chat" />
+                    <Button x:Name="PopOutButton" Classes="UiAction" Content="Pop out" Margin="0,0,0,4" IsVisible="False"
+                            ToolTip.Tip="Opens the meter in its own window that can stay on top of the game" />
+                </WrapPanel>
+            </controls:ActionRow>
+            <controls:EmptyState Classes="Inline" Message="{Binding EmptyText}" IsVisible="{Binding !HasRows}" Margin="4,4,4,8" />
+            <DataGrid x:Name="MeterTable" ItemsSource="{Binding Rows}" Classes="Compact" RowHeight="40" MaxHeight="420" IsVisible="{Binding HasRows}"
+                      VerticalScrollBarVisibility="Auto" IsReadOnly="True" SelectionMode="Single">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="#" Binding="{Binding RankText}" SortMemberPath="Rank" />
+                    <DataGridTemplateColumn Header="Player" Width="*" MinWidth="180" SortMemberPath="Name">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate x:DataType="vm:ActivityMeterRow">
+                                <StackPanel Orientation="Horizontal" Spacing="8" Margin="8,0" VerticalAlignment="Center" ToolTip.Tip="{Binding Weapon}">
+                                    <Image Width="28" Height="28" Stretch="Uniform" items:LazyItemImage.ItemUniqueName="{Binding Weapon}" />
+                                    <TextBlock Text="{Binding Name}" Classes.UiAccent="{Binding IsYou}" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                    <Border Classes="UiBadge Accent" IsVisible="{Binding IsYou}">
+                                        <TextBlock Text="You" Classes="UiFine" />
+                                    </Border>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="Share" MinWidth="170" SortMemberPath="Share">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate x:DataType="vm:ActivityMeterRow">
+                                <Grid ColumnDefinitions="110,Auto" ColumnSpacing="8" Margin="12,0" VerticalAlignment="Center">
+                                    <ProgressBar Classes="UiMeterBar" Classes.Healing="{Binding $parent[UserControl].((vm:ActivityMeterViewModel)DataContext).IsHealing}"
+                                                 Classes.Taken="{Binding $parent[UserControl].((vm:ActivityMeterViewModel)DataContext).IsTaken}" Value="{Binding ShareBar}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding ShareText}" VerticalAlignment="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="Damage" Binding="{Binding AmountText}" SortMemberPath="Amount" />
+                    <DataGridTextColumn Header="DPS" Binding="{Binding RateText}" SortMemberPath="Rate" FontWeight="SemiBold" />
+                    <DataGridTextColumn Header="Fight time" Binding="{Binding FightTimeText}" SortMemberPath="FightSeconds" />
+                </DataGrid.Columns>
+            </DataGrid>
+            <controls:ActionRow IsVisible="{Binding HasRows}">
+                <TextBlock Text="{Binding TotalsText}" Classes="UiLabel" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding FootnoteText}" Classes="UiFine" TextWrapping="Wrap" MaxWidth="460" TextAlignment="Right" />
+            </controls:ActionRow>
+        </StackPanel>
+    </Border>
+</UserControl>

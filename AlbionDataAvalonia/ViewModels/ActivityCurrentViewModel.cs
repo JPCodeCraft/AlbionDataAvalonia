@@ -58,9 +58,12 @@ public partial class ActivityCurrentViewModel : ObservableObject, IDisposable
     {
         this.page = page;
         ChatCopy = new ActivityChatCopy(page.Clipboard);
+        Meter = new ActivityMeterViewModel(page.Tracker, page.Persistence, page.Clipboard, CurrentMeterPeriod);
     }
 
     public ActivityChatCopy ChatCopy { get; }
+    /// <summary>The damage meter card; its third range follows the period chosen above it.</summary>
+    public ActivityMeterViewModel Meter { get; }
 
     public ActivityFilterState Filters => page.Filters;
     public ActivityLootExport Export => page.Export;
@@ -85,6 +88,7 @@ public partial class ActivityCurrentViewModel : ObservableObject, IDisposable
     internal void Tick(DateTime nowUtc)
     {
         if (Tracker is not null) UpdateCurrentPlayState(Tracker.GetCurrentContext(), nowUtc);
+        if (page.IsShowing(ActivityTab.Current)) Meter.Tick(nowUtc);
         if (currentSession is not null && SelectedPeriod.Value == ActivityPeriodMode.CurrentRun)
         {
             CurrentTimeLabel = "Run";
@@ -316,8 +320,13 @@ public partial class ActivityCurrentViewModel : ObservableObject, IDisposable
         return ActivityChatCopy.Build(metric, title, seconds.Result, totals.Result);
     });
 
+    private ActivityMeterPeriod? CurrentMeterPeriod(DateTime nowUtc) => CurrentPeriodQuery(nowUtc) is { } query
+        ? new(IsLastHoursPeriod ? $"Last {UiFormat.Count((long)LastHours, "hour")}" : SelectedPeriod.Label, query)
+        : null;
+
     public void Dispose()
     {
+        Meter.Dispose();
         currentQueryCancellation.Cancel(); currentQueryCancellation.Dispose();
         CancelCurrentLootRead(); currentLootCancellation.Dispose();
         CancelCurrentMobsRead(); currentMobsCancellation.Dispose();

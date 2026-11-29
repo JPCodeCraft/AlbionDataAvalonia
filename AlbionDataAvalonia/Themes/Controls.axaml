@@ -168,4 +168,22 @@
     <Style Selector="ToggleButton.UiLegend:pointerover /template/ ContentPresenter#PART_ContentPresenter">
         <Setter Property="Background" Value="{DynamicResource UiHoverBrush}" />
     </Style>
+    <!-- Damage meter bars: a player's share or rate next to their numbers, colored by what the meter shows. -->
+    <Style Selector="ProgressBar.UiMeterBar">
+        <Setter Property="Minimum" Value="0" />
+        <Setter Property="Maximum" Value="1" />
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="MinHeight" Value="6" />
+        <Setter Property="Height" Value="6" />
+        <Setter Property="CornerRadius" Value="3" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Background" Value="{DynamicResource UiNeutralFillBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource UiActivityDamageBrush}" />
+    </Style>
+    <Style Selector="ProgressBar.UiMeterBar.Healing">
+        <Setter Property="Foreground" Value="{DynamicResource UiActivityHealingBrush}" />
+    </Style>
+    <Style Selector="ProgressBar.UiMeterBar.Taken">
+        <Setter Property="Foreground" Value="{DynamicResource UiActivityDeathBrush}" />
+    </Style>
 </Styles>

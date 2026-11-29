@@ -424,7 +424,13 @@ public sealed partial class ActivityPersistence
         var query = FilterEvents(context, filter).Where(x => x.Kind == ActivityEventKind.Damage || x.Kind == ActivityEventKind.Healing);
         var party = filter.Scope != ActivityScope.Personal;
         var all = filter.Scope == ActivityScope.AllObserved;
-        var source = await query.Where(x => x.SourceActorId != null && x.SourceKind == ActivityActorKind.Player &&
+        // A target (mobs of one name) keeps the damage dealt to it and taken from it; healing has no target to keep.
+        var target = string.IsNullOrWhiteSpace(filter.CombatTarget) ? null : filter.CombatTarget;
+        var dealt = target is null ? query : query.Where(x => x.Kind == ActivityEventKind.Damage &&
+            x.TargetKind == ActivityActorKind.Mob && x.TargetName == target);
+        var taken = target is null ? query : query.Where(x => x.Kind == ActivityEventKind.Damage &&
+            x.SourceKind == ActivityActorKind.Mob && x.SourceName == target);
+        var source = await dealt.Where(x => x.SourceActorId != null && x.SourceKind == ActivityActorKind.Player &&
                 (all || x.SourceRelationship == ActorRelationship.Self || (party && x.SourceRelationship == ActorRelationship.Party)))
             .GroupBy(x => new { x.SourceActorId, x.SourceName, x.SourceRelationship })
             .Select(g => new
@@ -432,13 +438,14 @@ public sealed partial class ActivityPersistence
                 ActorId = g.Key.SourceActorId!,
                 Name = g.Key.SourceName,
                 Relationship = g.Key.SourceRelationship,
-                DamageDealt = g.Sum(x => x.Kind == ActivityEventKind.Damage ? x.Amount : 0),
+                // Damage a player does to themselves (health-cost spells) is not damage dealt.
+                DamageDealt = g.Sum(x => x.Kind == ActivityEventKind.Damage && x.SourceActorId != x.TargetActorId ? x.Amount : 0),
                 DamageReceived = 0d,
                 HealingDone = g.Sum(x => x.Kind == ActivityEventKind.Healing ? x.Amount : 0),
                 HealingReceived = 0d
             })
             .OrderByDescending(x => x.DamageDealt + x.HealingDone).Take(250).ToListAsync(cancellationToken);
-        var targets = await query.Where(x => x.TargetActorId != null && x.TargetKind == ActivityActorKind.Player &&
+        var targets = await taken.Where(x => x.TargetActorId != null && x.TargetKind == ActivityActorKind.Player &&
                 (all || x.TargetRelationship == ActorRelationship.Self || (party && x.TargetRelationship == ActorRelationship.Party)))
             .GroupBy(x => new { x.TargetActorId, x.TargetName, x.TargetRelationship })
             .Select(g => new
@@ -456,6 +463,10 @@ public sealed partial class ActivityPersistence
             .Select(g => new ActivityActorTotal(g.Key.ActorId, g.Key.Name, g.Key.Relationship,
                 g.Sum(x => x.DamageDealt), g.Sum(x => x.DamageReceived), g.Sum(x => x.HealingDone), g.Sum(x => x.HealingReceived)))
             .OrderByDescending(x => x.DamageDealt + x.HealingDone).Take(250).ToList();
+        var fightSeconds = await GetFightSecondsCoreAsync(dealt, taken, all, cancellationToken);
+        for (var i = 0; i < totals.Count; i++)
+            if (fightSeconds.TryGetValue(totals[i].ActorId, out var seconds)) totals[i] = totals[i] with { FightSeconds = seconds };
+        if (target is not null) return totals;
         // Earnings use the same evidence rules as the session totals.
         var earnings = await FilterEvents(context, filter).Where(x => x.SourceActorId != null && x.SourceKind == ActivityActorKind.Player &&
                 (all || x.SourceRelationship == ActorRelationship.Self || (party && x.SourceRelationship == ActorRelationship.Party)) &&
@@ -537,6 +548,41 @@ public sealed partial class ActivityPersistence
             if (index >= 0) totals[index] = add(totals[index]);
             else if (totals.Count < 250) totals.Add(add(new ActivityActorTotal(actorId, name, relationship, 0, 0, 0, 0)));
         }
+    }
+
+    // Each player's fight time (see ActivityFightClock) from the seconds they hit, healed or were hit in a fight.
+    // One row per player and second keeps the read small even for a long boss fight.
+    private static async Task<Dictionary<string, double>> GetFightSecondsCoreAsync(IQueryable<ActivityEvent> dealt,
+        IQueryable<ActivityEvent> taken, bool all, CancellationToken cancellationToken)
+    {
+        var acted = dealt.Where(x => x.EncounterId != null && x.SourceActorId != null && x.SourceKind == ActivityActorKind.Player &&
+                (all || x.SourceRelationship == ActorRelationship.Self || x.SourceRelationship == ActorRelationship.Party))
+            .Select(x => new { ActorId = x.SourceActorId!, Second = (long)(ActivityDatabaseFunctions.JulianDay(x.CapturedAtUtc) * 86400) });
+        var hit = taken.Where(x => x.EncounterId != null && x.Kind == ActivityEventKind.Damage && x.TargetActorId != null &&
+                x.TargetKind == ActivityActorKind.Player &&
+                (all || x.TargetRelationship == ActorRelationship.Self || x.TargetRelationship == ActorRelationship.Party))
+            .Select(x => new { ActorId = x.TargetActorId!, Second = (long)(ActivityDatabaseFunctions.JulianDay(x.CapturedAtUtc) * 86400) });
+        var rows = await acted.Union(hit).ToListAsync(cancellationToken);
+        var clocks = new Dictionary<string, ActivityFightClock>();
+        foreach (var row in rows.OrderBy(x => x.Second))
+        {
+            if (!clocks.TryGetValue(row.ActorId, out var clock)) clocks[row.ActorId] = clock = new ActivityFightClock();
+            clock.Add(row.Second);
+        }
+        return clocks.ToDictionary(x => x.Key, x => x.Value.Seconds);
+    }
+
+    // The mobs your party hit most, for the damage meter's target choice.
+    private async Task<IReadOnlyList<ActivityCombatTarget>> GetCombatTargetsCoreAsync(ActivityQuery filter, CancellationToken cancellationToken = default)
+    {
+        await using var context = contextFactory();
+        var rows = await FilterEvents(context, filter with { Scope = ActivityScope.Party, CombatTarget = null })
+            .Where(x => x.Kind == ActivityEventKind.Damage && x.TargetKind == ActivityActorKind.Mob && x.TargetName != "" &&
+                (x.SourceRelationship == ActorRelationship.Self || x.SourceRelationship == ActorRelationship.Party))
+            .GroupBy(x => x.TargetName)
+            .Select(g => new { Name = g.Key, Damage = g.Sum(x => x.Amount) })
+            .OrderByDescending(x => x.Damage).Take(20).ToListAsync(cancellationToken);
+        return rows.Select(x => new ActivityCombatTarget(x.Name, x.Damage)).ToArray();
     }
 
     private async Task<IReadOnlyList<ActivityEvent>> GetPartyEventsCoreAsync(ActivityQuery filter, CancellationToken cancellationToken = default)

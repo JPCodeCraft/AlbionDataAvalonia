@@ -20,7 +20,8 @@ public static class ActivityProjection
         var all = scope == ActivityScope.AllObserved;
         Expression<Func<ActivityEvent, ActivitySummary>> expression = e => new ActivitySummary
         {
-            DamageDealt = !e.IsRetracted && e.Kind == ActivityEventKind.Damage &&
+            // Damage a player does to themselves (health-cost spells) is not damage dealt.
+            DamageDealt = !e.IsRetracted && e.Kind == ActivityEventKind.Damage && e.SourceActorId != e.TargetActorId &&
                 (actorKey == null || e.SourceActorId == actorKey) &&
                 (all || e.SourceRelationship == ActorRelationship.Self || (party && e.SourceRelationship == ActorRelationship.Party)) ? e.Amount : 0,
             DamageReceived = !e.IsRetracted && e.Kind == ActivityEventKind.Damage &&

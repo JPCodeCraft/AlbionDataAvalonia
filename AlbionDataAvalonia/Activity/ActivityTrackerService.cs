@@ -90,6 +90,7 @@ public sealed partial class ActivityTrackerService : IDisposable
         partyRoster = party;
         enabled = settings.UserSettings.ActivityRecordingEnabled;
         actors = new ActivityActorContext(party, mobs);
+        itemNames = items;
         loot = new ActivityLootCollector(this, values, items);
         gathering = new ActivityGatheringCollector(this, loot, values, items);
         fameCollector = new ActivityFameCollector(achievements);
@@ -109,6 +110,9 @@ public sealed partial class ActivityTrackerService : IDisposable
     /// <summary>Explains a decision for diagnostics mode, such as why the character's position was ignored.</summary>
     public event Action<string>? DiagnosticNote;
     public Guid? CurrentSessionId { get { lock (sync) return session?.Id; } }
+    /// <summary>The live damage meter, counted from the hits this tracker records.</summary>
+    public ActivityDamageMeter Meter { get; } = new();
+    private readonly ItemsIdsService itemNames;
     public Guid? CurrentEncounterId { get { lock (sync) return encounter?.Id; } }
     public bool IsRecordingEnabled { get { lock (sync) return enabled; } }
     public bool IsAwaitingContext { get { lock (sync) return awaitingContext; } }
@@ -274,12 +278,16 @@ public sealed partial class ActivityTrackerService : IDisposable
                     break;
                 case NewCharacterEvent character:
                     actors.Character(character);
+                    Wear(character.ObjectId, character.MainHandItemIndex);
                     // A member first listed without a name is recorded once a nearby character names it.
                     if (partyHasUnnamedMembers) SyncParty(at, Origin(packet, "Party"));
                     break;
                 case PartyJoinedEvent or PartyPlayerJoinedEvent or PartyPlayerLeftEvent or PartyDisbandedEvent
                     or PartyOnClusterPartyJoinedEvent or PartySetRoleFlagEvent:
                     SyncParty(at, Origin(packet, "Party"));
+                    break;
+                case CharacterEquipmentChangedEvent equipment:
+                    Wear(equipment.ObjectId, equipment.MainHandItemIndex);
                     break;
                 case NewMobEvent mob when mob.ObjectId is > 0:
                     actors.Mob(mob.ObjectId.Value, mob.MobIndex, mob.CurrentHealth);
@@ -653,6 +661,7 @@ public sealed partial class ActivityTrackerService : IDisposable
         };
         if (!relevant && mobParticipation.TryGetValue(targetId, out var prior)) observation = observation with { EncounterId = prior.EncounterId };
         Persist(observation);
+        if (combat) Meter.Observe(observation);
         if (delta < 0 && Tracked(source) && !actors.IsTerminal(targetId)
             && target.Kind is ActivityActorKind.Mob or ActivityActorKind.Unknown)
         {
@@ -676,6 +685,16 @@ public sealed partial class ActivityTrackerService : IDisposable
                 pendingTerminals.Add(new PendingTerminal(targetId, observation,
                     eligible with { Participants = new Dictionary<string, ActivityActor>(eligible.Participants) }, healthState, at.AddSeconds(2)));
         }
+    }
+
+    // The damage meter shows each player's weapon: the main hand of the gear they were seen in.
+    private void Wear(long? objectId, int? mainHandItemIndex)
+    {
+        if (objectId is not > 0) return;
+        var actor = actors.Resolve(objectId);
+        if (actor.Kind != ActivityActorKind.Player || actor.CharacterId is null) return;
+        var weapon = mainHandItemIndex is { } index && itemNames.IsInitialized ? itemNames.GetItemById(index).UniqueName : null;
+        Meter.SetWeapon(actor.Id, weapon is null or "Unknown Item" ? null : weapon);
     }
 
     private void EnsureEncounter(DateTime at, ActivityEncounterKind kind)
