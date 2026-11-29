@@ -399,19 +399,6 @@ public class UserSettings : INotifyPropertyChanged
         }
     }
 
-    // The damage meter window stays above the game unless unpinned.
-    private bool meterWindowOnTop = true;
-    public bool MeterWindowOnTop
-    {
-        get => meterWindowOnTop;
-        set
-        {
-            if (meterWindowOnTop == value) return;
-            meterWindowOnTop = value;
-            OnPropertyChanged(nameof(MeterWindowOnTop));
-        }
-    }
-
     private bool mapWindowOpen;
     // Remembered so the map window reopens on the next start; quitting the app keeps it set.
     public bool MapWindowOpen

@@ -8,7 +8,7 @@ using System;
 namespace AlbionDataAvalonia.Views;
 
 /// <summary>
-/// Owns the single damage meter window, which can stay on top of the game. Its view model reads the live meter only
+/// Owns the single damage meter window, a normal window (never kept above the game). Its view model reads the live meter only
 /// while the window is open; its third range is the open session.
 /// </summary>
 public sealed class ActivityMeterWindowService

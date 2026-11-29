@@ -137,7 +137,7 @@
                 </WrapPanel>
                 <WrapPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">
                     <Button Classes="UiAction" Content="{Binding MeterWindowButtonText}" Command="{Binding ToggleMeterWindowCommand}" IsVisible="{Binding CanOpenMeterWindow}"
-                            ToolTip.Tip="Damage meter in its own window that can stay on top of the game" Margin="10,0,0,4" />
+                            ToolTip.Tip="The damage meter in its own window" Margin="10,0,0,4" />
                     <Button Classes="UiAction" Content="{Binding StreamerWindowButtonText}" Command="{Binding ToggleStreamerWindowCommand}" IsVisible="{Binding CanOpenStreamerWindow}"
                             ToolTip.Tip="Compact window for streaming. Set it up in Settings › Streamer." Margin="10,0,0,4" />
                     <Button Classes="UiAction" Content="{Binding MapWindowButtonText}" Command="{Binding ToggleMapWindowCommand}" IsVisible="{Binding CanOpenMapWindow}"

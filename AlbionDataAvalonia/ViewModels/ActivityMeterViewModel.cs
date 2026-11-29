@@ -142,11 +142,6 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
         set { if (Settings is not null) Settings.MeterWindowCompact = value; }
     }
     public bool IsLarge => !IsCompact;
-    public bool IsOnTop
-    {
-        get => Settings?.MeterWindowOnTop ?? true;
-        set { if (Settings is not null) Settings.MeterWindowOnTop = value; }
-    }
     public string SizeButtonText => IsCompact ? "Large" : "Compact";
     public string FootnoteText => "Fight time counts each player's own hits, heals and hits taken. Pauses longer than 7 seconds don't count.";
 
@@ -338,7 +333,6 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
     }
 
     [RelayCommand] private void ToggleSize() => IsCompact = !IsCompact;
-    [RelayCommand] private void ToggleOnTop() => IsOnTop = !IsOnTop;
 
     // The top five as shown, ranked by rate, for the game chat.
     [RelayCommand]
@@ -347,12 +341,11 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
 
     private void OnSettingsChanged(object? sender, PropertyChangedEventArgs args)
     {
-        if (args.PropertyName is not (nameof(UserSettings.MeterWindowCompact) or nameof(UserSettings.MeterWindowOnTop))) return;
+        if (args.PropertyName != nameof(UserSettings.MeterWindowCompact)) return;
         if (UiDispatch.Repost(() => OnSettingsChanged(sender, args))) return;
         if (isDisposed) return;
         OnPropertyChanged(nameof(IsCompact));
         OnPropertyChanged(nameof(IsLarge));
-        OnPropertyChanged(nameof(IsOnTop));
         OnPropertyChanged(nameof(SizeButtonText));
     }
 

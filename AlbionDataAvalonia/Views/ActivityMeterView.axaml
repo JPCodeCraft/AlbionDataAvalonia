@@ -32,7 +32,7 @@
                     <Button Classes="UiAction" Content="{Binding ChatCopy.Label}" Command="{Binding CopyForChatCommand}" IsVisible="{Binding ChatCopy.IsAvailable}" Margin="0,0,8,4"
                             ToolTip.Tip="Copies the top 5 by DPS as one line for the game chat" />
                     <Button x:Name="PopOutButton" Classes="UiAction" Content="Pop out" Margin="0,0,0,4" IsVisible="False"
-                            ToolTip.Tip="Opens the meter in its own window that can stay on top of the game" />
+                            ToolTip.Tip="Opens the meter in its own window" />
                 </WrapPanel>
             </controls:ActionRow>
             <controls:EmptyState Classes="Inline" Message="{Binding EmptyText}" IsVisible="{Binding !HasRows}" Margin="4,4,4,8" />
