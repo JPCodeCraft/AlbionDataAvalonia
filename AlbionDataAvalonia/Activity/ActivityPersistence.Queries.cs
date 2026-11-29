@@ -442,7 +442,9 @@ public sealed partial class ActivityPersistence
                 DamageDealt = g.Sum(x => x.Kind == ActivityEventKind.Damage && x.SourceActorId != x.TargetActorId ? x.Amount : 0),
                 DamageReceived = 0d,
                 HealingDone = g.Sum(x => x.Kind == ActivityEventKind.Healing ? x.Amount : 0),
-                HealingReceived = 0d
+                HealingReceived = 0d,
+                // Saved on a heal only when part of it had no room (see ActivityTrackerService.Overheal).
+                Overheal = g.Sum(x => x.Kind == ActivityEventKind.Healing ? ActivityDatabaseFunctions.JsonLong(x.DetailsJson, "$.Overhealed") ?? 0 : 0)
             })
             .OrderByDescending(x => x.DamageDealt + x.HealingDone).Take(250).ToListAsync(cancellationToken);
         var targets = await taken.Where(x => x.TargetActorId != null && x.TargetKind == ActivityActorKind.Player &&
@@ -456,12 +458,14 @@ public sealed partial class ActivityPersistence
                 DamageDealt = 0d,
                 DamageReceived = g.Sum(x => x.Kind == ActivityEventKind.Damage ? x.Amount : 0),
                 HealingDone = 0d,
-                HealingReceived = g.Sum(x => x.Kind == ActivityEventKind.Healing ? x.Amount : 0)
+                HealingReceived = g.Sum(x => x.Kind == ActivityEventKind.Healing ? x.Amount : 0),
+                Overheal = 0L
             })
             .OrderByDescending(x => x.DamageReceived + x.HealingReceived).Take(250).ToListAsync(cancellationToken);
         var totals = source.Concat(targets).GroupBy(x => new { x.ActorId, x.Name, x.Relationship })
             .Select(g => new ActivityActorTotal(g.Key.ActorId, g.Key.Name, g.Key.Relationship,
-                g.Sum(x => x.DamageDealt), g.Sum(x => x.DamageReceived), g.Sum(x => x.HealingDone), g.Sum(x => x.HealingReceived)))
+                g.Sum(x => x.DamageDealt), g.Sum(x => x.DamageReceived), g.Sum(x => x.HealingDone), g.Sum(x => x.HealingReceived),
+                Overheal: g.Sum(x => x.Overheal)))
             .OrderByDescending(x => x.DamageDealt + x.HealingDone).Take(250).ToList();
         var fightSeconds = await GetFightSecondsCoreAsync(dealt, taken, all, cancellationToken);
         for (var i = 0; i < totals.Count; i++)
@@ -570,6 +574,57 @@ public sealed partial class ActivityPersistence
             clock.Add(row.Second);
         }
         return clocks.ToDictionary(x => x.Key, x => x.Value.Seconds);
+    }
+
+    // One player's damage dealt, healing done and damage taken by spell, with the biggest hit and the best 5 and
+    // 10 seconds of each. It counts the same hits as that player's row in GetPlayersCoreAsync and is read only when
+    // a player's breakdown is opened.
+    private async Task<ActivityPlayerDetail> GetPlayerDetailCoreAsync(ActivityQuery filter, string actorId, CancellationToken cancellationToken = default)
+    {
+        // As in the players table: a party member's row holds all their hits, also in the personal view.
+        if (filter.Scope == ActivityScope.Personal) filter = filter with { Scope = ActivityScope.Party };
+        await using var context = contextFactory();
+        var query = FilterEvents(context, filter with { ActorKey = null });
+        var target = string.IsNullOrWhiteSpace(filter.CombatTarget) ? null : filter.CombatTarget;
+        var dealt = query.Where(x => x.Kind == ActivityEventKind.Damage && x.SourceActorId == actorId && x.SourceActorId != x.TargetActorId);
+        var taken = query.Where(x => x.Kind == ActivityEventKind.Damage && x.TargetActorId == actorId);
+        if (target is not null)
+        {
+            dealt = dealt.Where(x => x.TargetKind == ActivityActorKind.Mob && x.TargetName == target);
+            taken = taken.Where(x => x.SourceKind == ActivityActorKind.Mob && x.SourceName == target);
+        }
+        // Healing has no target to keep, as in the players table.
+        var healed = query.Where(x => x.Kind == ActivityEventKind.Healing && x.SourceActorId == actorId);
+        var healing = target is null ? await Side(healed, true) : ActivityCombatDetail.Empty;
+        if (healing.Spells.Count > 0)
+            healing = healing with { Overheal = await healed.SumAsync(x => ActivityDatabaseFunctions.JsonLong(x.DetailsJson, "$.Overhealed") ?? 0, cancellationToken) };
+        return new ActivityPlayerDetail(await Side(dealt, true), healing, await Side(taken, false));
+
+        // otherIsTarget: the biggest hit names who it hit (damage dealt, healing) or who it came from (damage taken).
+        async Task<ActivityCombatDetail> Side(IQueryable<ActivityEvent> events, bool otherIsTarget)
+        {
+            var spells = await events.GroupBy(x => ActivityDatabaseFunctions.JsonLong(x.DetailsJson, "$.SpellIndex"))
+                .Select(g => new { Spell = g.Key, Amount = g.Sum(x => x.Amount), Hits = g.LongCount(), Biggest = g.Max(x => x.Amount) })
+                .ToListAsync(cancellationToken);
+            if (spells.Count == 0) return ActivityCombatDetail.Empty;
+            var biggest = await events.OrderByDescending(x => x.Amount).Select(x => new
+            {
+                x.Amount,
+                Spell = ActivityDatabaseFunctions.JsonLong(x.DetailsJson, "$.SpellIndex"),
+                Other = otherIsTarget ? x.TargetName : x.SourceName
+            }).FirstAsync(cancellationToken);
+            // One row per second keeps the read small; the peaks follow the live meter's rule.
+            var seconds = await events.GroupBy(x => (long)(ActivityDatabaseFunctions.JulianDay(x.CapturedAtUtc) * 86400))
+                .Select(g => new { Second = g.Key, Amount = g.Sum(x => x.Amount) }).ToListAsync(cancellationToken);
+            var peak = new ActivityPeakWindow();
+            foreach (var second in seconds.OrderBy(x => x.Second)) peak.Add(second.Second, second.Amount);
+            // Hits without a spell number, or with none above zero, are auto attacks.
+            return new ActivityCombatDetail(
+                spells.GroupBy(x => SpellNumber(x.Spell)).Select(g => new ActivitySpellTotal(g.Key, g.Sum(x => x.Amount), g.Sum(x => x.Hits), g.Max(x => x.Biggest))).ToArray(),
+                biggest.Amount, SpellNumber(biggest.Spell), biggest.Other, peak.Peak5, peak.Peak10);
+        }
+
+        static int SpellNumber(long? spell) => spell is > 0 and <= int.MaxValue ? (int)spell.Value : 0;
     }
 
     // The mobs your party hit most, for the damage meter's target choice.

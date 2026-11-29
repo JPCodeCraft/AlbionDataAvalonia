@@ -43,6 +43,9 @@ public sealed partial class ActivityTrackerService : IDisposable
     private readonly Dictionary<string, DateTime> origins = new(StringComparer.Ordinal);
     private readonly Queue<string> originOrder = new();
     private readonly Dictionary<long, MobParticipation> mobParticipation = new();
+    // The health each nearby player and mob was last reported with, to tell how much of a heal had room.
+    private readonly Dictionary<long, double> lastHealth = new();
+    private readonly ActivityOwnWeapon ownWeapon = new();
     private DateTime lastCacheSweep;
     private readonly List<PendingTerminal> pendingTerminals = new();
     private readonly Dictionary<Guid, ActivitySession> deferredSessions = new();
@@ -81,8 +84,10 @@ public sealed partial class ActivityTrackerService : IDisposable
 
     public ActivityTrackerService(PlayerState player, PartyTrackerService party, MobsService mobs,
         ItemEstimatedMarketValueService values, ItemsIdsService items, SettingsManager settings, ActivityPersistence persistence,
-        AchievementsService achievements, ActivityItemValuationService valuations, PlayerIdentityService identities)
+        AchievementsService achievements, ActivityItemValuationService valuations, PlayerIdentityService identities,
+        ActivitySpellCatalog? spells = null)
     {
+        Spells = spells ?? new ActivitySpellCatalog();
         this.player = player;
         this.identities = identities;
         this.settings = settings;
@@ -113,6 +118,9 @@ public sealed partial class ActivityTrackerService : IDisposable
     public Guid? CurrentSessionId { get { lock (sync) return session?.Id; } }
     /// <summary>The live damage meter, counted from the hits this tracker records.</summary>
     public ActivityDamageMeter Meter { get; } = new();
+
+    /// <summary>Names the spell numbers of hits and heals, for the meter's breakdown by spell.</summary>
+    public ActivitySpellCatalog Spells { get; }
     public Guid? CurrentEncounterId { get { lock (sync) return encounter?.Id; } }
     public bool IsRecordingEnabled { get { lock (sync) return enabled; } }
     public bool IsAwaitingContext { get { lock (sync) return awaitingContext; } }
@@ -151,6 +159,7 @@ public sealed partial class ActivityTrackerService : IDisposable
             gathering.Reset();
             fameCollector.Reset();
             mobParticipation.Clear();
+            lastHealth.Clear();
             pendingTerminals.Clear();
             // Turning recording on out in the world starts a session there, as arriving would.
             if (value)
@@ -206,6 +215,7 @@ public sealed partial class ActivityTrackerService : IDisposable
         gathering.Reset();
         fameCollector.Reset();
         mobParticipation.Clear();
+        lastHealth.Clear();
         pendingTerminals.Clear();
         if (captureGap || awaitingContext || !enabled || session is null) return;
         RecordGap(at, "Suspended");
@@ -252,6 +262,7 @@ public sealed partial class ActivityTrackerService : IDisposable
         gathering.Reset();
         fameCollector.Reset();
         mobParticipation.Clear();
+        lastHealth.Clear();
         pendingTerminals.Clear();
     }
 
@@ -264,6 +275,8 @@ public sealed partial class ActivityTrackerService : IDisposable
             // Item baselines can precede Join on the next connection. Cache only;
             // Join confirms their connection and inventory membership before use.
             loot.ObservePendingInventoryMetadata(packet, at);
+            // Your own items are described around Join too; their spells later name your weapon.
+            if (packet is NewEquipmentItemEvent { Item.ItemIndex: > 0 } gear) ownWeapon.Note(gear.Item.ItemIndex, gear.Spells, at);
             if (packet is NewJournalItemEvent journalItem) gathering.NoteGameValue(journalItem.Item);
             else if (packet is NewSimpleItemEvent simpleItem) gathering.NoteGameValue(simpleItem.Item);
             ObservePendingActorMetadata(packet, at);
@@ -278,6 +291,8 @@ public sealed partial class ActivityTrackerService : IDisposable
                     break;
                 case NewCharacterEvent character:
                     actors.Character(character);
+                    // Health seen before they left view says nothing about their health now.
+                    if (character.ObjectId is { } seen) lastHealth.Remove(seen);
                     Wear(character.ObjectId, character.MainHandItemIndex);
                     // A member first listed without a name is recorded once a nearby character names it.
                     if (partyHasUnnamedMembers) SyncParty(at, Origin(packet, "Party"));
@@ -291,10 +306,12 @@ public sealed partial class ActivityTrackerService : IDisposable
                     break;
                 case NewMobEvent mob when mob.ObjectId is > 0:
                     actors.Mob(mob.ObjectId.Value, mob.MobIndex, mob.CurrentHealth);
+                    lastHealth.Remove(mob.ObjectId.Value);
                     ResolvePendingTerminals(mob.ObjectId.Value, at);
                     break;
                 case LeaveEvent leave:
                     actors.Leave(leave.userObjectId, at);
+                    lastHealth.Remove(leave.userObjectId);
                     locations.Leave(leave.userObjectId, at);
                     // A local Leave may be a map transition, never a confirmed logout/death.
                     break;
@@ -438,6 +455,7 @@ public sealed partial class ActivityTrackerService : IDisposable
         locationObservation = null;
         if (sameCharacter) RestoreLocationMetadata();
         mapEnteredAt = at;
+        ownWeapon.EnteredMap(at);
         mapMetadata = WithMistsLayout(mapMetadata);
         partialEntry = !enabled;
         awaitingContext = !actors.HasIdentity;
@@ -452,6 +470,7 @@ public sealed partial class ActivityTrackerService : IDisposable
         gathering.Reset();
         fameCollector.Reset();
         mobParticipation.Clear();
+        lastHealth.Clear();
         pendingTerminals.Clear();
 
         if (session is not null && enabled)
@@ -642,6 +661,7 @@ public sealed partial class ActivityTrackerService : IDisposable
         }
         var combat = relevant && (delta < 0 || sourceId is > 0);
         if (combat) EnsureEncounter(at, delta < 0 ? Classify(source, target) : ActivityEncounterKind.Healing);
+        var overheal = Overheal(targetId, delta, healthState, resultingHealth);
         var observation = WithTarget(WithSource(Stamp(delta < 0 ? ActivityEventKind.Damage : delta > 0
             ? ActivityEventKind.Healing : ActivityEventKind.OutcomeEvidence,
             at, origin), source), target) with
@@ -649,19 +669,36 @@ public sealed partial class ActivityTrackerService : IDisposable
             EncounterId = combat ? encounter?.Id : null,
             Amount = Math.Abs(delta),
             GameTimestamp = gameTime,
-            DetailsJson = JsonSerializer.Serialize(new
-            {
-                SignedDelta = delta,
-                ResultingHealth = resultingHealth,
-                ResultingHealthState = healthState.ToString(),
-                SpellIndex = spell,
-                SourceObjectId = sourceId,
-                TargetObjectId = targetId
-            })
+            // Overhealed is written only when there is some, so other hits stay as small as before.
+            DetailsJson = overheal > 0
+                ? JsonSerializer.Serialize(new
+                {
+                    SignedDelta = delta,
+                    ResultingHealth = resultingHealth,
+                    ResultingHealthState = healthState.ToString(),
+                    SpellIndex = spell,
+                    SourceObjectId = sourceId,
+                    TargetObjectId = targetId,
+                    Overhealed = overheal
+                })
+                : JsonSerializer.Serialize(new
+                {
+                    SignedDelta = delta,
+                    ResultingHealth = resultingHealth,
+                    ResultingHealthState = healthState.ToString(),
+                    SpellIndex = spell,
+                    SourceObjectId = sourceId,
+                    TargetObjectId = targetId
+                })
         };
         if (!relevant && mobParticipation.TryGetValue(targetId, out var prior)) observation = observation with { EncounterId = prior.EncounterId };
         Persist(observation);
-        if (combat) Meter.Observe(observation);
+        if (combat)
+        {
+            Spells.EnsureLoading();
+            Meter.Observe(observation, spell, overheal);
+            if (spell is > 0 && source.Relationship == ActorRelationship.Self && Meter.Weapon(source.Id) is null) FindOwnWeapon(source, spell.Value);
+        }
         if (delta < 0 && Tracked(source) && !actors.IsTerminal(targetId)
             && target.Kind is ActivityActorKind.Mob or ActivityActorKind.Unknown)
         {
@@ -686,6 +723,30 @@ public sealed partial class ActivityTrackerService : IDisposable
                     eligible with { Participants = new Dictionary<string, ActivityActor>(eligible.Participants) }, healthState, at.AddSeconds(2)));
         }
     }
+
+    // The part of a heal the target's health had no room for, in whole points. The health before the heal is the
+    // last one reported for the target, so health regained on its own in between counts as room: never too much.
+    private long Overheal(long targetId, double delta, PacketFieldState healthState, double? resultingHealth)
+    {
+        if (healthState != PacketFieldState.Valid || resultingHealth is not { } now || !double.IsFinite(now)) return 0;
+        var known = lastHealth.TryGetValue(targetId, out var before);
+        if (lastHealth.Count >= 4096 && !known) lastHealth.Clear();
+        lastHealth[targetId] = now;
+        return delta > 0 && known ? (long)Math.Round(Math.Clamp(delta - Math.Max(0, now - before), 0, delta)) : 0;
+    }
+
+    // Your own gear is only reported when it changes; until then a spell you cast names the weapon it is on.
+    private void FindOwnWeapon(ActivityActor self, int spell)
+    {
+        if (!itemNames.IsInitialized) return;
+        var found = ownWeapon.Find(spell, index => Spells.Find(index)?.UniqueName, index => IsWeapon(itemNames.GetItemById(index).UniqueName));
+        if (found is not { } itemIndex) return;
+        var item = itemNames.GetItemById(itemIndex);
+        Meter.SetWeapon(self.Id, new ActivityMeterWeapon(item.UniqueName, item.UsName), Tracked(self));
+    }
+
+    private static bool IsWeapon(string? uniqueName) => uniqueName is not null
+        && (uniqueName.Contains("_MAIN_", StringComparison.Ordinal) || uniqueName.Contains("_2H_", StringComparison.Ordinal));
 
     // The damage meter shows each player's weapon: the main hand of the gear they were seen in.
     private void Wear(long? objectId, int? mainHandItemIndex)
@@ -1134,6 +1195,7 @@ public sealed partial class ActivityTrackerService : IDisposable
         locationObservation = null;
         // An instance left earlier stays resumable past a run with nothing in it; activity already ended that.
         mobParticipation.Clear();
+        lastHealth.Clear();
         pendingTerminals.Clear();
         headersDirty = false;
         return ended;
@@ -1380,7 +1442,7 @@ public sealed partial class ActivityTrackerService : IDisposable
             pathPoints.Clear(); pathSessionId = null; lastPathPoint = null;
             session = null; encounter = null; timedOutEncounter = null; headersDirty = false;
             mapEnteredAt = DateTime.UtcNow;
-            mobParticipation.Clear(); pendingTerminals.Clear();
+            mobParticipation.Clear(); lastHealth.Clear(); pendingTerminals.Clear();
         }
         Changed?.Invoke(this, EventArgs.Empty);
     }

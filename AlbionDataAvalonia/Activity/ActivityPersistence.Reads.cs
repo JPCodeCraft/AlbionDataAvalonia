@@ -74,6 +74,8 @@ public sealed partial class ActivityPersistence
     }
     public Task<IReadOnlyList<ActivityActorTotal>> GetPlayersAsync(ActivityQuery filter, CancellationToken cancellationToken = default) =>
         ReadAsync(ct => GetPlayersCoreAsync(filter, ct), cancellationToken);
+    public Task<ActivityPlayerDetail> GetPlayerDetailAsync(ActivityQuery filter, string actorId, CancellationToken cancellationToken = default) =>
+        ReadAsync(ct => GetPlayerDetailCoreAsync(filter, actorId, ct), cancellationToken);
     public Task<IReadOnlyList<ActivityCombatTarget>> GetCombatTargetsAsync(ActivityQuery filter, CancellationToken cancellationToken = default) =>
         ReadAsync(ct => GetCombatTargetsCoreAsync(filter, ct), cancellationToken);
     internal Task<IReadOnlyList<ActivityEvent>> GetPartyEventsAsync(ActivityQuery filter, CancellationToken cancellationToken = default) =>

@@ -12,7 +12,7 @@ public enum ActivityMeterSpan { Fight, SinceReset }
 public sealed record ActivityMeterWeapon(string UniqueName, string Name);
 
 public sealed record ActivityMeterPlayer(string ActorId, string Name, ActorRelationship Relationship,
-    double Damage, double Healing, double DamageTaken, double FightSeconds);
+    double Damage, double Healing, double DamageTaken, double FightSeconds, double Overheal = 0);
 
 // PartySeconds is the party's fight time: the same rule as a player's, over everyone's hits.
 public sealed record ActivityMeterSnapshot(double PartySeconds,
@@ -26,6 +26,8 @@ public sealed record ActivityMeterSnapshot(double PartySeconds,
 /// progress and since the last reset. It counts hits as they are recorded, so the meter can update every second
 /// without reading the database. Resetting starts a new count; it deletes nothing. Hits on and from each mob are
 /// also counted on their own, for the meter's target choice, and each player's weapon is kept from their gear.
+/// Each player's numbers are also kept by spell, with their biggest hit, their best 5 and 10 seconds and their
+/// overhealing, for the breakdown a player opens.
 /// The numbers follow the same rules as History › Players (<see cref="ActivityFightClock"/>, no self-damage).
 /// </summary>
 public sealed class ActivityDamageMeter
@@ -52,25 +54,30 @@ public sealed class ActivityDamageMeter
 
     public event EventHandler? WasReset;
 
-    internal void Observe(ActivityEvent value)
+    /// <summary>
+    /// Counts one hit or heal. <paramref name="spell"/> is the spell number it names as its cause (none for an auto
+    /// attack) and <paramref name="overheal"/> the part of a heal that the target's health had no room for.
+    /// </summary>
+    internal void Observe(ActivityEvent value, int? spell = null, double overheal = 0)
     {
         if (value.IsRetracted || value.EncounterId is null || value.Amount <= 0 ||
             value.Kind is not (ActivityEventKind.Damage or ActivityEventKind.Healing)) return;
         lock (sync)
         {
-            if (fight.EncounterId == value.EncounterId) fight.Add(value);
+            var cause = spell is > 0 ? spell.Value : 0;
+            if (fight.EncounterId == value.EncounterId) fight.Add(value, cause, overheal);
             else
             {
                 // Healing alone opens a fight too (topping up after a boss); it must not clear the last fight's numbers.
                 if (next?.EncounterId != value.EncounterId) next = new Tally { EncounterId = value.EncounterId };
-                next.Add(value);
+                next.Add(value, cause, overheal);
                 if (next.HasHits || !fight.HasHits)
                 {
                     fight = next;
                     next = null;
                 }
             }
-            sinceReset.Add(value);
+            sinceReset.Add(value, cause, overheal);
             version++;
         }
     }
@@ -124,9 +131,21 @@ public sealed class ActivityDamageMeter
             var partySeconds = string.IsNullOrWhiteSpace(target) ? tally.Clock.Seconds : on?.Clock.Seconds ?? 0;
             return new ActivityMeterSnapshot(partySeconds,
                 players.Select(x => new ActivityMeterPlayer(x.Key, x.Value.Name, x.Value.Relationship,
-                    x.Value.Damage, x.Value.Healing, x.Value.Taken, x.Value.Clock.Seconds)).ToArray(),
+                    x.Value.Dealt.Amount, x.Value.Healed.Amount, x.Value.Taken.Amount, x.Value.Clock.Seconds, x.Value.Healed.Overheal)).ToArray(),
                 tally.Targets.OrderByDescending(x => x.Value.Damage).Take(MaximumTargets)
                     .Select(x => new ActivityCombatTarget(x.Key, x.Value.Damage)).ToArray());
+        }
+    }
+
+    /// <summary>One player's numbers by spell in a span; with a target, only the hits on and from mobs of that name.</summary>
+    public ActivityPlayerDetail? Detail(ActivityMeterSpan span, string actorId, string? target = null)
+    {
+        lock (sync)
+        {
+            var tally = span == ActivityMeterSpan.Fight ? fight : sinceReset;
+            var players = string.IsNullOrWhiteSpace(target) ? tally.Players : tally.Targets.GetValueOrDefault(target)?.Players;
+            return players is not null && players.TryGetValue(actorId, out var player)
+                ? new ActivityPlayerDetail(player.Dealt.Detail(), player.Healed.Detail(), player.Taken.Detail()) : null;
         }
     }
 
@@ -143,7 +162,7 @@ public sealed class ActivityDamageMeter
         public Dictionary<string, TargetTally> Targets { get; } = new(StringComparer.Ordinal);
         public ActivityFightClock Clock { get; } = new();
 
-        public void Add(ActivityEvent value)
+        public void Add(ActivityEvent value, int spell, double overheal)
         {
             var second = ActivityFightClock.SecondOf(value.CapturedAtUtc);
             var damage = value.Kind == ActivityEventKind.Damage;
@@ -153,8 +172,12 @@ public sealed class ActivityDamageMeter
             if (IsMember(value.SourceActorId, value.SourceKind, value.SourceRelationship))
             {
                 var source = Player(Players, value.SourceActorId!, value.SourceName, value.SourceRelationship);
-                if (!damage) source.Healing += value.Amount;
-                else if (!selfDamage) source.Damage += value.Amount;
+                if (!damage)
+                {
+                    source.Healed.Add(second, value.Amount, spell, value.TargetName);
+                    source.Healed.Overheal += Math.Min(overheal, value.Amount);
+                }
+                else if (!selfDamage) source.Dealt.Add(second, value.Amount, spell, value.TargetName);
                 source.Clock.Add(second);
                 Clock.Add(second);
                 if (damage && !selfDamage && value.TargetKind == ActivityActorKind.Mob && value.TargetName.Length > 0)
@@ -162,7 +185,7 @@ public sealed class ActivityDamageMeter
                     var target = Target(value.TargetName);
                     target.Damage += value.Amount;
                     var onTarget = Player(target.Players, value.SourceActorId!, value.SourceName, value.SourceRelationship);
-                    onTarget.Damage += value.Amount;
+                    onTarget.Dealt.Add(second, value.Amount, spell, value.TargetName);
                     onTarget.Clock.Add(second);
                     target.Clock.Add(second);
                 }
@@ -170,14 +193,14 @@ public sealed class ActivityDamageMeter
             if (damage && IsMember(value.TargetActorId, value.TargetKind, value.TargetRelationship))
             {
                 var hit = Player(Players, value.TargetActorId!, value.TargetName, value.TargetRelationship);
-                hit.Taken += value.Amount;
+                hit.Taken.Add(second, value.Amount, spell, value.SourceName);
                 hit.Clock.Add(second);
                 Clock.Add(second);
                 if (value.SourceKind == ActivityActorKind.Mob && value.SourceName.Length > 0)
                 {
                     var target = Target(value.SourceName);
                     var fromTarget = Player(target.Players, value.TargetActorId!, value.TargetName, value.TargetRelationship);
-                    fromTarget.Taken += value.Amount;
+                    fromTarget.Taken.Add(second, value.Amount, spell, value.SourceName);
                     fromTarget.Clock.Add(second);
                     target.Clock.Add(second);
                 }
@@ -211,9 +234,49 @@ public sealed class ActivityDamageMeter
     {
         public string Name = "";
         public ActorRelationship Relationship;
-        public double Damage;
-        public double Healing;
-        public double Taken;
+        public Side Dealt { get; } = new();
+        public Side Healed { get; } = new();
+        public Side Taken { get; } = new();
         public ActivityFightClock Clock { get; } = new();
+    }
+
+    // One kind of number for a player (damage dealt, healing done or damage taken): its total, and what the breakdown shows.
+    private sealed class Side
+    {
+        // More spells than anyone casts; past this the rest is counted together.
+        private const int MaximumSpells = 512;
+        private readonly Dictionary<int, SpellTally> spells = new();
+        private readonly ActivityPeakWindow peak = new();
+        private double biggest;
+        private int biggestSpell;
+        private string biggestOther = "";
+        public double Amount;
+        public double Overheal;
+
+        public void Add(long second, double amount, int spell, string other)
+        {
+            Amount += amount;
+            peak.Add(second, amount);
+            if (amount > biggest) (biggest, biggestSpell, biggestOther) = (amount, spell, other);
+            if (!spells.TryGetValue(spell, out var tally))
+            {
+                if (spells.Count >= MaximumSpells) spell = ActivitySpellTotal.OtherSpells;
+                if (!spells.TryGetValue(spell, out tally)) spells[spell] = tally = new SpellTally();
+            }
+            tally.Amount += amount;
+            tally.Hits++;
+            if (amount > tally.Biggest) tally.Biggest = amount;
+        }
+
+        public ActivityCombatDetail Detail() => new(
+            spells.Select(x => new ActivitySpellTotal(x.Key, x.Value.Amount, x.Value.Hits, x.Value.Biggest)).ToArray(),
+            biggest, biggestSpell, biggestOther, peak.Peak5, peak.Peak10, Overheal);
+    }
+
+    private sealed class SpellTally
+    {
+        public double Amount;
+        public long Hits;
+        public double Biggest;
     }
 }

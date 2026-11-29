@@ -315,9 +315,27 @@ public enum ActivityChartMetric
 public sealed record ActivityActorTotal(string ActorId, string Name, ActorRelationship Relationship,
     double DamageDealt, double DamageReceived, double HealingDone, double HealingReceived,
     double Fame = 0, long SilverRaw = 0, long LootItems = 0, long LootValue = 0,
-    long GatheredItems = 0, long GatheredValue = 0, long Deaths = 0, long NonLethalDeaths = 0, double FightSeconds = 0);
+    long GatheredItems = 0, long GatheredValue = 0, long Deaths = 0, long NonLethalDeaths = 0, double FightSeconds = 0,
+    double Overheal = 0);
 // A mob the party fought, by name, with the damage the party did to it: the damage meter's target choices.
 public sealed record ActivityCombatTarget(string Name, double Damage);
+// One spell's part of a player's damage or healing. Spell is the number hits carry; 0 is an auto attack.
+public sealed record ActivitySpellTotal(int Spell, double Amount, long Hits, double Biggest)
+{
+    /// <summary>Stands for every spell past the number the live meter keeps apart.</summary>
+    public const int OtherSpells = -1;
+}
+// A player's damage dealt, healing done or damage taken in detail: by spell, the biggest hit (its spell, and who it
+// hit or came from), the best 5 and 10 seconds as rates, and for healing the part that overhealed.
+public sealed record ActivityCombatDetail(IReadOnlyList<ActivitySpellTotal> Spells, double Biggest, int BiggestSpell,
+    string BiggestOther, double Peak5, double Peak10, double Overheal = 0)
+{
+    public static readonly ActivityCombatDetail Empty = new([], 0, 0, "", 0, 0);
+}
+public sealed record ActivityPlayerDetail(ActivityCombatDetail Damage, ActivityCombatDetail Healing, ActivityCombatDetail Taken)
+{
+    public static readonly ActivityPlayerDetail Empty = new(ActivityCombatDetail.Empty, ActivityCombatDetail.Empty, ActivityCombatDetail.Empty);
+}
 public sealed record ActivityMobTotal(string MobId, string Name, long Kills, long InferredKills = 0);
 public sealed record ActivityRecordingStatus(bool IsSuspended, int PendingChanges, string? Error);
 // LootBasis prices value loot only; quality 0 then fills loot whose quality is unknown.
