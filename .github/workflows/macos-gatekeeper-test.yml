@@ -1,0 +1,72 @@
+# TEMPORARY test workflow (not for beta/master): checks what Gatekeeper shows for the macOS builds.
+name: macOS Gatekeeper test
+
+on:
+  push:
+    branches: [claude/project-thread-6j5jgb]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+          dotnet-quality: "ga"
+
+      - name: Publish macOS project (x64)
+        run: dotnet publish ./AlbionDataAvalonia.Desktop.MacOS/AlbionDataAvalonia.Desktop.MacOS.csproj --configuration Release -r osx-x64
+
+      - name: Publish macOS project (arm64)
+        run: dotnet publish ./AlbionDataAvalonia.Desktop.MacOS/AlbionDataAvalonia.Desktop.MacOS.csproj --configuration Release -r osx-arm64
+
+      - name: Sign and compress the .app bundles (same commands as publish.yml)
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          for arch in x64 arm64; do
+            cd "$GITHUB_WORKSPACE/AlbionDataAvalonia.Desktop.MacOS/bin/Release/net10.0/osx-$arch/publish/"
+            bash "$GITHUB_WORKSPACE/scripts/sign-macos-app.sh" AFMDataClient_MacOS.app
+            ditto -c -k --sequesterRsrc --keepParent AFMDataClient_MacOS.app "AFMDataClient_MacOS_$arch.app.zip"
+            cp "AFMDataClient_MacOS_$arch.app.zip" "$RUNNER_TEMP/out/"
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signed-zips
+          path: ${{ runner.temp }}/out/*.zip
+
+  gatekeeper:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, arch: arm64 }
+          - { os: macos-26, arch: arm64 }
+          - { os: macos-15-intel, arch: x64 }
+          - { os: macos-26-intel, arch: x64 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: signed-zips
+          path: ${{ runner.temp }}/signed
+
+      - name: Gatekeeper checks
+        run: bash .github/macos-gatekeeper-test.sh "${{ matrix.arch }}" "$RUNNER_TEMP/signed/AFMDataClient_MacOS_${{ matrix.arch }}.app.zip"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gatekeeper-${{ matrix.os }}
+          path: ${{ runner.temp }}/report
