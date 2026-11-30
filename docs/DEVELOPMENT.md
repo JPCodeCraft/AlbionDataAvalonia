@@ -92,3 +92,11 @@ extracts and fish sauce), including loadout offers, and confirm no market orders
 reach AODP. Verify history/gold/bandit/festivities uploads remain public. Check tooltips and the
 Sharing field on a narrow window, and add/remove friends by all three identifiers.
 These UI/capture checks require a signed-in client and live game traffic.
+
+## macOS packaging
+
+The release workflow seals each macOS `.app` with an ad-hoc signature (`scripts/sign-macos-app.sh`) before zipping it. Without that, only the main executable carries the signature .NET adds, `codesign --verify` reports "code has no resources but signature indicates they must be present", and macOS calls a downloaded copy "damaged" with no way to open it except removing the quarantine flag in Terminal. A sealed ad-hoc bundle gets the "Apple could not verify" prompt instead, and players open it from System Settings › Privacy & Security › Open Anyway.
+
+`codesign` treats every file in `Contents/MacOS` as code, and a signed data file keeps its signature in extended attributes that plain `unzip` drops. The script therefore moves the data files (default settings, assets, debug symbols) to `Contents/Resources` and leaves a symlink to each in `Contents/MacOS`, where the app reads them. Check a bundle with `codesign --verify --deep --strict --verbose=2 AFMDataClient_MacOS.app`.
+
+The prompt goes away entirely only with a Developer ID certificate and notarization, which need a paid Apple Developer account.

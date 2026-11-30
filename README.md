@@ -74,38 +74,45 @@ The macOS version needs macOS 14 or newer. On Apple Silicon download `AFMDataCli
 
 <img width="1073" height="643" alt="Release assets for macOS" src="https://github.com/user-attachments/assets/ce781ade-d2f9-42c8-ba10-bea77bb0ba13" />
 
-The app isn't signed, so macOS may say `"AFMDataClient_MacOS" is damaged and can't be opened`. Remove the download quarantine flag before opening it:
+1. If Safari didn't unzip the download, double-click the `.zip`. Drag `AFMDataClient_MacOS.app` into your `Applications` folder.
+2. Open `AFMDataClient_MacOS.app` from `Applications`. The app isn't signed by Apple, so macOS says `"AFMDataClient_MacOS" Not Opened`. Click **Done**.
+
+   ![macOS blocking the app the first time](docs/screenshots/macos-not-opened.png)
+
+3. Open **System Settings › Privacy & Security**, scroll down to **Security** and click **Open Anyway** next to `"AFMDataClient_MacOS" was blocked to protect your Mac`. The button shows for about an hour after macOS blocks the app; if it's gone, open the app again.
+
+   ![Open Anyway in Privacy & Security](docs/screenshots/macos-open-anyway.png)
+
+4. Click **Open Anyway** again and enter your Mac password, or use Touch ID. The client opens.
+
+   ![macOS asking to confirm](docs/screenshots/macos-open-confirm.png)
+
+macOS asks again each time you download a new version.
+
+<details>
+<summary>macOS says the app "is damaged and can't be opened"</summary>
+
+Older versions don't offer **Open Anyway**. Remove the download quarantine flag in Terminal instead:
 
 <img width="244" height="218" alt="The damaged app warning" src="https://github.com/user-attachments/assets/6db17f1c-d119-4fd6-b855-d89f40fde348" />
 
-1. Make sure `AFMDataClient_MacOS.app` is in your `Downloads` folder. Safari may extract the zip by itself; if you only see the `.zip`, double-click it first.
-
-   <img width="840" height="256" alt="The app in Downloads" src="https://github.com/user-attachments/assets/4c18543a-7da8-4c8c-b4ec-f20a5831e18c" />
-
-2. Open Terminal: press `Command + Space`, type `Terminal` and press `Return`.
+1. Open Terminal: press `Command + Space`, type `Terminal` and press `Return`.
 
    <img width="864" height="450" alt="Opening Terminal from Spotlight" src="https://github.com/user-attachments/assets/8e4bcbd0-e3f2-4840-a694-0459d2ab2e86" />
 
-3. Go to your Downloads folder:
+2. Remove the quarantine flag:
 
    ```bash
-   cd ~/Downloads
+   xattr -dr com.apple.quarantine /Applications/AFMDataClient_MacOS.app
    ```
 
-4. Remove the quarantine flag:
-
-   ```bash
-   xattr -dr com.apple.quarantine AFMDataClient_MacOS.app
-   ```
-
-   <img width="800" height="113" alt="The xattr command in Terminal" src="https://github.com/user-attachments/assets/328bdccf-97a7-4324-974a-68150145ec10" />
-
-5. Drag `AFMDataClient_MacOS.app` into your `Applications` folder.
-6. Open `AFMDataClient_MacOS.app` from `Applications`. If double-clicking doesn't open it, run:
+3. Open `AFMDataClient_MacOS.app` from `Applications`. If double-clicking doesn't open it, run:
 
    ```bash
    open /Applications/AFMDataClient_MacOS.app
    ```
+
+</details>
 
 The first time, the Main tab shows `Allow packet capture on this Mac` and the sidebar reads `Capture not set up`. Click **Install permissions** on the Main tab or in the sidebar, approve the administrator prompt, and let the app restart.
 
