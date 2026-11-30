@@ -1,6 +1,7 @@
 #!/bin/bash
 # TEMPORARY test (not for beta/master): what macOS Gatekeeper does with each macOS build after it is
-# downloaded from the web. Compares the current release zip with a zip signed by scripts/sign-macos-app.sh.
+# downloaded from the web, with screenshots of each prompt. Compares the current release zip with a zip
+# signed by scripts/sign-macos-app.sh.
 # Usage: macos-gatekeeper-test.sh <arm64|x64> <signed zip from the build job>
 set -uo pipefail
 
@@ -16,6 +17,7 @@ summary="$report/summary.txt"
 log() { echo "$*" | tee -a "$summary"; }
 # Run a command with a time limit (macOS has no timeout command).
 limit() { local secs="$1"; shift; perl -e 'alarm shift; exec @ARGV' "$secs" "$@"; }
+oneline() { tr '\n' ' ' | cut -c1-"${1:-700}"; }
 
 cat > "$work/dump.applescript" <<'OSA'
 on run argv
@@ -38,7 +40,7 @@ on run argv
 				repeat with e in els
 					try
 						set r to role of e
-						if r is in {"AXStaticText", "AXButton", "AXHeading", "AXTextArea", "AXTextField"} then
+						if r is in {"AXStaticText", "AXButton", "AXHeading", "AXTextArea", "AXTextField", "AXSecureTextField"} then
 							set n to ""
 							set v to ""
 							set d to ""
@@ -75,58 +77,90 @@ end tell
 return out
 OSA
 
+# Click the first button in a process's windows whose name or description matches.
 cat > "$work/click.applescript" <<'OSA'
 on run argv
 	set procName to item 1 of argv
+	set wanted to item 2 of argv
 	tell application "System Events"
-		if not (exists process procName) then return "no process"
+		if not (exists process procName) then return "no process " & procName
 		tell process procName
 			repeat with w in windows
-				repeat with b in (buttons of w)
+				try
+					set els to entire contents of w
+				on error
+					set els to {}
+				end try
+				repeat with e in els
 					try
-						set bn to name of b as text
-						if bn is in {"Done", "Cancel", "OK"} then
-							click b
-							return "clicked " & bn
+						if role of e is "AXButton" then
+							set n to ""
+							try
+								set n to name of e as text
+							end try
+							set d to ""
+							try
+								set d to description of e as text
+							end try
+							if n contains wanted or d contains wanted then
+								click e
+								return "clicked " & n & " / " & d
+							end if
 						end if
 					end try
 				end repeat
 			end repeat
 		end tell
 	end tell
-	return "no button"
+	return "no button matching " & wanted
 end run
 OSA
 
-cat > "$work/open-anyway.applescript" <<'OSA'
+# In Privacy & Security, scroll to the blocked-app notice; with "click", press its button (Open Anyway).
+cat > "$work/blocked.applescript" <<'OSA'
 on run argv
 	set doClick to (count of argv) > 0
 	tell application "System Events"
 		tell process "System Settings"
 			repeat with e in (entire contents of window 1)
 				try
-					if role of e is "AXButton" and (name of e as text) contains "Open Anyway" then
+					if role of e is "AXButton" and (name of e as text) contains "was blocked" then
 						try
 							perform action "AXScrollToVisible" of e
 						end try
+						set t to ""
+						try
+							set t to title of e as text
+						end try
+						set h to ""
+						try
+							set h to help of e as text
+						end try
+						set a to ""
+						try
+							set a to (value of attribute "AXTitle" of e) as text
+						end try
 						if doClick then
 							click e
-							return "clicked Open Anyway"
+							return "clicked the button next to the blocked notice (title=" & t & ", AXTitle=" & a & ", help=" & h & ")"
 						end if
-						return "found Open Anyway button"
+						return "found the button next to the blocked notice (title=" & t & ", AXTitle=" & a & ", help=" & h & ")"
 					end if
 				end try
 			end repeat
 		end tell
 	end tell
-	return "no Open Anyway button in the accessibility tree"
+	return "no blocked notice"
 end run
 OSA
+
+shot() { screencapture -x "$report/$1.png"; }
 
 log "== Runner"
 sw_vers | tee -a "$summary"
 log "machine: $(uname -m), testing the $arch zip"
-log "Gatekeeper before: $(spctl --status 2>&1)"
+system_profiler SPDisplaysDataType 2>/dev/null | grep -E "Resolution|UI Looks like|Retina" | tee -a "$summary"
+log "Gatekeeper: $(spctl --status 2>&1)"
 if ! spctl --status 2>&1 | grep -q "enabled"; then
   sudo spctl --global-enable 2>&1 || sudo spctl --master-enable 2>&1
   log "Gatekeeper after enabling: $(spctl --status 2>&1)"
@@ -134,147 +168,127 @@ fi
 
 curl -sSL -o "$work/release.zip" \
   "https://github.com/JPCodeCraft/AlbionDataAvalonia/releases/download/$release_tag/${app_name}_$arch.app.zip"
-
-# Variant "links": data files moved to Contents/Resources with symlinks left in Contents/MacOS, debug files
-# dropped, so no file needs a signature stored in extended attributes (which plain unzip tools lose).
-mkdir -p "$work/links"
-ditto -x -k "$work/release.zip" "$work/links"
-la="$work/links/$app_name.app"
-rm -f "$la/Contents/MacOS/"*.pdb "$la/Contents/MacOS/"*.xml
-mv "$la/Contents/MacOS/DefaultAppSettings.json" "$la/Contents/MacOS/DefaultUserSettings.json" "$la/Contents/Resources/"
-mv "$la/Contents/MacOS/Assets" "$la/Contents/Resources/Assets"
-(cd "$la/Contents/MacOS" && ln -s ../Resources/DefaultAppSettings.json DefaultAppSettings.json \
-  && ln -s ../Resources/DefaultUserSettings.json DefaultUserSettings.json && ln -s ../Resources/Assets Assets)
-for f in "$la/Contents/MacOS/"*.dylib; do codesign --force --sign - "$f" >> "$report/links-sign.txt" 2>&1; done
-codesign --force --sign - "$la" >> "$report/links-sign.txt" 2>&1
-log "links: bundle sign rc=$? $(tail -1 "$report/links-sign.txt")"
-(cd "$work/links" && ditto -c -k --sequesterRsrc --keepParent "$app_name.app" "$work/links.zip")
-
 cp "$built_zip" "$work/built.zip"
 
-verify_extracts() {
-  local variant="$1" zip="$2"
+log ""
+log "== Signature checks after unzipping (ditto and Archive Utility keep extended attributes, unzip drops them)"
+for v in release built; do
   for tool in ditto unzip; do
-    local d="$work/x-$variant-$tool"
+    d="$work/x-$v-$tool"
     mkdir -p "$d"
-    if [[ "$tool" == ditto ]]; then ditto -x -k "$zip" "$d"; else unzip -q "$zip" -d "$d"; fi
-    codesign --verify --deep --strict --verbose=2 "$d/$app_name.app" > "$report/$variant-verify-$tool.txt" 2>&1
-    log "[$variant] codesign verify after $tool extraction: rc=$? $(tr '\n' ' ' < "$report/$variant-verify-$tool.txt" | cut -c1-300)"
+    if [[ "$tool" == ditto ]]; then ditto -x -k "$work/$v.zip" "$d"; else unzip -q "$work/$v.zip" -d "$d"; fi
+    codesign --verify --deep --strict --verbose=2 "$d/$app_name.app" > "$report/$v-verify-$tool.txt" 2>&1
+    log "[$v] codesign verify after $tool: rc=$? $(tail -2 "$report/$v-verify-$tool.txt" | oneline 300)"
   done
-}
+done
+log "[built] layout of Contents/MacOS: $(ls -l "$work/x-built-unzip/$app_name.app/Contents/MacOS" | awk 'NR>1 {print $1, $9, $10, $11}' | oneline 900)"
 
-gatekeeper() {
-  local variant="$1" zip="$2" click="${3:-}"
+# Download-like copy: quarantined zip unpacked by Archive Utility (what Safari and a double-click use).
+unpack() {
+  local variant="$1"
   local dl="$HOME/Downloads/gk-$variant"
-  local app="$dl/$app_name.app"
-  log ""
-  log "== $variant"
   mkdir -p "$dl"
-  cp "$zip" "$dl/$app_name.zip"
+  cp "$work/$variant.zip" "$dl/$app_name.zip"
   xattr -w com.apple.quarantine "0083;$(printf %x "$(date +%s)");Safari;$(uuidgen)" "$dl/$app_name.zip"
-
-  # Unzip the way Safari and a double-click do, so the quarantine flag spreads to every file.
   open -g -a "Archive Utility" "$dl/$app_name.zip"
   for _ in $(seq 1 60); do
-    [[ -f "$app/Contents/Info.plist" ]] && break
+    [[ -f "$dl/$app_name.app/Contents/Info.plist" ]] && break
     sleep 2
   done
   sleep 5
   killall "Archive Utility" 2>/dev/null
-  if [[ ! -f "$app/Contents/Info.plist" ]]; then
-    log "[$variant] Archive Utility did not extract; using ditto and copying the quarantine flag to every file"
-    ditto -x -k "$dl/$app_name.zip" "$dl"
-    local q
-    q=$(xattr -p com.apple.quarantine "$dl/$app_name.zip")
-    find "$app" -exec xattr -w com.apple.quarantine "$q" {} \;
-  else
-    log "[$variant] extracted with Archive Utility"
-  fi
-  log "[$variant] quarantine on the app: $(xattr -p com.apple.quarantine "$app" 2>&1)"
-  log "[$variant] xattrs on DefaultAppSettings.json: $(xattr "$app/Contents/MacOS/DefaultAppSettings.json" 2>&1 | tr '\n' ' ')"
-
-  codesign -dvv "$app" > "$report/$variant-codesign-info.txt" 2>&1
-  log "[$variant] signature: $(grep -E '^(Signature|TeamIdentifier|Sealed Resources|Info.plist)' "$report/$variant-codesign-info.txt" | tr '\n' ' ')"
-  codesign --verify --deep --strict --verbose=2 "$app" > "$report/$variant-verify.txt" 2>&1
-  log "[$variant] codesign verify: rc=$? $(tr '\n' ' ' < "$report/$variant-verify.txt" | cut -c1-300)"
-  spctl -a -vvv -t exec "$app" > "$report/$variant-spctl.txt" 2>&1
-  log "[$variant] spctl: $(tr '\n' ' ' < "$report/$variant-spctl.txt")"
-  if command -v syspolicy_check > /dev/null; then
-    syspolicy_check distribution "$app" > "$report/$variant-syspolicy_check.txt" 2>&1
-    log "[$variant] syspolicy_check: $(tr '\n' ' ' < "$report/$variant-syspolicy_check.txt" | cut -c1-600)"
-  fi
-
-  local start
-  start=$(date '+%Y-%m-%d %H:%M:%S')
-  # open waits until the Gatekeeper prompt is answered, so it runs in the background.
-  (limit 120 open "$app" > "$report/$variant-open.txt" 2>&1; echo "open rc=$?" >> "$report/$variant-open.txt") &
-  sleep 15
-  screencapture -x "$report/$variant-1-dialog.png"
-  log "[$variant] windows: $(limit 60 osascript "$work/windows.applescript" 2>&1 | tr '\n' ' ')"
-  limit 180 osascript "$work/dump.applescript" CoreServicesUIAgent > "$report/$variant-dialog.txt" 2>&1
-  log "[$variant] dialog: $(tr '\n' ' ' < "$report/$variant-dialog.txt")"
-  log "[$variant] app running: $(pgrep -f "$app_name.app/Contents/MacOS" | tr '\n' ' ' || true)"
-  log show --start "$start" --style compact \
-    --predicate 'process == "syspolicyd" OR process == "CoreServicesUIAgent" OR process == "XprotectService"' \
-    > "$report/$variant-log.txt" 2>&1
-  log "[$variant] dismiss: $(limit 60 osascript "$work/click.applescript" CoreServicesUIAgent 2>&1)"
-  pkill -f "$app_name.app/Contents/MacOS" 2>/dev/null
-  sleep 3
-
-  open "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension"
-  sleep 10
-  log "[$variant] settings: $(limit 180 osascript "$work/open-anyway.applescript" 2>&1)"
-  sleep 2
-  limit 180 osascript "$work/dump.applescript" "System Settings" > "$report/$variant-settings.txt" 2>&1
-  log "[$variant] settings text about the app: $(grep -i -E 'open anyway|blocked|AFMDataClient|damaged' "$report/$variant-settings.txt" | tr '\n' ' ')"
-  screencapture -x "$report/$variant-2-settings.png"
-  if [[ -n "$click" ]]; then
-    log "[$variant] $(limit 180 osascript "$work/open-anyway.applescript" click 2>&1)"
-    sleep 8
-    screencapture -x "$report/$variant-4-after-open-anyway.png"
-    log "[$variant] windows after Open Anyway: $(limit 60 osascript "$work/windows.applescript" 2>&1 | tr '\n' ' ')"
-    for p in CoreServicesUIAgent "System Settings" SecurityAgent; do
-      limit 180 osascript "$work/dump.applescript" "$p" > "$report/$variant-after-open-anyway-$p.txt" 2>&1
-      log "[$variant] $p after Open Anyway: $(tr '\n' ' ' < "$report/$variant-after-open-anyway-$p.txt" | cut -c1-600)"
-    done
-  fi
-  limit 30 osascript -e 'quit app "System Settings"' 2>/dev/null
-  killall "System Settings" 2>/dev/null
-  sleep 3
+  echo "$dl/$app_name.app"
 }
 
-launch_unquarantined() {
-  local variant="$1" zip="$2"
-  local d="$work/run-$variant"
+blocked_launch() {
+  local variant="$1" app="$2"
+  log ""
+  log "== $variant (downloaded copy)"
+  log "[$variant] quarantine: $(xattr -p com.apple.quarantine "$app" 2>&1)"
+  codesign -dvv "$app" > "$report/$variant-codesign-info.txt" 2>&1
+  log "[$variant] signature: $(grep -E '^(Signature|Info.plist|Sealed Resources)' "$report/$variant-codesign-info.txt" | oneline)"
+  codesign --verify --deep --strict --verbose=2 "$app" > "$report/$variant-verify.txt" 2>&1
+  log "[$variant] codesign verify: rc=$? $(tail -2 "$report/$variant-verify.txt" | oneline 300)"
+  spctl -a -vvv -t exec "$app" > "$report/$variant-spctl.txt" 2>&1
+  log "[$variant] spctl: $(oneline < "$report/$variant-spctl.txt")"
+  # open waits until the Gatekeeper prompt is answered, so it runs in the background.
+  (limit 300 open "$app" > "$report/$variant-open.txt" 2>&1; echo "open rc=$?" >> "$report/$variant-open.txt") &
+  sleep 15
+  shot "$variant-1-first-open"
+  limit 180 osascript "$work/dump.applescript" CoreServicesUIAgent > "$report/$variant-1-first-open.txt" 2>&1
+  log "[$variant] first open: $(oneline < "$report/$variant-1-first-open.txt")"
+}
+
+log ""
+log "== Current release"
+release_app=$(unpack release)
+blocked_launch release "$release_app"
+log "[release] dismiss: $(limit 120 osascript "$work/click.applescript" CoreServicesUIAgent Cancel 2>&1)"
+sleep 3
+open "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension"
+sleep 10
+log "[release] Privacy & Security: $(limit 180 osascript "$work/blocked.applescript" 2>&1)"
+sleep 2
+shot "release-2-privacy-security"
+limit 30 osascript -e 'quit app "System Settings"' 2>/dev/null
+killall "System Settings" 2>/dev/null
+sleep 3
+
+log ""
+log "== Signed build"
+built_app=$(unpack built)
+blocked_launch built "$built_app"
+log "[built] press Done: $(limit 120 osascript "$work/click.applescript" CoreServicesUIAgent Done 2>&1)"
+sleep 3
+open "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension"
+sleep 10
+log "[built] Privacy & Security: $(limit 180 osascript "$work/blocked.applescript" 2>&1)"
+sleep 3
+shot "built-2-privacy-security"
+limit 180 osascript "$work/dump.applescript" "System Settings" > "$report/built-2-privacy-security.txt" 2>&1
+log "[built] $(limit 180 osascript "$work/blocked.applescript" click 2>&1)"
+sleep 10
+shot "built-3-after-open-anyway"
+log "[built] windows after Open Anyway: $(limit 60 osascript "$work/windows.applescript" 2>&1 | oneline)"
+for p in CoreServicesUIAgent SecurityAgent "System Settings"; do
+  limit 180 osascript "$work/dump.applescript" "$p" > "$report/built-3-$p.txt" 2>&1
+  log "[built] $p after Open Anyway: $(oneline 900 < "$report/built-3-$p.txt")"
+done
+# If macOS asks once more, answer Open Anyway and capture what follows (usually a password prompt).
+log "[built] second prompt: $(limit 120 osascript "$work/click.applescript" CoreServicesUIAgent "Open Anyway" 2>&1)"
+sleep 8
+shot "built-4-after-second-open-anyway"
+log "[built] windows now: $(limit 60 osascript "$work/windows.applescript" 2>&1 | oneline)"
+for p in CoreServicesUIAgent SecurityAgent; do
+  limit 180 osascript "$work/dump.applescript" "$p" > "$report/built-4-$p.txt" 2>&1
+  log "[built] $p: $(oneline 900 < "$report/built-4-$p.txt")"
+done
+log "[built] app running: $(pgrep -fl "$app_name.app/Contents/MacOS" | oneline)"
+cat "$report/built-open.txt" >> "$summary" 2>/dev/null
+pkill -f "$app_name.app/Contents/MacOS" 2>/dev/null
+killall SecurityAgent 2>/dev/null
+limit 30 osascript -e 'quit app "System Settings"' 2>/dev/null
+killall "System Settings" 2>/dev/null
+sleep 3
+
+log ""
+log "== Does the signed app start? (quarantine removed, as after Open Anyway)"
+for v in release built; do
+  d="$work/run-$v"
   mkdir -p "$d"
-  ditto -x -k "$zip" "$d"
+  ditto -x -k "$work/$v.zip" "$d"
   xattr -dr com.apple.quarantine "$d/$app_name.app" 2>/dev/null
-  local data="$HOME/Library/Application Support/AFMDataClient"
+  data="$HOME/Library/Application Support/AFMDataClient"
   rm -rf "$data"
-  (limit 60 open "$d/$app_name.app" > "$report/$variant-run-open.txt" 2>&1) &
+  (limit 60 open "$d/$app_name.app" > "$report/$v-run-open.txt" 2>&1) &
   sleep 30
-  screencapture -x "$report/$variant-3-running.png"
-  log "[$variant] without quarantine, app process after 30 s: $(pgrep -f "$d/$app_name.app/Contents/MacOS" | tr '\n' ' ' || true)"
-  log "[$variant] app data files: $(cd "$data" 2>/dev/null && find . -maxdepth 2 | tr '\n' ' ')"
-  local latest
+  shot "$v-5-running"
+  log "[$v] app process after 30 s: $(pgrep -f "$d/$app_name.app/Contents/MacOS" | oneline)"
+  log "[$v] app data: $(cd "$data" 2>/dev/null && find . -maxdepth 2 | oneline)"
   latest=$(ls -t "$data/logs/"* 2>/dev/null | head -1)
-  [[ -n "$latest" ]] && cp "$latest" "$report/$variant-app-log.txt"
-  log "[$variant] app log errors: $(grep -i -E 'error|exception|fatal' "$report/$variant-app-log.txt" 2>/dev/null | head -5 | tr '\n' ' ' | cut -c1-600)"
+  [[ -n "$latest" ]] && cp "$latest" "$report/$v-app-log.txt"
+  log "[$v] app log lines with error/exception (capture permission warnings expected): $(grep -i -E 'error|exception|fatal' "$report/$v-app-log.txt" 2>/dev/null | grep -v -c PermissionDenied)"
   pkill -f "$d/$app_name.app/Contents/MacOS" 2>/dev/null
   sleep 3
-}
-
-log ""
-log "== Signature checks after unzipping (ditto keeps extended attributes, unzip drops them)"
-for v in release built links; do verify_extracts "$v" "$work/$v.zip"; done
-
-gatekeeper release "$work/release.zip"
-gatekeeper links "$work/links.zip"
-gatekeeper built "$work/built.zip" click
-
-log ""
-log "== Does the signed app still start?"
-launch_unquarantined release "$work/release.zip"
-launch_unquarantined built "$work/built.zip"
-launch_unquarantined links "$work/links.zip"
+done
 exit 0

@@ -51,7 +51,6 @@ jobs:
           - { os: macos-15, arch: arm64 }
           - { os: macos-26, arch: arm64 }
           - { os: macos-15-intel, arch: x64 }
-          - { os: macos-26-intel, arch: x64 }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     steps:
