@@ -107,6 +107,7 @@ public partial class App : Application
         collection.AddCommonServices();
         var services = collection.BuildServiceProvider();
         LazyItemImage.Configure(services.GetRequiredService<ItemImageService>());
+        LazySpellImage.Configure(services.GetRequiredService<ItemImageService>());
         LazyMobImage.Configure(services.GetRequiredService<MobImageService>());
 
         //LOGGING
@@ -325,6 +326,7 @@ public partial class App : Application
             vm.CompleteInitialization();
             services.GetRequiredService<ActivityStreamerWindowService>().RestoreIfOpen();
             services.GetRequiredService<ActivityMapWindowService>().RestoreIfOpen();
+            services.GetRequiredService<ActivityMeterWindowService>().RestoreIfOpen();
             Log.Information("Startup initialization completed in {ElapsedMilliseconds} ms", startupStopwatch.ElapsedMilliseconds);
             _ = ReleaseStartupMemoryAsync();
         }
@@ -607,10 +609,12 @@ public static class ServiceCollectionExtensions
         collection.AddSingleton<PlayerIdentityService>();
         collection.AddSingleton<ActivityPersistence>();
         collection.AddSingleton<ActivityItemValuationService>();
+        collection.AddSingleton<ActivitySpellCatalog>();
         collection.AddSingleton<ActivityTrackerService>();
         collection.AddSingleton<ActivityStreamerWindowService>();
         collection.AddSingleton<MapDataService>();
         collection.AddSingleton<ActivityMapWindowService>();
+        collection.AddSingleton<ActivityMeterWindowService>();
         collection.AddSingleton<LegendaryDefinitionsService>();
         collection.AddSingleton<LegendaryItemTrackerService>();
         collection.AddSingleton<LegendarySaleService>();

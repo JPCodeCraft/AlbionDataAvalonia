@@ -61,7 +61,8 @@ public partial class ActivityViewModel : ViewModelBase, IDisposable
     public ActivityViewModel(ActivityTrackerService tracker, ActivityPersistence persistence, CsvExportService csvExportService,
         ActivityItemValuationService? valuations = null, PartyTrackerService? partyTracker = null,
         ActivityStreamerWindowService? streamerWindow = null, ActivityMapWindowService? mapWindow = null,
-        IDialogService? dialogs = null, IFileDialogService? files = null, IClipboardService? clipboard = null)
+        IDialogService? dialogs = null, IFileDialogService? files = null, IClipboardService? clipboard = null,
+        ActivityMeterWindowService? meterWindow = null)
         : this(tracker, persistence, valuations, mapWindow, dialogs, new ActivityLootExport(persistence, csvExportService, files), clipboard)
     {
         tracker.Changed += OnActivityChanged;
@@ -70,6 +71,7 @@ public partial class ActivityViewModel : ViewModelBase, IDisposable
         Current.AttachPartyTracker(partyTracker);
         AttachStreamerWindow(streamerWindow);
         AttachMapWindow(mapWindow);
+        AttachMeterWindow(meterWindow);
         UpdateStatus();
     }
 
@@ -328,6 +330,7 @@ public partial class ActivityViewModel : ViewModelBase, IDisposable
         if (Tracker is not null) Tracker.Changed -= OnActivityChanged;
         DisposeStreamerWindow();
         DisposeMapWindow();
+        DisposeMeterWindow();
         if (Persistence is not null)
         {
             Persistence.StatusChanged -= OnPersistenceStatusChanged;

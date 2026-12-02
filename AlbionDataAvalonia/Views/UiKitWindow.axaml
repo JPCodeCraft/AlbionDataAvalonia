@@ -103,6 +103,11 @@
                     <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8"><Ellipse Classes="UiStatusDot Blocked" /><TextBlock Classes="UiLabel" Text="Blocked" /></StackPanel>
                     <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8"><Ellipse Classes="UiStatusDot" /><TextBlock Classes="UiLabel" Text="Idle" /></StackPanel>
                 </WrapPanel>
+                <WrapPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8"><ProgressBar Classes="UiMeterBar" Width="80" Value="0.7" /><TextBlock Classes="UiLabel" Text="UiMeterBar" /></StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8"><ProgressBar Classes="UiMeterBar Healing" Width="80" Value="0.5" /><TextBlock Classes="UiLabel" Text="Healing" /></StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8"><ProgressBar Classes="UiMeterBar Taken" Width="80" Value="0.3" /><TextBlock Classes="UiLabel" Text="Taken" /></StackPanel>
+                </WrapPanel>
                 <controls:InfoBanner Title="Warning" Message="An InfoBanner with Kind=Warning, the default." />
                 <controls:InfoBanner Kind="Error" Title="Error" Message="An InfoBanner with Kind=Error." />
                 <controls:InfoBanner Kind="Info" Message="An InfoBanner with Kind=Info and no title." />
@@ -122,6 +127,11 @@
                     <controls:StatTile Classes="Card" Label="StatTile Card" Value="23.3k" Detail="84.0M / hour" Width="220" Margin="0,0,8,8" />
                     <controls:StatTile Classes="Card Accent Large" Label="Accent Large" Value="1.2M" Width="220" Margin="0,0,8,8" />
                     <controls:StatTile Classes="Text" Label="Text" Value="Ashvale" Width="160" Margin="0,0,8,8" />
+                </WrapPanel>
+                <!-- SpellBreakdownView: a player's numbers by spell, wide (tables) and compact (the meter window). -->
+                <WrapPanel>
+                    <Border Classes="UiCard Sunken" Width="640" Margin="0,0,8,8"><views:SpellBreakdownView DataContext="{Binding SpellBreakdown}" /></Border>
+                    <Border Classes="UiCard Sunken" Width="300" Margin="0,0,8,8"><views:SpellBreakdownView IsCompact="True" DataContext="{Binding SpellBreakdown}" /></Border>
                 </WrapPanel>
                 <WrapPanel>
                     <controls:StatCard Classes="Accent" Caption="STATCARD ACCENT" Value="676k" Unit="715k / hour" Width="260" Margin="0,0,8,8">

@@ -1,0 +1,68 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:AlbionDataAvalonia.ViewModels"
+             xmlns:items="clr-namespace:AlbionDataAvalonia.Items"
+             xmlns:controls="using:AlbionDataAvalonia.Views.Controls"
+             x:Class="AlbionDataAvalonia.Views.SpellBreakdownView"
+             x:DataType="vm:ActivitySpellBreakdown" x:Name="Root">
+    <!-- A player's numbers by spell: the headline numbers, then one row per spell. It opens under a player on the
+         damage meter and in History › Players; IsCompact keeps each row to name, share and amount for a narrow window. -->
+    <UserControl.Resources>
+        <DataTemplate x:Key="WideSpell" x:DataType="vm:ActivitySpellRow">
+            <Grid ColumnDefinitions="22,*,90,52,64,210" ColumnSpacing="8" Height="26">
+                <Image Width="22" Height="22" Stretch="Uniform" items:LazySpellImage.SpellUniqueName="{Binding Icon}" />
+                <TextBlock Grid.Column="1" Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                <ProgressBar Grid.Column="2" Classes="UiMeterBar" Value="{Binding ShareBar}"
+                             Classes.Healing="{Binding $parent[UserControl].((vm:ActivitySpellBreakdown)DataContext).IsHealing}"
+                             Classes.Taken="{Binding $parent[UserControl].((vm:ActivitySpellBreakdown)DataContext).IsTaken}" />
+                <TextBlock Grid.Column="3" Text="{Binding ShareText}" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="4" Text="{Binding AmountText}" FontWeight="SemiBold" VerticalAlignment="Center" TextAlignment="Right" />
+                <TextBlock Grid.Column="5" Classes="UiLabel" VerticalAlignment="Center" TextTrimming="CharacterEllipsis">
+                    <Run Text="{Binding HitsText, Mode=OneWay}" /><Run Text=" · avg " /><Run Text="{Binding AverageText, Mode=OneWay}" /><Run Text=" · max " /><Run Text="{Binding BiggestText, Mode=OneWay}" />
+                </TextBlock>
+            </Grid>
+        </DataTemplate>
+        <DataTemplate x:Key="CompactSpell" x:DataType="vm:ActivitySpellRow">
+            <Grid ColumnDefinitions="18,*,Auto,48" ColumnSpacing="6" Height="22">
+                <ToolTip.Tip>
+                    <TextBlock><Run Text="{Binding HitsText, Mode=OneWay}" /><Run Text=" · avg " /><Run Text="{Binding AverageText, Mode=OneWay}" /><Run Text=" · max " /><Run Text="{Binding BiggestText, Mode=OneWay}" /></TextBlock>
+                </ToolTip.Tip>
+                <Image Width="18" Height="18" Stretch="Uniform" items:LazySpellImage.SpellUniqueName="{Binding Icon}" />
+                <TextBlock Grid.Column="1" Text="{Binding Name}" Classes="UiLabel" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                <TextBlock Grid.Column="2" Text="{Binding ShareText}" Classes="UiLabel" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="3" Text="{Binding AmountText}" Classes="UiLabel" FontWeight="SemiBold" VerticalAlignment="Center" TextAlignment="Right" />
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>
+    <StackPanel Spacing="6">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" IsVisible="{Binding !#Root.IsCompact}">
+            <TextBlock Text="{Binding Title}" Classes="UiRowTitle" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+            <Button Grid.Column="1" Classes="UiGhost" Content="Hide" Command="{Binding #Root.CloseCommand}"
+                    IsVisible="{Binding #Root.CloseCommand, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        </Grid>
+        <!-- Compact: one line per headline number. -->
+        <ItemsControl ItemsSource="{Binding Stats}" IsVisible="{Binding #Root.IsCompact}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:ActivityBreakdownStat">
+                    <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="6" Height="20" ToolTip.Tip="{Binding Tip}">
+                        <TextBlock Text="{Binding Label}" Classes="UiLabel" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="{Binding Value}" Classes="UiLabel" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="2" Text="{Binding Detail}" Classes="UiLabel" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    </Grid>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <ItemsControl ItemsSource="{Binding Stats}" IsVisible="{Binding !#Root.IsCompact}">
+            <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:ActivityBreakdownStat">
+                    <controls:StatTile Classes="Small" Label="{Binding Label}" Value="{Binding Value}" Detail="{Binding Detail}"
+                                       ToolTip.Tip="{Binding Tip}" Margin="0,0,24,4" />
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <TextBlock Text="{Binding EmptyText}" Classes="UiLabel" IsVisible="{Binding !HasSpells}" TextWrapping="Wrap" />
+        <ItemsControl ItemsSource="{Binding Spells}" ItemTemplate="{StaticResource WideSpell}" IsVisible="{Binding !#Root.IsCompact}" />
+        <ItemsControl ItemsSource="{Binding Spells}" ItemTemplate="{StaticResource CompactSpell}" IsVisible="{Binding #Root.IsCompact}" />
+    </StackPanel>
+</UserControl>

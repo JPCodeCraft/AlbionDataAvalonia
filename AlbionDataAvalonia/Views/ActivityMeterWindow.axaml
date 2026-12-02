@@ -1,0 +1,129 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:AlbionDataAvalonia.ViewModels"
+        xmlns:items="clr-namespace:AlbionDataAvalonia.Items"
+        xmlns:controls="using:AlbionDataAvalonia.Views.Controls"
+        xmlns:views="clr-namespace:AlbionDataAvalonia.Views"
+        x:Class="AlbionDataAvalonia.Views.ActivityMeterWindow"
+        x:DataType="vm:ActivityMeterViewModel"
+        Title="AFM Damage meter" Icon="/Assets/logo.ico"
+        Width="360" Height="560" MinWidth="260" MinHeight="220"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource UiWindowBrush}" Classes="AppPage">
+    <Window.Resources>
+        <!-- Large: weapon, rank and name over a bar of the player's rate against the top player's, then amount, share and time.
+             A click opens the player's numbers by spell under the row, and closes them again. -->
+        <DataTemplate x:Key="LargeRow" x:DataType="vm:ActivityMeterRow">
+            <Border Classes="MeterRow" Classes.You="{Binding IsYou}">
+                <StackPanel Spacing="6">
+                <Button Classes="MeterRowButton" Command="{Binding $parent[Window].((vm:ActivityMeterViewModel)DataContext).ToggleDetailCommand}" CommandParameter="{Binding}"
+                        ToolTip.Tip="Show or hide this player's spells">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                    <Image Width="34" Height="34" Stretch="Uniform" VerticalAlignment="Center" items:LazyItemImage.ItemUniqueName="{Binding Weapon}" ToolTip.Tip="{Binding WeaponName}" />
+                    <StackPanel Grid.Column="1" Spacing="3">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Text="{Binding RankedName}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Grid.Column="1" Text="{Binding RateText}" FontWeight="SemiBold" />
+                        </Grid>
+                        <ProgressBar Classes="UiMeterBar" Classes.Healing="{Binding $parent[Window].((vm:ActivityMeterViewModel)DataContext).IsHealing}"
+                                     Classes.Taken="{Binding $parent[Window].((vm:ActivityMeterViewModel)DataContext).IsTaken}" Value="{Binding RateBar}" />
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Text="{Binding DetailText}" Classes="UiLabel" />
+                            <TextBlock Grid.Column="1" Text="{Binding FightClockText}" Classes="UiLabel" ToolTip.Tip="Fight time" />
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+                </Button>
+                <Border Classes="UiCard Sunken" Padding="10,8" IsVisible="{Binding IsExpanded}" Margin="0,0,0,2">
+                    <views:SpellBreakdownView IsCompact="True" DataContext="{Binding $parent[Window].((vm:ActivityMeterViewModel)DataContext).Detail}" />
+                </Border>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+        <!-- Compact: name, bar and rate on one line. -->
+        <DataTemplate x:Key="CompactRow" x:DataType="vm:ActivityMeterRow">
+            <Border Classes="MeterRow Compact" Classes.You="{Binding IsYou}">
+                <Grid ColumnDefinitions="*,*,Auto" ColumnSpacing="10">
+                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                    <ProgressBar Grid.Column="1" Classes="UiMeterBar" Classes.Healing="{Binding $parent[Window].((vm:ActivityMeterViewModel)DataContext).IsHealing}"
+                                 Classes.Taken="{Binding $parent[Window].((vm:ActivityMeterViewModel)DataContext).IsTaken}" Value="{Binding RateBar}" />
+                    <TextBlock Grid.Column="2" Text="{Binding RateText}" FontWeight="SemiBold" MinWidth="44" TextAlignment="Right" VerticalAlignment="Center" />
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </Window.Resources>
+    <Window.Styles>
+        <!-- Rows of this window only: the meter's list is not a table, so it has no shared row style to use. -->
+        <Style Selector="Border.MeterRow">
+            <Setter Property="Padding" Value="8,6" />
+            <Setter Property="CornerRadius" Value="{DynamicResource UiRadiusCard}" />
+            <Setter Property="BorderThickness" Value="3,0,0,0" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+        <!-- The clickable part of a row: a button without the button look, so the row reads as before. -->
+        <Style Selector="Button.MeterRowButton">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.MeterRowButton:pointerover /template/ ContentPresenter, Button.MeterRowButton:pressed /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="Border.MeterRow.Compact">
+            <Setter Property="Padding" Value="8,4" />
+        </Style>
+        <Style Selector="Border.MeterRow.You">
+            <Setter Property="Background" Value="{DynamicResource UiAccentTintSubtleBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource UiAccentBrush}" />
+        </Style>
+    </Window.Styles>
+    <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="8" Margin="12">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <StackPanel Spacing="2">
+                <TextBlock Text="{Binding TitleText}" Classes="UiSectionTitle" TextTrimming="CharacterEllipsis" />
+                <TextBlock Text="{Binding TotalsText}" Classes="UiLabel" TextTrimming="CharacterEllipsis" IsVisible="{Binding IsLarge}" />
+                <TextBlock Text="{Binding YouText}" Classes="UiLabel" IsVisible="{Binding IsCompact}" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center"
+                        ToolTip.Tip="The party's fight time: everyone's hits, heals and hits taken, without pauses longer than 7 seconds">
+                <Ellipse Classes="UiStatusDot" Classes.Ok="{Binding IsFighting}" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding ClockText}" Classes="UiValueLarge" />
+            </StackPanel>
+        </Grid>
+        <!-- Compact keeps only the players; Large has the choices. -->
+        <WrapPanel Grid.Row="1" IsVisible="{Binding IsLarge}">
+            <controls:SegmentedSelector ItemsSource="{Binding MetricOptions}" SelectedItem="{Binding SelectedMetric, Mode=TwoWay}"
+                                        AutomationProperties.Name="What the meter shows" Margin="0,0,6,6" />
+            <controls:SegmentedSelector ItemsSource="{Binding RangeOptions}" SelectedItem="{Binding SelectedRange, Mode=TwoWay}"
+                                        AutomationProperties.Name="What the meter counts from" Margin="0,0,6,6"
+                                        ToolTip.Tip="This fight ends after 7 seconds without combat. Since reset counts from Reset meter, for long fights with pauses." />
+            <ComboBox ItemsSource="{Binding Targets}" SelectedItem="{Binding SelectedTarget, Mode=TwoWay}" IsVisible="{Binding CanChooseTarget}"
+                      MinWidth="150" MaxWidth="240" Margin="0,0,6,6" AutomationProperties.Name="Target"
+                      ToolTip.Tip="Count only the hits on, and from, one mob, such as a world boss" />
+        </WrapPanel>
+        <Panel Grid.Row="2">
+            <controls:EmptyState Classes="Inline" Message="{Binding EmptyText}" IsVisible="{Binding !HasRows}" VerticalAlignment="Top" />
+            <ScrollViewer HorizontalScrollBarVisibility="Disabled" IsVisible="{Binding HasRows}">
+                <Panel>
+                    <ItemsControl ItemsSource="{Binding Rows}" ItemTemplate="{StaticResource LargeRow}" IsVisible="{Binding IsLarge}">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="4" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    </ItemsControl>
+                    <ItemsControl ItemsSource="{Binding TopRows}" ItemTemplate="{StaticResource CompactRow}" IsVisible="{Binding IsCompact}">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="2" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    </ItemsControl>
+                </Panel>
+            </ScrollViewer>
+        </Panel>
+        <!-- A normal window, never kept above the game: Sandbox Interactive doesn't allow overlays.
+             The buttons wrap under each other when the window is narrow. -->
+        <WrapPanel Grid.Row="3" HorizontalAlignment="Right">
+            <Button Content="{Binding SizeButtonText}" Command="{Binding ToggleSizeCommand}" Margin="6,0,0,6" ToolTip.Tip="Large lists everyone with the choices; compact shows the top 5 and you" />
+            <Button Content="Reset" Command="{Binding ResetMeterCommand}" Margin="6,0,0,6" ToolTip.Tip="Starts a new count from now. Nothing is deleted." />
+            <Button Content="{Binding ChatCopy.Label}" Command="{Binding CopyForChatCommand}" IsVisible="{Binding ChatCopy.IsAvailable}" Margin="6,0,0,6"
+                    ToolTip.Tip="Copies the top 5 as shown here, as one line for the game chat" />
+        </WrapPanel>
+    </Grid>
+</Window>

@@ -74,38 +74,45 @@ The macOS version needs macOS 14 or newer. On Apple Silicon download `AFMDataCli
 
 <img width="1073" height="643" alt="Release assets for macOS" src="https://github.com/user-attachments/assets/ce781ade-d2f9-42c8-ba10-bea77bb0ba13" />
 
-The app isn't signed, so macOS may say `"AFMDataClient_MacOS" is damaged and can't be opened`. Remove the download quarantine flag before opening it:
+1. If Safari didn't unzip the download, double-click the `.zip`. Drag `AFMDataClient_MacOS.app` into your `Applications` folder.
+2. Open `AFMDataClient_MacOS.app` from `Applications`. The app isn't signed by Apple, so macOS says `"AFMDataClient_MacOS" Not Opened`. Click **Done**.
+
+   ![macOS blocking the app the first time](docs/screenshots/macos-not-opened.png)
+
+3. Open **System Settings › Privacy & Security**, scroll down to **Security** and click **Open Anyway** next to `"AFMDataClient_MacOS" was blocked to protect your Mac`. The button shows for about an hour after macOS blocks the app; if it's gone, open the app again.
+
+   ![Open Anyway in Privacy & Security](docs/screenshots/macos-open-anyway.png)
+
+4. Click **Open Anyway** again and enter your Mac password, or use Touch ID. The client opens.
+
+   ![macOS asking to confirm](docs/screenshots/macos-open-confirm.png)
+
+macOS asks again each time you download a new version.
+
+<details>
+<summary>macOS says the app "is damaged and can't be opened"</summary>
+
+Older versions don't offer **Open Anyway**. Remove the download quarantine flag in Terminal instead:
 
 <img width="244" height="218" alt="The damaged app warning" src="https://github.com/user-attachments/assets/6db17f1c-d119-4fd6-b855-d89f40fde348" />
 
-1. Make sure `AFMDataClient_MacOS.app` is in your `Downloads` folder. Safari may extract the zip by itself; if you only see the `.zip`, double-click it first.
-
-   <img width="840" height="256" alt="The app in Downloads" src="https://github.com/user-attachments/assets/4c18543a-7da8-4c8c-b4ec-f20a5831e18c" />
-
-2. Open Terminal: press `Command + Space`, type `Terminal` and press `Return`.
+1. Open Terminal: press `Command + Space`, type `Terminal` and press `Return`.
 
    <img width="864" height="450" alt="Opening Terminal from Spotlight" src="https://github.com/user-attachments/assets/8e4bcbd0-e3f2-4840-a694-0459d2ab2e86" />
 
-3. Go to your Downloads folder:
+2. Remove the quarantine flag:
 
    ```bash
-   cd ~/Downloads
+   xattr -dr com.apple.quarantine /Applications/AFMDataClient_MacOS.app
    ```
 
-4. Remove the quarantine flag:
-
-   ```bash
-   xattr -dr com.apple.quarantine AFMDataClient_MacOS.app
-   ```
-
-   <img width="800" height="113" alt="The xattr command in Terminal" src="https://github.com/user-attachments/assets/328bdccf-97a7-4324-974a-68150145ec10" />
-
-5. Drag `AFMDataClient_MacOS.app` into your `Applications` folder.
-6. Open `AFMDataClient_MacOS.app` from `Applications`. If double-clicking doesn't open it, run:
+3. Open `AFMDataClient_MacOS.app` from `Applications`. If double-clicking doesn't open it, run:
 
    ```bash
    open /Applications/AFMDataClient_MacOS.app
    ```
+
+</details>
 
 The first time, the Main tab shows `Allow packet capture on this Mac` and the sidebar reads `Capture not set up`. Click **Install permissions** on the Main tab or in the sidebar, approve the administrator prompt, and let the app restart.
 
@@ -160,13 +167,27 @@ Each dungeon, Mists visit or stretch of open world is a **run** inside the sessi
 
 ### Current
 
-**Current** shows the session you're playing right now: total silver and silver per hour, damage and healing with DPS and HPS, combat fame, silver picked up, loot value, kills, and everything you gathered and fished. Switch between the whole **Session**, the **Current run** or the **Last X hours**. A chart at the bottom follows the last 5, 10 or 15 minutes. **Copy for chat** copies your party's top 5 by damage or healing, with their DPS or HPS, as one line you can paste in the game chat.
+**Current** shows the session you're playing right now: total silver and silver per hour, damage and healing with DPS and HPS, combat fame, silver picked up, loot value, kills, and everything you gathered and fished. Switch between the whole **Session**, the **Current run** or the **Last X hours**. A chart at the bottom follows the last 5, 10 or 15 minutes. **Copy for chat** copies your party's top 5 by DPS or HPS, with their damage or healing, as one line you can paste in the game chat.
 
 ![The Current tab during a session](docs/screenshots/activity-current.png)
 
+### Damage meter
+
+The **Damage meter** on Current ranks you and your party by DPS while you fight, with each player's weapon, share, damage and fight time. Switch it to **Healing** or **Damage taken**, and pick a **target** to count only one mob, such as a world boss.
+
+Fight time is each player's own: the seconds they hit, healed or were hit, without pauses longer than 7 seconds. So a player who joins late or dies is not dragged down by the party's time.
+
+- **This fight** shows the fight in progress, or the last one. A fight ends after 7 seconds without combat.
+- **Since reset** keeps counting until you press **Reset meter**, for long fights with pauses. Reset starts a new count and deletes nothing.
+- The third choice follows the period above it: the **Session**, the **Current run** or the **Last X hours**.
+
+**Click a player** to see their damage by spell: each spell's share, hits, average and biggest hit, plus the player's biggest hit and their best 5 and 10 seconds. With **Healing** it lists the heals and how much of the healing was overheal, which is healing that landed on someone with no room for it. Click the player again, or **Hide**, to close it.
+
+**Pop out** opens the meter in its own window, a normal window that is never drawn over the game. **Compact** shows only the top 5 and you.
+
 ### History
 
-**History** lists every saved session with its zones, length and silver. Pick one to see the same totals, then choose a run to see only that part. The tabs below break the session down into charts, loot (each pickup, or grouped by item), gathering (fishing included), mobs, players, the maps you visited, encounters, your party and a timeline. **Copy for chat** on **Players** does the same as on Current for the session, run or fight you picked.
+**History** lists every saved session with its zones, length and silver. Pick one to see the same totals, then choose a run to see only that part. The tabs below break the session down into charts, loot (each pickup, or grouped by item), gathering (fishing included), mobs, players, the maps you visited, encounters, your party and a timeline. **Players** lists each player's share, damage, DPS, fight time and healing, for all targets or one mob, and **Copy for chat** does the same as on Current for the session, run or fight you picked. Click a player there to see their spells for that session, as on the damage meter. Overheal is counted for fights recorded after the update that added it; older sessions show 0.
 
 Ctrl-click or Shift-click sessions to combine them, and use **Delete session…** to remove one.
 

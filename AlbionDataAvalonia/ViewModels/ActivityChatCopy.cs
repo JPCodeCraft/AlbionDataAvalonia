@@ -14,7 +14,8 @@ public enum ActivityChatMetric { Damage, Healing }
 
 /// <summary>
 /// Copies your party's damage or healing as one line for the game chat, like a DPS meter:
-/// "Damage · Dungeon (12m 30s): 1. Liam 1.2M 33% 1.6k DPS · 2. …". The button shows whether it worked.
+/// "Damage · Dungeon (12m 30s): 1. Liam 1.2M 33% 1,612 DPS · 2. …", ranked by each player's own DPS.
+/// The button shows whether it worked.
 /// </summary>
 public sealed partial class ActivityChatCopy : ObservableObject
 {
@@ -50,25 +51,35 @@ public sealed partial class ActivityChatCopy : ObservableObject
     }
 
     /// <summary>
-    /// One line with the top players of you and your party by the metric, their share and their rate over the combat time.
-    /// Null when nobody in the party did any.
+    /// One line with the top players of you and your party by their rate (DPS or HPS), each over their own fight
+    /// time, with their amount and share. Null when nobody in the party did any.
     /// </summary>
     public static string? Build(ActivityChatMetric metric, string title, double combatSeconds, IEnumerable<ActivityActorTotal> totals)
     {
         var players = totals.Where(x => x.Relationship is ActorRelationship.Self or ActorRelationship.Party)
             .GroupBy(x => x.ActorId)
-            .Select(g => (Name: ActivityDisplay.ActorName(g.First().Name), Amount: g.Sum(x => metric == ActivityChatMetric.Damage ? x.DamageDealt : x.HealingDone)))
+            .Select(g => (Name: ActivityDisplay.ActorName(g.First().Name),
+                Amount: g.Sum(x => metric == ActivityChatMetric.Damage ? x.DamageDealt : x.HealingDone),
+                Seconds: g.Max(x => x.FightSeconds)))
             .Where(x => x.Amount > 0)
-            .OrderByDescending(x => x.Amount)
+            .Select(x => (x.Name, x.Amount, Rate: x.Seconds > 0 ? x.Amount / x.Seconds : 0))
+            .OrderByDescending(x => x.Rate).ThenByDescending(x => x.Amount)
             .ToArray();
-        if (players.Length == 0) return null;
+        return Line(metric == ActivityChatMetric.Damage ? "Damage" : "Healing", metric == ActivityChatMetric.Damage ? "DPS" : "HPS",
+            title, combatSeconds, players);
+    }
+
+    /// <summary>The line for players already ranked: "Damage · Title (time): 1. Name 7.6M 25% 2,711 DPS · 2. …".</summary>
+    public static string? Line(string heading, string rateName, string title, double seconds,
+        IReadOnlyList<(string Name, double Amount, double Rate)> players)
+    {
+        if (players.Count == 0) return null;
         var total = players.Sum(x => x.Amount);
-        var rate = metric == ActivityChatMetric.Damage ? "DPS" : "HPS";
-        var heading = $"{metric} · {(string.IsNullOrWhiteSpace(title) ? "Activity" : title.Trim())}" +
-            (combatSeconds > 0 ? $" ({UiFormat.Duration(combatSeconds)})" : "");
+        var head = $"{heading} · {(string.IsNullOrWhiteSpace(title) ? "Activity" : title.Trim())}" +
+            (seconds > 0 ? $" ({UiFormat.Duration(seconds)})" : "");
         var ranked = players.Take(MaximumPlayers).Select((x, index) =>
             $"{index + 1}. {x.Name} {UiFormat.Compact(x.Amount)} {Math.Round(x.Amount / total * 100):0}%" +
-            (combatSeconds > 0 ? $" {UiFormat.Compact(x.Amount / combatSeconds)} {rate}" : ""));
-        return $"{heading}: {string.Join(" · ", ranked)}";
+            (x.Rate > 0 ? $" {UiFormat.Whole(x.Rate)} {rateName}" : ""));
+        return $"{head}: {string.Join(" · ", ranked)}";
     }
 }

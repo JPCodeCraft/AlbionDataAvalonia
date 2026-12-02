@@ -117,6 +117,8 @@
     <Color x:Key="UiMapPathMiddleColor">#DA70D6</Color>
     <Color x:Key="UiMapPathEndColor">#FFA726</Color>
     <Color x:Key="UiMapExitColor">#4A90E2</Color>
+    <SolidColorBrush x:Key="UiActivityDamageBrush" Color="{StaticResource UiActivityDamageColor}" />
+    <SolidColorBrush x:Key="UiActivityHealingBrush" Color="{StaticResource UiActivityHealingColor}" />
     <SolidColorBrush x:Key="UiActivityKillBrush" Color="{StaticResource UiActivityKillColor}" />
     <SolidColorBrush x:Key="UiActivityLootBrush" Color="{StaticResource UiActivityLootColor}" />
     <SolidColorBrush x:Key="UiActivityGatheringBrush" Color="{StaticResource UiActivityGatheringColor}" />

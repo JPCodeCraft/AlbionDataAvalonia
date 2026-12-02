@@ -37,7 +37,8 @@ public sealed record ActivityResourceIdentity(string? Family, int? Tier, int? En
 
 public static class ActivityClassification
 {
-    public const int TagVersion = 7;
+    // Saved session and fight totals are rebuilt at startup when this changes (8: self-damage left out of damage dealt).
+    public const int TagVersion = 8;
     public static bool IsResource(ActivityEventKind kind) => kind is ActivityEventKind.Gathered or ActivityEventKind.FishingReward or ActivityEventKind.LegacyGatheringAggregate;
     public static bool IsItem(ActivityEventKind kind) => kind is ActivityEventKind.Loot or ActivityEventKind.Trashed || IsResource(kind);
     public static bool IsParty(ActivityEventKind kind) => kind is ActivityEventKind.PartyJoined or ActivityEventKind.PartyLeft;

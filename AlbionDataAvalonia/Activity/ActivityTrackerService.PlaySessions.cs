@@ -62,6 +62,7 @@ public sealed partial class ActivityTrackerService
             gathering.Reset();
             fameCollector.Reset();
             mobParticipation.Clear();
+            lastHealth.Clear();
             pendingTerminals.Clear();
             mapEnteredAt = now;
             SaveHeaders();

@@ -1,0 +1,35 @@
+using AlbionDataAvalonia.Views;
+using CommunityToolkit.Mvvm.Input;
+using System;
+
+namespace AlbionDataAvalonia.ViewModels;
+
+public partial class ActivityViewModel
+{
+    private ActivityMeterWindowService? meterWindow;
+
+    public bool CanOpenMeterWindow => meterWindow is not null;
+    public string MeterWindowButtonText => meterWindow?.ButtonText ?? "";
+    // The meter card's own button: it pops the meter out, or closes the window it is in.
+    public string MeterPopOutText => meterWindow?.IsOpen == true ? "Close window" : "Pop out";
+
+    private void AttachMeterWindow(ActivityMeterWindowService? service)
+    {
+        if (service is null) return;
+        meterWindow = service;
+        service.IsOpenChanged += OnMeterWindowOpenChanged;
+    }
+
+    private void OnMeterWindowOpenChanged(object? sender, EventArgs args)
+    {
+        OnPropertyChanged(nameof(MeterWindowButtonText));
+        OnPropertyChanged(nameof(MeterPopOutText));
+    }
+
+    [RelayCommand] private void ToggleMeterWindow() => meterWindow?.Toggle();
+
+    private void DisposeMeterWindow()
+    {
+        if (meterWindow is not null) meterWindow.IsOpenChanged -= OnMeterWindowOpenChanged;
+    }
+}

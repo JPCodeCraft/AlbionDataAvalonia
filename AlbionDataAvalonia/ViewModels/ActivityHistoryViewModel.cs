@@ -96,6 +96,9 @@ public partial class ActivityHistoryViewModel : ObservableObject, IDisposable
     // one list that is refilled, so the grid keeps the column the player sorted by (a new list resets the sort).
     public ReplaceableCollection<ActivityPlayerRow> Players { get; } = new();
     [ObservableProperty] private ActivityPlayerColumns playerColumns = ActivityPlayerColumns.None;
+    // The Players tab can keep only the damage on, and from, one mob (such as a world boss).
+    public ReplaceableCollection<Option<string?>> PlayerTargets { get; } = new() { ActivityMeterPresentation.AllTargets };
+    [ObservableProperty] private Option<string?>? selectedPlayerTarget = ActivityMeterPresentation.AllTargets;
     public ReplaceableCollection<ActivityMobRow> Mobs { get; } = new();
     [ObservableProperty] private ObservableCollection<ActivityLootRow> sessionLoot = new();
     // History › Loot lists each pickup, or one row per item when grouped.
@@ -116,6 +119,9 @@ public partial class ActivityHistoryViewModel : ObservableObject, IDisposable
     [ObservableProperty] private ActivitySessionRow? selectedSession;
     [ObservableProperty] private ActivityEncounterRow? selectedEncounter;
     [ObservableProperty] private ActivityPlayerRow? selectedPlayer;
+    // The chosen player's numbers by spell, under the Players table, for the kind picked there.
+    [ObservableProperty] private ActivitySpellBreakdown? playerBreakdown;
+    [ObservableProperty] private Option<ActivityMeterMetric> selectedBreakdownMetric = BreakdownMetrics[0];
     [ObservableProperty] private bool hasMoreEncounters;
     [ObservableProperty] private bool hasMoreTimeline;
     [ObservableProperty] private bool hasMoreSessionLoot;
@@ -132,9 +138,14 @@ public partial class ActivityHistoryViewModel : ObservableObject, IDisposable
         this.page = page;
         ChatCopy = new ActivityChatCopy(page.Clipboard);
         page.Export.PropertyChanged += OnExportChanged;
+        if (page.Tracker is { } tracker) tracker.Spells.Loaded += OnSpellsLoaded;
     }
 
     public ActivityChatCopy ChatCopy { get; }
+    private static readonly Option<ActivityMeterMetric>[] BreakdownMetrics =
+        [new(ActivityMeterMetric.Damage, "Damage"), new(ActivityMeterMetric.Healing, "Healing"), new(ActivityMeterMetric.DamageTaken, "Damage taken")];
+    public IReadOnlyList<Option<ActivityMeterMetric>> BreakdownMetricOptions => BreakdownMetrics;
+    private (string ActorId, ActivityPlayerDetail Detail)? playerDetail;
 
     public ActivityFilterState Filters => page.Filters;
     public ActivityLootExport Export => page.Export;
@@ -397,17 +408,27 @@ public partial class ActivityHistoryViewModel : ObservableObject, IDisposable
         else if (detailTab == ActivityDetailTab.Charts && combined is null) await LoadChartAsync(version, query);
         else if (detailTab == ActivityDetailTab.Players)
         {
-            var totals = await persistence.GetPlayersAsync(query with { ActorKey = null }, cancellationToken);
-            if (!IsCurrentDetail(version, playSessionId) || DetailQuery() != query || SelectedDetailTab != detailTab) return;
+            var target = SelectedPlayerTarget?.Value;
+            var targets = await persistence.GetCombatTargetsAsync(query with { ActorKey = null }, cancellationToken);
+            var totals = await persistence.GetPlayersAsync(query with { ActorKey = null, CombatTarget = target }, cancellationToken);
+            // The chosen player's spells count the same hits as their row.
+            var opened = query.ActorKey is { } chosen
+                ? (chosen, await persistence.GetPlayerDetailAsync(query with { ActorKey = null, CombatTarget = target }, chosen, cancellationToken))
+                : ((string, ActivityPlayerDetail)?)null;
+            if (!IsCurrentDetail(version, playSessionId) || DetailQuery() != query || SelectedDetailTab != detailTab ||
+                SelectedPlayerTarget?.Value != target) return;
             var actorId = SelectedPlayer?.ActorId;
             applyingSelection = true;
             try
             {
+                ApplyPlayerTargets(targets, target);
                 PlayerColumns = ActivityPlayerColumns.From(totals);
-                Players.ReplaceAll(totals.Select(total => new ActivityPlayerRow(total)));
+                Players.ReplaceAll(ActivityPlayerColumns.Rows(totals));
                 SelectedPlayer = actorId is null ? null : Players.FirstOrDefault(player => player.ActorId == actorId);
             }
             finally { applyingSelection = false; }
+            playerDetail = opened;
+            UpdatePlayerBreakdown();
         }
         else if (detailTab == ActivityDetailTab.Mobs)
         {
@@ -671,7 +692,48 @@ public partial class ActivityHistoryViewModel : ObservableObject, IDisposable
     }
 
     partial void OnSelectedEncounterChanged(ActivityEncounterRow? value) => OnFilterSelectionChanged();
-    partial void OnSelectedPlayerChanged(ActivityPlayerRow? value) => OnFilterSelectionChanged();
+    partial void OnSelectedPlayerChanged(ActivityPlayerRow? value)
+    {
+        // Another player's spells are read with the rows; until then none show.
+        if (!applyingSelection) UpdatePlayerBreakdown();
+        OnFilterSelectionChanged();
+    }
+
+    partial void OnSelectedBreakdownMetricChanged(Option<ActivityMeterMetric> value) => UpdatePlayerBreakdown();
+
+    private void UpdatePlayerBreakdown()
+    {
+        var spells = page.Tracker?.Spells;
+        PlayerBreakdown = SelectedPlayer is { } player && playerDetail is { } read && read.ActorId == player.ActorId
+            ? ActivitySpellBreakdown.From(player.ActorId, player.Name, SelectedBreakdownMetric.Value, read.Detail, spells) : null;
+        // Sessions can be opened without a fight since the app started; the names load when first needed.
+        if (PlayerBreakdown is not null) spells?.EnsureLoading();
+    }
+
+    private void OnSpellsLoaded(object? sender, EventArgs args)
+    {
+        if (UiDispatch.Repost(() => OnSpellsLoaded(sender, args))) return;
+        UpdatePlayerBreakdown();
+    }
+
+    // A target that is no longer listed (another session) stays chosen, so its table doesn't jump back to all targets.
+    private void ApplyPlayerTargets(IReadOnlyList<ActivityCombatTarget> targets, string? selected)
+    {
+        var names = targets.Select(x => x.Name).ToList();
+        if (selected is not null && !names.Contains(selected)) names.Add(selected);
+        if (PlayerTargets.Skip(1).Select(x => x.Value).SequenceEqual(names)) return;
+        PlayerTargets.ReplaceAll([ActivityMeterPresentation.AllTargets, .. names.Select(ActivityMeterPresentation.TargetOption)]);
+        SelectedPlayerTarget = PlayerTargets.FirstOrDefault(x => x.Value == selected) ?? ActivityMeterPresentation.AllTargets;
+    }
+
+    partial void OnSelectedPlayerTargetChanged(Option<string?>? value)
+    {
+        // The list refilling clears the box's choice for a moment; that is not the player's choice.
+        if (value is null || applyingSelection) return;
+        ++detailChangeVersion; ++detailVersion;
+        if (page.IsShowing(ActivityTab.History) && SelectedDetailTab == ActivityDetailTab.Players)
+            _ = page.RunSafelyAsync(RefreshDetailsAsync);
+    }
 
     // An encounter or player narrows the details already on view.
     private void OnFilterSelectionChanged()
@@ -731,10 +793,12 @@ public partial class ActivityHistoryViewModel : ObservableObject, IDisposable
     private Task CopyForChat(ActivityChatMetric metric) => ChatCopy.CopyAsync(async () =>
     {
         if (page.Persistence is not { } persistence || SelectedPlaySession is null) return null;
-        var query = DetailQuery() with { ActorKey = null, Scope = ActivityScope.Party };
+        var target = SelectedPlayerTarget?.Value;
+        var query = DetailQuery() with { ActorKey = null, Scope = ActivityScope.Party, CombatTarget = target };
         var title = SelectedEncounter is { } fight
             ? $"Fight {fight.Source.Number}" + (string.IsNullOrWhiteSpace(fight.Source.LocationName) ? "" : $", {fight.Source.LocationName}")
             : SelectedSession?.Title ?? (IsCombined ? $"{selectedPlaySessions.Count} sessions" : SelectedPlaySession.Title);
+        if (target is not null) title += $" · {target}";
         var totals = persistence.GetPlayersAsync(query);
         var seconds = persistence.GetCombatDurationSecondsAsync(query);
         await Task.WhenAll(totals, seconds);
@@ -775,6 +839,7 @@ public partial class ActivityHistoryViewModel : ObservableObject, IDisposable
     public void Dispose()
     {
         page.Export.PropertyChanged -= OnExportChanged;
+        if (page.Tracker is { } tracker) tracker.Spells.Loaded -= OnSpellsLoaded;
         DisposeHistoryReplay();
         ++detailVersion;
         historyQueryCancellation.Cancel(); detailQueryCancellation.Cancel();
