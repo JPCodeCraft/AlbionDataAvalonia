@@ -675,12 +675,14 @@ public sealed partial class ActivityPersistence
         await context.Database.UseTransactionAsync(transaction, cancellationToken);
         var query = FilterEvents(context, filter).Where(ActivityClassification.GatheringExpression(filter.Scope, filter.ActorKey));
         var contribution = ActivityProjection.CountExpression(filter.Scope, nameof(ActivitySummary.ResourceValue), filter.ActorKey);
+        // Names group only items without an id: imported history can save one resource as both "Pine Logs" and
+        // "Pine Logs [4.0]", and both belong on one row.
         var grouped = query.GroupBy(x => new
         {
             x.ItemId,
             x.Quality,
             x.ItemUniqueName,
-            x.ItemName,
+            FallbackName = x.ItemId == null && (x.ItemUniqueName == null || x.ItemUniqueName == "") ? x.ItemName : "",
             Source = x.Kind == ActivityEventKind.Gathered ? ActivityResourceMethod.Gathering : x.Kind == ActivityEventKind.FishingReward ? ActivityResourceMethod.Fishing :
                     (ActivityResourceMethod)(ActivityDatabaseFunctions.JsonLong(x.DetailsJson, "$.Method") ?? 0)
         })
@@ -689,7 +691,7 @@ public sealed partial class ActivityPersistence
                 g.Key.ItemId,
                 g.Key.Quality,
                 g.Key.ItemUniqueName,
-                g.Key.ItemName,
+                ItemName = g.Max(x => x.ItemName),
                 g.Key.Source,
                 Quantity = g.Sum(x => x.Quantity),
                 KnownValue = g.AsQueryable().Select(contribution).Sum(),
@@ -733,18 +735,28 @@ public sealed partial class ActivityPersistence
     }
 
     // A resource's trashed amount joins its gathered row; one trashed without a row in view keeps its own.
+    // Rows without an item id can share a key, so the trashed amount joins the first of them.
     internal static IEnumerable<ActivityResourceTotal> MergeTrashedResources(IEnumerable<ActivityResourceTotal> totals,
         IEnumerable<ActivityResourceTotal> trashed)
     {
-        var merged = totals.ToDictionary(ResourceTotalKey);
+        var merged = totals.ToList();
+        var rowIndex = new Dictionary<(int? ItemId, int? Quality, string? UniqueName, ActivityResourceMethod Source), int>();
+        for (var index = 0; index < merged.Count; index++) rowIndex.TryAdd(ResourceTotalKey(merged[index]), index);
         foreach (var value in trashed)
         {
             var key = ResourceTotalKey(value);
-            merged[key] = merged.TryGetValue(key, out var row)
-                ? row with { KnownValue = row.KnownValue + value.KnownValue, TrashedQuantity = row.TrashedQuantity + value.TrashedQuantity }
-                : value;
+            if (rowIndex.TryGetValue(key, out var index))
+            {
+                var row = merged[index];
+                merged[index] = row with { KnownValue = row.KnownValue + value.KnownValue, TrashedQuantity = row.TrashedQuantity + value.TrashedQuantity };
+            }
+            else
+            {
+                rowIndex[key] = merged.Count;
+                merged.Add(value);
+            }
         }
-        return merged.Values;
+        return merged;
     }
 
     internal static (int? ItemId, int? Quality, string? UniqueName, ActivityResourceMethod Source) ResourceTotalKey(ActivityResourceTotal value) =>
