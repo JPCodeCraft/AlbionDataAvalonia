@@ -37,13 +37,13 @@ Use the repository defaults: C# with nullable reference types enabled (`Director
 - Service events arrive on other threads: start a handler with `if (UiDispatch.Repost(() => Handler(args))) return;`. Use `UiDebouncer` to wait for input to settle and `LatestLoad` so only the newest of overlapping loads applies its result.
 - Write copy in sentence case. Cross-references read "Settings › Tab". Reload actions are called "Refresh".
 - Icon-only buttons set `AutomationProperties.Name`, and every `DataTemplate` declares `x:DataType`.
-- Debug builds open a UI kit window (`Views/UiKitWindow.axaml`) with every token, text class, button role, surface and shared control when `AFM_UI_KIT=1` is set. Add new shared pieces to it, and include a screenshot of it in pull requests that change tokens.
+- Debug builds open a UI kit window (`Views/UiKitWindow.axaml`) with every token, text class, button role, surface and shared control when `AFM_UI_KIT=1` is set. Add new shared pieces to it, and include a screenshot of it in the hand-over when you change tokens.
 
 ## Testing Guidelines
 PoW tests live in `PowBench.Tests`; run them with `dotnet test PowBench.Tests`. Keep tests focused on PoW unless explicitly instructed otherwise. See `PowBench/README.md` for algorithm speed comparisons.
 
 ## Commit & Pull Request Guidelines
-Keep commits focused and write imperative, sentence-case messages, mirroring existing history (e.g., "Update LatestVersion.json"). For pull requests, include a succinct summary, affected OS targets, manual testing notes, and linked issues. Add screenshots when altering UI, and call out migrations or config changes that require user action.
+Keep commits focused and write imperative, sentence-case messages, mirroring existing history (e.g., "Update LatestVersion.json"). Work on `beta` and push there; don't open pull requests (AFM merges and releases). When you hand work over, give a succinct summary, affected OS targets, manual testing notes, and linked issues. Add screenshots when altering UI, and call out migrations or config changes that require user action.
 
 ## Release Branches & Versioning
 - Never publish, create, edit, or delete a GitHub release or release tag unless the user explicitly instructs you to publish that specific release. Preparing release-related code, versions, or workflow changes does not authorize running the release workflow.
