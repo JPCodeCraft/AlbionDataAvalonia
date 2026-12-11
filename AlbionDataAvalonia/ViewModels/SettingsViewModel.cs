@@ -222,17 +222,28 @@ public partial class SettingsViewModel : ViewModelBase
             : "Loot uses the Black Market EMV when the item has one, otherwise the Royal EMV.")
         + "\nSwitching also updates loot picked up since this update, totals included. Older loot keeps its value.";
 
-    public IReadOnlyList<Option<int>> StreamerSizeOptions { get; } = [new(0, "Small"), new(1, "Medium"), new(2, "Large")];
+    // Mini is stored as 3 (it came last) but listed first, from smallest to largest.
+    public IReadOnlyList<Option<int>> StreamerSizeOptions { get; } = [new(3, "Mini"), new(0, "Small"), new(1, "Medium"), new(2, "Large")];
+
+    public Option<int> SelectedStreamerSize
+    {
+        get => UiOptions.Find(StreamerSizeOptions, UserSettings.StreamerSizeIndex);
+        set { if (value is not null) UserSettings.StreamerSizeIndex = value.Value; }
+    }
+
+    // Mini always shows the same three lines, so the section switches don't apply to it.
+    public bool StreamerSectionsApply => UserSettings.StreamerSizeIndex != 3;
     public IReadOnlyList<Option<int>> StreamerChartModeOptions { get; } = [new(0, "Combat"), new(1, "Gathering"), new(2, "Fame")];
 
     public string StreamerSizeText => UserSettings.StreamerSizeIndex switch
     {
+        3 => "Session time, total silver and silver per hour only, in three lines.",
         0 => "Main numbers only, without the chart.",
         2 => "Adds breakdowns and the session name.",
         _ => "Numbers and chart."
     };
 
-    public string StreamerChartText => UserSettings.StreamerSizeIndex == 0 ? "Hidden at Small size." : "";
+    public string StreamerChartText => UserSettings.StreamerSizeIndex is 0 or 3 ? "Hidden at Mini and Small sizes." : "";
 
     public bool TrackAwakenedItems
     {
@@ -385,8 +396,10 @@ public partial class SettingsViewModel : ViewModelBase
         if (e.PropertyName == nameof(UserSettings.LootEmvIndex)) OnPropertyChanged(nameof(LootEmvText));
         if (e.PropertyName == nameof(UserSettings.StreamerSizeIndex))
         {
+            OnPropertyChanged(nameof(SelectedStreamerSize));
             OnPropertyChanged(nameof(StreamerSizeText));
             OnPropertyChanged(nameof(StreamerChartText));
+            OnPropertyChanged(nameof(StreamerSectionsApply));
             return;
         }
 

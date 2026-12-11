@@ -308,14 +308,15 @@ public class UserSettings : INotifyPropertyChanged
         }
     }
 
-    // 0 small (headline numbers only), 1 medium, 2 large (with breakdowns).
+    // 0 small (headline numbers only), 1 medium, 2 large (with breakdowns), 3 mini (session clock, total silver and
+    // silver per hour). Mini came last, so it is 3 rather than renumbering the sizes people already chose.
     private int streamerSizeIndex = 1;
     public int StreamerSizeIndex
     {
         get => streamerSizeIndex;
         set
         {
-            var clamped = Math.Clamp(value, 0, 2);
+            var clamped = Math.Clamp(value, 0, 3);
             if (streamerSizeIndex == clamped) return;
             streamerSizeIndex = clamped;
             OnPropertyChanged(nameof(StreamerSizeIndex));

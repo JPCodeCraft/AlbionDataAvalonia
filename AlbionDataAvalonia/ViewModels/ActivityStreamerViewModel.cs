@@ -33,6 +33,7 @@ public sealed partial class ActivityStreamerViewModel : ViewModelBase, IDisposab
     [ObservableProperty] private string durationText = "";
     [ObservableProperty] private string sessionTimeText = "Waiting for activity";
     [ObservableProperty] private string combatTimeText = "";
+    [ObservableProperty] private string clockText = "";
     [ObservableProperty] private ActivitySummaryPresentation summary = ActivitySummaryPresentation.Empty;
     [ObservableProperty] private ActivityLiveTimelineSnapshot? timeline;
 
@@ -52,19 +53,21 @@ public sealed partial class ActivityStreamerViewModel : ViewModelBase, IDisposab
     public string SilverBreakdownText => $"Picked up {Summary.Silver} · Loot EMV {Summary.LootValue} · Gathering EMV {Summary.ResourceValueText}";
     public string KillsText => $"Mobs {Summary.MobKills} · PvP {Summary.PlayerKills}" +
         (string.IsNullOrEmpty(Summary.DeathsAndKnockdowns) ? "" : $" · {Summary.DeathsAndKnockdowns}");
-    // Small shows one card of headline numbers; large adds the session name and breakdown lines.
+    // Mini is three lines (session clock, total silver, silver per hour) without the switch; small shows one card of
+    // headline numbers; large adds the session name and breakdown lines.
+    public bool IsMini => Settings.StreamerSizeIndex == 3;
     public bool IsSmall => Settings.StreamerSizeIndex == 0;
     public bool IsLarge => Settings.StreamerSizeIndex == 2;
-    public bool ShowCards => !IsSmall;
-    public double WindowWidth => Settings.StreamerSizeIndex switch { 0 => 250, 1 => 330, _ => 380 };
+    public bool ShowCards => Settings.StreamerSizeIndex is 1 or 2;
+    public double WindowWidth => Settings.StreamerSizeIndex switch { 3 => 150, 0 => 250, 1 => 330, _ => 380 };
     public string SilverPerHourShortText => PerHourShort(Summary.Rates.SilverPerHour + Summary.Rates.LootValuePerHour + Summary.Rates.ResourceValuePerHour);
     // Small's fame is the total, as on the Activity page, so it shows with either section it comes from.
     public bool ShowFame => Settings.StreamerShowCombat || Settings.StreamerShowGathering;
     public string FamePerHourShortText => PerHourShort(Summary.Rates.FamePerHour);
     public string DpsShortText => Summary.IsImported ? "" : $"{UiFormat.Compact(Summary.Rates.DamagePerSecond)} DPS";
     public string GatheredPerHourShortText => PerHourShort(Summary.Rates.ResourceValuePerHour);
-    public bool ShowChart => Settings.StreamerShowChart && HasSession && !IsSmall;
-    public bool ShowNothingSelected => !Settings.StreamerShowSilver && !Settings.StreamerShowCombat &&
+    public bool ShowChart => Settings.StreamerShowChart && HasSession && !IsSmall && !IsMini;
+    public bool ShowNothingSelected => !IsMini && !Settings.StreamerShowSilver && !Settings.StreamerShowCombat &&
         !Settings.StreamerShowGathering && !Settings.StreamerShowChart;
 
     public ActivityStreamerViewModel() => Settings = new UserSettings();
@@ -112,6 +115,7 @@ public sealed partial class ActivityStreamerViewModel : ViewModelBase, IDisposab
             OnPropertyChanged(nameof(ShowChart));
             OnPropertyChanged(nameof(ShowNothingSelected));
             OnPropertyChanged(nameof(ShowFame));
+            OnPropertyChanged(nameof(IsMini));
             OnPropertyChanged(nameof(IsSmall));
             OnPropertyChanged(nameof(IsLarge));
             OnPropertyChanged(nameof(ShowCards));
@@ -159,7 +163,7 @@ public sealed partial class ActivityStreamerViewModel : ViewModelBase, IDisposab
         {
             HasSession = false;
             TitleText = SessionTimeText = context.Owner is null ? "Waiting for character" : "Waiting for activity";
-            DurationText = CombatTimeText = "";
+            DurationText = CombatTimeText = ClockText = "";
             Summary = ActivitySummaryPresentation.Empty;
             Timeline = null;
             snapshot = null;
@@ -197,6 +201,7 @@ public sealed partial class ActivityStreamerViewModel : ViewModelBase, IDisposab
         SessionTimeText = $"Session {UiFormat.Duration(seconds)}";
         CombatTimeText = $"Combat {UiFormat.Duration(combatSeconds)}";
         DurationText = $"{SessionTimeText} · {CombatTimeText}";
+        ClockText = UiFormat.Clock(TimeSpan.FromSeconds(Math.Floor(seconds)));
 
         // The chart scrolls between reads, so it is read every other tick.
         if (!ShowChart || tickCount++ % 2 != 0) return;

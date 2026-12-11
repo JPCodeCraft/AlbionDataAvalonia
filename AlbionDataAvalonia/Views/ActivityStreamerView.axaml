@@ -53,8 +53,26 @@
         <Style Selector="Grid.StreamerRow TextBlock.StreamerValue"><Setter Property="Margin" Value="10,0" /></Style>
         <Style Selector="Grid.StreamerRow TextBlock.StreamerSilver"><Setter Property="FontSize" Value="{DynamicResource UiFontSizeTitle}" /><Setter Property="Margin" Value="10,0" /></Style>
         <Style Selector="TextBlock"><Setter Property="TextTrimming" Value="CharacterEllipsis" /></Style>
+        <!-- Mini has no card around it, so the window's own edge is its only padding. -->
+        <Style Selector="StackPanel.StreamerRoot"><Setter Property="Margin" Value="8" /></Style>
+        <Style Selector="StackPanel.StreamerRoot.Mini"><Setter Property="Margin" Value="8,4" /></Style>
+        <Style Selector="TextBlock.StreamerRate"><Setter Property="Foreground" Value="{DynamicResource UiAccentTextBrush}" /></Style>
+        <Style Selector="Run.StreamerUnit">
+            <Setter Property="FontSize" Value="{DynamicResource UiFontSizeSmall}" />
+            <Setter Property="FontWeight" Value="Normal" />
+            <Setter Property="Foreground" Value="{DynamicResource UiTextSecondaryBrush}" />
+        </Style>
     </UserControl.Styles>
-    <StackPanel Margin="8" Spacing="6">
+    <StackPanel Classes="StreamerRoot" Classes.Mini="{Binding IsMini}" Spacing="6">
+        <!-- Mini: three lines for a corner of the stream: the session clock, total silver and silver per hour.
+             It has no Personal/Party switch; Settings › Streamer › Party totals picks whose numbers. -->
+        <StackPanel IsVisible="{Binding IsMini}">
+            <TextBlock Text="{Binding ClockText}" Classes="StreamerValue" IsVisible="{Binding HasSession}" />
+            <TextBlock Text="{Binding SessionTimeText}" Classes="StreamerLabel" TextWrapping="Wrap" IsVisible="{Binding !HasSession}" />
+            <TextBlock Classes="StreamerSilver"><Run Text="{Binding Summary.TotalSilver}" /><Run Classes="StreamerUnit" Text=" silver" /></TextBlock>
+            <TextBlock Classes="StreamerValue StreamerRate"><Run Text="{Binding Summary.TotalSilverPerHour}" /><Run Classes="StreamerUnit" Text=" / hour" /></TextBlock>
+        </StackPanel>
+
         <!-- Small: one card with the headline numbers only, padded less so the session time fits beside the switch. -->
         <Border Classes="StreamerCard" IsVisible="{Binding IsSmall}" Padding="8">
             <StackPanel Spacing="3" Grid.IsSharedSizeScope="True">

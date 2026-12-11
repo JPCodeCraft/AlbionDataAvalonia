@@ -218,19 +218,19 @@
                     <controls:SettingsGroup Header="LAYOUT">
                         <controls:SettingsRow Title="Size" Hint="{Binding StreamerSizeText}">
                             <controls:SegmentedSelector ItemsSource="{Binding StreamerSizeOptions}"
-                                                        SelectedIndex="{Binding UserSettings.StreamerSizeIndex}"
+                                                        SelectedItem="{Binding SelectedStreamerSize, Mode=TwoWay}"
                                                         AutomationProperties.Name="Streamer size" />
                         </controls:SettingsRow>
-                        <controls:SettingsRow Title="Silver totals">
+                        <controls:SettingsRow Title="Silver totals" IsEnabled="{Binding StreamerSectionsApply}">
                             <ToggleSwitch IsChecked="{Binding UserSettings.StreamerShowSilver}" />
                         </controls:SettingsRow>
-                        <controls:SettingsRow Title="Combat">
+                        <controls:SettingsRow Title="Combat" IsEnabled="{Binding StreamerSectionsApply}">
                             <ToggleSwitch IsChecked="{Binding UserSettings.StreamerShowCombat}" />
                         </controls:SettingsRow>
-                        <controls:SettingsRow Title="Gathering">
+                        <controls:SettingsRow Title="Gathering" IsEnabled="{Binding StreamerSectionsApply}">
                             <ToggleSwitch IsChecked="{Binding UserSettings.StreamerShowGathering}" />
                         </controls:SettingsRow>
-                        <controls:SettingsRow Title="Chart" Hint="{Binding StreamerChartText}">
+                        <controls:SettingsRow Title="Chart" Hint="{Binding StreamerChartText}" IsEnabled="{Binding StreamerSectionsApply}">
                             <StackPanel Orientation="Horizontal" Spacing="12">
                                 <controls:SegmentedSelector ItemsSource="{Binding StreamerChartModeOptions}"
                                                             SelectedIndex="{Binding UserSettings.StreamerChartModeIndex}"
@@ -243,7 +243,7 @@
                     </controls:SettingsGroup>
 
                     <controls:SettingsGroup Header="OPTIONS">
-                        <controls:SettingsRow Title="Party totals" Hint="Show the party's numbers instead of yours. You can also switch it in the window itself.">
+                        <controls:SettingsRow Title="Party totals" Hint="Show the party's numbers instead of yours. Except at Mini size, you can also switch it in the window itself.">
                             <ToggleSwitch IsChecked="{Binding UserSettings.StreamerPartyTotals}" />
                         </controls:SettingsRow>
                         <controls:SettingsRow Title="Green background" Hint="For chroma key in your streaming app.">
