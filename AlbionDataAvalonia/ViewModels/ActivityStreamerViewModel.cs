@@ -59,7 +59,8 @@ public sealed partial class ActivityStreamerViewModel : ViewModelBase, IDisposab
     public bool IsSmall => Settings.StreamerSizeIndex == 0;
     public bool IsLarge => Settings.StreamerSizeIndex == 2;
     public bool ShowCards => Settings.StreamerSizeIndex is 1 or 2;
-    public double WindowWidth => Settings.StreamerSizeIndex switch { 3 => 150, 0 => 250, 1 => 330, _ => 380 };
+    // Mini has a fixed width that fits totals in the hundreds of millions, so a crop in the streaming app stays put as numbers grow.
+    public double WindowWidth => Settings.StreamerSizeIndex switch { 3 => 96, 0 => 250, 1 => 330, _ => 380 };
     public string SilverPerHourShortText => PerHourShort(Summary.Rates.SilverPerHour + Summary.Rates.LootValuePerHour + Summary.Rates.ResourceValuePerHour);
     // Small's fame is the total, as on the Activity page, so it shows with either section it comes from.
     public bool ShowFame => Settings.StreamerShowCombat || Settings.StreamerShowGathering;

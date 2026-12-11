@@ -55,10 +55,14 @@
         <Style Selector="TextBlock"><Setter Property="TextTrimming" Value="CharacterEllipsis" /></Style>
         <!-- Mini has no card around it, so the window's own edge is its only padding. -->
         <Style Selector="StackPanel.StreamerRoot"><Setter Property="Margin" Value="8" /></Style>
-        <Style Selector="StackPanel.StreamerRoot.Mini"><Setter Property="Margin" Value="8,4" /></Style>
-        <Style Selector="TextBlock.StreamerRate"><Setter Property="Foreground" Value="{DynamicResource UiAccentTextBrush}" /></Style>
+        <Style Selector="StackPanel.StreamerRoot.Mini"><Setter Property="Margin" Value="6,3" /></Style>
+        <!-- Mini is meant to sit small in a corner of the stream, so its text is a step below the other sizes. -->
+        <Style Selector="TextBlock.StreamerMiniValue"><Setter Property="FontSize" Value="{DynamicResource UiFontSizeBody}" /><Setter Property="FontWeight" Value="SemiBold" /></Style>
+        <Style Selector="TextBlock.StreamerMiniSilver"><Setter Property="FontSize" Value="{DynamicResource UiFontSizeSection}" /></Style>
+        <Style Selector="TextBlock.StreamerMiniAccent"><Setter Property="Foreground" Value="{DynamicResource UiAccentTextBrush}" /></Style>
+        <Style Selector="TextBlock.StreamerMiniWaiting"><Setter Property="FontWeight" Value="Normal" /><Setter Property="Foreground" Value="{DynamicResource UiTextSecondaryBrush}" /></Style>
         <Style Selector="Run.StreamerUnit">
-            <Setter Property="FontSize" Value="{DynamicResource UiFontSizeSmall}" />
+            <Setter Property="FontSize" Value="{DynamicResource UiFontSizeCaption}" />
             <Setter Property="FontWeight" Value="Normal" />
             <Setter Property="Foreground" Value="{DynamicResource UiTextSecondaryBrush}" />
         </Style>
@@ -67,10 +71,11 @@
         <!-- Mini: three lines for a corner of the stream: the session clock, total silver and silver per hour.
              It has no Personal/Party switch; Settings › Streamer › Party totals picks whose numbers. -->
         <StackPanel IsVisible="{Binding IsMini}">
-            <TextBlock Text="{Binding ClockText}" Classes="StreamerValue" IsVisible="{Binding HasSession}" />
-            <TextBlock Text="{Binding SessionTimeText}" Classes="StreamerLabel" TextWrapping="Wrap" IsVisible="{Binding !HasSession}" />
-            <TextBlock Classes="StreamerSilver"><Run Text="{Binding Summary.TotalSilver}" /><Run Classes="StreamerUnit" Text=" silver" /></TextBlock>
-            <TextBlock Classes="StreamerValue StreamerRate"><Run Text="{Binding Summary.TotalSilverPerHour}" /><Run Classes="StreamerUnit" Text=" / hour" /></TextBlock>
+            <TextBlock Text="{Binding ClockText}" Classes="StreamerMiniValue" IsVisible="{Binding HasSession}" />
+            <!-- Short, so the line keeps its height and the window doesn't jump when the session starts. -->
+            <TextBlock Text="Waiting…" Classes="StreamerMiniValue StreamerMiniWaiting" IsVisible="{Binding !HasSession}" />
+            <TextBlock Classes="StreamerMiniValue StreamerMiniSilver StreamerMiniAccent"><Run Text="{Binding Summary.TotalSilver}" /><Run Classes="StreamerUnit" Text=" silver" /></TextBlock>
+            <TextBlock Classes="StreamerMiniValue StreamerMiniAccent"><Run Text="{Binding Summary.TotalSilverPerHour}" /><Run Classes="StreamerUnit" Text=" / hour" /></TextBlock>
         </StackPanel>
 
         <!-- Small: one card with the headline numbers only, padded less so the session time fits beside the switch. -->
