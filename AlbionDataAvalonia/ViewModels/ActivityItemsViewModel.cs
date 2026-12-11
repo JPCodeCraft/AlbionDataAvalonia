@@ -43,7 +43,7 @@ public partial class ActivityItemsViewModel : ObservableObject, IDisposable
     internal ActivityItemsViewModel(ActivityViewModel page)
     {
         this.page = page;
-        Time.Changed += ReloadIfShowing;
+        Time.Changed += OnTimeChanged;
     }
 
     public ActivityFilterState Filters => page.Filters;
@@ -53,7 +53,8 @@ public partial class ActivityItemsViewModel : ObservableObject, IDisposable
     public bool ShowGlobalLootPanel => (SelectedItemSource.Value & ActivityItemSources.Loot) != 0;
     // Like Gathered, the loot list hides when nothing matches.
     public bool ShowGlobalLootList => ShowGlobalLootPanel && HasGlobalLoot;
-    public string GlobalLootTotalsText => string.Join(" · ", new[]
+    // Starts with whose items and which period it adds up, so "Everyone, all time" isn't read as one party's take.
+    public string GlobalLootTotalsText => $"{SelectedLootScope.Label}, {Time.SelectedPeriod.Label.ToLowerInvariant()}: " + string.Join(" · ", new[]
     {
         ShowGlobalLootPanel ? $"Loot {UiFormat.Compact(LootLeft)} {UiFormat.Noun(LootLeft, "item")} · EMV {GlobalLootSummary.LootValue}" : null,
         SelectedItemSource.Value != ActivityItemSources.Loot ? $"Gathered {GlobalLootSummary.ResourceQuantityText} · EMV {GlobalLootSummary.ResourceValueText}" : null
@@ -131,7 +132,17 @@ public partial class ActivityItemsViewModel : ObservableObject, IDisposable
         if (page.IsShowing(ActivityTab.Items)) _ = page.RunSafelyAsync(() => LoadGlobalLootAsync(false));
     }
 
-    partial void OnSelectedLootScopeChanged(Option<ActivityScope> value) => ReloadIfShowing();
+    private void OnTimeChanged()
+    {
+        OnPropertyChanged(nameof(GlobalLootTotalsText));
+        ReloadIfShowing();
+    }
+
+    partial void OnSelectedLootScopeChanged(Option<ActivityScope> value)
+    {
+        OnPropertyChanged(nameof(GlobalLootTotalsText));
+        ReloadIfShowing();
+    }
     partial void OnSelectedItemSourceChanged(Option<ActivityItemSources> value) => ReloadIfShowing();
 
     [RelayCommand] private Task ApplyLootFiltersAsync() => page.RunSafelyAsync(() => LoadGlobalLootAsync(false));
@@ -142,7 +153,7 @@ public partial class ActivityItemsViewModel : ObservableObject, IDisposable
 
     public void Dispose()
     {
-        Time.Changed -= ReloadIfShowing;
+        Time.Changed -= OnTimeChanged;
         itemsQueryCancellation.Cancel();
         itemsQueryCancellation.Dispose();
     }

@@ -17,8 +17,12 @@ public partial class ActivityFilterState : ObservableObject
 
     public IReadOnlyList<Option<ActivityScope>> ScopeOptions { get; } =
         [new(ActivityScope.Personal, "Personal"), new(ActivityScope.Party, "Party")];
+    // Everyone adds the pickups the game shows of strangers nearby (gathering stays yours and your party's), so over a
+    // long period it comes to far more than a party's take.
     public IReadOnlyList<Option<ActivityScope>> LootScopeOptions { get; } =
-        [new(ActivityScope.Personal, "Personal"), new(ActivityScope.Party, "Party"), new(ActivityScope.AllObserved, "Everyone")];
+        [new(ActivityScope.Personal, "Personal", "What your character picked up or gathered"),
+         new(ActivityScope.Party, "Party", "What you and your party members picked up or gathered"),
+         new(ActivityScope.AllObserved, "Everyone", "Loot picked up by every player near you, including players outside your party")];
     // Gathering includes fishing and older saves' mixed totals, as the Gathered totals do.
     public IReadOnlyList<Option<ActivityItemSources>> ItemSourceOptions { get; } =
         [new(ActivityItemSources.All, "All items"), new(ActivityItemSources.Loot, "Loot"),

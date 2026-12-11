@@ -9,10 +9,12 @@ namespace AlbionDataAvalonia.Ui;
 public interface IOption
 {
     string Label { get; }
+    /// <summary>What a segmented selector shows on hover; null shows nothing.</summary>
+    string? Tip { get; }
 }
 
-/// <summary>A value with the label a combo box or segmented selector shows for it.</summary>
-public sealed record Option<T>(T Value, string Label) : IOption
+/// <summary>A value with the label a combo box or segmented selector shows for it, and an optional hover tip.</summary>
+public sealed record Option<T>(T Value, string Label, string? Tip = null) : IOption
 {
     public override string ToString() => Label;
 }

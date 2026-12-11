@@ -124,7 +124,7 @@
         </Setter>
         <Setter Property="ItemTemplate">
             <DataTemplate x:DataType="ui:IOption">
-                <TextBlock Text="{Binding Label}" FontSize="{DynamicResource UiFontSizeCompact}" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding Label}" ToolTip.Tip="{Binding Tip}" FontSize="{DynamicResource UiFontSizeCompact}" VerticalAlignment="Center" />
             </DataTemplate>
         </Setter>
         <Setter Property="Template">
