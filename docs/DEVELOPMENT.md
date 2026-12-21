@@ -12,6 +12,7 @@ cd AlbionDataAvalonia
 git submodule update --init --recursive
 dotnet restore AlbionDataAvalonia.sln
 dotnet build -c Debug AlbionDataAvalonia.sln
+dotnet test AlbionDataAvalonia.Tests
 dotnet test PowBench.Tests
 ```
 

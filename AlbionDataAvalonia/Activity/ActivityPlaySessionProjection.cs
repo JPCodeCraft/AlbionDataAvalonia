@@ -30,6 +30,25 @@ public static class ActivityPlaySessionProjection
     public static DateTime End(ActivityPlaySession playSession, DateTime nowUtc) =>
         playSession.State == ActivityState.Open ? nowUtc : playSession.EndedAtUtc ?? playSession.LastActivityAtUtc;
 
+    /// <summary>
+    /// A closed session after some of its runs were deleted: it spans the runs left, and the time of the deleted
+    /// ones no longer counts. Time already away may lie outside that span, so it is worked out again.
+    /// </summary>
+    public static ActivityPlaySession WithoutRuns(ActivityPlaySession playSession, IReadOnlyCollection<ActivitySession> left, double deletedSeconds)
+    {
+        var start = left.Min(x => x.StartedAtUtc);
+        var end = left.Max(x => x.ClosedAtUtc ?? x.LastObservedAtUtc);
+        var counted = Seconds(playSession.StartedAtUtc, End(playSession, end), playSession.AwaySeconds) - deletedSeconds;
+        return playSession with
+        {
+            Revision = playSession.Revision + 1,
+            StartedAtUtc = start,
+            EndedAtUtc = end,
+            LastActivityAtUtc = left.Max(x => x.LastRelevantAtUtc),
+            AwaySeconds = Math.Max(0, (end - start).TotalSeconds - counted)
+        };
+    }
+
     /// <summary>Totals of all runs in one scope.</summary>
     public static ActivitySummary Summary(IEnumerable<ActivitySession> runs, ActivityScope scope) =>
         runs.Aggregate(new ActivitySummary { TagVersion = ActivityClassification.TagVersion },

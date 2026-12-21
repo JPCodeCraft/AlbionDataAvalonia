@@ -10,7 +10,7 @@ An Avalonia app on .NET 10 that reads Albion Online network traffic, uploads mar
 
 ## Build, Test, and Development Commands
 - Only add, remove, or apply EF Core migrations when explicitly instructed. Don't modify migration files manually: only use EF commands.
-- `dotnet build -c Debug AlbionDataAvalonia.sln` compiles everything. `scripts/check-ui-tokens.sh` checks the XAML tokens; CI runs both, plus the PoW tests.
+- `dotnet build -c Debug AlbionDataAvalonia.sln` compiles everything. `scripts/check-ui-tokens.sh` checks the XAML tokens; CI runs both, plus the tests.
 - Run `dotnet format` on what you changed before you hand it over.
 - A cloud container may have no .NET. Install the SDK with `dotnet-install.sh --channel 10.0` from https://dot.net/v1/dotnet-install.sh.
 
@@ -44,7 +44,7 @@ Follow the code around you. View models end in `ViewModel`, and a view's XAML el
 
 ## Testing Guidelines
 - PoW tests live in `PowBench.Tests`. Run `dotnet test PowBench.Tests` once when you change PoW code or move the core submodule. `PowBench/README.md` covers algorithm speed comparisons; run those only when speed is the task.
-- The app's own logic has no test project yet. Add a test when it protects something that could break without anyone noticing: trade matching, session totals, parsing, saved data, or a bug you fixed. The first one can start a small xUnit project next to `PowBench.Tests`; add it to the solution and to `.github/workflows/validate.yml`.
+- Tests of the app's own logic live in `AlbionDataAvalonia.Tests`. Run `dotnet test AlbionDataAvalonia.Tests` once when you change what they cover. Add a test when it protects something that could break without anyone noticing: trade matching, session totals, parsing, saved data, or a bug you fixed.
 - A few good cases beat many similar ones, and most small changes need none. Views, colors and wording are checked by eye, so don't pin them in tests.
 
 ## Commit & Pull Request Guidelines

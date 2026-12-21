@@ -1426,10 +1426,12 @@ public sealed partial class ActivityTrackerService : IDisposable
         SaveHeaders();
     }
 
-    private void SessionDeleted(Guid id)
+    private void SessionDeleted(DeletedRun run)
     {
+        var id = run.Id;
         lock (sync)
         {
+            TakeOffDeletedRun(run);
             loot.ForgetSession(id);
             deferredSessions.Remove(id);
             foreach (var key in deferredEncounters.Where(x => x.Value.SessionId == id).Select(x => x.Key).ToArray()) deferredEncounters.Remove(key);
@@ -1440,7 +1442,7 @@ public sealed partial class ActivityTrackerService : IDisposable
             gathering.Reset();
             fameCollector.Reset();
             pathPoints.Clear(); pathSessionId = null; lastPathPoint = null;
-            session = null; encounter = null; timedOutEncounter = null; headersDirty = false;
+            session = null; encounter = null; timedOutEncounter = null; headersDirty = playSessionDirty;
             mapEnteredAt = DateTime.UtcNow;
             mobParticipation.Clear(); lastHealth.Clear(); pendingTerminals.Clear();
         }

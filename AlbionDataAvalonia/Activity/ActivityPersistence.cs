@@ -38,7 +38,7 @@ public sealed partial class ActivityPersistence : IAsyncDisposable
 
     public ActivityRecordingStatus Status => Volatile.Read(ref status) with { PendingChanges = Volatile.Read(ref pending) };
     public event Action<ActivityRecordingStatus>? StatusChanged;
-    public event Action<Guid>? SessionDeleted;
+    internal event Action<DeletedRun>? SessionDeleted;
     public event Action? UnassignedLootDeleted;
     public bool EnqueueSession(ActivitySession session) => Enqueue(new SessionCommand(session));
     public bool EnqueueEncounter(ActivityEncounter encounter) => Enqueue(new EncounterCommand(encounter));
@@ -427,18 +427,21 @@ public sealed partial class ActivityPersistence : IAsyncDisposable
         await using var context = contextFactory();
         await using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
         var changes = new CommittedChanges();
+        DeletedRun? deletedRun = null;
+        IReadOnlyDictionary<Guid, ActivityPlaySession?>? refreshed = null;
         switch (command)
         {
             case DeleteSessionCommand delete:
                 changes.Sessions.Add(delete.Id);
                 changes.Items = await context.ActivityEvents.AnyAsync(x => x.SessionId == delete.Id &&
                     (x.Kind == ActivityEventKind.Loot || x.Kind == ActivityEventKind.Gathered || x.Kind == ActivityEventKind.FishingReward || x.Kind == ActivityEventKind.LegacyGatheringAggregate), cancellationToken);
-                var deletedPlaySession = await context.ActivitySessions.Where(x => x.Id == delete.Id).Select(x => x.PlaySessionId).SingleOrDefaultAsync(cancellationToken);
+                deletedRun = (await ReadRunsToDeleteAsync(context.ActivitySessions.Where(x => x.Id == delete.Id), cancellationToken)).SingleOrDefault()
+                    ?? new(delete.Id, null, 0);
                 await context.ActivitySessions.Where(x => x.Id == delete.Id).ExecuteDeleteAsync(cancellationToken);
-                if (deletedPlaySession is { } playSessionId)
+                if (deletedRun.PlaySessionId is { } playSessionId)
                 {
                     changes.PlaySessions.Add(playSessionId);
-                    await RefreshPlaySessionsAsync(context, [playSessionId], changes, cancellationToken);
+                    refreshed = await RefreshPlaySessionsAsync(context, [deletedRun], changes, cancellationToken);
                 }
                 break;
             case DeleteLootCommand:
@@ -487,15 +490,16 @@ public sealed partial class ActivityPersistence : IAsyncDisposable
                 break;
         }
         await transaction.CommitAsync(cancellationToken);
+        if (refreshed is not null) UpdateRecentPlaySessions(refreshed);
         NotifyCommitted(changes);
-        if (command is DeleteSessionCommand deleted)
+        if (deletedRun is not null)
         {
             lock (acceptedSync)
             {
-                deletedSessions.Add(deleted.Id);
+                deletedSessions.Add(deletedRun.Id);
                 Interlocked.Increment(ref readVersion);
             }
-            try { SessionDeleted?.Invoke(deleted.Id); } catch { }
+            try { SessionDeleted?.Invoke(deletedRun); } catch { }
         }
         if (command is DeleteLootCommand) { try { UnassignedLootDeleted?.Invoke(); } catch { } }
     }

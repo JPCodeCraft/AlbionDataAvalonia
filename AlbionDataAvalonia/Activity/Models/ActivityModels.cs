@@ -60,7 +60,7 @@ public sealed record ActivityPlaySession
     public DateTime? EndedAtUtc { get; init; }
     public ActivityState State { get; init; }
     public ActivityEndReason EndReason { get; init; }
-    // Time between an interruption and the return that continued the session; it doesn't count.
+    // Time that doesn't count: from an interruption to the return that continued the session, and deleted runs.
     public double AwaySeconds { get; init; }
 }
 

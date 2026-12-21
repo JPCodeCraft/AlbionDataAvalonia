@@ -30,4 +30,5 @@ jobs:
       - name: Build macOS application
         if: runner.os == 'macOS'
         run: dotnet build -c Debug AlbionDataAvalonia.Desktop.MacOS/AlbionDataAvalonia.Desktop.MacOS.csproj -r osx-${{ runner.arch == 'ARM64' && 'arm64' || 'x64' }}
+      - run: dotnet test AlbionDataAvalonia.Tests --no-build
       - run: dotnet test PowBench.Tests --no-build
