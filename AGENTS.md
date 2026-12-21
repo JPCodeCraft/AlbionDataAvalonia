@@ -1,4 +1,6 @@
-# Repository Guidelines
+# AFM Data Client (desktop)
+
+An Avalonia app on .NET 10 that reads Albion Online network traffic, uploads market data and tracks trades and activity. `docs/DEVELOPMENT.md` explains how Activity recording, gathering and Private Mode work and why: read the matching section before you change one of them. This repository is public, so keep server details and internal notes out of it.
 
 ## Shared Core
 - Shared Photon decoding, packet models, passive upload handlers, farming, reference data, and PoW live in `shared/AFMDataClientCore`, a pinned Git submodule of `JPCodeCraft/AFMDataClientCore`.
@@ -8,11 +10,12 @@
 
 ## Build, Test, and Development Commands
 - Only add, remove, or apply EF Core migrations when explicitly instructed. Don't modify migration files manually: only use EF commands.
-- `dotnet restore AlbionDataAvalonia.sln` – bootstrap dependencies.
-- `dotnet build -c Debug AlbionDataAvalonia.sln` – compile all projects for local validation.
+- `dotnet build -c Debug AlbionDataAvalonia.sln` compiles everything. `scripts/check-ui-tokens.sh` checks the XAML tokens; CI runs both, plus the PoW tests.
+- Run `dotnet format` on what you changed before you hand it over.
+- A cloud container may have no .NET. Install the SDK with `dotnet-install.sh --channel 10.0` from https://dot.net/v1/dotnet-install.sh.
 
-## Coding Style & Naming Conventions
-Use the repository defaults: C# with nullable reference types enabled (`Directory.Build.props`) and implicit usings. Prefer 4-space indentation, PascalCase for types and public members, camelCase for locals and fields, and suffix view models with `ViewModel`. Keep XAML element names meaningful and mirror corresponding view models. Run `dotnet format` before submitting to enforce spacing, imports, and analyzer hints.
+## Coding Style
+Follow the code around you. View models end in `ViewModel`, and a view's XAML element names mirror its view model.
 
 ## UI Conventions
 - Colors, radii, padding and font sizes come from `Themes/Tokens.axaml` through `{DynamicResource ...}`. Don't type hex or rgba colors, or numeric font sizes, in XAML; add a token instead. Code that draws (the timeline and map canvases) reads tokens through `UiPalette` and `ActivityPalette`, uses `ChartDrawing` for text, tooltips (with item and mob rows) and badges, and gets item icons from `LazyItemImage.ForDrawing` and mob portraits from `LazyMobImage.ForDrawing`. `scripts/check-ui-tokens.sh` enforces this in CI.
@@ -40,7 +43,9 @@ Use the repository defaults: C# with nullable reference types enabled (`Director
 - Debug builds open a UI kit window (`Views/UiKitWindow.axaml`) with every token, text class, button role, surface and shared control when `AFM_UI_KIT=1` is set. Add new shared pieces to it, and include a screenshot of it in the hand-over when you change tokens.
 
 ## Testing Guidelines
-PoW tests live in `PowBench.Tests`; run them with `dotnet test PowBench.Tests`. Keep tests focused on PoW unless explicitly instructed otherwise. See `PowBench/README.md` for algorithm speed comparisons.
+- PoW tests live in `PowBench.Tests`. Run `dotnet test PowBench.Tests` once when you change PoW code or move the core submodule. `PowBench/README.md` covers algorithm speed comparisons; run those only when speed is the task.
+- The app's own logic has no test project yet. Add a test when it protects something that could break without anyone noticing: trade matching, session totals, parsing, saved data, or a bug you fixed. The first one can start a small xUnit project next to `PowBench.Tests`; add it to the solution and to `.github/workflows/validate.yml`.
+- A few good cases beat many similar ones, and most small changes need none. Views, colors and wording are checked by eye, so don't pin them in tests.
 
 ## Commit & Pull Request Guidelines
 Keep commits focused and write imperative, sentence-case messages, mirroring existing history (e.g., "Update LatestVersion.json"). Work on `beta` and push there; don't open pull requests (AFM merges and releases). When you hand work over, give a succinct summary, affected OS targets, manual testing notes, and linked issues. Add screenshots when altering UI, and call out migrations or config changes that require user action.
