@@ -35,7 +35,7 @@ Follow the code around you. View models end in `ViewModel`, and a view's XAML el
 - When many displayed values change together, build them as one record and set it once (as `ActivityDetailHeader` does for the History header) instead of raising a notification for each; an equal record raises nothing.
 - Pages open with one toolbar band: tabs or filters on the left, actions on the right. There are no page titles; the sidebar names the page.
 - Pages and windows set `Classes="AppPage"` to get the shared input, expander, grid and switch skins from `Themes/Controls.axaml`. Windows also set the app icon.
-- Format numbers, sizes, durations and times with `UiFormat` (`Count`, `Whole`, `Compact`, `Bytes`, `Duration`, `Clock`, `Ago`, `LocalTime`…), so plurals and clocks read the same everywhere. Shared words live in `UiText`: "Any" and "All" for filters, and `Unknown`, `Unavailable`, `NotRecorded` and `None` ("—") for missing values.
+- Format numbers, sizes, durations and times with `UiFormat` (`Count`, `Whole`, `Compact`, `Silver` for short silver and EMV amounts, `Bytes`, `Duration`, `Clock`, `Ago`, `LocalTime`…), so plurals and clocks read the same everywhere. Shared words live in `UiText`: "Any" and "All" for filters, and `Unknown`, `Unavailable`, `NotRecorded` and `None` ("—") for missing values.
 - Choices use `Option<T>`; lists more than one screen offers live in `UiOptions` (trade and log counts, servers).
 - Service events arrive on other threads: start a handler with `if (UiDispatch.Repost(() => Handler(args))) return;`. Use `UiDebouncer` to wait for input to settle and `LatestLoad` so only the newest of overlapping loads applies its result.
 - Write copy in sentence case. Cross-references read "Settings › Tab". Reload actions are called "Refresh".

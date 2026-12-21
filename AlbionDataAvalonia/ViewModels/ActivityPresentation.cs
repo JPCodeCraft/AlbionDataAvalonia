@@ -38,14 +38,14 @@ public sealed class ActivitySummaryPresentation
     public string UnknownFame => UiFormat.Compact(Summary.UnclassifiedFame);
     public bool HasUnknownFame => Summary.UnclassifiedFame > 0 && !Summary.IsLegacyAggregate;
     public bool HasPvpFame => Summary.PvpFame > 0;
-    public string TotalSilver => UiFormat.Compact(Summary.Silver + Summary.LootValue + Summary.ResourceValue);
-    public string TotalSilverPerHour => HasRecordedDuration ? UiFormat.Compact(Rates.SilverPerHour + Rates.LootValuePerHour + Rates.ResourceValuePerHour) : UiText.Unavailable;
+    public string TotalSilver => UiFormat.Silver(Summary.Silver + Summary.LootValue + Summary.ResourceValue);
+    public string TotalSilverPerHour => HasRecordedDuration ? UiFormat.Silver(Rates.SilverPerHour + Rates.LootValuePerHour + Rates.ResourceValuePerHour) : UiText.Unavailable;
     public string TotalSilverDetailsText => (IsImported ? "Imported gathering EMV only" : "Silver + loot EMV + gathering EMV")
         + (HasMissingItemPrices || HasUnknownSilver ? "\nExcludes items without EMV and unknown silver" : "");
     // Items the character trashed come off the EMV they were counted in; the hover cards say how many.
     private static string TrashedText(long items) => $"{UiFormat.Count(items, "item")} trashed";
-    public string Silver => Summary.IsLegacyAggregate ? UiText.Unavailable : UiFormat.Compact(Summary.Silver);
-    public string LootValue => Summary.LootValue == 0 && Summary.MissingLootPriceCount > 0 ? UiText.Unavailable : UiFormat.Compact(Summary.LootValue);
+    public string Silver => Summary.IsLegacyAggregate ? UiText.Unavailable : UiFormat.Silver(Summary.Silver);
+    public string LootValue => Summary.LootValue == 0 && Summary.MissingLootPriceCount > 0 ? UiText.Unavailable : UiFormat.Silver(Summary.LootValue);
     public string LootItemsText => $"{UiFormat.Compact(Summary.LootItems)} items picked up";
     public string MobKills => Summary.IsLegacyAggregate ? UiText.Unavailable : UiFormat.Compact(Summary.MobKills);
     public string PlayerKills => Summary.IsLegacyAggregate ? UiText.Unavailable : UiFormat.Compact(Summary.PlayerKills);
@@ -61,7 +61,7 @@ public sealed class ActivitySummaryPresentation
     public string CombatFameFooterText => (IsSessionAverage ? CombatFameRate : "")
         + (HasPvpFame ? $"{(IsSessionAverage ? " · " : "")}PvP {UiFormat.Compact(Summary.PvpFame)}" : "");
     public string UnknownFameText => $"Unknown fame {UnknownFame}";
-    public string SilverRate => Summary.IsLegacyAggregate || !HasRecordedDuration ? UiText.NotRecorded : $"{UiFormat.Compact(Rates.SilverPerHour)} / hour";
+    public string SilverRate => Summary.IsLegacyAggregate || !HasRecordedDuration ? UiText.NotRecorded : $"{UiFormat.Silver(Rates.SilverPerHour)} / hour";
     public string LootValueRate => HasRecordedDuration ? ValueRateText(Summary.LootValue, Summary.MissingPriceItems, Rates.LootValuePerHour) : "Hourly rate unavailable";
     public bool HasUnknownSilver => Summary.UnknownSilverCount > 0;
     public bool HasMissingLootPrices => Summary.MissingLootPriceCount > 0;
@@ -90,25 +90,25 @@ public sealed class ActivitySummaryPresentation
     // What's left after trashing, like the EMV beside it.
     public string ResourceQuantityText => UiFormat.Compact(Summary.ResourceItems - Summary.TrashedResourceItems);
     public string ResourceBreakdownText => $"Gathering {UiFormat.Compact(Summary.GatheringItems)}" + (Summary.FishingItems > 0 ? $" · Fishing {UiFormat.Compact(Summary.FishingItems)}" : "") + (Summary.UnclassifiedResourceItems > 0 ? $" · Other {UiFormat.Compact(Summary.UnclassifiedResourceItems)}" : "");
-    public string ResourceValueText => Summary.ResourceValue == 0 && Summary.MissingResourcePriceItems > 0 ? UiText.Unavailable : UiFormat.Compact(Summary.ResourceValue);
+    public string ResourceValueText => Summary.ResourceValue == 0 && Summary.MissingResourcePriceItems > 0 ? UiText.Unavailable : UiFormat.Silver(Summary.ResourceValue);
     public string ResourceRateText => HasRecordedDuration ? $"{UiFormat.Compact(Rates.ResourceItemsPerHour)} items / hour · {ValueRateText(Summary.ResourceValue, Summary.MissingResourcePriceItems, Rates.ResourceValuePerHour)}" : "Hourly rate unavailable";
     public string ItemsCountText => $"{UiFormat.Compact(Summary.LootItems + Summary.ResourceItems)} items acquired";
     public string ItemsFooterText => $"{UiFormat.Compact(Summary.LootItems)} items"
-        + (IsSessionAverage && HasRecordedDuration && (Summary.LootValue > 0 || !HasMissingLootPrices) ? $" · {UiFormat.Compact(Rates.LootValuePerHour)} / h" : "")
+        + (IsSessionAverage && HasRecordedDuration && (Summary.LootValue > 0 || !HasMissingLootPrices) ? $" · {UiFormat.Silver(Rates.LootValuePerHour)} / h" : "")
         + (HasMissingLootPrices ? " *" : "");
     public string ItemsDetailsText => (HasLoot ? $"{LootItemsText}\n" : "") + ActivityDisplay.LootEmvBasis
         + (Summary.TrashedLootItems > 0 ? $"\n{TrashedText(Summary.TrashedLootItems)}" : "")
         + (HasMissingLootPrices ? $"\n{MissingLootPrices}" : "");
     private static string ValueRateText(long knownValue, long missingItems, double rate) => missingItems > 0 && knownValue == 0
-        ? "EMV / hour unavailable" : $"{UiFormat.Compact(rate)} EMV / hour";
+        ? "EMV / hour unavailable" : $"{UiFormat.Silver(rate)} EMV / hour";
 
     // The stat cards: Silver, Fame, Combat and Kills. A headline per card, short "/ h" rates in the rows,
     // and empty rows dimmed rather than hidden so the cards keep one shape. The EMV rows have no room for
     // item counts, so their hover cards carry them.
     public string TotalSilverUnit => HasRecordedDuration ? $"{TotalSilverPerHour} / hour" : "";
-    public string SilverRowRate => IsImported ? "" : ShortRate(Rates.SilverPerHour);
+    public string SilverRowRate => IsImported ? "" : ShortSilverRate(Rates.SilverPerHour);
     public string LootValueRowText => LootValue + (HasMissingLootPrices ? " *" : "");
-    public string LootRowRate => HasRecordedDuration && Summary.LootValue > 0 ? ShortRate(Rates.LootValuePerHour) : "";
+    public string LootRowRate => HasRecordedDuration && Summary.LootValue > 0 ? ShortSilverRate(Rates.LootValuePerHour) : "";
     public bool HasLoot => Summary.LootItems > 0;
     public string ResourceValueRowText => ResourceValueText + (Summary.MissingResourcePriceItems > 0 ? " *" : "");
     public string GatheringRowDetails => (HasResources ? ResourceItemsText + (Summary.FishingItems > 0 ? $", {UiFormat.Compact(Summary.FishingItems)} of them fished" : "") : "Gathered and fished")
@@ -137,9 +137,9 @@ public sealed class ActivitySummaryPresentation
     public string PlayerKillsRowLabel => "PvP kills";
     public string PlayerKillsRowRate => Summary.NonLethalPlayerKills <= 0 ? "" : Summary.NonLethalPlayerKills == Summary.PlayerKills ? "non-lethal" : $"{Summary.NonLethalPlayerKills:N0} non-lethal";
 
-    public string ResourceValueRate => HasRecordedDuration && Summary.ResourceValue > 0 ? ShortRate(Rates.ResourceValuePerHour) : "";
+    public string ResourceValueRate => HasRecordedDuration && Summary.ResourceValue > 0 ? ShortSilverRate(Rates.ResourceValuePerHour) : "";
 
-    private string ShortRate(double perHour) => HasRecordedDuration ? $"{UiFormat.Compact(perHour)} / h" : "";
+    private string ShortSilverRate(double perHour) => HasRecordedDuration ? $"{UiFormat.Silver(perHour)} / h" : "";
     private string ShortFameRate(double amount) => IsImported || !HasRecordedDuration ? "" : $"{UiFormat.Compact(ActivityProjection.GetFameRate(amount, Rates))} / h";
     private string FameRateText(double amount) => Summary.IsLegacyAggregate || !HasRecordedDuration ? UiText.NotRecorded : $"{UiFormat.Compact(ActivityProjection.GetFameRate(amount, Rates))} / hour";
 
@@ -164,12 +164,19 @@ public sealed class ActivitySessionRow : ObservableObject
 
     public void RefreshDuration() => OnPropertyChanged(nameof(DurationText));
 
+    public void RefreshSilver()
+    {
+        OnPropertyChanged(nameof(TotalSilverText));
+        OnPropertyChanged(nameof(RunSummaryText));
+        OnPropertyChanged(nameof(RunDetailsText));
+    }
+
     public ActivitySession Source { get; private set; }
     public Guid Id => Source.Id;
     public string Title => ActivityDisplay.SessionTitle(Source);
     public string DurationText => UiFormat.Duration(ActivityProjection.GetDurationSeconds(Source, Source.State == ActivityState.Open ? DateTime.UtcNow : null));
     public string RunLabel => ActivityDisplay.RunLabel(Source);
-    public string TotalSilverText => UiFormat.Compact((summary?.Silver ?? 0) + (summary?.LootValue ?? 0) + (summary?.ResourceValue ?? 0));
+    public string TotalSilverText => UiFormat.Silver((summary?.Silver ?? 0) + (summary?.LootValue ?? 0) + (summary?.ResourceValue ?? 0));
     public string RunSummaryText => $"{DurationText} · {TotalSilverText} silver";
     public string RunDetailsText => $"{Title}\n{UiFormat.LocalTime(Source.StartedAtUtc)} · {DurationText}\nSilver and items {TotalSilverText}";
     // The run the tracker has open now.
@@ -252,12 +259,12 @@ public sealed class ActivityPlayerRow(ActivityActorTotal source, double totalDam
     public string HealingReceived => UiFormat.Compact(Source.HealingReceived);
     // Earnings stay blank when nothing was recorded; the game reports fame only for you.
     public string Fame => Source.Fame > 0 ? UiFormat.Compact(Source.Fame) : "";
-    public string Silver => Source.SilverRaw > 0 ? UiFormat.Compact(Source.SilverRaw / 10000d) : "";
+    public string Silver => Source.SilverRaw > 0 ? UiFormat.Silver(Source.SilverRaw / 10000d) : "";
     public string Loot => ItemsText(Source.LootItems, Source.LootValue);
     public string Gathered => ItemsText(Source.GatheredItems, Source.GatheredValue);
     public string Deaths => Source.Deaths > 0 ? Source.Deaths.ToString("N0", CultureInfo.CurrentCulture) + ActivityDisplay.NonLethal(Source.NonLethalDeaths) : "";
     private static string ItemsText(long items, long value) => items <= 0 ? ""
-        : $"{(value > 0 ? UiFormat.Compact(value) : UiText.None)} ({items.ToString("N0", CultureInfo.CurrentCulture)})";
+        : $"{(value > 0 ? UiFormat.Silver(value) : UiText.None)} ({items.ToString("N0", CultureInfo.CurrentCulture)})";
 }
 
 // Players-table columns with at least one recorded value.
@@ -329,9 +336,9 @@ public sealed class ActivityLootRow(ActivityEvent source)
     public long? Quantity => source.Quantity > 0 ? Sign * source.Quantity : null;
     public long? Value => source.Quantity > 0 ? Sign * ActivityProjection.GetLootValue(source) : null;
     public string AmountText => source.Quantity > 0 ? UiFormat.Compact(Sign * source.Quantity) : source.Evidence == ActivityEvidence.Supplemental ? "Pending" : UiText.Unknown;
-    public string UnitValueText => source.EstimatedUnitValue is { } value ? UiFormat.Compact(value) : UiText.Unavailable;
+    public string UnitValueText => source.EstimatedUnitValue is { } value ? UiFormat.Silver(value) : UiText.Unavailable;
     public string ValueText => source.Quantity <= 0 ? source.Evidence == ActivityEvidence.Supplemental ? "Quantity pending" : "Unknown quantity" : ActivityProjection.GetLootValue(source) is { } value
-        ? UiFormat.Compact(Sign * value) + (EmvName == BlackMarketEmv ? $" ({BlackMarketEmv})" : "") : UiText.Unavailable;
+        ? UiFormat.Silver(Sign * value) + (EmvName == BlackMarketEmv ? $" ({BlackMarketEmv})" : "") : UiText.Unavailable;
     private const string BlackMarketEmv = "Black Market EMV";
     // Loot uses the EMV chosen in Settings › Trackers; rows priced before the kind was recorded cannot tell which.
     private string EmvName => ActivityItemValuationService.ValuedAs(source) != ActivityEventKind.Loot ? "EMV" : ActivityItemValuationService.IsBlackMarketEmv(source) switch
@@ -383,7 +390,7 @@ public sealed class ActivityLootTotalRow(ActivityLootTotal source)
             var notes = new List<string>();
             if (source.BlackMarketPickups == source.PricedPickups) notes.Add("Black Market EMV");
             if (source.MissingPriceItems > 0) notes.Add($"{source.MissingPriceItems:N0} without EMV");
-            return UiFormat.Compact(value) + (notes.Count > 0 ? $" ({string.Join(", ", notes)})" : "");
+            return UiFormat.Silver(value) + (notes.Count > 0 ? $" ({string.Join(", ", notes)})" : "");
         }
     }
     public long Pickups => source.Pickups;
@@ -566,7 +573,7 @@ public sealed class ActivityResourceRow(ActivityResourceTotal source)
     // What's left of what was gathered: a bin beside the amount marks trashed ones, and the hover says how many.
     public string QuantityText => UiFormat.Compact(source.Quantity - source.TrashedQuantity);
     public bool HasTrashed => source.TrashedQuantity > 0;
-    public string ValueText => source.KnownValue == 0 && source.MissingPriceItems > 0 ? UiText.Unavailable : UiFormat.Compact(source.KnownValue);
+    public string ValueText => source.KnownValue == 0 && source.MissingPriceItems > 0 ? UiText.Unavailable : UiFormat.Silver(source.KnownValue);
     public bool HasMissingPrices => source.MissingPriceItems > 0;
     public string ValueLabel => "Total EMV";
     public string MissingPricesText => source.MissingPriceItems > 0 ? $"{source.MissingPriceItems:N0} without EMV" : "";
@@ -583,8 +590,8 @@ public sealed class ActivityResourceRow(ActivityResourceTotal source)
         {
             if (source.FullJournalValue <= 0) return null;
             var journals = UiFormat.Noun(source.Quantity - source.MissingPriceItems, "journal");
-            return $"Full {journals} EMV {UiFormat.Compact(source.FullJournalValue)} − empty {journals} EMV {UiFormat.Compact(source.EmptyJournalValue)}" +
-                $" = {UiFormat.Compact(source.KnownValue)} silver";
+            return $"Full {journals} EMV {UiFormat.Silver(source.FullJournalValue)} − empty {journals} EMV {UiFormat.Silver(source.EmptyJournalValue)}" +
+                $" = {UiFormat.Silver(source.KnownValue)} silver";
         }
     }
 }

@@ -222,6 +222,17 @@ public partial class SettingsViewModel : ViewModelBase
             : "Loot uses the Black Market EMV when the item has one, otherwise the Royal EMV.")
         + "\nSwitching also updates loot picked up since this update, totals included. Older loot keeps its value.";
 
+    public IReadOnlyList<Option<int>> SilverDecimalOptions { get; } = [new(1, "1"), new(2, "2"), new(3, "3")];
+
+    public Option<int> SelectedSilverDecimals
+    {
+        get => UiOptions.Find(SilverDecimalOptions, UserSettings.SilverDecimals);
+        set { if (value is not null) UserSettings.SilverDecimals = value.Value; }
+    }
+
+    public string SilverDecimalsText => "For short amounts on the Activity page, the map and the streamer window, " +
+        $"such as {UiFormat.Silver(845_670)}, {UiFormat.Silver(11_254_300)} and {UiFormat.Silver(1_234_500_000)}.";
+
     // Mini is stored as 3 (it came last) but listed first, from smallest to largest.
     public IReadOnlyList<Option<int>> StreamerSizeOptions { get; } = [new(3, "Mini"), new(0, "Small"), new(1, "Medium"), new(2, "Large")];
 
@@ -394,6 +405,13 @@ public partial class SettingsViewModel : ViewModelBase
         }
 
         if (e.PropertyName == nameof(UserSettings.LootEmvIndex)) OnPropertyChanged(nameof(LootEmvText));
+        if (e.PropertyName == nameof(UserSettings.SilverDecimals))
+        {
+            OnPropertyChanged(nameof(SelectedSilverDecimals));
+            OnPropertyChanged(nameof(SilverDecimalsText));
+            return;
+        }
+
         if (e.PropertyName == nameof(UserSettings.StreamerSizeIndex))
         {
             OnPropertyChanged(nameof(SelectedStreamerSize));

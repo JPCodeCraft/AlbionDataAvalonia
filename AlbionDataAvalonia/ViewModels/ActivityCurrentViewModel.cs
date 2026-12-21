@@ -113,6 +113,13 @@ public partial class ActivityCurrentViewModel : ObservableObject, IDisposable
         CurrentLiveTimeline = null;
     }
 
+    internal void OnSilverDecimalsChanged()
+    {
+        foreach (var row in CurrentRuns) row.RefreshSilver();
+        // Everything else is read again, as for another scope.
+        OnScopeChanged();
+    }
+
     internal void OnCategoriesChanged()
     {
         liveTimelineCancellation.Cancel();

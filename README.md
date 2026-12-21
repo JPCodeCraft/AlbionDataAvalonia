@@ -234,7 +234,7 @@ Press **Disable recording** on the Activity page, or turn off **Record activity*
 
 - **General**: the update channel (**Stable** or **Beta**), what the window does when the client starts, starting with your system, and whether minimize and close hide it in the tray.
 - **Uploads & sharing**: public or Private mode for market orders, sharing, character specs, the island tracker and upload speed.
-- **Trackers**: turn activity recording and awakened items on or off.
+- **Trackers**: turn activity recording and awakened items on or off, and choose the loot value and how many decimals short silver amounts show.
 - **Streamer**: what the streamer window shows.
 - **Data & backups**: storage used, deleting old history, and automatic backups.
 - **About**: your version, links, and a diagnostics mode for bug reports.

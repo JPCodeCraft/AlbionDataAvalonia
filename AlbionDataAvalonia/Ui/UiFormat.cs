@@ -28,16 +28,29 @@ public static class UiFormat
     /// <summary>
     /// A short number as on the AFM website: 5.6, 845, 12.3k, 345k, 12.3M, 345M, 1.2B. Whole numbers under 10 stay whole.
     /// </summary>
-    public static string Compact(double value)
+    public static string Compact(double value) => Short(value, 1);
+
+    /// <summary>The decimals <see cref="Silver"/> shows, chosen in Settings › Trackers. The app sets it at startup and on a change.</summary>
+    public static int SilverDecimals { get; set; } = 1;
+
+    /// <summary>
+    /// A short silver amount, EMV included. With one decimal it reads like <see cref="Compact"/>; each decimal more
+    /// adds one digit from 1,000 up: 12.35k, 345.7k, 12.35M, 345.7M, 1.23B.
+    /// </summary>
+    public static string Silver(double value) => Short(value, SilverDecimals);
+
+    // Hundreds show one decimal less, so short numbers stay about equally wide.
+    private static string Short(double value, int decimals)
     {
         var size = Math.Abs(value);
+        var (tens, hundreds) = ($"F{decimals}", $"F{decimals - 1}");
         var text = size < 10 ? size.ToString(size % 1 == 0 ? "0" : "0.0", Culture)
             : size < 1_000 ? size.ToString("0", Culture)
-            : size < 100_000 ? (size / 1_000).ToString("0.0", Culture) + "k"
-            : size < 1_000_000 ? (size / 1_000).ToString("0", Culture) + "k"
-            : size < 100_000_000 ? (size / 1_000_000).ToString("0.0", Culture) + "M"
-            : size < 1_000_000_000 ? (size / 1_000_000).ToString("0", Culture) + "M"
-            : (size / 1_000_000_000).ToString("0.0", Culture) + "B";
+            : size < 100_000 ? (size / 1_000).ToString(tens, Culture) + "k"
+            : size < 1_000_000 ? (size / 1_000).ToString(hundreds, Culture) + "k"
+            : size < 100_000_000 ? (size / 1_000_000).ToString(tens, Culture) + "M"
+            : size < 1_000_000_000 ? (size / 1_000_000).ToString(hundreds, Culture) + "M"
+            : (size / 1_000_000_000).ToString(tens, Culture) + "B";
         return value < 0 ? "-" + text : text;
     }
 

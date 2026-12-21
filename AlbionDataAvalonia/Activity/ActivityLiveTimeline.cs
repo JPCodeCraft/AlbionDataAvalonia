@@ -336,7 +336,7 @@ internal static class ActivityLiveTimeline
         var unpriced = entries.Sum(x => x.Unpriced);
         var value = entries.Sum(x => x.Value);
         if (unpriced >= count && value == 0) return "Total EMV unavailable";
-        return $"Total EMV {UiFormat.Compact(value)}" + (unpriced > 0 ? $" · {UiFormat.Whole(unpriced)} without a price" : "");
+        return $"Total EMV {UiFormat.Silver(value)}" + (unpriced > 0 ? $" · {UiFormat.Whole(unpriced)} without a price" : "");
     }
 
     private static IEnumerable<string> EntryLines(IReadOnlyList<ActivityTooltipEntry>? entries) =>

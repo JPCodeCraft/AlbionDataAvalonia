@@ -478,9 +478,9 @@ internal sealed class ActivityLiveTimelineCanvas : Control
             Add("Healing done", summary.HealingDone, $" ({UiFormat.Compact(rates.HealingPerSecond)} HPS)");
             Add("Healing received", summary.HealingReceived);
             Add("Combat fame", summary.CombatFame, summary.PvpFame > 0 ? $" (PvP {UiFormat.Compact(summary.PvpFame)})" : "");
-            Add("Silver", summary.Silver);
+            if (summary.Silver > 0) lines.Add($"Silver: {UiFormat.Silver(summary.Silver)}");
             if (summary.LootItems > 0)
-                lines.Add($"Loot: {UiFormat.Compact(summary.LootItems)} items · " + (summary.LootValue > 0 ? $"EMV {UiFormat.Compact(summary.LootValue)} silver" : "EMV unavailable"));
+                lines.Add($"Loot: {UiFormat.Compact(summary.LootItems)} items · " + (summary.LootValue > 0 ? $"EMV {UiFormat.Silver(summary.LootValue)} silver" : "EMV unavailable"));
             var kills = new List<string>();
             if (summary.MobKills > 0) kills.Add(UiFormat.Count(summary.MobKills, "mob"));
             if (summary.PlayerKills > 0) kills.Add(UiFormat.Count(summary.PlayerKills, "player") + ActivityDisplay.NonLethal(summary.NonLethalPlayerKills));

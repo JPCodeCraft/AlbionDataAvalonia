@@ -75,6 +75,12 @@ public partial class ActivityItemsViewModel : ObservableObject, IDisposable
         if (SelectedLootScope.Value != ActivityScope.AllObserved) SelectedLootScope = scope;
     }
 
+    internal void OnSilverDecimalsChanged()
+    {
+        GlobalLoot.Clear();
+        ReloadIfShowing();
+    }
+
     internal void ResumeReads()
     {
         if (itemsQueryCancellation.IsCancellationRequested) BeginRead(ref itemsQueryCancellation);

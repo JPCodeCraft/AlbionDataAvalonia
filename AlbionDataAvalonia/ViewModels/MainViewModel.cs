@@ -360,17 +360,25 @@ public partial class MainViewModel : ViewModelBase
         }
     }
 
-    // Settings > Uploads & sharing edits the same saved values as the sidebar quick settings.
+    // Settings > Uploads & sharing edits the same saved values as the sidebar quick settings, and Settings > Trackers
+    // the decimals the Activity page shows silver with.
     private void OnUserSettingsPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName is not (nameof(UserSettings.UploadToAfmOnly)
             or nameof(UserSettings.ContributeToPublic)
-            or nameof(UserSettings.ShareWithFriends)))
+            or nameof(UserSettings.ShareWithFriends)
+            or nameof(UserSettings.SilverDecimals)))
         {
             return;
         }
 
         if (UiDispatch.Repost(() => OnUserSettingsPropertyChanged(sender, e))) return;
+
+        if (e.PropertyName == nameof(UserSettings.SilverDecimals))
+        {
+            _activityViewModel.OnSilverDecimalsChanged();
+            return;
+        }
 
         UploadToAfmOnly = _settingsManager.UserSettings.UploadToAfmOnly;
         ContributeToPublic = _settingsManager.UserSettings.ContributeToPublic;

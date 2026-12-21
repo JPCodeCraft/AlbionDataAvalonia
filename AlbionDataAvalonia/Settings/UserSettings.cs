@@ -274,6 +274,21 @@ public class UserSettings : INotifyPropertyChanged
         }
     }
 
+    // Decimals of short silver amounts, EMV included: 11.2M with one, 11.25M with two, 11.254M with three.
+    private int silverDecimals = 1;
+    public int SilverDecimals
+    {
+        get => silverDecimals;
+        set
+        {
+            var clamped = Math.Clamp(value, 1, 3);
+            if (silverDecimals == clamped) return;
+            silverDecimals = clamped;
+            OnPropertyChanged(nameof(SilverDecimals));
+            Log.Information("Silver decimals set to {SilverDecimals}", silverDecimals);
+        }
+    }
+
     // The streamer window shows only the sections chosen here.
     private bool streamerShowSilver = true;
     public bool StreamerShowSilver { get => streamerShowSilver; set => SetStreamerOption(ref streamerShowSilver, value, nameof(StreamerShowSilver)); }

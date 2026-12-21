@@ -281,6 +281,15 @@ public partial class ActivityHistoryViewModel : ObservableObject, IDisposable
         UpdateDetail();
     }
 
+    // Rows keep their texts while their data stays the same, so the item lists are read again for the new decimals.
+    internal void OnSilverDecimalsChanged()
+    {
+        foreach (var row in PlaySessions) row.RefreshSilver();
+        foreach (var row in Sessions) row.RefreshSilver();
+        SessionLoot.Clear();
+        ++detailChangeVersion; ++detailDataVersion;
+    }
+
     internal void OnCategoriesChanged()
     {
         ++detailChangeVersion; ++detailVersion;
@@ -564,7 +573,7 @@ public partial class ActivityHistoryViewModel : ObservableObject, IDisposable
         var fished = rows.Where(row => row.Source == ActivityResourceMethod.Fishing).Sum(row => row.Quantity - row.TrashedQuantity);
         var value = rows.Sum(row => row.KnownValue);
         return $"Gathered {UiFormat.Compact(rows.Sum(row => row.Quantity - row.TrashedQuantity))}" + (fished > 0 ? $" ({UiFormat.Compact(fished)} fished)" : "") +
-            $" · EMV {(value == 0 && rows.Any(row => row.MissingPriceItems > 0) ? UiText.Unavailable : UiFormat.Compact(value))}";
+            $" · EMV {(value == 0 && rows.Any(row => row.MissingPriceItems > 0) ? UiText.Unavailable : UiFormat.Silver(value))}";
     }
 
     private async Task LoadTimelineAsync(bool append, long? version = null, bool refresh = false)
