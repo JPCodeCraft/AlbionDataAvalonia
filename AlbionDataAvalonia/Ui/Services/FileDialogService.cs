@@ -1,3 +1,4 @@
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Network.Services;
 using AlbionDataAvalonia.Views.Dialogs;
 using Avalonia.Platform.Storage;
@@ -32,6 +33,6 @@ public sealed class FileDialogService(IDialogService dialogs) : IFileDialogServi
     public async Task<CsvExportTarget?> PickCsvExportAsync(string title, string suggestedName)
     {
         if (await dialogs.ShowAsync(new CsvExportDialog()) is not { } options) return null;
-        return await SaveAsync(title, suggestedName, "CSV files", "*.csv") is { } file ? new(options, file) : null;
+        return await SaveAsync(title, suggestedName, AppText.Get("app.csv.files"), "*.csv") is { } file ? new(options, file) : null;
     }
 }

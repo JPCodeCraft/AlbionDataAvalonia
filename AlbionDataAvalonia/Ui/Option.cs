@@ -30,6 +30,9 @@ public static class UiOptions
     /// <summary>How many log lines to keep on screen.</summary>
     public static IReadOnlyList<Option<int>> LogCounts { get; } = Counts(100, 500, 1000, 2000, 3000, 4000, 5000);
 
+    /// <summary>A server's name in the app's language, or Unknown.</summary>
+    public static string ServerName(int? id) => (id is { } known ? AlbionServers.Get(known)?.Name : null) is { } name ? AppText.Texts.Server(name) : UiText.Unknown;
+
     /// <summary>Every server by ID, after "Any" for no server filter.</summary>
     public static IReadOnlyList<Option<int?>> Servers { get; } =
         [new(null, UiText.Any), .. AlbionServers.GetAll().Select(server => new Option<int?>(server.Id, AppText.Texts.Server(server.Name)))];

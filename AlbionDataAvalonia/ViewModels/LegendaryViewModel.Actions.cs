@@ -1,3 +1,4 @@
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Views;
 using CommunityToolkit.Mvvm.Input;
 using Serilog;
@@ -43,7 +44,9 @@ public partial class LegendaryViewModel
         try
         {
             var items = selectedItems.ToList();
-            if (items.Count == 0 || !await dialogs.ConfirmDeleteAsync("awakened item", "awakened items", items.Count)) return;
+            if (items.Count == 0) return;
+            if (!await dialogs.ConfirmDeleteAsync(AppText.Get("awakened.delete.title", ("count", items.Count)),
+                    AppText.Get("awakened.delete.heading", ("count", items.Count)), AppText.Get("awakened.delete.text", ("count", items.Count)))) return;
             await DeleteSelectedItemsAsync(items);
         }
         catch (Exception error)

@@ -20,7 +20,15 @@
     "updateNow": "Update now",
     "updating": "Updating…",
     "readyMessage": "Version {version} installs the next time the client starts.",
-    "hint": "Closes the client, installs the update and opens the client again."
+    "hint": "Closes the client, installs the update and opens the client again.",
+    "availableTitle": "Update available",
+    "availableHeading": "{channel} update available",
+    "availableText": "Version {version} is available. Automatic updates are not supported on this platform, so download and install the new version manually.",
+    "openReleases": "Open releases",
+    "restartTitle": "Restart required",
+    "failedHeading": "Update to version {version} failed",
+    "failedText": "Recording has stopped while preparing the update. The app will close. Reopen AFM to resume recording and try the update again.",
+    "closeApp": "Close app"
   },
   "diagnostics": {
     "on": "Diagnostics on",
@@ -81,5 +89,24 @@
     "perHourShort": "{amount} / h",
     "dps": "{amount} DPS",
     "hps": "{amount} HPS"
+  },
+  "csv": {
+    "title": "Export to CSV",
+    "text": "Choose the CSV separator and decimal symbol for this export.",
+    "detected": "Detected from {region}: separator ''{separator}'', decimal ''{decimal}''.",
+    "separator": "Separator",
+    "decimal": "Decimal symbol",
+    "noSeparator": "Enter a separator.",
+    "noDecimal": "Enter a decimal symbol.",
+    "same": "Use a different separator and decimal symbol.",
+    "files": "CSV files",
+    "preview": "Preview: {example}",
+    "previewEmpty": "Preview: enter both values to see an example.",
+    "space": "space"
+  },
+  "actions": {
+    "close": "Close",
+    "continue": "Continue",
+    "save": "Save"
   }
 }

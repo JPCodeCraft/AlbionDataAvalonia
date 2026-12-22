@@ -1,4 +1,5 @@
 using AlbionDataAvalonia.Items;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Network.Models;
 using AlbionDataAvalonia.Ui;
 using Avalonia.Controls;
@@ -16,40 +17,40 @@ public sealed record PortfolioQualitySelectionGroup(PortfolioTradeQualityKey Key
 /// <summary>Confirms a Portfolio upload and lets the user correct the Premium status of the selected sales.</summary>
 public sealed class PortfolioUploadDialog : AppDialog<PortfolioUploadConfirmationResult>
 {
-    public PortfolioUploadDialog(int selectedCount, IReadOnlyList<bool> sellPremiumStatuses) : base("Confirm Portfolio upload", 500)
+    public PortfolioUploadDialog(int selectedCount, IReadOnlyList<bool> sellPremiumStatuses) : base(AppText.Get("trades.portfolio.confirmTitle"), 500)
     {
         var sellCount = sellPremiumStatuses.Count;
         var distinct = sellPremiumStatuses.Distinct().ToList();
         bool? initial = distinct.Count == 1 ? distinct[0] : null;
 
-        AddHeading("Confirm Portfolio upload");
-        AddMessage($"Upload {UiFormat.Count(selectedCount, "selected trade")} to Portfolio?");
+        AddHeading(AppText.Get("trades.portfolio.confirmTitle"));
+        AddMessage(AppText.Get("trades.portfolio.confirmText", ("count", selectedCount)));
 
         CheckBox? premium = null;
         if (sellCount > 0)
         {
             premium = Add(new CheckBox
             {
-                Content = $"Premium active for {UiFormat.Count(sellCount, "selected sale")}",
+                Content = AppText.Get("trades.portfolio.premium", ("count", sellCount)),
                 IsChecked = initial,
                 IsThreeState = distinct.Count > 1
             });
             if (distinct.Count > 1)
             {
-                AddNote("The selected sales have different Premium statuses. Checking or unchecking this overrides every selected sale; leave it mixed to keep each sale's status.", "UiWarning");
+                AddNote(AppText.Get("trades.portfolio.premiumMixed"), "UiWarning");
             }
             else
             {
-                AddNote("Change this only if the captured Premium status was wrong. The change is saved to the selected sale records.");
+                AddNote(AppText.Get("trades.portfolio.premiumNote"));
             }
         }
         else
         {
-            AddNote("Premium status applies only to sales; all selected trades are purchases.");
+            AddNote(AppText.Get("trades.portfolio.premiumPurchases"));
         }
 
         AddCancelButton();
-        AddActionButton("Upload", DialogButtonRole.Primary, () =>
+        AddActionButton(AppText.Get("trades.portfolio.upload"), DialogButtonRole.Primary, () =>
         {
             var chosen = premium?.IsChecked;
             Finish(new PortfolioUploadConfirmationResult(chosen != initial ? chosen : null));
@@ -60,25 +61,25 @@ public sealed class PortfolioUploadDialog : AppDialog<PortfolioUploadConfirmatio
 /// <summary>Sets the quality of the selected trades.</summary>
 public sealed class TradeQualityDialog : AppDialog<int?>
 {
-    public TradeQualityDialog(int selectedCount) : base("Set trade quality", 420)
+    public TradeQualityDialog(int selectedCount) : base(AppText.Get("trades.quality.title"), 420)
     {
-        AddHeading("Set trade quality");
-        AddMessage($"Choose the quality to save for {UiFormat.Count(selectedCount, "selected trade")}.");
-        var picker = Add(QualityPicker.Create(ItemQuality.OptionsWithUnknown, "Trade quality"));
+        AddHeading(AppText.Get("trades.quality.title"));
+        AddMessage(AppText.Get("trades.quality.text", ("count", selectedCount)));
+        var picker = Add(QualityPicker.Create(QualityPicker.OptionsWithUnknown, AppText.Get("trades.quality.name")));
         picker.HorizontalAlignment = HorizontalAlignment.Left;
         AddCancelButton();
-        AddActionButton("Save", DialogButtonRole.Primary,
-            () => Finish((picker.SelectedItem as ItemQualityOption)?.Index ?? 0), isDefault: true);
+        AddActionButton(AppText.Get("app.actions.save"), DialogButtonRole.Primary,
+            () => Finish((picker.SelectedItem as Option<int>)?.Value ?? 0), isDefault: true);
     }
 }
 
 /// <summary>Picks a Portfolio quality for each group of trades whose quality is unknown.</summary>
 public sealed class PortfolioQualityDialog : AppDialog<IReadOnlyDictionary<PortfolioTradeQualityKey, int>>
 {
-    public PortfolioQualityDialog(IReadOnlyList<PortfolioQualitySelectionGroup> groups) : base("Select Portfolio quality", 620)
+    public PortfolioQualityDialog(IReadOnlyList<PortfolioQualitySelectionGroup> groups) : base(AppText.Get("trades.portfolio.qualityTitle"), 620)
     {
-        AddHeading("Select Portfolio quality");
-        AddMessage("Some selected trades have Unknown quality. Choose the Portfolio quality to use for each item group.");
+        AddHeading(AppText.Get("trades.portfolio.qualityTitle"));
+        AddMessage(AppText.Get("trades.portfolio.qualityText"));
 
         var pickers = new List<(PortfolioQualitySelectionGroup Group, ComboBox Picker)>();
         var rows = new StackPanel { Spacing = 8 };
@@ -91,10 +92,10 @@ public sealed class PortfolioQualityDialog : AppDialog<IReadOnlyDictionary<Portf
                 Children =
                 {
                     new TextBlock { Text = group.ItemName, Classes = { "UiRowTitle" } },
-                    new TextBlock { Text = $"{group.ServerName} · {UiFormat.Count(group.Count, "trade")}", Classes = { "UiLabel" } }
+                    new TextBlock { Text = AppText.Get("trades.portfolio.qualityGroup", ("server", group.ServerName), ("count", group.Count)), Classes = { "UiLabel" } }
                 }
             });
-            var picker = QualityPicker.Create(ItemQuality.Options, $"Quality for {group.ItemName}");
+            var picker = QualityPicker.Create(QualityPicker.Options, AppText.Get("trades.portfolio.qualityFor", ("item", group.ItemName)));
             picker.HorizontalAlignment = HorizontalAlignment.Right;
             picker.VerticalAlignment = VerticalAlignment.Center;
             Grid.SetColumn(picker, 1);
@@ -105,15 +106,18 @@ public sealed class PortfolioQualityDialog : AppDialog<IReadOnlyDictionary<Portf
         Add(new ScrollViewer { Content = rows, MaxHeight = 420, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled });
 
         AddCancelButton();
-        AddActionButton("Continue", DialogButtonRole.Primary, () => Finish(pickers.ToDictionary(
+        AddActionButton(AppText.Get("app.actions.continue"), DialogButtonRole.Primary, () => Finish(pickers.ToDictionary(
             entry => entry.Group.Key,
-            entry => (entry.Picker.SelectedItem as ItemQualityOption)?.Index ?? 1)), isDefault: true);
+            entry => (entry.Picker.SelectedItem as Option<int>)?.Value ?? 1)), isDefault: true);
     }
 }
 
 internal static class QualityPicker
 {
-    public static ComboBox Create(IEnumerable<ItemQualityOption> options, string name)
+    public static IReadOnlyList<Option<int>> Options { get; } = ItemQuality.Options.Select(quality => new Option<int>(quality.Index, UiText.Quality(quality.Index))).ToArray();
+    public static IReadOnlyList<Option<int>> OptionsWithUnknown { get; } = [new(0, UiText.Quality(0)), .. Options];
+
+    public static ComboBox Create(IEnumerable<Option<int>> options, string name)
     {
         var picker = new ComboBox { ItemsSource = options, SelectedIndex = 0, Width = 170 };
         Avalonia.Automation.AutomationProperties.SetName(picker, name);

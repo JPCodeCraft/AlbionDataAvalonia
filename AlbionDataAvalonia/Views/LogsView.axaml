@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:AlbionDataAvalonia.Localization"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
@@ -15,25 +16,25 @@
 
 	<Grid RowDefinitions="Auto,Auto,*">
 		<controls:InfoBanner Grid.Row="0" Margin="0,8,0,0" IsVisible="{Binding IsDiagnosticsEnabled}"
-							 Title="Diagnostics mode is on"
-							 Message="{Binding DiagnosticsFileName, StringFormat='Packets go to {0} and are deleted after 2 days.'}">
-			<Button Classes="UiAction" Content="Turn off" Command="{Binding TurnOffDiagnosticsCommand}" />
+							 Title="{l:T appLogs.diagnosticsOn}"
+							 Message="{Binding DiagnosticsText}">
+			<Button Classes="UiAction" Content="{l:T appLogs.turnOff}" Command="{Binding TurnOffDiagnosticsCommand}" />
 		</controls:InfoBanner>
 		<WrapPanel Grid.Row="1" VerticalAlignment="Top" Margin="0,8,0,0">
-			<controls:FilterField Label="Search logs">
+			<controls:FilterField Label="{l:T appLogs.search}">
 				<TextBox Text="{Binding FilterText}" Name="FilterBox" Width="230" />
 			</controls:FilterField>
-			<controls:FilterField Label="Rows">
+			<controls:FilterField Label="{l:T appLogs.rows}">
 				<ComboBox ItemsSource="{Binding AmountShownOptions}" SelectedItem="{Binding SelectedAmountShown}" Width="100" />
 			</controls:FilterField>
-			<controls:FilterField Label="Show">
+			<controls:FilterField Label="{l:T appLogs.show}">
 				<ComboBox ItemsSource="{Binding LogVerbosityOptions}"
 						  SelectedItem="{Binding SelectedLogVerbosity}"
-						  ToolTip.Tip="Filters this list only. The log file always keeps Debug and up."
+						  ToolTip.Tip="{l:T appLogs.showTip}"
 						  Width="170">
 					<ComboBox.ItemTemplate>
 						<DataTemplate x:DataType="events:LogEventLevel">
-							<TextBlock Text="{Binding StringFormat='{}{0} and up'}" />
+							<TextBlock Text="{Binding Converter={x:Static views:UiValueConverters.LogLevelAndUp}}" />
 						</DataTemplate>
 					</ComboBox.ItemTemplate>
 				</ComboBox>
@@ -44,9 +45,9 @@
 				  RowHeight="NaN"
 				  CopyingRowClipboardContent="LogsGrid_CopyingRowClipboardContent">
 			<DataGrid.Columns>
-				<DataGridTextColumn Header="Time" Binding="{Binding LogEvent.Timestamp.UtcDateTime, Mode=OneWay, Converter={x:Static views:UiValueConverters.LocalTimestamp}}" SortMemberPath="LogEvent.Timestamp" FontSize="{DynamicResource UiFontSizeSmall}" />
-				<DataGridTextColumn Header="Level" Binding="{Binding LogEvent.Level}" FontSize="{DynamicResource UiFontSizeSmall}" />
-				<DataGridTemplateColumn Header="Message" Width="*">
+				<DataGridTextColumn Header="{l:T appLogs.time}" Binding="{Binding LogEvent.Timestamp.UtcDateTime, Mode=OneWay, Converter={x:Static views:UiValueConverters.LocalTimestamp}}" SortMemberPath="LogEvent.Timestamp" FontSize="{DynamicResource UiFontSizeSmall}" />
+				<DataGridTextColumn Header="{l:T appLogs.level}" Binding="{Binding LogEvent.Level}" FontSize="{DynamicResource UiFontSizeSmall}" />
+				<DataGridTemplateColumn Tag="Message" Header="{l:T appLogs.message}" Width="*">
 					<DataGridTemplateColumn.CellTemplate>
 						<DataTemplate x:DataType="logging:LogEventWrapper">
 							<TextBlock Text="{Binding RenderedMessage}" FontSize="{DynamicResource UiFontSizeSmall}" TextWrapping="Wrap" VerticalAlignment="Center"
@@ -71,7 +72,7 @@
 			</DataGrid.Columns>
 		</DataGrid>
 		<controls:EmptyState Grid.Row="2" IsVisible="{Binding Events.Count, Converter={x:Static views:UiValueConverters.IsZero}}"
-							 Message="No log entries to show." Hint="Try another search, or show more levels." />
+							 Message="{l:T appLogs.none}" Hint="{l:T appLogs.noneHint}" />
 	</Grid>
 
 </UserControl>

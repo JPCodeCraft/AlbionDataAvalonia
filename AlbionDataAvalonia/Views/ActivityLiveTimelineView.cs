@@ -488,8 +488,9 @@ public sealed class ActivityLiveTimelineView : UserControl
             foreach (var entry in entries.Take(TooltipEntriesShown)) rows.Children.Add(TooltipEntry(entry));
             content.Children.Add(rows);
             if (entries.Count > TooltipEntriesShown)
-                content.Children.Add(TooltipLine("and " + UiFormat.Count(entries.Count - TooltipEntriesShown,
-                    entries[0].Icon == ActivityTooltipIcon.Mob ? "more mob" : "more item"), true));
+                content.Children.Add(TooltipLine(entries[0].Icon == ActivityTooltipIcon.Mob
+                    ? AppText.Get("chart.moreMobs", ("count", entries.Count - TooltipEntriesShown))
+                    : AppText.Get("chart.moreItems", ("count", entries.Count - TooltipEntriesShown)), true));
         }
         foreach (var line in tooltip.Lines) content.Children.Add(TooltipLine(line, entries.Count > 0));
         tooltipPanel.Child = content;

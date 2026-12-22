@@ -1,3 +1,4 @@
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Locations;
 using Avalonia.Media.Imaging;
 using Serilog;
@@ -43,9 +44,9 @@ public sealed class MapDataService : IDisposable
     // Roads chests carry their spawn tile's name; these read better.
     private static readonly Dictionary<string, string> IconNames = new(StringComparer.Ordinal)
     {
-        ["roads_of_avalon_solo_pve"] = "Avalonian chest (solo)",
-        ["roads_of_avalon_group_pve"] = "Avalonian chest (group)",
-        ["roads_of_avalon_raid_pve"] = "Avalonian chest (elite)",
+        ["roads_of_avalon_solo_pve"] = AppText.Get("map.icons.avalonianChestSolo"),
+        ["roads_of_avalon_group_pve"] = AppText.Get("map.icons.avalonianChestGroup"),
+        ["roads_of_avalon_raid_pve"] = AppText.Get("map.icons.avalonianChestElite"),
     };
 
     // The CDN compresses the map catalog and feature files about ten times when asked.
@@ -325,7 +326,7 @@ public sealed class MapDataService : IDisposable
     {
         var position = new MapPoint(feature.X!.Value, feature.Z!.Value);
         if (feature.Type == "worldboss" && !string.IsNullOrWhiteSpace(feature.Mob))
-            return new(null, feature.Label?.Contains("_DAILY_", StringComparison.Ordinal) == true ? "Daily world boss" : "World boss", position,
+            return new(null, feature.Label?.Contains("_DAILY_", StringComparison.Ordinal) == true ? AppText.Get("map.icons.dailyWorldBoss") : AppText.Get("map.icons.worldBoss"), position,
                 WorldBossScale, feature.Mob);
         if (string.IsNullOrWhiteSpace(feature.MarkerType) || feature.MarkerType == "ClusterExit") return null;
         var label = IconNames.GetValueOrDefault(feature.MarkerType)

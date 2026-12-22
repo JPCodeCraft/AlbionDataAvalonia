@@ -1,4 +1,6 @@
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Network.Models;
+using AlbionDataAvalonia.Ui;
 using AlbionDataAvalonia.Ui.Services;
 using AlbionDataAvalonia.Views.Dialogs;
 using CommunityToolkit.Mvvm.Input;
@@ -23,14 +25,14 @@ public partial class TradesViewModel
     {
         try
         {
-            if (await files.PickCsvExportAsync("Export trades to CSV", $"trades_{DateTime.Now:yyyyMMdd_HHmmss}.csv") is not { } target) return;
+            if (await files.PickCsvExportAsync(AppText.Get("trades.exportTitle"), $"trades_{DateTime.Now:yyyyMMdd_HHmmss}.csv") is not { } target) return;
             await using var stream = await target.File.OpenWriteAsync();
             await ExportToCsvAsync(stream, target.Options);
         }
         catch (Exception error)
         {
             Log.Error(error, "Could not export trades to CSV.");
-            SetPortfolioImportStatus("Export failed. The file may be incomplete.");
+            SetPortfolioImportStatus(AppText.Get("trades.exportFailed"));
         }
     }
 
@@ -44,7 +46,7 @@ public partial class TradesViewModel
 
             if (!await EnsurePortfolioSignedInAsync())
             {
-                await dialogs.AlertAsync("Sign in required", "Sign in to AFM before adding trades to Portfolio.");
+                await dialogs.AlertAsync(AppText.Get("trades.portfolio.signInTitle"), AppText.Get("trades.portfolio.signIn"));
                 return;
             }
             if (!await RefreshPortfolioUploadedTradeIdsAsync(showStatusOnFailure: true)) return;
@@ -91,7 +93,10 @@ public partial class TradesViewModel
         try
         {
             var selectedRows = SelectedTrades.ToList();
-            if (selectedRows.Count == 0 || !await dialogs.ConfirmDeleteAsync("trade", "trades", selectedRows.Count)) return;
+            if (selectedRows.Count == 0) return;
+            var count = selectedRows.Count;
+            if (!await dialogs.ConfirmDeleteAsync(AppText.Get("trades.delete.title", ("count", count)),
+                    AppText.Get("trades.delete.heading", ("count", count)), AppText.Get("trades.delete.text", ("count", count)))) return;
             await DeleteSelectedTradesAsync(selectedRows);
         }
         catch (Exception error)
@@ -106,16 +111,11 @@ public partial class TradesViewModel
         ? clipboard.SetTextAsync(number.ToString(value is decimal ? "F2" : "F0", CultureInfo.InvariantCulture))
         : Task.CompletedTask;
 
-    private Task<bool> ConfirmReuploadAsync(int uploaded, int selected)
-    {
-        var one = uploaded == 1;
-        return dialogs.ConfirmAsync(
-            $"Upload {(one ? "trade" : "trades")} again?",
-            $"{uploaded:N0} of {Ui.UiFormat.Count(selected, "selected trade")} {(one ? "is" : "are")} already marked as uploaded to Portfolio. " +
-            $"If you continue, {(one ? "it" : "they")} will be added again as new Portfolio {(one ? "transaction" : "transactions")}.",
-            "Upload again",
-            destructive: false);
-    }
+    private Task<bool> ConfirmReuploadAsync(int uploaded, int selected) => dialogs.ConfirmAsync(
+        AppText.Get("trades.portfolio.againTitle", ("count", uploaded)),
+        AppText.Get("trades.portfolio.againText", ("count", uploaded), ("selected", selected)),
+        AppText.Get("trades.portfolio.againConfirm"),
+        destructive: false);
 
     // Trades with Unknown quality need a Portfolio quality per item and server; none needed returns an empty map.
     private async Task<IReadOnlyDictionary<PortfolioTradeQualityKey, int>?> AskUnknownQualitiesAsync(IReadOnlyList<TradeRowViewModel> rows)
@@ -123,7 +123,7 @@ public partial class TradesViewModel
         var groups = rows
             .Where(row => row.QualityLevel == 0)
             .GroupBy(PortfolioImportCoordinator.QualityKey)
-            .Select(group => new PortfolioQualitySelectionGroup(group.Key, group.First().ItemName, group.First().Server?.Name ?? "Unknown server", group.Count()))
+            .Select(group => new PortfolioQualitySelectionGroup(group.Key, group.First().ItemName, UiOptions.ServerName(group.First().Server?.Id), group.Count()))
             .OrderBy(group => group.ItemName)
             .ThenBy(group => group.ServerName)
             .ToList();

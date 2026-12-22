@@ -118,5 +118,12 @@
     "by": "by {name}",
     "from": "from {name}"
   },
-  "noRunsShort": "No runs with positions yet"
+  "noRunsShort": "No runs with positions yet",
+  "icons": {
+    "dailyWorldBoss": "Daily world boss",
+    "worldBoss": "World boss",
+    "avalonianChestSolo": "Avalonian chest (solo)",
+    "avalonianChestGroup": "Avalonian chest (group)",
+    "avalonianChestElite": "Avalonian chest (elite)"
+  }
 }

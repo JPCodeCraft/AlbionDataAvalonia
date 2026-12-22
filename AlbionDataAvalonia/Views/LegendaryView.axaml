@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:AlbionDataAvalonia.Localization"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="clr-namespace:AlbionDataAvalonia.ViewModels"
@@ -14,14 +15,14 @@
 
     <Grid RowDefinitions="Auto,Auto,*" ColumnDefinitions="*">
         <WrapPanel Margin="0,8,0,0" VerticalAlignment="Top">
-            <controls:FilterField Label="Search">
+            <controls:FilterField Label="{l:T awakened.filters.search}">
                 <TextBox Text="{Binding FilterText}" Width="230" />
             </controls:FilterField>
-            <controls:FilterField Label="Server">
+            <controls:FilterField Label="{l:T awakened.filters.server}">
                 <ComboBox ItemsSource="{Binding Servers}" SelectedItem="{Binding SelectedServer}" Width="140" />
             </controls:FilterField>
-            <controls:FilterField Label="Ownership">
-                <CheckBox Content="Attuned to me"
+            <controls:FilterField Label="{l:T awakened.filters.ownership}">
+                <CheckBox Content="{l:T awakened.filters.attunedToMe}"
                           IsChecked="{Binding OnlyAttunedToMe}"
                           IsEnabled="{Binding CanFilterAttunedToMe}"
                           ToolTip.Tip="{Binding AttunedToMeHint}"
@@ -30,12 +31,12 @@
                           VerticalContentAlignment="Center"
                           Padding="8,0,0,0" />
             </controls:FilterField>
-            <controls:FilterField Label="Sale status">
+            <controls:FilterField Label="{l:T awakened.filters.saleStatus}">
                 <ComboBox ItemsSource="{Binding SaleStatuses}" SelectedItem="{Binding SelectedSaleStatus}" Width="140" />
             </controls:FilterField>
-            <Button Content="Refresh" Classes="UiAction" Command="{Binding RefreshCommand}"
+            <Button Content="{l:T awakened.refresh}" Classes="UiAction" Command="{Binding RefreshCommand}"
                     VerticalAlignment="Bottom" Margin="0,0,10,8" />
-            <Button Content="Delete selected…"
+            <Button Content="{l:T awakened.deleteSelected}"
                     Classes="UiAction UiDanger"
                     VerticalAlignment="Bottom"
                     Margin="0,0,10,8"
@@ -65,8 +66,8 @@
                       SelectionChanged="ItemsGrid_SelectionChanged">
 
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="Server" Binding="{Binding ServerName}" />
-                    <DataGridTemplateColumn Header="Item" SortMemberPath="ItemName" CanUserSort="True">
+                    <DataGridTextColumn Header="{l:T awakened.table.server}" Binding="{Binding ServerName}" />
+                    <DataGridTemplateColumn Header="{l:T awakened.table.item}" SortMemberPath="ItemName" CanUserSort="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate x:DataType="vm:LegendaryItemRowViewModel">
                                 <controls:ItemCell Classes="Compact" IconSize="28" ItemUniqueName="{Binding ItemUniqueName}" ImageQuality="{Binding ImageQuality}"
@@ -74,13 +75,13 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
-                    <DataGridTextColumn Header="Attuned to" Binding="{Binding AttunedTo}" SortMemberPath="Source.AttunedToPlayerName" />
-                    <DataGridTextColumn Header="Rating" Binding="{Binding LegendaryRating}" SortMemberPath="LegendaryRatingValue" />
-                    <DataGridTextColumn Header="Strain" Binding="{Binding Strain}" SortMemberPath="Source.Strain" />
-                    <DataGridTextColumn Header="PvP fame" Binding="{Binding PvPFameGained}" SortMemberPath="Source.PvPFameGained" />
-                    <DataGridTextColumn Header="Attunement spent" Binding="{Binding AttunementSpent}" SortMemberPath="Source.AttunementSpent" />
-                    <DataGridTextColumn Header="Last seen" Binding="{Binding Source.LastSeenAtUtc, Mode=OneWay, Converter={x:Static views:UiValueConverters.LocalDateTime}}" SortMemberPath="Source.LastSeenAtUtc" />
-                    <DataGridTextColumn Header="Sale status" Binding="{Binding SaleState}" SortMemberPath="SaleState" />
+                    <DataGridTextColumn Header="{l:T awakened.table.attunedTo}" Binding="{Binding AttunedTo}" SortMemberPath="Source.AttunedToPlayerName" />
+                    <DataGridTextColumn Header="{l:T awakened.table.rating}" Binding="{Binding LegendaryRating}" SortMemberPath="LegendaryRatingValue" />
+                    <DataGridTextColumn Header="{l:T awakened.table.strain}" Binding="{Binding Strain}" SortMemberPath="Source.Strain" />
+                    <DataGridTextColumn Header="{l:T awakened.table.pvpFame}" Binding="{Binding PvPFameGained}" SortMemberPath="Source.PvPFameGained" />
+                    <DataGridTextColumn Header="{l:T awakened.table.attunementSpent}" Binding="{Binding AttunementSpent}" SortMemberPath="Source.AttunementSpent" />
+                    <DataGridTextColumn Header="{l:T awakened.table.lastSeen}" Binding="{Binding Source.LastSeenAtUtc, Mode=OneWay, Converter={x:Static views:UiValueConverters.LocalDateTime}}" SortMemberPath="Source.LastSeenAtUtc" />
+                    <DataGridTextColumn Header="{l:T awakened.table.saleStatus}" Binding="{Binding SaleState}" SortMemberPath="SaleState" />
                 </DataGrid.Columns>
             </DataGrid>
 
@@ -91,7 +92,7 @@
                     MaxWidth="380"
                     Padding="10">
                 <Grid>
-                    <controls:EmptyState Message="Select an item to view its details." IsVisible="{Binding !HasSelectedItem}" />
+                    <controls:EmptyState Message="{l:T awakened.empty.select}" IsVisible="{Binding !HasSelectedItem}" />
                     <ScrollViewer IsVisible="{Binding HasSelectedItem}">
                         <StackPanel Spacing="10" Margin="0,0,10,0">
                             <Border Classes="UiCard">
@@ -114,7 +115,7 @@
                                                 <TextBlock Classes="UiFine" Text="{Binding SelectedItem.Quality}" Foreground="{DynamicResource UiQualityTextBrush}" />
                                             </WrapPanel>
                                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                                <TextBlock Text="Rating" Classes="UiLabel" VerticalAlignment="Center" />
+                                                <TextBlock Text="{l:T awakened.table.rating}" Classes="UiLabel" VerticalAlignment="Center" />
                                                 <TextBlock Classes="UiSectionTitle"
                                                            Text="{Binding SelectedItem.LegendaryRating}"
                                                            Foreground="{DynamicResource UiRatingBrush}" />
@@ -122,7 +123,7 @@
                                         </StackPanel>
                                     </Grid>
                                     <WrapPanel>
-                                        <Button Content="View in calculator"
+                                        <Button Content="{l:T awakened.details.calculator}"
                                                 Classes="UiAction"
                                                 IsEnabled="{Binding SelectedItem.CanViewInCalculator}"
                                                 Command="{Binding OpenCalculatorCommand}"
@@ -142,18 +143,18 @@
                                 <Border Grid.Row="2" Classes="UiCard">
                                     <StackPanel Spacing="10">
                                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                                            <TextBlock Classes="UiSectionTitle" Text="Sale listing" VerticalAlignment="Center" />
+                                            <TextBlock Classes="UiSectionTitle" Text="{l:T awakened.details.listing}" VerticalAlignment="Center" />
                                             <Border Grid.Column="1" Classes="UiBadge" IsVisible="{Binding !HasListing}">
-                                                <TextBlock Text="Not listed" />
+                                                <TextBlock Text="{l:T awakened.status.notListed}" />
                                             </Border>
                                             <Border Grid.Column="1" Classes="UiBadge Success" IsVisible="{Binding IsActiveListing}">
-                                                <TextBlock Text="Active" />
+                                                <TextBlock Text="{l:T awakened.status.active}" />
                                             </Border>
                                             <Border Grid.Column="1" Classes="UiBadge Warning" IsVisible="{Binding IsSold}">
-                                                <TextBlock Text="Sold" />
+                                                <TextBlock Text="{l:T awakened.status.sold}" />
                                             </Border>
                                             <Border Grid.Column="1" Classes="UiBadge Danger" IsVisible="{Binding IsCanceled}">
-                                                <TextBlock Text="Canceled" />
+                                                <TextBlock Text="{l:T awakened.status.canceled}" />
                                             </Border>
                                         </Grid>
 
@@ -164,18 +165,18 @@
                                         <Grid IsVisible="{Binding HasListing}"
                                               ColumnDefinitions="*,*"
                                               ColumnSpacing="16">
-                                            <controls:StatTile Label="Current price" Value="{Binding LatestPrice}" />
-                                            <controls:StatTile Grid.Column="1" Classes="Text" Label="Last listed"
+                                            <controls:StatTile Label="{l:T awakened.details.currentPrice}" Value="{Binding LatestPrice}" />
+                                            <controls:StatTile Grid.Column="1" Classes="Text" Label="{l:T awakened.details.lastListed}"
                                                                Value="{Binding Listing.LastListedAt, Converter={x:Static views:UiValueConverters.LocalDateTime}}" />
                                         </Grid>
 
                                         <WrapPanel IsVisible="{Binding HasListing}">
-                                            <CheckBox Content="Mark as sold"
+                                            <CheckBox Content="{l:T awakened.details.markSold}"
                                                       IsVisible="{Binding !IsCanceled}"
                                                       IsChecked="{Binding $parent[UserControl].((vm:LegendaryViewModel)DataContext).SelectedItemSold}"
                                                       IsEnabled="{Binding $parent[UserControl].((vm:LegendaryViewModel)DataContext).CanChangeSelectedSold}"
                                                       Margin="0,0,12,0" />
-                                            <Button Content="Cancel listing"
+                                            <Button Content="{l:T awakened.details.cancelListing}"
                                                     Classes="UiAction"
                                                     IsVisible="{Binding IsActiveListing}"
                                                     IsEnabled="{Binding $parent[UserControl].((vm:LegendaryViewModel)DataContext).CanCancelSelectedListing}"
@@ -188,7 +189,7 @@
                                                   HorizontalContentAlignment="Stretch">
 
                                             <StackPanel Margin="0,8,0,0">
-                                                <controls:EmptyState Classes="Inline" Message="No sale orders have been recorded." IsVisible="{Binding !HasSellOrders}" />
+                                                <controls:EmptyState Classes="Inline" Message="{l:T awakened.details.noOrders}" IsVisible="{Binding !HasSellOrders}" />
                                                 <ItemsControl ItemsSource="{Binding SellOrders}">
                                                     <ItemsControl.ItemTemplate>
                                                         <DataTemplate x:DataType="vm:LegendarySellOrderRowViewModel">
@@ -204,13 +205,13 @@
                                                                         </Border>
                                                                     </Grid>
                                                                     <StackPanel>
-                                                                        <TextBlock Classes="UiLabel" Text="Contact" />
+                                                                        <TextBlock Classes="UiLabel" Text="{l:T awakened.details.contact}" />
                                                                         <TextBlock Text="{Binding Contact}" TextWrapping="Wrap" />
                                                                     </StackPanel>
                                                                     <Border Classes="UiCard Subtle" Padding="8,5">
                                                                         <TextBlock Classes="UiFine" Text="{Binding DiscordStatus}" />
                                                                     </Border>
-                                                                    <Button Content="Open Discord post"
+                                                                    <Button Content="{l:T awakened.details.openDiscordPost}"
                                                                             Classes="UiAction"
                                                                             IsVisible="{Binding HasDiscordPost}"
                                                                             Command="{Binding OpenDiscordPostCommand}"
@@ -227,8 +228,8 @@
 
                                 <Border Grid.Row="1" Classes="UiCard">
                                     <StackPanel Spacing="8">
-                                        <TextBlock Classes="UiSectionTitle" Text="Traits" />
-                                        <controls:EmptyState Classes="Inline" Message="No traits." IsVisible="{Binding !HasTraits}" />
+                                        <TextBlock Classes="UiSectionTitle" Text="{l:T awakened.details.traits}" />
+                                        <controls:EmptyState Classes="Inline" Message="{l:T awakened.details.noTraits}" IsVisible="{Binding !HasTraits}" />
                                         <ItemsControl ItemsSource="{Binding Traits}">
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate x:DataType="vm:LegendaryTraitRowViewModel">
@@ -253,32 +254,32 @@
 
                                 <Border Grid.Row="0" Classes="UiCard">
                                     <StackPanel Spacing="9">
-                                        <TextBlock Classes="UiSectionTitle" Text="Awakened stats" />
+                                        <TextBlock Classes="UiSectionTitle" Text="{l:T awakened.details.stats}" />
                                         <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="18" RowSpacing="8">
-                                            <controls:StatTile Classes="Text" Label="Attuned to" Value="{Binding AttunedTo}" />
-                                            <controls:StatTile Grid.Column="1" Classes="Text" Label="Strain" Value="{Binding Strain}" />
-                                            <controls:StatTile Grid.Row="1" Classes="Text" Label="PvP fame gained" Value="{Binding PvPFameGained}" />
-                                            <controls:StatTile Grid.Row="1" Grid.Column="1" Classes="Text" Label="Attunement" Value="{Binding Attunement}" />
-                                            <controls:StatTile Grid.Row="2" Grid.ColumnSpan="2" Classes="Text" Label="Attunement spent" Value="{Binding AttunementSpent}" />
+                                            <controls:StatTile Classes="Text" Label="{l:T awakened.table.attunedTo}" Value="{Binding AttunedTo}" />
+                                            <controls:StatTile Grid.Column="1" Classes="Text" Label="{l:T awakened.table.strain}" Value="{Binding Strain}" />
+                                            <controls:StatTile Grid.Row="1" Classes="Text" Label="{l:T awakened.details.pvpFameGained}" Value="{Binding PvPFameGained}" />
+                                            <controls:StatTile Grid.Row="1" Grid.Column="1" Classes="Text" Label="{l:T awakened.details.attunement}" Value="{Binding Attunement}" />
+                                            <controls:StatTile Grid.Row="2" Grid.ColumnSpan="2" Classes="Text" Label="{l:T awakened.table.attunementSpent}" Value="{Binding AttunementSpent}" />
                                         </Grid>
                                     </StackPanel>
                                 </Border>
 
-                                <Expander Grid.Row="3" Header="Other details" IsExpanded="False" HorizontalContentAlignment="Stretch">
+                                <Expander Grid.Row="3" Header="{l:T awakened.details.other}" IsExpanded="False" HorizontalContentAlignment="Stretch">
                                     <Border Classes="UiCard">
                                         <Grid ColumnDefinitions="Auto,*"
                                               RowDefinitions="Auto,Auto,Auto,Auto,Auto"
                                               ColumnSpacing="12"
                                               RowSpacing="6">
-                                            <TextBlock Grid.Row="0" Classes="UiLabel" Text="Crafter" />
-                                            <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Source.CrafterName, TargetNullValue=Unknown}" TextWrapping="Wrap" />
-                                            <TextBlock Grid.Row="1" Classes="UiLabel" Text="Location" />
+                                            <TextBlock Grid.Row="0" Classes="UiLabel" Text="{l:T awakened.details.crafter}" />
+                                            <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Source.CrafterName, TargetNullValue={l:T app.words.unknown}}" TextWrapping="Wrap" />
+                                            <TextBlock Grid.Row="1" Classes="UiLabel" Text="{l:T awakened.details.location}" />
                                             <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Location}" TextWrapping="Wrap" />
-                                            <TextBlock Grid.Row="2" Classes="UiLabel" Text="First seen" />
+                                            <TextBlock Grid.Row="2" Classes="UiLabel" Text="{l:T awakened.details.firstSeen}" />
                                             <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Source.FirstSeenAtUtc, Converter={x:Static views:UiValueConverters.LocalDateTime}}" TextWrapping="Wrap" />
-                                            <TextBlock Grid.Row="3" Classes="UiLabel" Text="Last seen" />
+                                            <TextBlock Grid.Row="3" Classes="UiLabel" Text="{l:T awakened.table.lastSeen}" />
                                             <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding Source.LastSeenAtUtc, Converter={x:Static views:UiValueConverters.LocalDateTime}}" TextWrapping="Wrap" />
-                                            <TextBlock Grid.Row="4" Classes="UiLabel" Text="Item ID" />
+                                            <TextBlock Grid.Row="4" Classes="UiLabel" Text="{l:T awakened.details.itemId}" />
                                             <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding ItemUniqueName}" TextWrapping="Wrap" />
                                         </Grid>
                                     </Border>

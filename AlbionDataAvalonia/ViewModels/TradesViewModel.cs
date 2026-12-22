@@ -1,3 +1,5 @@
+using AFMDataClient.Core.Localization;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Locations;
 using AlbionDataAvalonia.Items;
 using AlbionDataAvalonia.Locations.Models;
@@ -130,12 +132,12 @@ public partial class TradesViewModel : ViewModelBase
     private string selectedLocation = UiText.Any;
 
     private static readonly Option<TradeOperation?> AnyOperation = new(null, UiText.Any);
-    public IReadOnlyList<Option<TradeOperation?>> TradeOperations { get; } = [AnyOperation, new(TradeOperation.Buy, "Bought"), new(TradeOperation.Sell, "Sold")];
+    public IReadOnlyList<Option<TradeOperation?>> TradeOperations { get; } = [AnyOperation, new(TradeOperation.Buy, AppText.Get("trades.operation.bought")), new(TradeOperation.Sell, AppText.Get("trades.operation.sold"))];
     [ObservableProperty]
     private Option<TradeOperation?> selectedOperation = AnyOperation;
 
     private static readonly Option<TradeType?> AnyTradeType = new(null, UiText.Any);
-    public IReadOnlyList<Option<TradeType?>> TradeTypes { get; } = [AnyTradeType, new(TradeType.Instant, "Instant"), new(TradeType.Order, "Order")];
+    public IReadOnlyList<Option<TradeType?>> TradeTypes { get; } = [AnyTradeType, new(TradeType.Instant, AppText.Get("trades.type.instant")), new(TradeType.Order, AppText.Get("trades.type.order"))];
     [ObservableProperty]
     private Option<TradeType?> selectedTradeType = AnyTradeType;
 
@@ -148,7 +150,7 @@ public partial class TradesViewModel : ViewModelBase
     public bool IsSelectedPortfolioPostLimitExceeded => PortfolioUploadService.IsPostLimitExceeded(SelectedPortfolioPostCount);
 
     public string PortfolioPostLimitHelperText => IsSelectedPortfolioPostLimitExceeded
-        ? PortfolioUploadService.CreatePostLimitMessage(SelectedPortfolioPostCount)
+        ? PortfolioUploadService.CreatePostLimitMessage(SelectedPortfolioPostCount, AppText.Texts)
         : string.Empty;
 
     public bool CanSetSelectedTradeQuality => HasSelectedQualityEditableRows && !IsSettingQuality && !_isPortfolioStatusLoading;
@@ -306,7 +308,7 @@ public partial class TradesViewModel : ViewModelBase
                 if (_tradeLoads.IsCurrent(version))
                 {
                     _isLoadPending = false;
-                    LoadError = "Could not load trades. Your current list is unchanged. Select Refresh to try again.";
+                    LoadError = AppText.Get("trades.loadFailed");
                 }
             });
         }
@@ -428,7 +430,7 @@ public partial class TradesViewModel : ViewModelBase
         if (!refresh.IsCurrent) return false;
         ApplyPortfolioUploadedTradeIdsToVisibleRows();
         SetPortfolioStatusLoading(false);
-        if (!refresh.Success && refresh.ErrorMessage is { } error && showStatusOnFailure) SetPortfolioImportStatus($"Portfolio: {error}");
+        if (!refresh.Success && refresh.ErrorMessage is { } error && showStatusOnFailure) SetPortfolioImportStatus(AppText.Get("trades.portfolio.error", ("error", error)));
         return refresh.Success;
     }
 
@@ -528,7 +530,7 @@ public partial class TradesViewModel : ViewModelBase
             return true;
         }
 
-        SetPortfolioImportStatus("Sign in to AFM before adding trades to Portfolio.");
+        SetPortfolioImportStatus(AppText.Get("trades.portfolio.signIn"));
         return false;
     }
 
@@ -542,7 +544,7 @@ public partial class TradesViewModel : ViewModelBase
             return 0;
         }
 
-        SetPortfolioImportStatus("Deleting selected trades...");
+        SetPortfolioImportStatus(AppText.Get("trades.delete.running"));
         var deletedCount = await _tradeService.DeleteTradesAsync(
             selectedTrades.Select(row => row.Source.Id),
             cancellationToken);
@@ -550,7 +552,7 @@ public partial class TradesViewModel : ViewModelBase
         await LoadTrades();
         await RefreshLocationOptionsAsync();
         UpdateSelectedTrades([]);
-        SetPortfolioImportStatus($"Delete: {Ui.UiFormat.Count(deletedCount, "trade")} deleted.");
+        SetPortfolioImportStatus(AppText.Get("trades.delete.done", ("count", deletedCount)));
         return deletedCount;
     }
 
@@ -568,12 +570,12 @@ public partial class TradesViewModel : ViewModelBase
 
         if (qualityLevel is < 0 or > 5)
         {
-            SetPortfolioImportStatus("Quality update failed. Select a quality between Unknown and Masterpiece.");
+            SetPortfolioImportStatus(AppText.Get("trades.quality.invalid"));
             return;
         }
 
         IsSettingQuality = true;
-        SetPortfolioImportStatus("Updating selected trade quality...");
+        SetPortfolioImportStatus(AppText.Get("trades.quality.running"));
 
         try
         {
@@ -583,7 +585,7 @@ public partial class TradesViewModel : ViewModelBase
 
             if (updatedCount != editableTrades.Count)
             {
-                SetPortfolioImportStatus("Quality update failed. Check logs for details.");
+                SetPortfolioImportStatus(AppText.Get("trades.quality.failed"));
                 return;
             }
 
@@ -593,11 +595,11 @@ public partial class TradesViewModel : ViewModelBase
             }
 
             UpdateSelectedTrades(selectedTrades);
-            var status = $"Quality: {UiFormat.Count(updatedCount, "trade")} updated to {ItemQuality.Format(qualityLevel)}.";
+            var status = AppText.Get("trades.quality.done", ("count", updatedCount), ("quality", UiText.Quality(qualityLevel)));
             var skippedCount = selectedTrades.Count - editableTrades.Count;
             if (skippedCount > 0)
             {
-                status += $" {UiFormat.Count(skippedCount, "uploaded trade")} skipped.";
+                status += " " + AppText.Get("trades.quality.skipped", ("count", skippedCount));
             }
 
             SetPortfolioImportStatus(status);
@@ -605,7 +607,7 @@ public partial class TradesViewModel : ViewModelBase
         catch (Exception ex)
         {
             Log.Warning(ex, "Failed to update selected trade quality");
-            SetPortfolioImportStatus("Quality update failed. Check logs for details.");
+            SetPortfolioImportStatus(AppText.Get("trades.quality.failed"));
         }
         finally
         {
@@ -635,7 +637,7 @@ public partial class TradesViewModel : ViewModelBase
         }
 
         IsAddingToPortfolio = true;
-        SetPortfolioImportStatus("Adding selected trades to Portfolio…");
+        SetPortfolioImportStatus(AppText.Get("trades.portfolio.adding"));
         try
         {
             SetPortfolioImportStatus(await _portfolio.ImportAsync(selectedTrades, qualityOverrides, allowReupload, premiumOverride, cancellationToken));
@@ -643,7 +645,7 @@ public partial class TradesViewModel : ViewModelBase
         catch (Exception ex)
         {
             Log.Warning(ex, "Failed to add trades to Portfolio");
-            SetPortfolioImportStatus("Portfolio upload failed. Check logs for details.");
+            SetPortfolioImportStatus(AppText.Get("trades.portfolio.failed"));
         }
         finally
         {
@@ -697,21 +699,33 @@ public sealed class TradeRowViewModel : ObservableObject
     public string PlayerName => Source.PlayerName;
     public string PremiumStatusFormatted => Source.HasPremium switch
     {
-        true => "Yes",
-        false => "No",
+        true => AppText.Get("trades.yes"),
+        false => AppText.Get("trades.no"),
         null => UiText.Unknown
     };
     public DateTime DateTime => Source.DateTime;
     public string DateTimeUtcFormatted => FormatUtc(DateTime);
     public AlbionServer? Server => Source.Server;
-    public string TradeTypeFormatted => Source.TradeTypeFormatted;
-    public string TradeOperationFormatted => Source.TradeOperationFormatted;
-    public string QualityLevelFormatted => Source.QualityLevelFormatted;
+    public string ServerName => UiOptions.ServerName(Source.Server?.Id);
+    public string LocationName => AppText.Texts.Place(Source.Location?.FriendlyName ?? "");
+    public string TradeTypeFormatted => Source.Type switch
+    {
+        TradeType.Instant => AppText.Get("trades.type.instant"),
+        TradeType.Order => AppText.Get("trades.type.order"),
+        _ => UiText.Unknown
+    };
+    public string TradeOperationFormatted => Source.Operation switch
+    {
+        TradeOperation.Buy => AppText.Get("trades.operation.buy"),
+        TradeOperation.Sell => AppText.Get("trades.operation.sell"),
+        _ => UiText.Unknown
+    };
+    public string QualityLevelFormatted => UiText.Quality(Source.QualityLevel);
     public string ItemName => Source.ItemName;
     public AlbionLocation? Location => Source.Location;
     public int Amount => Source.Amount;
     public bool IsPartialOrder => Source.IsPartialOrder;
-    public string OrderAmountFormatted => Source.OrderAmountFormatted;
+    public string OrderAmountFormatted => Source.OrderAmount is { } amount ? AppText.Get("trades.ofOrder", ("amount", UiFormat.Whole(amount))) : string.Empty;
     public string ItemId => Source.ItemId;
     public byte QualityLevel => Source.QualityLevel;
     public int ImageQuality => QualityLevel > 0 ? QualityLevel : 1;
@@ -728,7 +742,7 @@ public sealed class TradeRowViewModel : ObservableObject
             }
         }
     }
-    public string UploadedToPortfolioFormatted => UploadedToPortfolio ? "Yes" : string.Empty;
+    public string UploadedToPortfolioFormatted => UploadedToPortfolio ? AppText.Get("trades.yes") : string.Empty;
 
     public void SetUploadedToPortfolio(bool uploadedToPortfolio)
     {

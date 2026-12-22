@@ -1,4 +1,6 @@
 using AlbionDataAvalonia.Legendary;
+using AlbionDataAvalonia.Localization;
+using AlbionDataAvalonia.Ui;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Serilog;
@@ -16,7 +18,7 @@ public sealed record LegendarySaleInput(string PriceSilver, string InGameName);
 /// </summary>
 public sealed partial class LegendarySaleViewModel : ViewModelBase
 {
-    private const string DiscordSetupHelp = "For future automatic Discord posts, make sure Discord is linked on your AFM account and that you have joined the AFM Discord server.";
+    private static string DiscordSetupHelp => AppText.Get("awakened.sale.discordSetupHelp");
 
     private readonly Func<LegendarySaleInput, Task<LegendarySaleOperationResult>> submitAsync;
     private readonly SaleAction action;
@@ -34,9 +36,9 @@ public sealed partial class LegendarySaleViewModel : ViewModelBase
         submitText = item.SaleActionText;
         inGameName = defaultInGameName;
         priceText = item.Listing?.LatestPriceSilver ?? "";
-        title = Pick("List awakened item for sale", "Update awakened listing", "Relist awakened item");
-        subtitle = $"{item.ServerName} · {Pick("Listing preview", "Price update preview", "Relisting preview")}";
-        websiteStatus = Pick("AFM website — Will be listed", "AFM website — Listing price will be updated", "AFM website — Item will be relisted");
+        title = Pick(AppText.Get("awakened.sale.title.list"), AppText.Get("awakened.sale.title.update"), AppText.Get("awakened.sale.title.relist"));
+        subtitle = item.ServerName + UiText.Separator + Pick(AppText.Get("awakened.sale.preview.list"), AppText.Get("awakened.sale.preview.update"), AppText.Get("awakened.sale.preview.relist"));
+        websiteStatus = Pick(AppText.Get("awakened.sale.website.list"), AppText.Get("awakened.sale.website.update"), AppText.Get("awakened.sale.website.relist"));
     }
 
     public LegendaryItemRowViewModel Item { get; }
@@ -44,10 +46,10 @@ public sealed partial class LegendarySaleViewModel : ViewModelBase
 
     [ObservableProperty] private string title;
     [ObservableProperty] private string subtitle;
-    [ObservableProperty] private string deliveryTitle = "Where this listing will appear";
+    [ObservableProperty] private string deliveryTitle = AppText.Get("awakened.sale.where");
     [ObservableProperty] private string websiteStatus;
-    [ObservableProperty] private string discordStatus = "Discord — AFM will attempt an automatic post";
-    [ObservableProperty] private string discordHelp = "For the automatic Discord post, make sure Discord is linked on your AFM account and that you have joined the AFM Discord server.";
+    [ObservableProperty] private string discordStatus = AppText.Get("awakened.sale.discordAuto");
+    [ObservableProperty] private string discordHelp = AppText.Get("awakened.sale.discordAutoHelp");
     [ObservableProperty] private bool showDiscordSetup = true;
     [ObservableProperty] private bool showAccountLink = true;
     [ObservableProperty] private bool showDiscordInvite = true;
@@ -66,8 +68,8 @@ public sealed partial class LegendarySaleViewModel : ViewModelBase
 
     public bool CanEditInputs => !IsPosting && !IsPosted;
     public bool ShowSubmit => !IsPosted;
-    public string SubmitText => IsPosting ? Pick("Posting…", "Updating…", "Relisting…") : submitText;
-    public string CancelText => IsPosted ? "Close" : "Cancel";
+    public string SubmitText => IsPosting ? Pick(AppText.Get("awakened.sale.running.list"), AppText.Get("awakened.sale.running.update"), AppText.Get("awakened.sale.running.relist")) : submitText;
+    public string CancelText => IsPosted ? AppText.Get("app.actions.close") : AppText.Get("shared.actions.cancel");
 
     [RelayCommand]
     private async Task Submit()
@@ -76,14 +78,14 @@ public sealed partial class LegendarySaleViewModel : ViewModelBase
 
         if (NormalizePrice(PriceText) is not { } price)
         {
-            ValidationText = "Enter a positive whole-silver price with at most 18 digits.";
+            ValidationText = AppText.Get("awakened.sale.badPrice");
             return;
         }
 
         var name = (InGameName ?? "").Trim();
         if (name.Length is < 1 or > 100 || name.Any(char.IsControl))
         {
-            ValidationText = "Enter an in-game character name with at most 100 characters.";
+            ValidationText = AppText.Get("awakened.sale.badName");
             return;
         }
 
@@ -98,7 +100,7 @@ public sealed partial class LegendarySaleViewModel : ViewModelBase
         catch (Exception error)
         {
             Log.Warning(error, "Could not post the awakened item listing.");
-            ShowFailed("The listing could not be posted. Please try again.");
+            ShowFailed(AppText.Get("awakened.sale.failed"));
         }
         finally
         {
@@ -120,10 +122,10 @@ public sealed partial class LegendarySaleViewModel : ViewModelBase
     private void ShowPosted(LegendarySaleOperationResult result)
     {
         IsPosted = true;
-        Title = Pick("Awakened item listed", "Awakened listing updated", "Awakened item relisted");
-        Subtitle = $"{Item.ServerName} · {Pick("Listed just now", "Updated just now", "Relisted just now")}";
-        DeliveryTitle = Pick("Listing posted", "Listing updated", "Item relisted");
-        WebsiteStatus = Pick("AFM website — Posted", "AFM website — Price updated", "AFM website — Relisted");
+        Title = Pick(AppText.Get("awakened.sale.doneTitle.list"), AppText.Get("awakened.sale.doneTitle.update"), AppText.Get("awakened.sale.doneTitle.relist"));
+        Subtitle = Item.ServerName + UiText.Separator + Pick(AppText.Get("awakened.sale.doneNow.list"), AppText.Get("awakened.sale.doneNow.update"), AppText.Get("awakened.sale.doneNow.relist"));
+        DeliveryTitle = Pick(AppText.Get("awakened.sale.doneDelivery.list"), AppText.Get("awakened.sale.doneDelivery.update"), AppText.Get("awakened.sale.doneDelivery.relist"));
+        WebsiteStatus = Pick(AppText.Get("awakened.sale.doneWebsite.list"), AppText.Get("awakened.sale.doneWebsite.update"), AppText.Get("awakened.sale.doneWebsite.relist"));
         ShowDiscordSetup = false;
         ShowOpenDiscordPost = false;
         discordMessageUrl = result.MessageUrl;
@@ -132,32 +134,32 @@ public sealed partial class LegendarySaleViewModel : ViewModelBase
         switch (result.DiscordStatus)
         {
             case "posted":
-                DiscordStatus = "Discord — Posted";
-                DiscordHelp = "This listing is live on both the AFM website and Discord.";
+                DiscordStatus = AppText.Get("awakened.sale.discord.posted");
+                DiscordHelp = AppText.Get("awakened.sale.discord.postedHelp");
                 ShowOpenDiscordPost = !string.IsNullOrWhiteSpace(discordMessageUrl);
                 break;
             case "not_linked":
-                ShowWebsiteOnly("Discord — Not posted. Make sure Discord is linked on your AFM account.");
+                ShowWebsiteOnly(AppText.Get("awakened.sale.discord.notLinked"));
                 break;
             case "not_member":
-                ShowWebsiteOnly("Discord — Not posted. Make sure the Discord account linked to AFM has joined the AFM Discord server.");
+                ShowWebsiteOnly(AppText.Get("awakened.sale.discord.notMember"));
                 break;
             case "rate_limited":
-                DiscordStatus = "Discord — Rate-limited; this listing is website-only for now.";
+                DiscordStatus = AppText.Get("awakened.sale.discord.rateLimited");
                 DiscordHelp = result.RetryAfterSeconds is { } retryAfter
-                    ? $"Discord can be tried again in {TimeSpan.FromSeconds(retryAfter):g}."
-                    : "Discord delivery was rate-limited. The AFM website listing is still active.";
+                    ? AppText.Get("awakened.result.discordRetry", ("time", $"{TimeSpan.FromSeconds(retryAfter):g}"))
+                    : AppText.Get("awakened.sale.discord.rateLimitedHelp");
                 break;
             case "failed":
-                DiscordStatus = "Discord — Posting failed; this listing is website-only.";
-                DiscordHelp = "The AFM website listing succeeded, but its Discord announcement failed.";
+                DiscordStatus = AppText.Get("awakened.sale.discord.failed");
+                DiscordHelp = AppText.Get("awakened.sale.discord.failedHelp");
                 break;
             case "pending":
-                DiscordStatus = "Discord — Delivery pending";
-                DiscordHelp = "The AFM website listing is live while Discord delivery is still being processed.";
+                DiscordStatus = AppText.Get("awakened.sale.discord.pending");
+                DiscordHelp = AppText.Get("awakened.sale.discord.pendingHelp");
                 break;
             default:
-                ShowWebsiteOnly("Discord — Delivery could not be confirmed; this listing is website-only.");
+                ShowWebsiteOnly(AppText.Get("awakened.sale.discord.unknown"));
                 break;
         }
     }
@@ -174,12 +176,12 @@ public sealed partial class LegendarySaleViewModel : ViewModelBase
     private void ShowFailed(string message)
     {
         var updating = action == SaleAction.UpdatePrice;
-        DeliveryTitle = updating ? "Update not applied" : "Not posted";
-        WebsiteStatus = updating ? "AFM website — Existing listing was not changed" : "AFM website — Not posted";
-        DiscordStatus = "Discord — Not posted";
+        DeliveryTitle = updating ? AppText.Get("awakened.sale.notUpdated") : AppText.Get("awakened.sale.notPosted");
+        WebsiteStatus = updating ? AppText.Get("awakened.sale.websiteUnchanged") : AppText.Get("awakened.sale.websiteNotPosted");
+        DiscordStatus = AppText.Get("awakened.sale.discord.notPosted");
         DiscordHelp = updating
-            ? "The existing listing is unchanged. Correct any problem and try again."
-            : "Nothing was published. Correct any problem and try again.";
+            ? AppText.Get("awakened.sale.unchangedHelp")
+            : AppText.Get("awakened.sale.notPostedHelp");
         ShowDiscordSetup = false;
         ValidationText = message;
     }

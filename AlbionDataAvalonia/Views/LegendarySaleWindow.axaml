@@ -1,5 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:AlbionDataAvalonia.Localization"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:items="clr-namespace:AlbionDataAvalonia.Items"
@@ -28,14 +29,14 @@
                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                             <TextBox Text="{Binding PriceText}"
                                      IsEnabled="{Binding CanEditInputs}"
-                                     AutomationProperties.Name="Asking price in silver"
+                                     AutomationProperties.Name="{l:T awakened.sale.priceName}"
                                      FontSize="{DynamicResource UiFontSizeHeading}"
                                      FontWeight="SemiBold"
-                                     Watermark="Asking price"
+                                     Watermark="{l:T awakened.sale.price}"
                                      MaxLength="18" />
                             <TextBlock Grid.Column="1"
                                        Classes="UiSectionTitle"
-                                       Text="silver"
+                                       Text="{l:T awakened.sale.silver}"
                                        VerticalAlignment="Center" />
                         </Grid>
 
@@ -75,14 +76,14 @@
                         </Grid>
 
                         <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
-                            <controls:StatTile Classes="Text" Label="Attuned to" Value="{Binding Item.AttunedTo}" />
-                            <controls:StatTile Grid.Column="1" Classes="Text" Label="Strain" Value="{Binding Item.Strain}" />
-                            <controls:StatTile Grid.Column="2" Classes="Text" Label="PvP fame" Value="{Binding Item.PvPFameGained}" />
+                            <controls:StatTile Classes="Text" Label="{l:T awakened.table.attunedTo}" Value="{Binding Item.AttunedTo}" />
+                            <controls:StatTile Grid.Column="1" Classes="Text" Label="{l:T awakened.table.strain}" Value="{Binding Item.Strain}" />
+                            <controls:StatTile Grid.Column="2" Classes="Text" Label="{l:T awakened.table.pvpFame}" Value="{Binding Item.PvPFameGained}" />
                         </Grid>
 
                         <StackPanel Spacing="7">
-                            <TextBlock Classes="UiSectionTitle" Text="Traits" />
-                            <controls:EmptyState Classes="Inline" Message="No traits." IsVisible="{Binding !Item.HasTraits}" />
+                            <TextBlock Classes="UiSectionTitle" Text="{l:T awakened.details.traits}" />
+                            <controls:EmptyState Classes="Inline" Message="{l:T awakened.details.noTraits}" IsVisible="{Binding !Item.HasTraits}" />
                             <ItemsControl ItemsSource="{Binding Item.Traits}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate x:DataType="vm:LegendaryTraitRowViewModel">
@@ -109,17 +110,17 @@
                         </StackPanel>
 
                         <Button Classes="UiAction"
-                                Content="View in calculator"
+                                Content="{l:T awakened.details.calculator}"
                                 IsVisible="{Binding Item.CanViewInCalculator}"
                                 IsEnabled="{Binding !IsPosting}"
                                 Command="{Binding OpenCalculatorCommand}" />
 
                         <StackPanel Spacing="4">
-                            <TextBlock Classes="UiLabel" Text="In-game contact" />
+                            <TextBlock Classes="UiLabel" Text="{l:T awakened.sale.contact}" />
                             <TextBox Text="{Binding InGameName}"
                                      IsEnabled="{Binding CanEditInputs}"
-                                     AutomationProperties.Name="In-game contact"
-                                     Watermark="Albion character name"
+                                     AutomationProperties.Name="{l:T awakened.sale.contact}"
+                                     Watermark="{l:T awakened.sale.contactHint}"
                                      MaxLength="100" />
                         </StackPanel>
                     </StackPanel>
@@ -137,17 +138,17 @@
                         <TextBlock Classes="UiLabel" Text="{Binding DiscordHelp}" />
                         <WrapPanel IsVisible="{Binding ShowDiscordSetup}">
                             <Button Classes="UiAction"
-                                    Content="Check AFM account"
+                                    Content="{l:T awakened.sale.checkAccount}"
                                     Margin="0,0,8,0"
                                     IsVisible="{Binding ShowAccountLink}"
                                     Command="{Binding OpenAccountCommand}" />
                             <Button Classes="UiAction"
-                                    Content="Open AFM Discord"
+                                    Content="{l:T awakened.sale.openDiscord}"
                                     IsVisible="{Binding ShowDiscordInvite}"
                                     Command="{Binding OpenDiscordInviteCommand}" />
                         </WrapPanel>
                         <Button Classes="UiAction"
-                                Content="Open Discord post"
+                                Content="{l:T awakened.details.openDiscordPost}"
                                 HorizontalAlignment="Left"
                                 IsVisible="{Binding ShowOpenDiscordPost}"
                                 Command="{Binding OpenDiscordPostCommand}" />

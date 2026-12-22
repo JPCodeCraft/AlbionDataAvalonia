@@ -38,53 +38,7 @@ public class Trade
     public AlbionServer? Server { get; set; }
 
     [NotMapped]
-    public string TradeTypeFormatted
-    {
-        get
-        {
-            switch (Type)
-            {
-                case TradeType.Instant:
-                    return "Instant";
-                case TradeType.Order:
-                    return "Order";
-                default:
-                    return "Unknown";
-            }
-        }
-    }
-
-    [NotMapped]
-    public string TradeOperationFormatted
-    {
-        get
-        {
-            switch (Operation)
-            {
-                case TradeOperation.Buy:
-                    return "Buy";
-                case TradeOperation.Sell:
-                    return "Sell";
-                default:
-                    return "Unknown";
-            }
-        }
-    }
-
-    [NotMapped]
     public bool IsPartialOrder => OrderAmount is { } orderAmount && orderAmount > Amount;
-
-    [NotMapped]
-    public string OrderAmountFormatted => OrderAmount is { } orderAmount ? $"of {orderAmount:N0}" : string.Empty;
-
-    [NotMapped]
-    public string QualityLevelFormatted
-    {
-        get
-        {
-            return AlbionDataAvalonia.Items.ItemQuality.Format(QualityLevel);
-        }
-    }
 
     public Trade()
     {

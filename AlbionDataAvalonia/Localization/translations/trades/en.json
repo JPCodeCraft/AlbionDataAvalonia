@@ -1,0 +1,107 @@
+{
+  "filters": {
+    "search": "Search loaded items",
+    "searchHint": "Item name",
+    "count": "Trades to load",
+    "server": "Server",
+    "type": "Trade type",
+    "operation": "Operation",
+    "location": "Location"
+  },
+  "actions": {
+    "refresh": "Refresh",
+    "export": "Export CSV…",
+    "setQuality": "Set quality…",
+    "addToPortfolio": "Add to Portfolio…",
+    "delete": "Delete selected…"
+  },
+  "table": {
+    "server": "Server",
+    "player": "Player",
+    "premium": "Premium",
+    "received": "Received",
+    "type": "Type",
+    "operation": "Operation",
+    "quality": "Quality",
+    "portfolio": "Portfolio",
+    "item": "Item",
+    "location": "Location",
+    "amount": "Amount",
+    "unitSilver": "Unit silver",
+    "totalSilver": "Total silver"
+  },
+  "type": {
+    "instant": "Instant",
+    "order": "Order"
+  },
+  "operation": {
+    "buy": "Buy",
+    "sell": "Sell",
+    "bought": "Bought",
+    "sold": "Sold"
+  },
+  "yes": "Yes",
+  "no": "No",
+  "ofOrder": "of {amount}",
+  "ofOrderTip": "Filled amount of the full order",
+  "none": "No trades to show.",
+  "noneHint": "Market trades you make while the client runs appear here. If you expected some, check the filters above.",
+  "footer": {
+    "selected": "Selected:",
+    "items": "items",
+    "silver": "silver",
+    "average": "Average:",
+    "copyItems": "Copy selected items",
+    "copySilver": "Copy selected silver",
+    "copyAverage": "Copy average silver"
+  },
+  "exporting": "Exporting CSV…",
+  "exportTitle": "Export trades to CSV",
+  "exportFailed": "Export failed. The file may be incomplete.",
+  "loadFailed": "Could not load trades. Your current list is unchanged. Select Refresh to try again.",
+  "delete": {
+    "title": "Delete {count, plural, one {trade} other {trades}}?",
+    "heading": "Delete {count, plural, one {# trade} other {# trades}}?",
+    "text": "This will delete {count, plural, one {# trade} other {# trades}} and cannot be recovered from the app.",
+    "running": "Deleting selected trades...",
+    "done": "Delete: {count, plural, one {# trade} other {# trades}} deleted."
+  },
+  "quality": {
+    "title": "Set trade quality",
+    "text": "Choose the quality to save for {count, plural, one {# selected trade} other {# selected trades}}.",
+    "name": "Trade quality",
+    "invalid": "Quality update failed. Select a quality between Unknown and Masterpiece.",
+    "running": "Updating selected trade quality...",
+    "failed": "Quality update failed. Check logs for details.",
+    "done": "Quality: {count, plural, one {# trade} other {# trades}} updated to {quality}.",
+    "skipped": "{count, plural, one {# uploaded trade} other {# uploaded trades}} skipped."
+  },
+  "portfolio": {
+    "signInTitle": "Sign in required",
+    "signIn": "Sign in to AFM before adding trades to Portfolio.",
+    "error": "Portfolio: {error}",
+    "adding": "Adding selected trades to Portfolio…",
+    "failed": "Portfolio upload failed. Check logs for details.",
+    "againTitle": "Upload {count, plural, one {trade} other {trades}} again?",
+    "againText": "{count} of {selected, plural, one {# selected trade} other {# selected trades}} {count, plural, one {is} other {are}} already marked as uploaded to Portfolio. If you continue, {count, plural, one {it will be added again as a new Portfolio transaction} other {they will be added again as new Portfolio transactions}}.",
+    "againConfirm": "Upload again",
+    "confirmTitle": "Confirm Portfolio upload",
+    "confirmText": "Upload {count, plural, one {# selected trade} other {# selected trades}} to Portfolio?",
+    "premium": "Premium active for {count, plural, one {# selected sale} other {# selected sales}}",
+    "premiumMixed": "The selected sales have different Premium statuses. Checking or unchecking this overrides every selected sale; leave it mixed to keep each sale's status.",
+    "premiumNote": "Change this only if the captured Premium status was wrong. The change is saved to the selected sale records.",
+    "premiumPurchases": "Premium status applies only to sales; all selected trades are purchases.",
+    "upload": "Upload",
+    "qualityTitle": "Select Portfolio quality",
+    "qualityText": "Some selected trades have Unknown quality. Choose the Portfolio quality to use for each item group.",
+    "qualityGroup": "{server} · {count, plural, one {# trade} other {# trades}}",
+    "qualityFor": "Quality for {item}",
+    "loadFailed": "Failed to load portfolio positions.",
+    "imported": "{count} imported",
+    "reuploaded": "{count} reuploaded",
+    "skipped": "{count} skipped",
+    "failedCount": "{count} failed",
+    "result": "Portfolio: {parts}",
+    "resultNote": "Portfolio: {parts}. {note}"
+  }
+}

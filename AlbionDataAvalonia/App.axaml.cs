@@ -428,12 +428,12 @@ public partial class App : Application
             if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
             {
                 var dialog = new ConfirmDialog(
-                    "Update available",
-                    $"{update.ChannelLabel} update available",
-                    $"Version {update.Version} is available. Automatic updates are not supported on this platform, so download and install the new version manually.",
-                    "Open releases",
+                    AppText.Get("app.update.availableTitle"),
+                    AppText.Get("app.update.availableHeading", ("channel", update.IsBeta ? AppText.Get("settings.general.updates.beta") : AppText.Get("settings.general.updates.stable"))),
+                    AppText.Get("app.update.availableText", ("version", update.Version)),
+                    AppText.Get("app.update.openReleases"),
                     destructive: false,
-                    cancel: "OK");
+                    cancel: AppText.Get("shared.actions.ok"));
                 if (await dialog.ShowAsync(desktop.MainWindow)
                     && Uri.TryCreate(update.ReleasePageUrl, UriKind.Absolute, out var releases))
                 {
@@ -456,10 +456,10 @@ public partial class App : Application
         {
             var owner = (Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.MainWindow;
             return new AlertDialog(
-                "Restart required",
-                $"Update to version {version} failed",
-                "Recording has stopped while preparing the update. The app will close. Reopen AFM to resume recording and try the update again.",
-                "Close app").ShowAsync(owner);
+                AppText.Get("app.update.restartTitle"),
+                AppText.Get("app.update.failedHeading", ("version", version)),
+                AppText.Get("app.update.failedText"),
+                AppText.Get("app.update.closeApp")).ShowAsync(owner);
         });
         await dialogTask.ConfigureAwait(false);
     }
@@ -648,7 +648,7 @@ public static class ServiceCollectionExtensions
         collection.AddSingleton<DesktopClientCore>();
         collection.AddSingleton<MailService>();
         collection.AddSingleton<TradeService>();
-        collection.AddSingleton(provider => new PortfolioUploadService(provider.GetRequiredService<DesktopClientCore>().Core));
+        collection.AddSingleton(provider => new PortfolioUploadService(provider.GetRequiredService<DesktopClientCore>().Core, AppText.Texts));
         collection.AddSingleton<MobsService>();
         collection.AddSingleton(provider => provider.GetRequiredService<DesktopClientCore>().Core.Items);
         collection.AddSingleton(provider => provider.GetRequiredService<DesktopClientCore>().Core.Achievements);

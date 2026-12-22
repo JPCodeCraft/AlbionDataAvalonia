@@ -1,4 +1,5 @@
 using AlbionDataAvalonia.DB;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Ui;
 using Avalonia.Data.Converters;
 using Avalonia.Media;
@@ -22,6 +23,9 @@ public static class UiValueConverters
 
     public static readonly FuncValueConverter<object?, string> WholeNumber = new(value =>
         value is IFormattable number ? number.ToString("N0", CultureInfo.CurrentCulture) : "");
+
+    // "Warning and up" for the choice of log levels.
+    public static readonly FuncValueConverter<object?, string> LogLevelAndUp = new(value => AppText.Get("appLogs.andUp", ("level", value)));
 
     // The color of a kind of stored data; null is the rest of the database.
     public static readonly FuncValueConverter<DataCleanupType?, IBrush> StorageBrush = new(type => UiPalette.Brush(ActivityPalette.Storage(type)));
