@@ -22,6 +22,24 @@ public static class ActivityPlaySessionProjection
     public static double Seconds(ActivityPlaySession playSession, IEnumerable<ActivitySession> runs, DateTime nowUtc) =>
         Seconds(Start(playSession, runs), End(playSession, nowUtc), playSession.AwaySeconds);
 
+    /// <summary>
+    /// Time played in a period: the part of each session inside it. Only the running session goes on to the period's end;
+    /// any other stops where it was saved. Only the total of a session's time away is known, so one that began before the
+    /// period counts that time as before it when it fits there.
+    /// </summary>
+    public static double SecondsInPeriod(IEnumerable<ActivityPlaySession> saved, ActivityPlaySession? running, DateTime fromUtc, DateTime toUtc)
+    {
+        var total = saved.Where(x => x.Id != running?.Id).Sum(x => Inside(x, x.EndedAtUtc ?? x.LastActivityAtUtc));
+        return running is null ? total : total + Inside(running, toUtc);
+
+        double Inside(ActivityPlaySession value, DateTime endUtc)
+        {
+            var end = endUtc < toUtc ? endUtc : toUtc;
+            var start = value.StartedAtUtc > fromUtc ? value.StartedAtUtc : fromUtc;
+            return Math.Min(Seconds(start, end), Seconds(value.StartedAtUtc, end, value.AwaySeconds));
+        }
+    }
+
     /// <summary>A session starts at its saved start, or at a run that began before it.</summary>
     public static DateTime Start(ActivityPlaySession playSession, IEnumerable<ActivitySession> runs) =>
         runs.Select(x => x.StartedAtUtc).Append(playSession.StartedAtUtc).Min();

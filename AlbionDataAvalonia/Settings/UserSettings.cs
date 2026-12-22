@@ -3,7 +3,9 @@ namespace AlbionDataAvalonia.Settings;
 using Serilog;
 using Serilog.Events;
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 
 public enum StartupWindowMode
 {
@@ -289,57 +291,31 @@ public class UserSettings : INotifyPropertyChanged
         }
     }
 
-    // The streamer window shows only the sections chosen here.
-    private bool streamerShowSilver = true;
-    public bool StreamerShowSilver { get => streamerShowSilver; set => SetStreamerOption(ref streamerShowSilver, value, nameof(StreamerShowSilver)); }
-
-    private bool streamerShowCombat = true;
-    public bool StreamerShowCombat { get => streamerShowCombat; set => SetStreamerOption(ref streamerShowCombat, value, nameof(StreamerShowCombat)); }
-
-    private bool streamerShowGathering;
-    public bool StreamerShowGathering { get => streamerShowGathering; set => SetStreamerOption(ref streamerShowGathering, value, nameof(StreamerShowGathering)); }
-
-    private bool streamerShowChart;
-    public bool StreamerShowChart { get => streamerShowChart; set => SetStreamerOption(ref streamerShowChart, value, nameof(StreamerShowChart)); }
-
-    private bool streamerPartyTotals;
-    public bool StreamerPartyTotals { get => streamerPartyTotals; set => SetStreamerOption(ref streamerPartyTotals, value, nameof(StreamerPartyTotals)); }
-
-    private bool streamerChromaKey;
-    public bool StreamerChromaKey { get => streamerChromaKey; set => SetStreamerOption(ref streamerChromaKey, value, nameof(StreamerChromaKey)); }
-
-    // 0 combat, 1 gathering, 2 fame, matching the activity chart modes.
-    private int streamerChartModeIndex;
-    public int StreamerChartModeIndex
+    // The streamer windows, by number: one at first, up to three. A change inside a view counts as a change here, so it is saved.
+    private IReadOnlyList<StreamerViewSettings> streamerViews;
+    public IReadOnlyList<StreamerViewSettings> StreamerViews
     {
-        get => streamerChartModeIndex;
+        get => streamerViews;
+        [MemberNotNull(nameof(streamerViews))]
         set
         {
-            var clamped = Math.Clamp(value, 0, 2);
-            if (streamerChartModeIndex == clamped) return;
-            streamerChartModeIndex = clamped;
-            OnPropertyChanged(nameof(StreamerChartModeIndex));
-            Log.Information("Streamer chart mode set to {StreamerChartModeIndex}", streamerChartModeIndex);
+            foreach (var view in streamerViews ?? []) view.PropertyChanged -= OnStreamerViewChanged;
+            streamerViews = StreamerViewSettings.Normalize(value);
+            foreach (var view in streamerViews) view.PropertyChanged += OnStreamerViewChanged;
+            OnPropertyChanged(nameof(StreamerViews));
         }
     }
 
-    // 0 small (headline numbers only), 1 medium, 2 large (with breakdowns), 3 mini (session clock, total silver and
-    // silver per hour). Mini came last, so it is 3 rather than renumbering the sizes people already chose.
-    private int streamerSizeIndex = 1;
-    public int StreamerSizeIndex
+    public UserSettings() => StreamerViews = [new()];
+
+    private void OnStreamerViewChanged(object? sender, PropertyChangedEventArgs args)
     {
-        get => streamerSizeIndex;
-        set
-        {
-            var clamped = Math.Clamp(value, 0, 3);
-            if (streamerSizeIndex == clamped) return;
-            streamerSizeIndex = clamped;
-            OnPropertyChanged(nameof(StreamerSizeIndex));
-            Log.Information("Streamer size set to {StreamerSizeIndex}", streamerSizeIndex);
-        }
+        OnPropertyChanged(nameof(StreamerViews));
+        if (args.PropertyName is not (nameof(StreamerViewSettings.WindowPlacement) or nameof(StreamerViewSettings.Label)))
+            Log.Information("Streamer view {View}: {Setting} changed", (sender as StreamerViewSettings)?.Id, args.PropertyName);
     }
 
-    // Where the main and streamer windows were last closed; none opens them at the default spot.
+    // Where the main window was last closed; none opens it at the default spot.
     private WindowPlacement? mainWindowPlacement;
     public WindowPlacement? MainWindowPlacement
     {
@@ -349,31 +325,6 @@ public class UserSettings : INotifyPropertyChanged
             if (mainWindowPlacement == value) return;
             mainWindowPlacement = value;
             OnPropertyChanged(nameof(MainWindowPlacement));
-        }
-    }
-
-    private bool streamerWindowOpen;
-    // Remembered so the streamer window reopens on the next start; quitting the app keeps it set.
-    public bool StreamerWindowOpen
-    {
-        get => streamerWindowOpen;
-        set
-        {
-            if (streamerWindowOpen == value) return;
-            streamerWindowOpen = value;
-            OnPropertyChanged(nameof(StreamerWindowOpen));
-        }
-    }
-
-    private WindowPlacement? streamerWindowPlacement;
-    public WindowPlacement? StreamerWindowPlacement
-    {
-        get => streamerWindowPlacement;
-        set
-        {
-            if (streamerWindowPlacement == value) return;
-            streamerWindowPlacement = value;
-            OnPropertyChanged(nameof(StreamerWindowPlacement));
         }
     }
 
@@ -482,14 +433,6 @@ public class UserSettings : INotifyPropertyChanged
             OnPropertyChanged(nameof(MapReplaySpeed));
             Log.Information("Map replay speed set to {MapReplaySpeed}x", mapReplaySpeed);
         }
-    }
-
-    private void SetStreamerOption(ref bool field, bool value, string propertyName)
-    {
-        if (field == value) return;
-        field = value;
-        OnPropertyChanged(propertyName);
-        Log.Information("{Setting} set to {Value}", propertyName, value);
     }
 
     private bool disableAwakeningItemsTracker;

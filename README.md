@@ -210,9 +210,18 @@ Click **Open map** on the Activity page to open the map in its own window.
 - **Live** follows you through the zone and draws your path, kills, loot, gathering, deaths, zone exits and map icons. Choose whether they fade after 1, 5 or 15 minutes, or never.
 - **History** replays any past run. Pick it from the list and press play, or drag along the timeline. Choose how fast it plays, from 1× to 64×; it starts at 2×.
 
-### Streamer window
+### Streamer windows
 
-Click **Open streamer window** for a small window with your current session's numbers that you can capture in OBS or another streaming app. Choose what it shows, its size and a green background for chroma key in **Settings › Streamer**.
+Click **Open streamer window** for a small window with your numbers that you can capture in OBS or another streaming app. In **Settings › Streamer** you choose what it shows, its label, its size and a green background for chroma key.
+
+**Add view** gives you a second and third window, each with its own settings. Each one counts its own period:
+
+- **Current run** or **Session**: the same numbers as on the Activity page.
+- **Last X hours**: from 1 to 168 hours back.
+- **Today**: since midnight, your time.
+- **This stream**: from when you press **Start now**, also past midnight.
+
+The windows are called **AFM Streamer**, **AFM Streamer 2** and **AFM Streamer 3**, so your streaming app can tell them apart.
 
 ### Turning it off
 
@@ -235,7 +244,7 @@ Press **Disable recording** on the Activity page, or turn off **Record activity*
 - **General**: the update channel (**Stable** or **Beta**), what the window does when the client starts, starting with your system, and whether minimize and close hide it in the tray.
 - **Uploads & sharing**: public or Private mode for market orders, sharing, character specs, the island tracker and upload speed.
 - **Trackers**: turn activity recording and awakened items on or off, and choose the loot value and how many decimals short numbers such as 11.3M show.
-- **Streamer**: what the streamer window shows.
+- **Streamer**: up to three streamer windows, and what each one counts and shows.
 - **Data & backups**: storage used, deleting old history, and automatic backups.
 - **About**: your version, links, and a diagnostics mode for bug reports.
 

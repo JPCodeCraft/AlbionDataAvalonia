@@ -274,7 +274,7 @@ public sealed class DiagnosticsReport
         text.AppendLine("App");
         text.AppendLine(Indent + Join($"CPU {cpuPercent.ToString("0.0", CultureInfo.CurrentCulture)}%",
             $"memory {UiFormat.Bytes(Environment.WorkingSet)}", $"database {DescribeDatabaseSize()}"));
-        text.AppendLine(Indent + Join($"Map window: {(mapWindow.IsOpen ? "open" : "closed")}", $"streamer: {(streamerWindow.IsOpen ? "open" : "closed")}",
+        text.AppendLine(Indent + Join($"Map window: {(mapWindow.IsOpen ? "open" : "closed")}", $"streamer: {streamerWindow.OpenCount} of {user.StreamerViews.Count} open",
             $"activity recording: {OnOff(user.ActivityRecordingEnabled)}", $"diagnostics mode: {OnOff(packetDiagnostics.IsEnabled)}"));
     }
 

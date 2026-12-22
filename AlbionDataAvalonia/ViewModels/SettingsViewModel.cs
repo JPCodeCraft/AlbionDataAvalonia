@@ -33,7 +33,6 @@ public partial class SettingsViewModel : ViewModelBase
     private readonly ActivityTrackerService? activityTracker;
     private readonly AuthService? authService;
     private readonly DatabaseBackupService? databaseBackupService;
-    private readonly ActivityStreamerWindowService? streamerWindow;
     private readonly PacketDiagnostics? packetDiagnostics;
     private readonly IDialogService? dialogs;
 
@@ -42,10 +41,6 @@ public partial class SettingsViewModel : ViewModelBase
 
     [ObservableProperty]
     private int selectedTabIndex;
-
-    // A live copy of the streamer window, read only while the Streamer tab is on screen.
-    [ObservableProperty]
-    private ActivityStreamerViewModel? streamerPreview;
 
     [ObservableProperty]
     private double powSolveTimeAverage;
@@ -83,31 +78,14 @@ public partial class SettingsViewModel : ViewModelBase
     private DateTimeOffset lastPowSolveStatsRefresh = DateTimeOffset.MinValue;
     private IDisposable? pendingPowSolveStatsRefreshRegistration;
 
-    public bool CanOpenStreamerWindow => streamerWindow is not null;
-    public string StreamerWindowButtonText => streamerWindow?.ButtonText ?? "";
-
-    [RelayCommand] private void ToggleStreamerWindow() => streamerWindow?.Toggle();
-
     partial void OnSelectedTabIndexChanged(int value)
     {
-        UpdateStreamerPreview(value == StreamerTabIndex);
+        Streamer.SetVisible(value == StreamerTabIndex);
         if (value == DataTabIndex) _ = RefreshStorageAsync();
     }
 
-    public void UpdateStreamerPreview(bool visible)
-    {
-        if (visible && StreamerPreview is null && streamerWindow is not null)
-        {
-            var preview = streamerWindow.CreateViewModel();
-            StreamerPreview = preview;
-            preview.Start();
-        }
-        else if (!visible && StreamerPreview is { } preview)
-        {
-            StreamerPreview = null;
-            preview.Dispose();
-        }
-    }
+    /// <summary>The Streamer tab.</summary>
+    public StreamerSettingsViewModel Streamer { get; }
 
     /// <summary>The Update now button in Settings › About.</summary>
     public ClientUpdateViewModel Update { get; }
@@ -115,6 +93,7 @@ public partial class SettingsViewModel : ViewModelBase
     public SettingsViewModel()
     {
         UserSettings = new UserSettings();
+        Streamer = new StreamerSettingsViewModel(UserSettings, null);
         Update = new ClientUpdateViewModel();
     }
 
@@ -139,7 +118,7 @@ public partial class SettingsViewModel : ViewModelBase
         this.authService = authService;
         Sharing = new PrivateSharingViewModel(afmUploader, clipboard);
         this.databaseBackupService = databaseBackupService;
-        this.streamerWindow = streamerWindow;
+        Streamer = new StreamerSettingsViewModel(settingsManager.UserSettings, streamerWindow);
         this.dataCleanup = dataCleanup;
         this.packetDiagnostics = packetDiagnostics;
         this.dialogs = dialogs;
@@ -150,8 +129,6 @@ public partial class SettingsViewModel : ViewModelBase
                 OnPropertyChanged(nameof(DiagnosticsFilePath));
             });
         InitializeCleanup();
-        if (streamerWindow is not null)
-            streamerWindow.IsOpenChanged += (_, _) => OnPropertyChanged(nameof(StreamerWindowButtonText));
 
         UserSettings = _settingsManager.UserSettings;
         UserSettings.PropertyChanged += OnUserSettingsPropertyChanged;
@@ -232,29 +209,6 @@ public partial class SettingsViewModel : ViewModelBase
 
     public string NumberDecimalsText => $"Silver, fame, damage and item counts in Activity, such as {UiFormat.Compact(11_254_300)}. " +
         $"Hundreds show one less: {UiFormat.Compact(845_670)}.";
-
-    // Mini is stored as 3 (it came last) but listed first, from smallest to largest.
-    public IReadOnlyList<Option<int>> StreamerSizeOptions { get; } = [new(3, "Mini"), new(0, "Small"), new(1, "Medium"), new(2, "Large")];
-
-    public Option<int> SelectedStreamerSize
-    {
-        get => UiOptions.Find(StreamerSizeOptions, UserSettings.StreamerSizeIndex);
-        set { if (value is not null) UserSettings.StreamerSizeIndex = value.Value; }
-    }
-
-    // Mini always shows the same three lines, so the section switches don't apply to it.
-    public bool StreamerSectionsApply => UserSettings.StreamerSizeIndex != 3;
-    public IReadOnlyList<Option<int>> StreamerChartModeOptions { get; } = [new(0, "Combat"), new(1, "Gathering"), new(2, "Fame")];
-
-    public string StreamerSizeText => UserSettings.StreamerSizeIndex switch
-    {
-        3 => "Session time, total silver and silver per hour only, in three lines.",
-        0 => "Main numbers only, without the chart.",
-        2 => "Adds breakdowns and the session name.",
-        _ => "Numbers and chart."
-    };
-
-    public string StreamerChartText => UserSettings.StreamerSizeIndex is 0 or 3 ? "Hidden at Mini and Small sizes." : "";
 
     public bool TrackAwakenedItems
     {
@@ -409,15 +363,6 @@ public partial class SettingsViewModel : ViewModelBase
         {
             OnPropertyChanged(nameof(SelectedNumberDecimals));
             OnPropertyChanged(nameof(NumberDecimalsText));
-            return;
-        }
-
-        if (e.PropertyName == nameof(UserSettings.StreamerSizeIndex))
-        {
-            OnPropertyChanged(nameof(SelectedStreamerSize));
-            OnPropertyChanged(nameof(StreamerSizeText));
-            OnPropertyChanged(nameof(StreamerChartText));
-            OnPropertyChanged(nameof(StreamerSectionsApply));
             return;
         }
 

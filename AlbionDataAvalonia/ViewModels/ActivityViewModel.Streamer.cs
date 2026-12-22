@@ -15,15 +15,15 @@ public partial class ActivityViewModel
     {
         if (service is null) return;
         streamerWindow = service;
-        service.IsOpenChanged += OnStreamerWindowOpenChanged;
+        service.Changed += OnStreamerWindowsChanged;
     }
 
-    private void OnStreamerWindowOpenChanged(object? sender, EventArgs args) => OnPropertyChanged(nameof(StreamerWindowButtonText));
+    private void OnStreamerWindowsChanged(object? sender, EventArgs args) => OnPropertyChanged(nameof(StreamerWindowButtonText));
 
-    [RelayCommand] private void ToggleStreamerWindow() => streamerWindow?.Toggle();
+    [RelayCommand] private void ToggleStreamerWindow() => streamerWindow?.ToggleAll();
 
     private void DisposeStreamerWindow()
     {
-        if (streamerWindow is not null) streamerWindow.IsOpenChanged -= OnStreamerWindowOpenChanged;
+        if (streamerWindow is not null) streamerWindow.Changed -= OnStreamerWindowsChanged;
     }
 }

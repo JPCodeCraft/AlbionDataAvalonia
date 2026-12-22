@@ -38,6 +38,26 @@ public sealed partial class ActivityPersistence
             return new ActivityPlaySessionHeader(playSession, runs);
         }, cancellationToken);
 
+    /// <summary>
+    /// A character's saved play sessions that end after a time, for the length of a period such as today. Like History,
+    /// it leaves out sessions without runs.
+    /// </summary>
+    public Task<IReadOnlyList<ActivityPlaySession>> GetPlaySessionsSinceAsync(ActivityOwner owner, DateTime fromUtc,
+        CancellationToken cancellationToken = default) => ReadAsync<IReadOnlyList<ActivityPlaySession>>(async ct =>
+        {
+            var pending = CapturePendingRead().Accepted.OfType<PlaySessionCommand>().Select(x => x.Value).ToArray();
+            await using var context = contextFactory();
+            var query = context.ActivityPlaySessions.AsNoTracking().Where(x => x.Server == owner.Server &&
+                (x.EndedAtUtc ?? x.LastActivityAtUtc) > fromUtc && context.ActivitySessions.Any(s => s.PlaySessionId == x.Id));
+            query = owner.CharacterId.Length > 0 ? query.Where(x => x.CharacterId == owner.CharacterId) : query.Where(x => x.CharacterName == owner.CharacterName);
+            var result = await query.ToDictionaryAsync(x => x.Id, ct);
+            // A session that just ended may still be waiting to be saved.
+            foreach (var value in pending)
+                if (value.Server == owner.Server && (owner.CharacterId.Length > 0 ? value.CharacterId == owner.CharacterId : value.CharacterName == owner.CharacterName) &&
+                    (!result.TryGetValue(value.Id, out var saved) || value.Revision > saved.Revision)) result[value.Id] = value;
+            return result.Values.ToArray();
+        }, cancellationToken);
+
     /// <summary>Takes this character's interrupted play session when it is back within the idle limit.</summary>
     internal ActivityPlaySession? TakeRecentPlaySession(ActivityOwner owner, DateTime nowUtc)
     {
