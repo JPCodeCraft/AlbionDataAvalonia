@@ -1,5 +1,6 @@
 using AlbionDataAvalonia.Activity.Models;
 using AlbionDataAvalonia.Items;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Maps;
 using AlbionDataAvalonia.Ui;
 using AlbionDataAvalonia.ViewModels;
@@ -370,7 +371,7 @@ public sealed class ActivityMapCanvas : Control
         if (visible.Length == 0) return;
         var start = ToScreen(ImagePoint(scene, visible[0].X, visible[0].Y), scale);
         context.DrawEllipse(UiPalette.Brush(ActivityPalette.PathStart), WhitePen, start, 5, 5);
-        hits.Add(new Hit(start, 7, "Run started here", [When(visible[0].CapturedAtUtc, scene)], []));
+        hits.Add(new Hit(start, 7, AppText.Get("map.runStarted"), [When(visible[0].CapturedAtUtc, scene)], []));
     }
 
     // The path in image coordinates, one shape per color step.
@@ -537,8 +538,8 @@ public sealed class ActivityMapCanvas : Control
         members.Where(IsMobKill).GroupBy(x => x.Subject).OrderByDescending(x => x.Count()).ThenBy(x => x.Key).ToArray();
 
     private static ItemRow ItemLine(string uniqueName, int quality, string name, long quantity, long? value, bool missing) =>
-        new(uniqueName, quality, $"{name}{(quality > 1 ? $" ({ItemQuality.Format(quality)})" : "")} ×{UiFormat.Whole(quantity)}",
-            missing && value is not > 0 ? "no price" : UiFormat.Compact(value ?? 0));
+        new(uniqueName, quality, $"{name}{(quality > 1 ? $" ({UiText.Quality(quality)})" : "")} ×{UiFormat.Whole(quantity)}",
+            missing && value is not > 0 ? AppText.Get("map.noPrice") : UiFormat.Compact(value ?? 0));
 
     // Pickups and gathering list their items, most valuable first; kills list their mobs, the most common first.
     private static IReadOnlyList<ItemRow> GroupItems(ActivityMapMarkerKind kind, IReadOnlyList<ActivityMapMarker> members) =>
@@ -554,10 +555,10 @@ public sealed class ActivityMapCanvas : Control
 
     private static string GroupTitle(ActivityMapMarkerKind kind, IReadOnlyList<ActivityMapMarker> members) => kind switch
     {
-        ActivityMapMarkerKind.Kill => UiFormat.Count(members.Count, "kill"),
-        ActivityMapMarkerKind.Loot => UiFormat.Count(members.Count, "pickup"),
-        ActivityMapMarkerKind.Gathering => $"{UiFormat.Whole(members.Sum(x => x.Quantity))} items gathered",
-        _ => UiFormat.Count(members.Count, "death")
+        ActivityMapMarkerKind.Kill => AppText.Get("map.counts.kills", ("count", members.Count)),
+        ActivityMapMarkerKind.Loot => AppText.Get("map.counts.pickups", ("count", members.Count)),
+        ActivityMapMarkerKind.Gathering => AppText.Get("map.counts.gathered", ("count", members.Sum(x => x.Quantity))),
+        _ => AppText.Get("map.counts.deaths", ("count", members.Count))
     };
 
     // Kills list the players under their mob rows, the most common first; pickups and gathering add a total under
@@ -569,9 +570,10 @@ public sealed class ActivityMapCanvas : Control
         {
             var items = ItemGroups(members).Length;
             if (items > GroupLinesShown)
-                lines.Add($"and {UiFormat.Count(items - GroupLinesShown, "more item")}");
+                lines.Add(AppText.Get("map.moreItems", ("count", items - GroupLinesShown)));
             var missing = members.Where(x => x.Value is null).Sum(x => x.Quantity);
-            lines.Add($"Total {Emv(members.Sum(x => x.Value ?? 0))}{(missing > 0 ? $" · {UiFormat.Whole(missing)} without a price" : "")}");
+            var value = UiFormat.Compact(members.Sum(x => x.Value ?? 0));
+            lines.Add(missing > 0 ? AppText.Get("map.totalUnpriced", ("value", value), ("count", missing)) : AppText.Get("map.total", ("value", value)));
         }
         else
         {
@@ -582,18 +584,16 @@ public sealed class ActivityMapCanvas : Control
                 .OrderByDescending(x => x.Count()).ThenBy(x => x.Key).ToArray();
             lines = groups.Take(shown).Select(x => x.Count() > 1 ? $"{x.Key} ×{x.Count()}" : x.Key).ToList();
             var more = mobs.Skip(GroupLinesShown).Sum(x => x.Count()) + groups.Skip(shown).Sum(x => x.Count());
-            if (more > 0) lines.Add($"and {UiFormat.Whole(more)} more");
+            if (more > 0) lines.Add(AppText.Get("map.more", ("count", more)));
         }
 
         var party = members.Count(x => !x.IsOwn);
-        if (party > 0 && party < members.Count) lines.Add($"{UiFormat.Whole(party)} by your party");
+        if (party > 0 && party < members.Count) lines.Add(AppText.Get("map.byParty", ("count", party)));
         var first = When(members.Min(x => x.CapturedAtUtc), scene);
         var last = When(members.Max(x => x.CapturedAtUtc), scene);
-        lines.Add(first == last ? first : scene.IsLive ? $"{last} to {first}" : $"{first} – {last}");
+        lines.Add(first == last ? first : scene.IsLive ? AppText.Get("map.range", ("from", last), ("to", first)) : $"{first} – {last}");
         return lines;
     }
-
-    private static string Emv(long silver) => $"EMV {UiFormat.Compact(silver)}";
 
     // Kill diamonds and gathering triangles are shared shapes around the origin, moved into place when drawn.
     private static StreamGeometry MarkerShape(ActivityMapMarkerKind kind, double radius)

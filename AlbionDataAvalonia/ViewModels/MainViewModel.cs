@@ -56,13 +56,16 @@ public partial class MainViewModel : ViewModelBase
     private readonly DiagnosticsReport? _diagnosticsReport;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(AppVersionText))]
     private string appVersion;
+
+    public string AppVersionText => AppText.Get("app.window.version", ("version", AppVersion));
 
     [ObservableProperty]
     private string locationName;
 
     [ObservableProperty]
-    private string playerName = "Detecting…";
+    private string playerName = AppText.Get("dashboard.detecting");
 
     [ObservableProperty]
     private string playerAffiliationText = string.Empty;
@@ -79,9 +82,9 @@ public partial class MainViewModel : ViewModelBase
 
     public string PremiumStatusText => HasPremium switch
     {
-        true => "Premium",
-        false => "No Premium",
-        null => "Premium Unknown"
+        true => AppText.Get("dashboard.premium.yes"),
+        false => AppText.Get("dashboard.premium.no"),
+        null => AppText.Get("dashboard.premium.unknown")
     };
 
     public bool IsPremium => HasPremium == true;
@@ -147,7 +150,7 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty]
     private int publicUploadSuccessCount;
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasPublicUploadFailures))]
+    [NotifyPropertyChangedFor(nameof(HasPublicUploadFailures), nameof(PublicUploadFailedText))]
     private int publicUploadFailedCount;
     [ObservableProperty]
     private int publicUploadedMarketOffersCount;
@@ -169,7 +172,7 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty]
     private int privateUploadSuccessCount;
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasPrivateUploadFailures))]
+    [NotifyPropertyChangedFor(nameof(HasPrivateUploadFailures), nameof(PrivateUploadFailedText))]
     private int privateUploadFailedCount;
     [ObservableProperty]
     private int privateUploadedMarketOffersCount;
@@ -188,6 +191,11 @@ public partial class MainViewModel : ViewModelBase
 
     public bool HasPublicUploadFailures => PublicUploadFailedCount > 0;
     public bool HasPrivateUploadFailures => PrivateUploadFailedCount > 0;
+
+    // These follow "uploads since start" on the same line.
+    public string PublicUploadFailedText => UiText.Separator + AppText.Get("dashboard.uploads.failed", ("count", PublicUploadFailedCount));
+    public string PrivateUploadFailedText => UiText.Separator + AppText.Get("dashboard.uploads.failed", ("count", PrivateUploadFailedCount));
+    public string PrivateModeText => UiText.Separator + AppText.Get("dashboard.uploads.privateMode");
 
     [ObservableProperty]
     private bool isInstallingMacOSCapturePermissions = false;
@@ -230,10 +238,10 @@ public partial class MainViewModel : ViewModelBase
             || IsMacOSCapturePermissionSetupOutdated);
     public string MacOSCapturePermissionButtonText =>
         IsInstallingMacOSCapturePermissions
-            ? "Installing..."
+            ? AppText.Get("app.macPermissions.installing")
             : IsMacOSCapturePermissionSetupOutdated
-                ? "Update permissions"
-                : "Install permissions";
+                ? AppText.Get("app.macPermissions.update")
+                : AppText.Get("app.macPermissions.install");
 
     private CancellationTokenSource? loginCancellationTokenSource;
     private bool loginCanceledByUser;
@@ -274,9 +282,9 @@ public partial class MainViewModel : ViewModelBase
         _settingsManager.UserSettings.PropertyChanged += OnUserSettingsPropertyChanged;
 
         LocationName = _playerState.Location.FriendlyName;
-        PlayerName = string.IsNullOrWhiteSpace(_playerState.PlayerName) ? "Detecting…" : _playerState.PlayerName;
+        PlayerName = string.IsNullOrWhiteSpace(_playerState.PlayerName) ? AppText.Get("dashboard.detecting") : _playerState.PlayerName;
         HasPremium = _playerState.HasPremium;
-        AlbionServerName = _playerState.AlbionServer?.Name ?? "Detecting…";
+        AlbionServerName = _playerState.AlbionServer is { } server ? AppText.Texts.Server(server.Name) : AppText.Get("dashboard.detecting");
         RefreshPlayerAffiliation();
 
         UploadQueueSize = _uploader.uploadQueueCount;
@@ -448,9 +456,9 @@ public partial class MainViewModel : ViewModelBase
 
         // Snapshots raised on capture threads are posted, so a late one can be older than the current state.
         LocationName = _playerState.Location.FriendlyName;
-        PlayerName = string.IsNullOrWhiteSpace(_playerState.PlayerName) ? "Detecting…" : _playerState.PlayerName;
+        PlayerName = string.IsNullOrWhiteSpace(_playerState.PlayerName) ? AppText.Get("dashboard.detecting") : _playerState.PlayerName;
         HasPremium = _playerState.HasPremium;
-        AlbionServerName = _playerState.AlbionServer?.Name ?? "Detecting…";
+        AlbionServerName = _playerState.AlbionServer is { } server ? AppText.Texts.Server(server.Name) : AppText.Get("dashboard.detecting");
         RefreshPlayerAffiliation();
         // Queued player snapshots must not overwrite newer saved preferences.
         UploadToAfmOnly = _settingsManager.UserSettings.UploadToAfmOnly;
@@ -750,7 +758,7 @@ public partial class MainViewModel : ViewModelBase
         loginCancellationTokenSource = cancellationTokenSource;
         loginCanceledByUser = false;
         IsLoginPending = true;
-        UpdateLoginStatus("Preparing Google sign-in...");
+        UpdateLoginStatus(AppText.Get("app.account.preparing"));
 
         try
         {
@@ -764,22 +772,22 @@ public partial class MainViewModel : ViewModelBase
             UpdateLoginStatus(ex.Kind switch
             {
                 AuthServiceErrorKind.LoopbackUnavailable =>
-                    "AFM could not reserve a local sign-in port. Close other AFM instances and try again.",
+                    AppText.Get("app.account.noPort"),
                 AuthServiceErrorKind.AuthorizationDenied =>
-                    "Google sign-in was canceled or denied.",
-                _ => "Sign-in failed. Check your connection and try again."
+                    AppText.Get("app.account.denied"),
+                _ => AppText.Get("app.account.failed")
             });
         }
         catch (OperationCanceledException) when (cancellationTokenSource.IsCancellationRequested)
         {
             UpdateLoginStatus(loginCanceledByUser
-                ? "Sign-in canceled."
-                : "Sign-in timed out. Try again.");
+                ? AppText.Get("app.account.canceled")
+                : AppText.Get("app.account.timedOut"));
         }
         catch (Exception ex)
         {
             Log.Error(ex, "An unexpected error occurred during login");
-            UpdateLoginStatus("Sign-in failed. Check your connection and try again.");
+            UpdateLoginStatus(AppText.Get("app.account.failed"));
         }
         finally
         {
@@ -799,13 +807,13 @@ public partial class MainViewModel : ViewModelBase
     {
         if (!Uri.TryCreate(LoginAuthorizationUrl, UriKind.Absolute, out var uri))
         {
-            UpdateLoginStatus("The sign-in link is not ready yet.");
+            UpdateLoginStatus(AppText.Get("app.account.linkNotReady"));
             return;
         }
 
         UpdateLoginStatus(SystemLauncher.TryOpenUrl(uri)
-            ? "Waiting for Google sign-in in your browser..."
-            : "AFM could not open your browser. Copy the sign-in link and open it in a browser on this computer.");
+            ? AppText.Get("app.account.waiting")
+            : AppText.Get("app.account.notOpened"));
     }
 
     [RelayCommand]
@@ -813,8 +821,8 @@ public partial class MainViewModel : ViewModelBase
     {
         if (string.IsNullOrWhiteSpace(LoginAuthorizationUrl)) return;
         UpdateLoginStatus(_clipboard is not null && await _clipboard.SetTextAsync(LoginAuthorizationUrl)
-            ? "Sign-in link copied. Open it in a browser on this computer."
-            : "Could not copy the sign-in link. Use Open browser again instead.");
+            ? AppText.Get("app.account.linkCopied")
+            : AppText.Get("app.account.linkNotCopied"));
     }
 
     [RelayCommand]
@@ -826,7 +834,7 @@ public partial class MainViewModel : ViewModelBase
         }
 
         loginCanceledByUser = true;
-        UpdateLoginStatus("Canceling sign-in...");
+        UpdateLoginStatus(AppText.Get("app.account.canceling"));
         loginCancellationTokenSource.Cancel();
     }
 
@@ -864,7 +872,7 @@ public partial class MainViewModel : ViewModelBase
 
         LoginAuthorizationUrl = authorizationUri.AbsoluteUri;
         UpdateLoginStatus(SystemLauncher.TryOpenUrl(authorizationUri)
-            ? "Waiting for Google sign-in in your browser..."
-            : "AFM could not open your browser. Copy the sign-in link and open it in a browser on this computer.");
+            ? AppText.Get("app.account.waiting")
+            : AppText.Get("app.account.notOpened"));
     }
 }

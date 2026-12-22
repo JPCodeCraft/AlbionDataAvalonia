@@ -1,5 +1,6 @@
 using AlbionDataAvalonia.Activity;
 using AlbionDataAvalonia.Activity.Models;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Network.Services;
 using AlbionDataAvalonia.Ui.Services;
 using Avalonia.Platform.Storage;
@@ -60,17 +61,17 @@ public partial class ActivityLootExport : ObservableObject, IDisposable
             CsvExportOptions? options = null;
             if (format == LootExportFormat.LootLoggerViewer)
             {
-                file = await files.SaveAsync("Export loot for Loot Logger Viewer", $"loot-events-{DateTime.Now:yyyy-MM-dd-HH-mm-ss}.txt", "Loot Logger files", "*.txt");
+                file = await files.SaveAsync(AppText.Get("activity.export.viewerDialog"), $"loot-events-{DateTime.Now:yyyy-MM-dd-HH-mm-ss}.txt", AppText.Get("activity.export.viewerFiles"), "*.txt");
             }
             else
             {
-                var target = await files.PickCsvExportAsync("Export loot for AFM Loot Logger", $"afm-loot-log-{DateTime.Now:yyyyMMdd_HHmmss}.csv");
+                var target = await files.PickCsvExportAsync(AppText.Get("activity.export.afmDialog"), $"afm-loot-log-{DateTime.Now:yyyyMMdd_HHmmss}.csv");
                 (file, options) = (target?.File, target?.Options);
             }
             if (file is null) return;
             if (!CanStart)
             {
-                StatusText = "Export canceled.";
+                StatusText = AppText.Get("activity.export.canceled");
                 return;
             }
             await using var stream = await file.OpenWriteAsync();
@@ -82,9 +83,9 @@ public partial class ActivityLootExport : ObservableObject, IDisposable
             Log.Error(error, "Could not open the loot export file.");
             StatusText = error switch
             {
-                UnauthorizedAccessException => "Couldn't save there because access was denied. Choose another folder.",
-                IOException => "Couldn't save the file. Close it if another program has it open, or choose another name.",
-                _ => "Couldn't start the export."
+                UnauthorizedAccessException => AppText.Get("activity.export.denied"),
+                IOException => AppText.Get("activity.export.inUse"),
+                _ => AppText.Get("activity.export.notStarted")
             };
         }
         finally
@@ -106,14 +107,14 @@ public partial class ActivityLootExport : ObservableObject, IDisposable
         IsExporting = true;
         IsPreparing = true;
         Percent = 0;
-        StatusText = "Preparing export…";
+        StatusText = AppText.Get("activity.export.preparing");
         try
         {
             var records = await persistence.GetLootExportSnapshotAsync(query, linked.Token);
             linked.Token.ThrowIfCancellationRequested();
             var omitted = format == LootExportFormat.LootLoggerViewer ? records.Count(x => x.Quantity <= 0) : 0;
             IsPreparing = false;
-            StatusText = "Exporting loot…";
+            StatusText = AppText.Get("activity.export.exporting");
             var progress = new Progress<int>(value =>
             {
                 if (!isDisposed && IsExporting && exportVersion == version) Percent = value;
@@ -126,19 +127,19 @@ public partial class ActivityLootExport : ObservableObject, IDisposable
             }, linked.Token);
             linked.Token.ThrowIfCancellationRequested();
             Percent = 100;
-            StatusText = $"Exported {records.Count - omitted:N0} pickups."
-                + (omitted > 0 ? $" {omitted:N0} pickups with unknown quantities were skipped." : "");
+            StatusText = AppText.Get("activity.export.done", ("count", records.Count - omitted))
+                + (omitted > 0 ? " " + AppText.Get("activity.export.skipped", ("count", omitted)) : "");
         }
         catch (OperationCanceledException)
         {
-            StatusText = "Export canceled. The file may be incomplete.";
+            StatusText = AppText.Get("activity.export.canceledPartial");
         }
         catch (Exception error)
         {
             Log.Error(error, "Failed to export loot.");
             StatusText = error is IOException or UnauthorizedAccessException
-                ? "Couldn't finish writing the file. The disk may be full or the file in use. The file may be incomplete."
-                : "Export failed. The file may be incomplete.";
+                ? AppText.Get("activity.export.writeFailed")
+                : AppText.Get("activity.export.failed");
         }
         finally
         {

@@ -1,0 +1,160 @@
+{
+  "steps": {
+    "macPermission": "Capture permission",
+    "library": "Capture library",
+    "driver": "Capture driver",
+    "adapters": "Network adapters",
+    "traffic": "Game traffic",
+    "server": "Server",
+    "character": "Character",
+    "location": "Location"
+  },
+  "actions": {
+    "downloadNpcap": "Download Npcap",
+    "checkAgain": "Check again"
+  },
+  "checks": "{passed} of {total} checks passed",
+  "step": "Step {number} of {total}",
+  "lastSession": "{name} (last session)",
+  "reading": "Reading…",
+  "notReadYet": "Not read yet",
+  "onZone": "When you enter a zone",
+  "starting": "Starting…",
+  "driver": {
+    "macBlocked": "Blocked by macOS",
+    "macBlockedHint": "macOS needs a one-time permission before the client can read network packets. You’ll see an administrator prompt, then the client restarts.",
+    "checking": "Checking…",
+    "notFound": "Not found",
+    "notFoundHint": "The client reads game traffic through libpcap. Install it with your package manager, then check again:",
+    "notInstalled": "Not installed",
+    "notInstalledHint": "The client reads game traffic through Npcap, a free network capture driver. Install it with the default options, then check again.",
+    "allowed": "Allowed",
+    "libpcapFound": "libpcap found",
+    "installed": "Installed"
+  },
+  "adapters": {
+    "later": "Starts after capture works",
+    "using": "Using {name}",
+    "listening": "{count, plural, one {Listening on # adapter} other {Listening on # adapters}}",
+    "none": "None found",
+    "noneHint": "No network adapter is available. Check that this computer is online. The client keeps looking.",
+    "blocked": "Can’t open",
+    "blockedLinuxHint": "The client needs permission to capture. Run this once, then restart the client:",
+    "blockedMacHint": "macOS blocked capture. Install permissions from the sidebar, then restart the client.",
+    "blockedWindowsHint": "Npcap is installed but couldn’t open any adapter. Reinstall Npcap with the default options, then restart the client."
+  },
+  "traffic": {
+    "receiving": "Receiving",
+    "nothingFor": "Nothing for {time}",
+    "stuckRouter": "Albion Online is running, but no game traffic reached the client. Pause {names}, then change zones.",
+    "stuckSteps": "Albion Online is running, but no game traffic reached the client. Try the steps below.",
+    "lastPacket": "Last packet {time} ago",
+    "loginAgain": "Log in again and the client picks up where it left off.",
+    "waitingRouter": "Still waiting. Pause {names}, then change zones.",
+    "waitingSteps": "Still waiting. If the game is already open, try the steps below.",
+    "waiting": "Waiting for the game…",
+    "waitingHint": "Start Albion Online and log in to a character."
+  },
+  "server": {
+    "later": "From the first game packet",
+    "unknown": "Unknown server",
+    "unknownHint": "Game traffic arrives from a server the client doesn’t know. Use Copy diagnostics below and paste it in the AFM Discord."
+  },
+  "character": {
+    "hint": "Change zones once: take any zone exit or portal. The client opened after you logged in, so it missed this."
+  },
+  "location": {
+    "unknown": "Unrecognized zone",
+    "unknownHint": "Market uploads pause here. Move to a city or another known zone.",
+    "sameChange": "Updates with the same zone change",
+    "hint": "Change zones once: take any zone exit or portal so the client can read where you are."
+  },
+  "routers": {
+    "list": "{first} and {last}",
+    "running": "{count, plural, one {{names} is running and may be sending the game’s traffic where the client can’t see it. Pause it, then change zones.} other {{names} are running and may be sending the game’s traffic where the client can’t see it. Pause them, then change zones.}}",
+    "exitLag": "In ExitLag you can instead set Tools › Packets redirection method to Legacy - NDIS."
+  },
+  "hero": {
+    "listening": "Listening for {time}",
+    "macDriver": "Allow packet capture on this Mac",
+    "linuxDriver": "Install libpcap to start capturing",
+    "windowsDriver": "Install Npcap to start capturing",
+    "driverText": "That’s the only setup step. Everything after it is detected by itself.",
+    "checking": "Checking capture setup…",
+    "checkingText": "This takes a moment.",
+    "starting": "Starting capture…",
+    "startingText": "Opening your network adapters. This takes a few seconds.",
+    "noAdapter": "No network adapter found",
+    "noAdapterText": "The client keeps looking and starts capturing as soon as one is available.",
+    "adaptersBlocked": "The client can’t open your network adapters",
+    "adaptersBlockedText": "Fix the step below, then restart the client.",
+    "stuck": "The game is running, but no traffic is reaching the client",
+    "stuckText": "Something between the game and your network card is usually the cause.",
+    "closed": "Albion Online closed",
+    "closedText": "{character} was last seen in {location}. Log in again and the client picks up where it left off.",
+    "stillWaiting": "Still waiting for game traffic",
+    "stillWaitingText": "If the game is already open, something may be hiding its traffic. The steps below usually fix it.",
+    "waiting": "Waiting for Albion Online",
+    "waitingText": "Start the game and log in. This page updates by itself, so you can leave the client in the tray.",
+    "helpSoon": "Help opens after 1 minute",
+    "loggingIn": "Logging in…",
+    "loggingInText": "Game traffic found. Reading your character and location.",
+    "unknownServer": "Game traffic found, but the server is unknown",
+    "unknownServerText": "Use Copy diagnostics below and paste it in the AFM Discord so the server can be added.",
+    "changeZones": "One more step: change zones",
+    "changeZonesText": "The client started after you logged in. Walk through any zone exit or portal so it can read who and where you are."
+  },
+  "summary": {
+    "notSetUp": "Capture not set up",
+    "checking": "Checking setup…",
+    "starting": "Starting capture…",
+    "noAdapter": "No network adapter",
+    "adaptersBlocked": "Can’t open adapters",
+    "waiting": "Waiting for the game",
+    "noTraffic": "No game traffic",
+    "closed": "Game closed",
+    "closedText": "Waiting for you to log in",
+    "loggingIn": "Logging in…",
+    "changeZones": "Change zones once",
+    "encrypted": "Orders encrypted",
+    "encryptedText": "Other tracking continues",
+    "encryptedHint": "Market orders are encrypted right now, so they can’t be uploaded.",
+    "ready": "All set",
+    "readyHint": "Everything the client needs is detected."
+  },
+  "help": {
+    "title": "Not working? Troubleshooting for {system}",
+    "vpn": {
+      "title": "Pause VPNs and ping boosters,",
+      "text": "then change zones."
+    },
+    "linuxRights": {
+      "title": "Re-grant capture rights",
+      "text": "if you moved or replaced the app. The installer does this for you, or run:"
+    },
+    "restart": {
+      "title": "Restart the client.",
+      "text": "Right-click the tray icon, choose Exit, and open AFM Data Client again."
+    },
+    "stuck": {
+      "title": "Still stuck?",
+      "text": "Use Copy diagnostics below and paste it in the AFM Discord."
+    },
+    "macPermissions": {
+      "title": "Update capture permissions",
+      "text": "if the sidebar offers it, then restart the client."
+    },
+    "macDenied": {
+      "title": "Still denied?",
+      "text": "Log out of macOS and back in, or restart the Mac."
+    },
+    "windowsVpn": {
+      "title": "Pause ping boosters and VPNs",
+      "text": "(ExitLag, WTFast, NoPing and similar). They can route game traffic where the client can’t see it. Then change zones."
+    },
+    "npcap": {
+      "title": "Reinstall Npcap",
+      "text": "from npcap.com. If WinPcap shows up under Installed apps, uninstall it first."
+    }
+  }
+}

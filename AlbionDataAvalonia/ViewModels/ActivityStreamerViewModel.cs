@@ -1,5 +1,6 @@
 using AlbionDataAvalonia.Activity;
 using AlbionDataAvalonia.Activity.Models;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Settings;
 using AlbionDataAvalonia.Ui;
 using Avalonia.Threading;
@@ -32,9 +33,9 @@ public sealed partial class ActivityStreamerViewModel : ViewModelBase, IDisposab
     private bool isDisposed;
 
     [ObservableProperty] private bool hasSession;
-    [ObservableProperty] private string titleText = "Waiting for activity";
+    [ObservableProperty] private string titleText = AppText.Get("streamer.waiting");
     [ObservableProperty] private string durationText = "";
-    [ObservableProperty] private string sessionTimeText = "Waiting for activity";
+    [ObservableProperty] private string sessionTimeText = AppText.Get("streamer.waiting");
     [ObservableProperty] private string combatTimeText = "";
     [ObservableProperty] private string clockText = "";
     [ObservableProperty] private ActivitySummaryPresentation summary = ActivitySummaryPresentation.Empty;
@@ -56,8 +57,8 @@ public sealed partial class ActivityStreamerViewModel : ViewModelBase, IDisposab
         get => View.PartyTotals;
         set { if (value) View.PartyTotals = true; }
     }
-    public string SilverBreakdownText => $"Picked up {Summary.Silver} · Loot EMV {Summary.LootValue} · Gathering EMV {Summary.ResourceValueText}";
-    public string KillsText => $"Mobs {Summary.MobKills} · PvP {Summary.PlayerKills}" +
+    public string SilverBreakdownText => AppText.Get("streamer.breakdown", ("silver", Summary.Silver), ("loot", Summary.LootValue), ("gathering", Summary.ResourceValueText));
+    public string KillsText => AppText.Get("streamer.kills", ("mobs", Summary.MobKills), ("players", Summary.PlayerKills)) +
         (string.IsNullOrEmpty(Summary.DeathsAndKnockdowns) ? "" : $" · {Summary.DeathsAndKnockdowns}");
     // Mini is three lines (clock, total silver, silver per hour) without the switch, and one line puts them side by side;
     // small shows one card of headline numbers; large adds the run's name and breakdown lines.
@@ -86,12 +87,12 @@ public sealed partial class ActivityStreamerViewModel : ViewModelBase, IDisposab
     // Small's fame is the total, as on the Activity page, so it shows with either section it comes from.
     public bool ShowFame => View.ShowCombat || View.ShowGathering;
     public string FamePerHourShortText => PerHourShort(Summary.Rates.FamePerHour);
-    public string DpsShortText => Summary.IsImported ? "" : $"{UiFormat.Compact(Summary.Rates.DamagePerSecond)} DPS";
+    public string DpsShortText => Summary.IsImported ? "" : UiText.Dps(Summary.Rates.DamagePerSecond);
     public string GatheredPerHourShortText => PerHourShort(Summary.Rates.ResourceValuePerHour);
     public bool ShowChart => View.ShowChart && HasSession && ShowCards;
     public bool ShowNothingSelected => !IsBare && !View.ShowSilver && !View.ShowCombat && !View.ShowGathering && !View.ShowChart;
     // Short, so Mini's first line keeps its height and the window doesn't jump when the numbers start.
-    public string WaitingShortText => IsStreamNotStarted ? "Not started" : "Waiting…";
+    public string WaitingShortText => IsStreamNotStarted ? AppText.Get("streamer.notStarted") : AppText.Get("streamer.waitingShort");
     private bool IsStreamNotStarted => View.Period == StreamerPeriod.Stream && View.StreamStartedAtUtc is null;
     // The current session and run are one stretch of play; the other periods add up every session inside them.
     private bool AddsUpSessions => View.Period is not (StreamerPeriod.Session or StreamerPeriod.CurrentRun);
@@ -126,7 +127,7 @@ public sealed partial class ActivityStreamerViewModel : ViewModelBase, IDisposab
         OnPropertyChanged(nameof(GatheredPerHourShortText));
     }
 
-    private string PerHourShort(double rate) => Summary.HasRecordedDuration ? $"{UiFormat.Compact(rate)} / h" : "";
+    private string PerHourShort(double rate) => Summary.HasRecordedDuration ? UiText.PerHourShort(rate) : "";
 
     partial void OnHasSessionChanged(bool value) => OnPropertyChanged(nameof(ShowChart));
 
@@ -248,8 +249,8 @@ public sealed partial class ActivityStreamerViewModel : ViewModelBase, IDisposab
         if (GetPeriodKey(context, nowUtc) is not { } key || PeriodStartUtc(context, nowUtc) is not { } fromUtc)
         {
             snapshot = null;
-            ShowWaiting(context.Owner is null ? "Waiting for character" : IsStreamNotStarted ? "Not started"
-                : context.PlaySession is null ? "Waiting for activity" : "Between runs");
+            ShowWaiting(context.Owner is null ? AppText.Get("streamer.waitingCharacter") : IsStreamNotStarted ? AppText.Get("streamer.notStarted")
+                : context.PlaySession is null ? AppText.Get("streamer.waiting") : AppText.Get("streamer.betweenRuns"));
             return;
         }
 
@@ -273,32 +274,32 @@ public sealed partial class ActivityStreamerViewModel : ViewModelBase, IDisposab
 
         var end = nowUtc;
         double seconds;
-        string timeLabel;
+        Func<string, string> named;
         if (AddsUpSessions)
         {
             seconds = ActivityPlaySessionProjection.SecondsInPeriod(savedPlaySessions, context.PlaySession, fromUtc, nowUtc);
-            timeLabel = "Played";
+            named = time => AppText.Get("streamer.played", ("time", time));
             // Nothing in the period yet.
-            if (seconds <= 0 && context.PlaySession is null) { ShowWaiting("Waiting for activity"); return; }
+            if (seconds <= 0 && context.PlaySession is null) { ShowWaiting(AppText.Get("streamer.waiting")); return; }
         }
         else if (View.Period == StreamerPeriod.CurrentRun)
         {
             seconds = ActivityProjection.GetDurationSeconds(context.Session!, nowUtc);
-            timeLabel = "Run";
+            named = time => AppText.Get("streamer.run", ("time", time));
         }
         else
         {
             // The session's time runs on the clock from its start, less any time away.
             end = ActivityPlaySessionProjection.End(context.PlaySession!, nowUtc);
             seconds = ActivityPlaySessionProjection.Seconds(fromUtc, end, context.PlaySession!.AwaySeconds);
-            timeLabel = "Session";
+            named = time => AppText.Get("streamer.session", ("time", time));
         }
         var combatSeconds = ActivityPeriodProjection.GetRates(snapshot, fromUtc, end).CombatDurationSeconds;
         Summary = new(snapshot.Summary, ActivityProjection.GetRates(snapshot.Summary, seconds, combatSeconds), true);
         HasSession = true;
-        TitleText = context.Session is { } run ? ActivityDisplay.SessionTitle(run) : "Between runs";
-        SessionTimeText = $"{timeLabel} {UiFormat.Duration(seconds)}";
-        CombatTimeText = $"Combat {UiFormat.Duration(combatSeconds)}";
+        TitleText = context.Session is { } run ? ActivityDisplay.SessionTitle(run) : AppText.Get("streamer.betweenRuns");
+        SessionTimeText = named(UiFormat.Duration(seconds));
+        CombatTimeText = AppText.Get("streamer.combat", ("time", UiFormat.Duration(combatSeconds)));
         DurationText = $"{SessionTimeText} · {CombatTimeText}";
         ClockText = UiFormat.Clock(TimeSpan.FromSeconds(Math.Floor(seconds)));
 

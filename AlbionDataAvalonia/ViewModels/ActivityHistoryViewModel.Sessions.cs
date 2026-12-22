@@ -1,5 +1,6 @@
 using AlbionDataAvalonia.Activity;
 using AlbionDataAvalonia.Activity.Models;
+using AlbionDataAvalonia.Localization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System;
@@ -33,7 +34,7 @@ public partial class ActivityHistoryViewModel
     [ObservableProperty] private bool hasMoreSessions;
 
     public bool HasSelectedPlaySession => SelectedPlaySession is not null;
-    public string CombineHintText => OperatingSystem.IsMacOS() ? "⌘-click to combine" : "Ctrl+click to combine";
+    public string CombineHintText => OperatingSystem.IsMacOS() ? AppText.Get("activity.history.combineMac") : AppText.Get("activity.history.combine");
 
     private bool IsCombined => combinedIds is not null;
     private IReadOnlyList<ActivityPlaySessionRow> SelectedRows => IsCombined ? selectedPlaySessions

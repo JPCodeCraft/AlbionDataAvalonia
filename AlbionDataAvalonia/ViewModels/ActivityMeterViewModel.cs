@@ -1,5 +1,6 @@
 using AlbionDataAvalonia.Activity;
 using AlbionDataAvalonia.Activity.Models;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Settings;
 using AlbionDataAvalonia.Ui;
 using AlbionDataAvalonia.Ui.Services;
@@ -26,7 +27,7 @@ public sealed record ActivityMeterPeriod(string Label, ActivityQuery Query);
 
 public static class ActivityMeterPresentation
 {
-    public static readonly Option<string?> AllTargets = new(null, "All targets");
+    public static readonly Option<string?> AllTargets = new(null, AppText.Get("meter.allTargets"));
     public static Option<string?> TargetOption(string name) => new(name, name);
 }
 
@@ -117,8 +118,8 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
         Settings = windowSettings;
         ChatCopy = new ActivityChatCopy(clipboard);
         selectedMetric = MetricOptions[0];
-        RangeOptions.ReplaceAll([new(ActivityMeterRange.Fight, "This fight"), new(ActivityMeterRange.SinceReset, "Since reset"),
-            new(ActivityMeterRange.Period, "Session")]);
+        RangeOptions.ReplaceAll([new(ActivityMeterRange.Fight, AppText.Get("meter.range.fight")), new(ActivityMeterRange.SinceReset, AppText.Get("meter.range.sinceReset")),
+            new(ActivityMeterRange.Period, AppText.Get("activity.period.session"))]);
         selectedRange = RangeOptions[1];
         if (tracker is not null)
         {
@@ -134,7 +135,7 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
     }
 
     public IReadOnlyList<Option<ActivityMeterMetric>> MetricOptions { get; } =
-        [new(ActivityMeterMetric.Damage, "Damage"), new(ActivityMeterMetric.Healing, "Healing"), new(ActivityMeterMetric.DamageTaken, "Damage taken")];
+        [new(ActivityMeterMetric.Damage, AppText.Get("meter.metric.damage")), new(ActivityMeterMetric.Healing, AppText.Get("meter.metric.healing")), new(ActivityMeterMetric.DamageTaken, AppText.Get("meter.metric.damageTaken"))];
     public ReplaceableCollection<Option<ActivityMeterRange>> RangeOptions { get; } = new();
     public ReplaceableCollection<Option<string?>> Targets { get; } = new() { ActivityMeterPresentation.AllTargets };
     public ReplaceableCollection<ActivityMeterRow> Rows { get; } = new();
@@ -146,8 +147,8 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
     public ActivityMeterMetric Metric => SelectedMetric.Value;
     public ActivityMeterRange Range => SelectedRange?.Value ?? ActivityMeterRange.SinceReset;
     public string AmountHeader => SelectedMetric.Label;
-    public string RateHeader => Metric switch { ActivityMeterMetric.Healing => "HPS", ActivityMeterMetric.DamageTaken => "Taken per second", _ => "DPS" };
-    public string RateName => Metric switch { ActivityMeterMetric.Healing => "HPS", ActivityMeterMetric.DamageTaken => "taken/s", _ => "DPS" };
+    public string RateHeader => Metric switch { ActivityMeterMetric.Healing => AppText.Get("meter.hps"), ActivityMeterMetric.DamageTaken => AppText.Get("meter.takenPerSecond"), _ => AppText.Get("meter.dps") };
+    public string RateName => Metric switch { ActivityMeterMetric.Healing => AppText.Get("meter.hps"), ActivityMeterMetric.DamageTaken => AppText.Get("meter.takenRate"), _ => AppText.Get("meter.dps") };
     public bool IsHealing => Metric == ActivityMeterMetric.Healing;
     public bool IsTaken => Metric == ActivityMeterMetric.DamageTaken;
     // Healing has no target, so the target choice applies to damage dealt and taken.
@@ -158,8 +159,8 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
         set { if (Settings is not null) Settings.MeterWindowCompact = value; }
     }
     public bool IsLarge => !IsCompact;
-    public string SizeButtonText => IsCompact ? "Large" : "Compact";
-    public string FootnoteText => "Click a player to see their spells. Fight time counts each player's own hits, heals and hits taken. Pauses longer than 7 seconds don't count.";
+    public string SizeButtonText => IsCompact ? AppText.Get("meter.large") : AppText.Get("meter.compact");
+    public string FootnoteText => AppText.Get("meter.footnote");
 
     public void Start()
     {
@@ -179,7 +180,7 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
         if (Range == ActivityMeterRange.Period)
         {
             _ = ReadPeriodAsync(periodChoice, target, nowUtc);
-            Show(periodSnapshot, periodSnapshotVersion, periodChoice?.Label ?? "Session", target,
+            Show(periodSnapshot, periodSnapshotVersion, periodChoice?.Label ?? AppText.Get("activity.period.session"), target,
                 actor => periodDetail is { } read && read.ActorId == actor ? read.Detail : null);
             return;
         }
@@ -191,7 +192,7 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
     // The third choice is named after what it reads: "Session", "Current run" or "Last 3 hours".
     private void UpdatePeriodLabel(ActivityMeterPeriod? choice)
     {
-        var label = choice?.Label ?? "Session";
+        var label = choice?.Label ?? AppText.Get("activity.period.session");
         if (RangeOptions.Count == 3 && RangeOptions[2].Label == label) return;
         var selected = Range;
         applyingRanges = true;
@@ -297,17 +298,23 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
             : rows.Take(CompactPlayers - 1).Append(you));
         HasRows = rows.Length > 0;
         var partyRate = snapshot.PartySeconds > 0 ? total / snapshot.PartySeconds : 0;
-        TotalsText = rows.Length == 0 ? "" : $"Party {UiFormat.Compact(total)} {AmountHeader.ToLowerInvariant()} · " +
-            $"{UiFormat.Whole(partyRate)} {RateName} · {UiFormat.Count(rows.Length, "player")}";
-        YouText = you is null ? "" : $"You: #{you.Rank} · {you.ShareText}";
+        TotalsText = rows.Length == 0 ? "" : Totals(UiFormat.Compact(total), UiFormat.Whole(partyRate), AppText.Get("activity.counts.players", ("count", rows.Length)));
+        YouText = you is null ? "" : AppText.Get("meter.youRank", ("rank", you.Rank), ("share", you.ShareText));
         TitleText = target is null ? rangeLabel : $"{rangeLabel} · {target}";
         EmptyText = Range switch
         {
-            ActivityMeterRange.Fight => "No fight yet. The meter fills when you or your party hit or get hit.",
-            ActivityMeterRange.SinceReset when tracker?.Meter.ResetAtUtc is { } reset => $"Nothing since the reset at {UiFormat.LocalShortTime(reset)}.",
-            _ => target is null ? "No combat recorded yet." : $"No hits on {target} yet."
+            ActivityMeterRange.Fight => AppText.Get("meter.empty.fight"),
+            ActivityMeterRange.SinceReset when tracker?.Meter.ResetAtUtc is { } reset => AppText.Get("meter.empty.reset", ("time", UiFormat.LocalShortTime(reset))),
+            _ => target is null ? AppText.Get("meter.empty.none") : AppText.Get("meter.empty.target", ("target", target))
         };
     }
+
+    private string Totals(string amount, string rate, string players) => Metric switch
+    {
+        ActivityMeterMetric.Healing => AppText.Get("meter.totals.healing", ("amount", amount), ("rate", rate), ("players", players)),
+        ActivityMeterMetric.DamageTaken => AppText.Get("meter.totals.damageTaken", ("amount", amount), ("rate", rate), ("players", players)),
+        _ => AppText.Get("meter.totals.damage", ("amount", amount), ("rate", rate), ("players", players))
+    };
 
     private double Amount(ActivityMeterPlayer player) => Metric switch
     {

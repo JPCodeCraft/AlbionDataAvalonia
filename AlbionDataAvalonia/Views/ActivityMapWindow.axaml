@@ -1,11 +1,12 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:AlbionDataAvalonia.Localization"
         xmlns:vm="clr-namespace:AlbionDataAvalonia.ViewModels"
         xmlns:views="clr-namespace:AlbionDataAvalonia.Views"
         xmlns:controls="using:AlbionDataAvalonia.Views.Controls"
         x:Class="AlbionDataAvalonia.Views.ActivityMapWindow" Classes="AppPage"
         x:DataType="vm:ActivityMapViewModel"
-        Title="AFM Map" Icon="/Assets/logo.ico"
+        Title="{l:T map.windowTitle}" Icon="/Assets/logo.ico"
         Width="980" Height="700" MinWidth="560" MinHeight="420"
         WindowStartupLocation="CenterScreen"
         Background="{DynamicResource UiWindowBrush}">
@@ -24,10 +25,10 @@
             <controls:ActionRow Spacing="8">
                 <Grid ColumnDefinitions="Auto,*,Auto">
                     <controls:SegmentedSelector ItemsSource="{Binding ModeOptions}" SelectedIndex="{Binding SelectedModeIndex}"
-                                                AutomationProperties.Name="Map mode" VerticalAlignment="Center" />
+                                                AutomationProperties.Name="{l:T map.modeName}" VerticalAlignment="Center" />
                     <ComboBox Grid.Column="1" ItemsSource="{Binding Runs}" SelectedItem="{Binding SelectedRun}" IsVisible="{Binding IsHistory}"
                               MinWidth="200" MaxWidth="420" Margin="12,0,0,4" VerticalAlignment="Center"
-                              AutomationProperties.Name="Run" PlaceholderText="No runs with positions yet">
+                              AutomationProperties.Name="{l:T map.run}" PlaceholderText="{l:T map.noRunsShort}">
                         <ComboBox.ItemTemplate>
                             <DataTemplate x:DataType="vm:ActivityMapRunOption">
                                 <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" />
@@ -35,7 +36,7 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
                     <ComboBox Grid.Column="2" ItemsSource="{Binding RunMaps}" SelectedItem="{Binding SelectedRunMap}" MinWidth="120" MaxWidth="240"
-                              Margin="10,0,0,4" VerticalAlignment="Center" IsVisible="{Binding HasMultipleRunMaps}" AutomationProperties.Name="Map in this run">
+                              Margin="10,0,0,4" VerticalAlignment="Center" IsVisible="{Binding HasMultipleRunMaps}" AutomationProperties.Name="{l:T map.mapInRun}">
                         <ComboBox.ItemTemplate>
                             <DataTemplate x:DataType="vm:ActivityMapRunMapOption">
                                 <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" />
@@ -45,11 +46,11 @@
                 </Grid>
                 <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                     <controls:SegmentedSelector ItemsSource="{Binding ScopeOptions}" SelectedIndex="{Binding SelectedScopeIndex}"
-                                                     AutomationProperties.Name="Events shown"
-                                                     ToolTip.Tip="Personal shows your own events. Party adds your party's, with a light ring, placed where you were when the client saw them. The path is always yours." />
-                    <TextBlock Text="Fade after" Classes="UiLabel" VerticalAlignment="Center" Margin="8,0,0,4" IsVisible="{Binding IsLive}" />
+                                                     AutomationProperties.Name="{l:T map.eventsShown}"
+                                                     ToolTip.Tip="{l:T map.scopeTip}" />
+                    <TextBlock Text="{l:T map.fade}" Classes="UiLabel" VerticalAlignment="Center" Margin="8,0,0,4" IsVisible="{Binding IsLive}" />
                     <controls:SegmentedSelector ItemsSource="{Binding FadeOptions}" SelectedIndex="{Binding SelectedFadeIndex}"
-                                                     AutomationProperties.Name="Fade path and events after" IsVisible="{Binding IsLive}" />
+                                                     AutomationProperties.Name="{l:T map.fadeName}" IsVisible="{Binding IsLive}" />
                 </StackPanel>
             </controls:ActionRow>
         </Border>
@@ -74,16 +75,16 @@
                 <Border Classes="UiOverlay" IsVisible="{Binding Follow}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <Ellipse Classes="UiStatusDot Busy" />
-                        <TextBlock Text="Following you" FontSize="{DynamicResource UiFontSizeSmall}" />
+                        <TextBlock Text="{l:T map.following}" FontSize="{DynamicResource UiFontSizeSmall}" />
                     </StackPanel>
                 </Border>
-                <Button Content="Follow me" Command="{Binding FollowMeCommand}" IsVisible="{Binding !Follow}" FontSize="{DynamicResource UiFontSizeSmall}"
-                        Background="{DynamicResource UiOverlayBrush}" ToolTip.Tip="Keep your character in the middle of the map" />
+                <Button Content="{l:T map.follow}" Command="{Binding FollowMeCommand}" IsVisible="{Binding !Follow}" FontSize="{DynamicResource UiFontSizeSmall}"
+                        Background="{DynamicResource UiOverlayBrush}" ToolTip.Tip="{l:T map.followTip}" />
             </StackPanel>
 
             <Border Classes="UiOverlay" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="12" Padding="6,4">
                 <WrapPanel MaxWidth="560">
-                    <ToggleButton Classes="UiLegend" IsChecked="{Binding ShowPath}" ToolTip.Tip="Show or hide your path">
+                    <ToggleButton Classes="UiLegend" IsChecked="{Binding ShowPath}" ToolTip.Tip="{l:T map.layers.pathTip}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <Border Width="16" Height="4" CornerRadius="2" VerticalAlignment="Center">
                                 <Border.Background>
@@ -94,46 +95,46 @@
                                     </LinearGradientBrush>
                                 </Border.Background>
                             </Border>
-                            <TextBlock Text="Path" />
+                            <TextBlock Text="{l:T map.layers.path}" />
                         </StackPanel>
                     </ToggleButton>
-                    <ToggleButton Classes="UiLegend" IsChecked="{Binding ShowKills}" ToolTip.Tip="Mobs and players killed">
+                    <ToggleButton Classes="UiLegend" IsChecked="{Binding ShowKills}" ToolTip.Tip="{l:T map.layers.killsTip}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <Path Data="M5,0 L10,5 L5,10 L0,5 Z" Fill="{DynamicResource UiActivityKillBrush}" Stroke="{DynamicResource UiMarkerOutlineBrush}" StrokeThickness="1" VerticalAlignment="Center" />
-                            <TextBlock Text="Kills" />
+                            <TextBlock Text="{l:T map.layers.kills}" />
                         </StackPanel>
                     </ToggleButton>
-                    <ToggleButton Classes="UiLegend" IsChecked="{Binding ShowLoot}" ToolTip.Tip="Items picked up">
+                    <ToggleButton Classes="UiLegend" IsChecked="{Binding ShowLoot}" ToolTip.Tip="{l:T map.layers.lootTip}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <Ellipse Width="9" Height="9" Fill="{DynamicResource UiActivityLootBrush}" Stroke="{DynamicResource UiMarkerOutlineBrush}" StrokeThickness="1" VerticalAlignment="Center" />
-                            <TextBlock Text="Loot" />
+                            <TextBlock Text="{l:T map.layers.loot}" />
                         </StackPanel>
                     </ToggleButton>
-                    <ToggleButton Classes="UiLegend" IsChecked="{Binding ShowGathering}" ToolTip.Tip="Resources gathered and fish caught">
+                    <ToggleButton Classes="UiLegend" IsChecked="{Binding ShowGathering}" ToolTip.Tip="{l:T map.layers.gatheringTip}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <Path Data="M5,0 L10,9 L0,9 Z" Fill="{DynamicResource UiActivityGatheringBrush}" Stroke="{DynamicResource UiMarkerOutlineBrush}" StrokeThickness="1" VerticalAlignment="Center" />
-                            <TextBlock Text="Gathering" />
+                            <TextBlock Text="{l:T map.layers.gathering}" />
                         </StackPanel>
                     </ToggleButton>
-                    <ToggleButton Classes="UiLegend" IsChecked="{Binding ShowDeaths}" ToolTip.Tip="Deaths and knockdowns">
+                    <ToggleButton Classes="UiLegend" IsChecked="{Binding ShowDeaths}" ToolTip.Tip="{l:T map.layers.deathsTip}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <Path Data="M1,1 L9,9 M9,1 L1,9" Stroke="{DynamicResource UiActivityDeathBrush}" StrokeThickness="2" VerticalAlignment="Center" />
-                            <TextBlock Text="Deaths" />
+                            <TextBlock Text="{l:T map.layers.deaths}" />
                         </StackPanel>
                     </ToggleButton>
-                    <ToggleButton Classes="UiLegend" IsChecked="{Binding ShowFeatures}" ToolTip.Tip="Zone exits and the game's minimap icons">
+                    <ToggleButton Classes="UiLegend" IsChecked="{Binding ShowFeatures}" ToolTip.Tip="{l:T map.layers.exitsTip}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <Ellipse Width="9" Height="9" Fill="{DynamicResource UiMapExitBrush}" Stroke="{DynamicResource UiMarkerOutlineBrush}" StrokeThickness="1" VerticalAlignment="Center" />
-                            <TextBlock Text="Exits &amp; icons" />
+                            <TextBlock Text="{l:T map.layers.exits}" />
                         </StackPanel>
                     </ToggleButton>
                 </WrapPanel>
             </Border>
 
             <StackPanel HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="12" Spacing="6">
-                <Button Classes="UiIcon MapTool" Content="+" Click="ZoomIn_Click" ToolTip.Tip="Zoom in" AutomationProperties.Name="Zoom in" />
-                <Button Classes="UiIcon MapTool" Content="−" Click="ZoomOut_Click" ToolTip.Tip="Zoom out" AutomationProperties.Name="Zoom out" />
-                <Button Classes="UiIcon MapTool" Content="⤢" FontSize="{DynamicResource UiFontSizeCompact}" Click="Fit_Click" ToolTip.Tip="Fit to view" AutomationProperties.Name="Fit to view" />
+                <Button Classes="UiIcon MapTool" Content="+" Click="ZoomIn_Click" ToolTip.Tip="{l:T map.zoomIn}" AutomationProperties.Name="{l:T map.zoomIn}" />
+                <Button Classes="UiIcon MapTool" Content="−" Click="ZoomOut_Click" ToolTip.Tip="{l:T map.zoomOut}" AutomationProperties.Name="{l:T map.zoomOut}" />
+                <Button Classes="UiIcon MapTool" Content="⤢" FontSize="{DynamicResource UiFontSizeCompact}" Click="Fit_Click" ToolTip.Tip="{l:T map.fit}" AutomationProperties.Name="{l:T map.fit}" />
             </StackPanel>
         </Grid>
 
@@ -151,18 +152,18 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <Button Content="{Binding PlayButtonText}" Command="{Binding TogglePlayCommand}" Width="34" Height="34" CornerRadius="17"
-                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center" ToolTip.Tip="Replay this run"
+                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center" ToolTip.Tip="{l:T map.replay}"
                         AutomationProperties.Name="{Binding PlayButtonName}" />
                 <TextBlock Grid.Column="1" Text="{Binding TimelinePositionText}" Classes="UiLabel" VerticalAlignment="Center" TextAlignment="Right"
                            FontFeatures="tnum" />
                 <Grid Grid.Column="2" VerticalAlignment="Center">
                     <views:ActivityMapTimelineTicks Ticks="{Binding Ticks}" Height="14" VerticalAlignment="Center" Opacity="0.85" />
                     <Slider Minimum="0" Maximum="{Binding TimelineMaximum}" Value="{Binding TimelineValue}" VerticalAlignment="Center"
-                            ToolTip.Tip="{Binding TimelineNowText}" AutomationProperties.Name="Replay position" />
+                            ToolTip.Tip="{Binding TimelineNowText}" AutomationProperties.Name="{l:T map.replayPosition}" />
                 </Grid>
                 <TextBlock Grid.Column="3" Text="{Binding TimelineLengthText}" Classes="UiLabel" VerticalAlignment="Center" FontFeatures="tnum" />
                 <ComboBox Grid.Column="4" ItemsSource="{Binding SpeedOptions}" SelectedIndex="{Binding SelectedSpeedIndex}" Width="78" VerticalAlignment="Center"
-                          ToolTip.Tip="Playback speed" AutomationProperties.Name="Replay speed" />
+                          ToolTip.Tip="{l:T map.speed}" AutomationProperties.Name="{l:T map.replaySpeed}" />
                 <TextBlock Grid.Column="5" Text="{Binding RunSummaryText}" Classes="UiLabel" VerticalAlignment="Center" />
             </Grid>
         </Border>

@@ -1,3 +1,4 @@
+using AlbionDataAvalonia.Localization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using System.Collections.Generic;
 using System.Windows.Input;
@@ -22,9 +23,9 @@ public sealed record TroubleshootingStep(string Number, string Title, string Tex
 }
 
 /// <summary>One row of the Main tab setup checklist.</summary>
-public sealed partial class SetupStepViewModel(string label) : ObservableObject
+public sealed partial class SetupStepViewModel(Phrase label) : ObservableObject
 {
-    [ObservableProperty] private string label = label;
+    [ObservableProperty] private string label = label.Text;
     [ObservableProperty] private string value = "";
 
     [ObservableProperty]
@@ -44,6 +45,10 @@ public sealed partial class SetupStepViewModel(string label) : ObservableObject
         nameof(IsBlocked), nameof(NeedsAttention), nameof(IsDone))]
     private SetupStepState state;
 
+    /// <summary>The label and value in English, for Copy diagnostics.</summary>
+    public string EnglishLabel { get; } = label.English;
+    public string EnglishValue { get; private set; } = "";
+
     public bool HasHint => !string.IsNullOrEmpty(Hint);
     public bool HasCode => !string.IsNullOrEmpty(Code);
     public bool HasActions => Actions.Count > 0;
@@ -56,10 +61,11 @@ public sealed partial class SetupStepViewModel(string label) : ObservableObject
     public bool IsBlocked => State == SetupStepState.Blocked;
     public bool NeedsAttention => State is SetupStepState.Warning or SetupStepState.Blocked;
 
-    public void Set(SetupStepState newState, string newValue, string newHint = "", IReadOnlyList<SetupStepAction>? newActions = null, string newCode = "")
+    public void Set(SetupStepState newState, Phrase newValue, string newHint = "", IReadOnlyList<SetupStepAction>? newActions = null, string newCode = "")
     {
         State = newState;
-        Value = newValue;
+        Value = newValue.Text;
+        EnglishValue = newValue.English;
         Hint = newHint;
         Code = newCode;
         Actions = newActions ?? [];

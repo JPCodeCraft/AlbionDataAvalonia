@@ -1,4 +1,5 @@
 using AlbionDataAvalonia.Activity;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Maps;
 using AlbionDataAvalonia.Settings;
 using AlbionDataAvalonia.ViewModels;
@@ -20,7 +21,7 @@ public sealed class ActivityMapWindowService
     }
 
     public bool IsOpen => host.IsOpen;
-    public string ButtonText => IsOpen ? "Close map" : "Open map";
+    public string ButtonText => IsOpen ? AppText.Get("activity.windows.closeMap") : AppText.Get("activity.windows.openMap");
 
     public event EventHandler? IsOpenChanged
     {

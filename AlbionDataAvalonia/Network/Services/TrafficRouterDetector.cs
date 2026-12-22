@@ -51,12 +51,4 @@ public static class TrafficRouterDetector
         var name = adapterName.ToLowerInvariant();
         return Known.FirstOrDefault(router => router.Adapters.Any(fragment => name.Contains(fragment, StringComparison.Ordinal)))?.Name;
     }
-
-    /// <summary>"ExitLag", "ExitLag and NordVPN", "ExitLag, NordVPN and WARP".</summary>
-    public static string JoinNames(IReadOnlyList<string> names) => names.Count switch
-    {
-        0 => "",
-        1 => names[0],
-        _ => $"{string.Join(", ", names.Take(names.Count - 1))} and {names[^1]}"
-    };
 }

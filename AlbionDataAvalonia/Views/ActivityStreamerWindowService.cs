@@ -1,4 +1,5 @@
 using AlbionDataAvalonia.Activity;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Settings;
 using AlbionDataAvalonia.ViewModels;
 using System;
@@ -30,7 +31,9 @@ public sealed class ActivityStreamerWindowService
 
     public int OpenCount => hosts.Values.Count(host => host.IsOpen);
     /// <summary>For the button that opens and closes every view.</summary>
-    public string ButtonText => $"{(AllOpen ? "Close" : "Open")} streamer {(user.StreamerViews.Count > 1 ? "windows" : "window")}";
+    public string ButtonText => AllOpen
+        ? AppText.Get("activity.windows.closeStreamer", ("count", user.StreamerViews.Count))
+        : AppText.Get("activity.windows.openStreamer", ("count", user.StreamerViews.Count));
     private bool AllOpen => user.StreamerViews.All(IsOpen);
 
     /// <summary>A window opened or closed, or the number of views changed.</summary>

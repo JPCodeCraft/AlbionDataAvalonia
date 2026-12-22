@@ -189,23 +189,23 @@
 			<!--  READY: everything detected  -->
 			<StackPanel IsVisible="{Binding Setup.ShowReadyView}" Spacing="12">
 				<controls:InfoBanner Classes="Stacked" IsVisible="{Binding ShowEncrypted}"
-									 Title="Market orders are encrypted right now"
-									 Message="The client can’t read buy and sell orders, so it can’t upload them. Other tracking continues.">
-					<Button Classes="UiLink" FontSize="{DynamicResource UiFontSizeSmall}" Content="Updates on the AFM Discord" Command="{Binding OpenDiscordCommand}" />
+									 Title="{l:T dashboard.encrypted.title}"
+									 Message="{l:T dashboard.encrypted.text}">
+					<Button Classes="UiLink" FontSize="{DynamicResource UiFontSizeSmall}" Content="{l:T dashboard.encrypted.link}" Command="{Binding OpenDiscordCommand}" />
 				</controls:InfoBanner>
 				<controls:InfoBanner IsVisible="{Binding Setup.IsLocationUnrecognized}"
-									 Title="Unrecognized zone"
-									 Message="Market uploads pause until you reach a city or another known zone." />
+									 Title="{l:T dashboard.unrecognized.title}"
+									 Message="{l:T dashboard.unrecognized.text}" />
 
 				<Border Classes="UiCard Subtle">
 					<StackPanel Spacing="10">
 						<Grid ColumnDefinitions="*,*,*">
 							<StackPanel Spacing="2" Margin="0,0,12,0">
-								<TextBlock Classes="UiCaption" Text="SERVER" />
+								<TextBlock Classes="UiCaption" Text="{l:T dashboard.server}" />
 								<TextBlock Classes="UiSectionTitle" TextTrimming="CharacterEllipsis" Text="{Binding AlbionServerName}" />
 							</StackPanel>
 							<StackPanel Grid.Column="1" Spacing="2" Margin="0,0,12,0">
-								<TextBlock Classes="UiCaption" Text="CHARACTER" />
+								<TextBlock Classes="UiCaption" Text="{l:T dashboard.character}" />
 								<StackPanel Orientation="Horizontal" Spacing="8">
 									<TextBlock Classes="UiSectionTitle" TextTrimming="CharacterEllipsis" Text="{Binding PlayerName}" VerticalAlignment="Center" />
 									<Border Classes="UiBadge PremiumStatus" Classes.Premium="{Binding IsPremium}" Classes.NotPremium="{Binding IsNotPremium}">
@@ -218,7 +218,7 @@
 								<TextBlock Classes="UiLabel" IsVisible="{Binding HasPlayerAffiliation}" Text="{Binding PlayerAffiliationText}" />
 							</StackPanel>
 							<StackPanel Grid.Column="2" Spacing="2">
-								<TextBlock Classes="UiCaption" Text="LOCATION" />
+								<TextBlock Classes="UiCaption" Text="{l:T dashboard.location}" />
 								<TextBlock Classes="UiSectionTitle UiWarning" TextTrimming="CharacterEllipsis" Text="{Binding LocationName}"
 										   IsVisible="{Binding Setup.IsLocationUnrecognized}" />
 								<TextBlock Classes="UiSectionTitle" TextTrimming="CharacterEllipsis" Text="{Binding LocationName}" IsVisible="{Binding !Setup.IsLocationUnrecognized}" />
@@ -227,7 +227,7 @@
 						<Rectangle Classes="UiDivider" />
 						<StackPanel Orientation="Horizontal" Spacing="7">
 							<Ellipse Classes="UiStatusDot Ok" Width="7" Height="7" />
-							<TextBlock Classes="UiLabel" Text="Live" VerticalAlignment="Center" />
+							<TextBlock Classes="UiLabel" Text="{l:T dashboard.live}" VerticalAlignment="Center" />
 						</StackPanel>
 					</StackPanel>
 				</Border>
@@ -252,30 +252,30 @@
 				<Grid ColumnDefinitions="*,12,*">
 					<Border Classes="UiCard Bordered">
 						<StackPanel Spacing="2">
-							<TextBlock Classes="UiCaption" Text="PUBLIC · AODP" />
+							<TextBlock Classes="UiCaption" Text="{l:T dashboard.uploads.public}" />
 							<TextBlock Classes="UiValueLarge" Text="{Binding PublicUploadSuccessCount, StringFormat=N0}" />
 							<WrapPanel>
-								<TextBlock Classes="UiLabel" Text="uploads since start" />
+								<TextBlock Classes="UiLabel" Text="{l:T dashboard.uploads.sinceStart}" />
 								<TextBlock Classes="UiLabel UiWarning" IsVisible="{Binding HasPublicUploadFailures}"
-										   Text="{Binding PublicUploadFailedCount, StringFormat=' · {0:N0} failed'}" />
+										   Text="{Binding PublicUploadFailedText}" />
 							</WrapPanel>
 						</StackPanel>
 					</Border>
 					<Border Grid.Column="2" Classes="UiCard Bordered">
 						<StackPanel Spacing="2">
-							<TextBlock Classes="UiCaption" Text="PRIVATE · AFM" />
+							<TextBlock Classes="UiCaption" Text="{l:T dashboard.uploads.private}" />
 							<StackPanel IsVisible="{Binding UserLoggedIn}" Spacing="2">
 								<TextBlock Classes="UiValueLarge" Text="{Binding PrivateUploadSuccessCount, StringFormat=N0}" />
 								<WrapPanel>
-									<TextBlock Classes="UiLabel" Text="uploads since start" />
+									<TextBlock Classes="UiLabel" Text="{l:T dashboard.uploads.sinceStart}" />
 									<TextBlock Classes="UiLabel UiWarning" IsVisible="{Binding HasPrivateUploadFailures}"
-											   Text="{Binding PrivateUploadFailedCount, StringFormat=' · {0:N0} failed'}" />
-									<TextBlock Classes="UiLabel" IsVisible="{Binding UploadToAfmOnly}" Text=" · private mode on" />
+											   Text="{Binding PrivateUploadFailedText}" />
+									<TextBlock Classes="UiLabel" IsVisible="{Binding UploadToAfmOnly}" Text="{Binding PrivateModeText}" />
 								</WrapPanel>
 							</StackPanel>
 							<StackPanel IsVisible="{Binding !UserLoggedIn}" Spacing="2">
 								<TextBlock Classes="UiValueLarge" Text="{x:Static ui:UiText.None}" Foreground="{DynamicResource UiTextDisabledBrush}" />
-								<TextBlock Classes="UiLabel" Text="Sign in to upload specs, island data and private orders." />
+								<TextBlock Classes="UiLabel" Text="{l:T dashboard.uploads.signIn}" />
 							</StackPanel>
 						</StackPanel>
 					</Border>
@@ -283,73 +283,73 @@
 
 				<Expander Classes="Bare">
 					<Expander.Header>
-						<TextBlock Classes="UiMuted" Text="Upload details" FontSize="{DynamicResource UiFontSizeCompact}" />
+						<TextBlock Classes="UiMuted" Text="{l:T dashboard.uploads.details}" FontSize="{DynamicResource UiFontSizeCompact}" />
 					</Expander.Header>
 					<Grid ColumnDefinitions="*,32,*" Margin="10,4,10,0">
 						<StackPanel>
-							<TextBlock Classes="UiCaption" Text="PUBLIC · AODP" Margin="0,0,0,4" />
+							<TextBlock Classes="UiCaption" Text="{l:T dashboard.uploads.public}" Margin="0,0,0,4" />
 							<Grid Classes="DetailRow" Classes.Dimmed="{Binding UploadToAfmOnly}" ColumnDefinitions="*,Auto">
-								<TextBlock Text="Market offers" />
+								<TextBlock Text="{l:T dashboard.uploads.offers}" />
 								<TextBlock Grid.Column="1" Text="{Binding PublicUploadedMarketOffersCount, StringFormat=N0}" />
 							</Grid>
 							<Grid Classes="DetailRow" Classes.Dimmed="{Binding UploadToAfmOnly}" ColumnDefinitions="*,Auto">
-								<TextBlock Text="Market requests" />
+								<TextBlock Text="{l:T dashboard.uploads.requests}" />
 								<TextBlock Grid.Column="1" Text="{Binding PublicUploadedMarketRequestsCount, StringFormat=N0}" />
 							</Grid>
 							<Grid Classes="DetailRow" ColumnDefinitions="*,Auto">
-								<TextBlock Text="Gold histories" />
+								<TextBlock Text="{l:T dashboard.uploads.gold}" />
 								<TextBlock Grid.Column="1" Text="{Binding PublicUploadedGoldHistoriesCount, StringFormat=N0}" />
 							</Grid>
 							<Grid Classes="DetailRow" ColumnDefinitions="*,Auto">
-								<TextBlock Text="Monthly histories" />
+								<TextBlock Text="{l:T dashboard.uploads.monthly}" />
 								<TextBlock Grid.Column="1" Text="{Binding PublicUploadedMonthlyHistoriesCount, StringFormat=N0}" />
 							</Grid>
 							<Grid Classes="DetailRow" ColumnDefinitions="*,Auto">
-								<TextBlock Text="Weekly histories" />
+								<TextBlock Text="{l:T dashboard.uploads.weekly}" />
 								<TextBlock Grid.Column="1" Text="{Binding PublicUploadedWeeklyHistoriesCount, StringFormat=N0}" />
 							</Grid>
 							<Grid Classes="DetailRow" ColumnDefinitions="*,Auto">
-								<TextBlock Text="Daily histories" />
+								<TextBlock Text="{l:T dashboard.uploads.daily}" />
 								<TextBlock Grid.Column="1" Text="{Binding PublicUploadedDailyHistoriesCount, StringFormat=N0}" />
 							</Grid>
 							<Grid Classes="DetailRow" ColumnDefinitions="*,Auto">
-								<TextBlock Text="Bandit events" />
+								<TextBlock Text="{l:T dashboard.uploads.bandit}" />
 								<TextBlock Grid.Column="1" Text="{Binding PublicUploadedBanditEventsCount, StringFormat=N0}" />
 							</Grid>
 							<Grid Classes="DetailRow" ColumnDefinitions="*,Auto">
-								<TextBlock Text="Festivities" />
+								<TextBlock Text="{l:T dashboard.uploads.festivities}" />
 								<TextBlock Grid.Column="1" Text="{Binding PublicUploadedFestivitiesCount, StringFormat=N0}" />
 							</Grid>
 						</StackPanel>
 						<StackPanel Grid.Column="2">
-							<TextBlock Classes="UiCaption" Text="PRIVATE · AFM" Margin="0,0,0,4" />
+							<TextBlock Classes="UiCaption" Text="{l:T dashboard.uploads.private}" Margin="0,0,0,4" />
 							<Grid Classes="DetailRow" Classes.Dimmed="{Binding !UploadToAfmOnly}" ColumnDefinitions="*,Auto">
-								<TextBlock Text="Market offers" />
+								<TextBlock Text="{l:T dashboard.uploads.offers}" />
 								<TextBlock Grid.Column="1" Text="{Binding PrivateUploadedMarketOffersCount, StringFormat=N0}" />
 							</Grid>
 							<Grid Classes="DetailRow" Classes.Dimmed="{Binding !UploadToAfmOnly}" ColumnDefinitions="*,Auto">
-								<TextBlock Text="Market requests" />
+								<TextBlock Text="{l:T dashboard.uploads.requests}" />
 								<TextBlock Grid.Column="1" Text="{Binding PrivateUploadedMarketRequestsCount, StringFormat=N0}" />
 							</Grid>
 							<Grid Classes="DetailRow" ColumnDefinitions="*,Auto">
-								<TextBlock Text="Specs" />
+								<TextBlock Text="{l:T dashboard.uploads.specs}" />
 								<TextBlock Grid.Column="1" Text="{Binding PrivateUploadedAchievementsCount, StringFormat=N0}" />
 							</Grid>
 							<Grid Classes="DetailRow" ColumnDefinitions="*,Auto">
-								<TextBlock Text="Global multipliers" />
+								<TextBlock Text="{l:T dashboard.uploads.multipliers}" />
 								<TextBlock Grid.Column="1" Text="{Binding PrivateUploadedGlobalMultipliersCount, StringFormat=N0}" />
 							</Grid>
 							<Grid Classes="DetailRow" ColumnDefinitions="*,Auto">
-								<TextBlock Text="Estimated market values" />
+								<TextBlock Text="{l:T dashboard.uploads.emv}" />
 								<TextBlock Grid.Column="1" Text="{Binding PrivateUploadedItemEstimatedMarketValuesCount, StringFormat=N0}" />
 							</Grid>
 							<Grid Classes="DetailRow" ColumnDefinitions="*,Auto">
-								<TextBlock Text="Festivities" />
+								<TextBlock Text="{l:T dashboard.uploads.festivities}" />
 								<TextBlock Grid.Column="1" Text="{Binding PrivateUploadedFestivitiesCount, StringFormat=N0}" />
 							</Grid>
 							<Grid Classes="DetailRow" Classes.Dimmed="{Binding !UserSettings.AfmIslandTrackerEnabled}" ColumnDefinitions="*,Auto"
-								  ToolTip.Tip="Successful uploads of island, plot and farming collection data during this client session.">
-								<TextBlock Text="Island uploads" />
+								  ToolTip.Tip="{l:T dashboard.uploads.islandsHint}">
+								<TextBlock Text="{l:T dashboard.uploads.islands}" />
 								<TextBlock Grid.Column="1" Text="{Binding PrivateIslandUploadsCount, StringFormat=N0}" />
 							</Grid>
 						</StackPanel>
@@ -364,9 +364,9 @@
 						<Ellipse Classes="UiStatusDot" Classes.Busy="{Binding IsUploading}" Width="7" Height="7" />
 						<TextBlock Classes="UiLabel" Text="{Binding UploadStatusText}" VerticalAlignment="Center" />
 					</StackPanel>
-					<Button Grid.Column="1" Classes="UiGhost" FontSize="{DynamicResource UiFontSizeSmall}" Content="Logs" Command="{Binding ShowLogsCommand}" />
+					<Button Grid.Column="1" Classes="UiGhost" FontSize="{DynamicResource UiFontSizeSmall}" Content="{l:T app.pages.logs}" Command="{Binding ShowLogsCommand}" />
 					<Button Grid.Column="2" Classes="UiGhost" FontSize="{DynamicResource UiFontSizeSmall}" Content="{Binding CopyDiagnosticsLabel}" Command="{Binding CopyDiagnosticsCommand}"
-							ToolTip.Tip="Copies a report of your setup, adapters, uploads and recent warnings to paste in the AFM Discord. It leaves out your character, guild, email, IP address and file paths." />
+							ToolTip.Tip="{l:T dashboard.copyDiagnosticsHint}" />
 					<Button Grid.Column="3" Classes="UiGhost" FontSize="{DynamicResource UiFontSizeSmall}" Content="Discord" Command="{Binding OpenDiscordCommand}" />
 				</Grid>
 			</Border>

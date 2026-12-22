@@ -1,4 +1,6 @@
+using AFMDataClient.Core.Localization;
 using AlbionDataAvalonia.Activity.Models;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Ui;
 using System;
 using System.Collections.Generic;
@@ -118,16 +120,16 @@ internal static class ActivityLiveTimeline
             && ActivityDatabaseFunctions.JsonLong(first.DetailsJson, "$.Lethal") == 0;
         var label = kind switch
         {
-            ActivityLiveTimelineMarkerKind.MobKill => "Mobs killed",
-            ActivityLiveTimelineMarkerKind.PlayerKill => nonLethal ? "PvP kill (non-lethal)" : "PvP kill",
-            ActivityLiveTimelineMarkerKind.Death => nonLethal ? "Death (non-lethal)" : "Death",
-            ActivityLiveTimelineMarkerKind.Knockdown => "Knockdown",
-            ActivityLiveTimelineMarkerKind.Loot => "Loot picked up",
+            ActivityLiveTimelineMarkerKind.MobKill => AppText.Get("chart.marker.mobs"),
+            ActivityLiveTimelineMarkerKind.PlayerKill => nonLethal ? AppText.Get("chart.marker.pvpKillNonLethal") : AppText.Get("chart.marker.pvpKill"),
+            ActivityLiveTimelineMarkerKind.Death => nonLethal ? AppText.Get("chart.marker.deathNonLethal") : AppText.Get("chart.marker.death"),
+            ActivityLiveTimelineMarkerKind.Knockdown => AppText.Get("chart.marker.knockdown"),
+            ActivityLiveTimelineMarkerKind.Loot => AppText.Get("chart.marker.loot"),
             ActivityLiveTimelineMarkerKind.Fame => FameLabel(ActivityClassification.GetFameCategory(first)),
-            ActivityLiveTimelineMarkerKind.Gathering => "Harvested",
-            ActivityLiveTimelineMarkerKind.Fishing => "Caught",
-            ActivityLiveTimelineMarkerKind.Trashed => "Trashed",
-            _ => "Silver picked up"
+            ActivityLiveTimelineMarkerKind.Gathering => AppText.Get("chart.marker.harvested"),
+            ActivityLiveTimelineMarkerKind.Fishing => AppText.Get("chart.marker.caught"),
+            ActivityLiveTimelineMarkerKind.Trashed => AppText.Get("chart.marker.trashed"),
+            _ => AppText.Get("chart.marker.silver")
         };
         var amount = kind switch
         {
@@ -146,7 +148,7 @@ internal static class ActivityLiveTimeline
         var valueText = MarkerValue(amount, unknown);
         var lines = new List<string>();
         IReadOnlyList<ActivityTooltipEntry>? entries = null;
-        var context = first.LocationName;
+        var context = AppText.Texts.Place(first.LocationName);
         if (kind is ActivityLiveTimelineMarkerKind.Loot or ActivityLiveTimelineMarkerKind.Gathering or ActivityLiveTimelineMarkerKind.Fishing
             or ActivityLiveTimelineMarkerKind.Trashed)
         {
@@ -158,13 +160,13 @@ internal static class ActivityLiveTimeline
             entries = MobEntries(events, contribution);
         else if (kind == ActivityLiveTimelineMarkerKind.Fame)
         {
-            lines.Add($"{summary.Fame:N0} fame");
+            lines.Add(AppText.Get("chart.marker.fameAmount", ("amount", UiFormat.Whole(summary.Fame))));
             context = WithPlayer(context, first.SourceName);
         }
         else if (kind == ActivityLiveTimelineMarkerKind.Silver)
         {
-            if (summary.SilverRaw > 0 || !unknown) lines.Add($"{summary.Silver:N0} silver");
-            if (unknown) lines.Add($"Amount unavailable for {summary.UnknownSilverEvents:N0} pickups");
+            if (summary.SilverRaw > 0 || !unknown) lines.Add(AppText.Get("chart.marker.silverAmount", ("amount", UiFormat.Whole(summary.Silver))));
+            if (unknown) lines.Add(AppText.Get("chart.marker.silverUnknown", ("count", summary.UnknownSilverEvents)));
             context = WithPlayer(context, first.SourceName);
         }
         else lines.Add($"{Actor(first.SourceName)} → {Actor(first.TargetName)}");
@@ -184,24 +186,25 @@ internal static class ActivityLiveTimeline
         var joined = events.Where(x => x.Kind == ActivityEventKind.PartyJoined).Select(x => Actor(x.SourceName)).ToArray();
         var left = events.Where(x => x.Kind == ActivityEventKind.PartyLeft).Select(x => Actor(x.SourceName)).ToArray();
         var lines = new List<string>();
-        if (joined.Length > 0) lines.Add("Joined: " + Names(joined));
-        if (left.Length > 0) lines.Add("Left: " + Names(left));
+        if (joined.Length > 0) lines.Add(AppText.Get("chart.marker.joined", ("names", Names(joined))));
+        if (left.Length > 0) lines.Add(AppText.Get("chart.marker.left", ("names", Names(left))));
         if (ActivityPartyDetails.Parse(events[^1].DetailsJson) is { PartySize: > 0 } details)
-            lines.Add(details.PartySize == 1 ? "Now solo" : $"Party size: {details.PartySize:N0}");
-        var title = joined.Length > 0 && left.Length > 0 ? "Party changed"
-            : joined.Length > 0 ? joined.Length == 1 ? "Player joined the party" : $"{UiFormat.Count(joined.Length, "player")} joined the party"
-            : left.Length == 1 ? "Player left the party" : $"{UiFormat.Count(left.Length, "player")} left the party";
+            lines.Add(details.PartySize == 1 ? AppText.Get("chart.marker.nowSolo") : AppText.Get("chart.marker.partySize", ("count", details.PartySize)));
+        var title = joined.Length > 0 && left.Length > 0 ? AppText.Get("chart.marker.partyChanged")
+            : joined.Length > 0 ? AppText.Get("chart.marker.playersJoined", ("count", joined.Length))
+            : AppText.Get("chart.marker.playersLeft", ("count", left.Length));
+        var place = AppText.Texts.Place(first.LocationName);
         var time = UiFormat.LocalTime(first.CapturedAtUtc);
         if (events[^1].CapturedAtUtc > first.CapturedAtUtc)
             time += " – " + UiFormat.LocalTime(events[^1].CapturedAtUtc);
-        var tooltip = new ActivityLiveTimelineTooltip(title, time, first.LocationName, lines);
+        var tooltip = new ActivityLiveTimelineTooltip(title, time, place, lines);
         return new($"{ActivityLiveTimelineMarkerKind.Party}:{first.Id:N}", ActivityLiveTimelineMarkerKind.Party, first.CapturedAtUtc,
-            "Party changed", time + "\n" + first.LocationName + "\n" + string.Join("\n", lines),
+            AppText.Get("chart.marker.partyChanged"), time + "\n" + place + "\n" + string.Join("\n", lines),
             events.Select(x => x.Id).Distinct().Take(250).ToArray(), null, joined.Length, false, PartyValue(joined.Length, left.Length),
             tooltip, events[^1].CapturedAtUtc, left.Length);
 
         static string Names(string[] names) => names.Length <= 5 ? string.Join(", ", names)
-            : string.Join(", ", names.Take(5)) + $" +{names.Length - 5:N0} more";
+            : AppText.Get("chart.marker.moreNames", ("names", string.Join(", ", names.Take(5))), ("count", names.Length - 5));
     }
 
     private static string PartyValue(double joined, double left) => string.Join(" ", new[]
@@ -257,7 +260,7 @@ internal static class ActivityLiveTimeline
             lines = group.Take(4).Select(marker =>
                 (marker.Tooltip?.TimeText ?? UiFormat.LocalTime(marker.CapturedAtUtc)) +
                 " · " + (party ? marker.ValueText : marker.Amount.ToString("N0", CultureInfo.CurrentCulture) + (marker.HasUnknownAmount ? " + ?" : ""))).ToList();
-            if (group.Count > 4) lines.Add($"+{group.Count - 4:N0} more groups");
+            if (group.Count > 4) lines.Add(AppText.Get("chart.moreGroups", ("count", group.Count - 4)));
         }
         var tooltip = new ActivityLiveTimelineTooltip(title, time, first.Tooltip?.ContextText ?? "", lines, entries);
         return first with
@@ -283,7 +286,7 @@ internal static class ActivityLiveTimeline
             var first = group.First();
             var amounts = group.Select(x => (Event: x, Amount: contribution(x))).ToArray();
             return new ActivityTooltipEntry(ActivityTooltipIcon.Item, first.ItemUniqueName ?? "",
-                first.Quality is >= 1 and <= 5 ? first.Quality.Value : 1, DisplayName(first.ItemName, first.ItemUniqueName, "Unknown item"),
+                first.Quality is >= 1 and <= 5 ? first.Quality.Value : 1, DisplayName(first.ItemName, first.ItemUniqueName, AppText.Get("activity.names.unknownItem")),
                 amounts.Sum(x => kind switch
                 {
                     ActivityLiveTimelineMarkerKind.Loot => x.Amount.LootItems,
@@ -311,7 +314,7 @@ internal static class ActivityLiveTimeline
 
     // Mobs that share a name (the tiers of one mob) share a row, with the most common one's portrait.
     private static ActivityTooltipEntry[] MobEntries(IEnumerable<ActivityEvent> events, Func<ActivityEvent, ActivitySummary> contribution) =>
-        Sorted(events.GroupBy(x => DisplayName(x.TargetName, x.MobUniqueName, "Unknown mob"))
+        Sorted(events.GroupBy(x => DisplayName(x.TargetName, x.MobUniqueName, AppText.Get("activity.names.unknownMob")))
             .Select(group => new ActivityTooltipEntry(ActivityTooltipIcon.Mob,
                 group.GroupBy(x => string.IsNullOrWhiteSpace(x.MobUniqueName) ? x.TargetName : x.MobUniqueName)
                     .OrderByDescending(x => x.Count()).First().Key, 1, group.Key,
@@ -335,8 +338,9 @@ internal static class ActivityLiveTimeline
         var count = entries.Sum(x => x.Count);
         var unpriced = entries.Sum(x => x.Unpriced);
         var value = entries.Sum(x => x.Value);
-        if (unpriced >= count && value == 0) return "Total EMV unavailable";
-        return $"Total EMV {UiFormat.Compact(value)}" + (unpriced > 0 ? $" · {UiFormat.Whole(unpriced)} without a price" : "");
+        if (unpriced >= count && value == 0) return AppText.Get("chart.marker.emvUnavailable");
+        return unpriced > 0 ? AppText.Get("chart.marker.emvUnpriced", ("value", UiFormat.Compact(value)), ("count", unpriced))
+            : AppText.Get("chart.marker.emv", ("value", UiFormat.Compact(value)));
     }
 
     private static IEnumerable<string> EntryLines(IReadOnlyList<ActivityTooltipEntry>? entries) =>
@@ -347,11 +351,11 @@ internal static class ActivityLiveTimeline
 
     private static string FameLabel(ActivityFameCategory category) => category switch
     {
-        ActivityFameCategory.Pve => "Combat fame",
-        ActivityFameCategory.Pvp => "PvP fame",
-        ActivityFameCategory.Gathering => "Gathering fame",
-        ActivityFameCategory.Fishing => "Fishing fame",
-        _ => "Fame gained"
+        ActivityFameCategory.Pve => AppText.Get("chart.marker.combatFame"),
+        ActivityFameCategory.Pvp => AppText.Get("chart.marker.pvpFame"),
+        ActivityFameCategory.Gathering => AppText.Get("chart.marker.gatheringFame"),
+        ActivityFameCategory.Fishing => AppText.Get("chart.marker.fishingFame"),
+        _ => AppText.Get("chart.marker.fame")
     };
 
     internal static IReadOnlyList<ActivityLiveTimelineGap> Gaps(ActivitySession session, DateTime fromUtc, DateTime toUtc,
@@ -379,7 +383,7 @@ internal static class ActivityLiveTimeline
         return gaps;
     }
 
-    private static string Actor(string name) => string.IsNullOrWhiteSpace(name) || IsTechnicalName(name) ? "Unknown" : name;
+    private static string Actor(string name) => string.IsNullOrWhiteSpace(name) || IsTechnicalName(name) || name == "Unknown" ? UiText.Unknown : name;
 
     private static string DisplayName(string name, string? uniqueName, string fallback) =>
         string.IsNullOrWhiteSpace(name) || IsTechnicalName(name) || string.Equals(name, uniqueName, StringComparison.Ordinal) ? fallback : name;

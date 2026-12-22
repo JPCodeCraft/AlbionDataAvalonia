@@ -1,3 +1,4 @@
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Views;
 using CommunityToolkit.Mvvm.Input;
 using System;
@@ -11,7 +12,7 @@ public partial class ActivityViewModel
     public bool CanOpenMeterWindow => meterWindow is not null;
     public string MeterWindowButtonText => meterWindow?.ButtonText ?? "";
     // The meter card's own button: it pops the meter out, or closes the window it is in.
-    public string MeterPopOutText => meterWindow?.IsOpen == true ? "Close window" : "Pop out";
+    public string MeterPopOutText => meterWindow?.IsOpen == true ? AppText.Get("activity.windows.close") : AppText.Get("activity.windows.popOut");
 
     private void AttachMeterWindow(ActivityMeterWindowService? service)
     {

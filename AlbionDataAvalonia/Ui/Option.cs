@@ -1,3 +1,5 @@
+using AFMDataClient.Core.Localization;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Network.Models;
 using System;
 using System.Collections.Generic;
@@ -30,7 +32,7 @@ public static class UiOptions
 
     /// <summary>Every server by ID, after "Any" for no server filter.</summary>
     public static IReadOnlyList<Option<int?>> Servers { get; } =
-        [new(null, UiText.Any), .. AlbionServers.GetAll().Select(server => new Option<int?>(server.Id, server.Name))];
+        [new(null, UiText.Any), .. AlbionServers.GetAll().Select(server => new Option<int?>(server.Id, AppText.Texts.Server(server.Name)))];
 
     /// <summary>The option for a value, or the nearest one for a number that isn't offered.</summary>
     public static Option<int> Nearest(IReadOnlyList<Option<int>> options, int value) =>

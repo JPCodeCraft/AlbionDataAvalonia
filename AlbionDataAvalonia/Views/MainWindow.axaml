@@ -1,5 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:AlbionDataAvalonia.Localization"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:views="clr-namespace:AlbionDataAvalonia.Views"
@@ -36,7 +37,7 @@
 						Spacing="14">
 				<TextBlock HorizontalAlignment="Center"
 						   Classes="UiTitle"
-						   Text="Starting Albion Data Client…" />
+						   Text="{l:T app.window.starting}" />
 				<!-- An indeterminate bar animates even while hidden, redrawing the window every frame, so it only spins while starting. -->
 				<ProgressBar Height="6" IsIndeterminate="{Binding IsInitializing}" />
 			</StackPanel>
@@ -47,7 +48,7 @@
 		<Grid ColumnDefinitions="*, *, *" Grid.Row="3"  Margin="10 0 10 0">
 			<Button Grid.Column="0" Classes="UiLink" Content="Albion Free Market" HorizontalAlignment="Left" VerticalAlignment="Center" Command="{Binding OpenAFMWebsiteCommand}" />
 			<StackPanel Orientation="Horizontal" Grid.Column="1" HorizontalAlignment="Center">
-				<TextBlock Text="{Binding AppVersion, StringFormat='App version {0}'}" VerticalAlignment="Center" FontSize="{DynamicResource UiFontSizeSmall}" />
+				<TextBlock Text="{Binding AppVersionText}" VerticalAlignment="Center" FontSize="{DynamicResource UiFontSizeSmall}" />
 			</StackPanel>
 			<Button Grid.Column="2" Classes="UiLink" Content="Albion Data Project" HorizontalAlignment="Right" VerticalAlignment="Center" Command="{Binding OpenAODPWebsiteCommand}"/>
 		</Grid>

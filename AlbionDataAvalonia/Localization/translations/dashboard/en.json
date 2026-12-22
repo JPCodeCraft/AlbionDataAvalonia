@@ -1,0 +1,51 @@
+{
+  "detecting": "Detecting…",
+  "server": "SERVER",
+  "character": "CHARACTER",
+  "location": "LOCATION",
+  "live": "Live",
+  "premium": {
+    "yes": "Premium",
+    "no": "No Premium",
+    "unknown": "Premium Unknown"
+  },
+  "encrypted": {
+    "title": "Market orders are encrypted right now",
+    "text": "The client can’t read buy and sell orders, so it can’t upload them. Other tracking continues.",
+    "link": "Updates on the AFM Discord"
+  },
+  "unrecognized": {
+    "title": "Unrecognized zone",
+    "text": "Market uploads pause until you reach a city or another known zone."
+  },
+  "uploads": {
+    "public": "PUBLIC · AODP",
+    "private": "PRIVATE · AFM",
+    "sinceStart": "uploads since start",
+    "failed": "{count} failed",
+    "privateMode": "private mode on",
+    "signIn": "Sign in to upload specs, island data and private orders.",
+    "details": "Upload details",
+    "offers": "Market offers",
+    "requests": "Market requests",
+    "gold": "Gold histories",
+    "monthly": "Monthly histories",
+    "weekly": "Weekly histories",
+    "daily": "Daily histories",
+    "bandit": "Bandit events",
+    "festivities": "Festivities",
+    "specs": "Specs",
+    "multipliers": "Global multipliers",
+    "emv": "Estimated market values",
+    "islands": "Island uploads",
+    "islandsHint": "Successful uploads of island, plot and farming collection data during this client session."
+  },
+  "copyDiagnostics": "Copy diagnostics",
+  "copied": "Copied",
+  "copyFailed": "Couldn’t copy",
+  "copyDiagnosticsHint": "Copies a report of your setup, adapters, uploads and recent warnings to paste in the AFM Discord. It leaves out your character, guild, email, IP address and file paths.",
+  "copying": "Copying…",
+  "uploading": "Uploading {running} · {waiting} waiting",
+  "idle": "Uploads idle",
+  "startLater": "Uploads start once you’re detected"
+}

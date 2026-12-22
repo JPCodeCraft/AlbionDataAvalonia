@@ -1,10 +1,85 @@
 {
+  "window": {
+    "starting": "Starting Albion Data Client…",
+    "version": "App version {version}"
+  },
   "pages": {
-    "settings": "Settings"
+    "main": "Main",
+    "activity": "Activity",
+    "awakened": "Awakened",
+    "trades": "Trades",
+    "settings": "Settings",
+    "logs": "Logs"
+  },
+  "tray": {
+    "show": "Show Window",
+    "exit": "Exit"
   },
   "update": {
+    "ready": "Update ready",
     "updateNow": "Update now",
     "updating": "Updating…",
-    "readyMessage": "Version {version} installs the next time the client starts."
+    "readyMessage": "Version {version} installs the next time the client starts.",
+    "hint": "Closes the client, installs the update and opens the client again."
+  },
+  "diagnostics": {
+    "on": "Diagnostics on",
+    "hint": "Writing every packet the client uses to a diagnostics file. Turn it off in Settings › About or the Logs tab."
+  },
+  "macPermissions": {
+    "install": "Install permissions",
+    "update": "Update permissions",
+    "installing": "Installing...",
+    "hint": "Runs the bundled macOS packet capture setup through Apple's administrator prompt."
+  },
+  "account": {
+    "signedOut": "Signed out",
+    "signedOutHint": "Public uploads to AODP still work.",
+    "signIn": "Sign in",
+    "signInHint": "Sign in with Google to send market orders privately to AFM, upload specs and track your island.",
+    "signOut": "Sign out",
+    "openBrowser": "Open browser again",
+    "copyLink": "Copy sign-in link",
+    "preparing": "Preparing Google sign-in...",
+    "waiting": "Waiting for Google sign-in in your browser...",
+    "notOpened": "AFM could not open your browser. Copy the sign-in link and open it in a browser on this computer.",
+    "linkCopied": "Sign-in link copied. Open it in a browser on this computer.",
+    "linkNotCopied": "Could not copy the sign-in link. Use Open browser again instead.",
+    "linkNotReady": "The sign-in link is not ready yet.",
+    "canceling": "Canceling sign-in...",
+    "canceled": "Sign-in canceled.",
+    "timedOut": "Sign-in timed out. Try again.",
+    "failed": "Sign-in failed. Check your connection and try again.",
+    "denied": "Google sign-in was canceled or denied.",
+    "noPort": "AFM could not reserve a local sign-in port. Close other AFM instances and try again."
+  },
+  "orders": {
+    "title": "MARKET ORDERS",
+    "private": "Private mode",
+    "privateHint": "Send buy and sell orders to AFM for your flipper and website price tools instead of AODP. Sharing follows the options below. Market history, gold prices, bandit events and festivities remain public. Requires sign-in.",
+    "share": "Share with other AFM users",
+    "shareHint": "Let other AFM users use your market orders in the flipper and website price tools. These orders are not sent to AODP. Turning sharing off stops new shared uploads. Previously shared price summaries keep their original expiry, up to two days.",
+    "friends": "Share with friends",
+    "friendsHint": "Share market orders with up to five people in Settings › Uploads & sharing, only when you have added each other. They can use them in the flipper and website price tools. Turning sharing off stops new shared uploads. Previously shared price summaries keep their original expiry, up to two days.",
+    "more": "More upload settings ›"
+  },
+  "words": {
+    "any": "Any",
+    "all": "All",
+    "unknown": "Unknown",
+    "unavailable": "Unavailable",
+    "notRecorded": "Not recorded"
+  },
+  "ago": {
+    "now": "just now",
+    "minutes": "{minutes} min ago",
+    "hours": "{hours}h {minutes}m ago",
+    "days": "{days}d {hours}h ago"
+  },
+  "rates": {
+    "perHour": "{amount} / hour",
+    "perHourShort": "{amount} / h",
+    "dps": "{amount} DPS",
+    "hps": "{amount} HPS"
   }
 }

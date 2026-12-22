@@ -1,28 +1,29 @@
 <!-- Export loot…, Cancel export and progress, shared by the Current, History and Items loot lists. -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:AlbionDataAvalonia.Localization"
              xmlns:views="clr-namespace:AlbionDataAvalonia.Views"
              x:Class="AlbionDataAvalonia.Views.ActivityLootExportBar"
              x:DataType="views:ActivityLootExportBar">
     <!-- Wraps when its row is narrow; a right-aligned bar keeps its lines flush right. -->
     <WrapPanel ItemSpacing="8" LineSpacing="6"
                ItemsAlignment="{Binding $parent[views:ActivityLootExportBar].HorizontalAlignment, Converter={x:Static views:ActivityLootExportBar.WrapAlignmentConverter}}">
-        <Button Classes="UiAction" Content="Export loot…" ToolTip.Tip="Export all pages"
+        <Button Classes="UiAction" Content="{l:T activity.export.button}" ToolTip.Tip="{l:T activity.export.tip}"
                 IsEnabled="{Binding $parent[views:ActivityLootExportBar].CanExport}">
             <Button.Flyout>
                 <MenuFlyout>
-                    <MenuItem Header="AFM CSV" Click="ExportAfmCsv_Click" />
-                    <MenuItem Header="Loot Logger Viewer (.txt)" Click="ExportLootLoggerViewer_Click" />
+                    <MenuItem Header="{l:T activity.export.afmCsv}" Click="ExportAfmCsv_Click" />
+                    <MenuItem Header="{l:T activity.export.viewer}" Click="ExportLootLoggerViewer_Click" />
                 </MenuFlyout>
             </Button.Flyout>
         </Button>
-        <Button Classes="UiAction" Content="Cancel export" Command="{Binding $parent[views:ActivityLootExportBar].Export.CancelCommand, FallbackValue={x:Null}}"
+        <Button Classes="UiAction" Content="{l:T activity.export.cancel}" Command="{Binding $parent[views:ActivityLootExportBar].Export.CancelCommand, FallbackValue={x:Null}}"
                 IsVisible="{Binding $parent[views:ActivityLootExportBar].Export.IsExporting, FallbackValue=False}" />
         <ProgressBar Minimum="0" Maximum="100" Value="{Binding $parent[views:ActivityLootExportBar].Export.Percent, FallbackValue=0}"
                      IsIndeterminate="{Binding $parent[views:ActivityLootExportBar].Export.IsPreparing, FallbackValue=False}"
                      IsVisible="{Binding $parent[views:ActivityLootExportBar].Export.IsExporting, FallbackValue=False}"
                      Width="140" Height="6" VerticalAlignment="Center" />
-        <Button Classes="UiLink" Content="Open AFM Loot Logger" Command="{Binding $parent[views:ActivityLootExportBar].Export.OpenLootLoggerCommand, FallbackValue={x:Null}}" VerticalAlignment="Center"
-                IsVisible="{Binding $parent[views:ActivityLootExportBar].ShowLootLoggerLink}" ToolTip.Tip="View your AFM CSV export on the website" />
+        <Button Classes="UiLink" Content="{l:T activity.export.open}" Command="{Binding $parent[views:ActivityLootExportBar].Export.OpenLootLoggerCommand, FallbackValue={x:Null}}" VerticalAlignment="Center"
+                IsVisible="{Binding $parent[views:ActivityLootExportBar].ShowLootLoggerLink}" ToolTip.Tip="{l:T activity.export.openTip}" />
     </WrapPanel>
 </UserControl>

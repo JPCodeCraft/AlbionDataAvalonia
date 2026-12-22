@@ -1,7 +1,9 @@
 using AlbionDataAvalonia.Activity;
 using AlbionDataAvalonia.Activity.Models;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Ui;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 
 namespace AlbionDataAvalonia.ViewModels;
@@ -22,9 +24,11 @@ public sealed class ActivitySpellRow(string name, string? icon, double amount, l
     public double ShareBar { get; } = top > 0 ? amount / top : 0;
     public string AmountText => UiFormat.Compact(Amount);
     public string ShareText => UiFormat.Percent(Share);
-    public string HitsText => UiFormat.Count(Hits, "hit");
-    public string AverageText => Hits > 0 ? UiFormat.Compact(Amount / Hits) : UiText.None;
-    public string BiggestText => UiFormat.Compact(Biggest);
+    // "12 hits · avg 1.2k · max 3.4k"
+    public string DetailText => string.Join(UiText.Separator,
+        AppText.Get("activity.counts.hits", ("count", Hits)),
+        AppText.Get("meter.spells.average", ("amount", Hits > 0 ? UiFormat.Compact(Amount / Hits) : UiText.None)),
+        AppText.Get("meter.spells.max", ("amount", UiFormat.Compact(Biggest))));
 }
 
 /// <summary>
@@ -65,11 +69,20 @@ public sealed class ActivitySpellBreakdown
             ActivityMeterMetric.DamageTaken => detail?.Taken,
             _ => detail?.Damage
         }) ?? ActivityCombatDetail.Empty;
-        var (what, rate, hit, best) = metric switch
+        var words = metric switch
         {
-            ActivityMeterMetric.Healing => ("healing", "HPS", "Biggest heal", "Best"),
-            ActivityMeterMetric.DamageTaken => ("damage taken", "taken/s", "Biggest hit taken", "Worst"),
-            _ => ("damage", "DPS", "Biggest hit", "Best")
+            ActivityMeterMetric.Healing => (Rate: AppText.Get("meter.hps"),
+                Title: AppText.Get("meter.spells.healing.title", ("player", player)), Empty: AppText.Get("meter.spells.healing.empty", ("player", player)),
+                Hit: AppText.Get("meter.spells.healing.hit"), Best5: AppText.Get("meter.spells.healing.best5"), Best10: AppText.Get("meter.spells.healing.best10"),
+                Best5Tip: AppText.Get("meter.spells.healing.best5Tip"), Best10Tip: AppText.Get("meter.spells.healing.best10Tip")),
+            ActivityMeterMetric.DamageTaken => (Rate: AppText.Get("meter.takenRate"),
+                Title: AppText.Get("meter.spells.damageTaken.title", ("player", player)), Empty: AppText.Get("meter.spells.damageTaken.empty", ("player", player)),
+                Hit: AppText.Get("meter.spells.damageTaken.hit"), Best5: AppText.Get("meter.spells.damageTaken.best5"), Best10: AppText.Get("meter.spells.damageTaken.best10"),
+                Best5Tip: AppText.Get("meter.spells.damageTaken.best5Tip"), Best10Tip: AppText.Get("meter.spells.damageTaken.best10Tip")),
+            _ => (Rate: AppText.Get("meter.dps"),
+                Title: AppText.Get("meter.spells.damage.title", ("player", player)), Empty: AppText.Get("meter.spells.damage.empty", ("player", player)),
+                Hit: AppText.Get("meter.spells.damage.hit"), Best5: AppText.Get("meter.spells.damage.best5"), Best10: AppText.Get("meter.spells.damage.best10"),
+                Best5Tip: AppText.Get("meter.spells.damage.best5Tip"), Best10Tip: AppText.Get("meter.spells.damage.best10Tip"))
         };
         var total = side.Spells.Sum(x => x.Amount);
         // A spell and the hits it causes carry different numbers but one name.
@@ -82,26 +95,27 @@ public sealed class ActivitySpellBreakdown
         if (grouped.Length > MaximumRows)
         {
             var rest = grouped.Skip(MaximumRows).ToArray();
-            rows.Add(new ActivitySpellRow(UiFormat.Count(rest.Length, "other spell"), null, rest.Sum(x => x.Amount),
+            rows.Add(new ActivitySpellRow(AppText.Get("meter.spells.others", ("count", rest.Length)), null, rest.Sum(x => x.Amount),
                 rest.Sum(x => x.Hits), rest.Max(x => x.Biggest), total, top));
         }
 
         var stats = new List<ActivityBreakdownStat>();
         if (side.Biggest > 0)
         {
-            var other = string.IsNullOrWhiteSpace(side.BiggestOther) || side.BiggestOther == "Unknown" ? ""
-                : metric == ActivityMeterMetric.DamageTaken ? $" from {side.BiggestOther}" : $" on {side.BiggestOther}";
-            stats.Add(new(hit, UiFormat.Compact(side.Biggest), SpellName(side.BiggestSpell, catalog) + other, "The largest single hit"));
-            stats.Add(new($"{best} 5 s", $"{UiFormat.Whole(side.Peak5)} {rate}", null, $"The most {what} in any 5 seconds, per second"));
-            stats.Add(new($"{best} 10 s", $"{UiFormat.Whole(side.Peak10)} {rate}", null, $"The most {what} in any 10 seconds, per second"));
+            var spell = SpellName(side.BiggestSpell, catalog);
+            var detailText = string.IsNullOrWhiteSpace(side.BiggestOther) || side.BiggestOther == "Unknown" ? spell
+                : metric == ActivityMeterMetric.DamageTaken ? AppText.Get("meter.spells.from", ("spell", spell), ("source", side.BiggestOther))
+                : AppText.Get("meter.spells.on", ("spell", spell), ("target", side.BiggestOther));
+            stats.Add(new(words.Hit, UiFormat.Compact(side.Biggest), detailText, AppText.Get("meter.spells.hitTip")));
+            stats.Add(new(words.Best5, $"{UiFormat.Whole(side.Peak5)} {words.Rate}", null, words.Best5Tip));
+            stats.Add(new(words.Best10, $"{UiFormat.Whole(side.Peak10)} {words.Rate}", null, words.Best10Tip));
         }
         if (metric == ActivityMeterMetric.Healing && total > 0)
-            stats.Add(new("Overheal", UiFormat.Compact(side.Overheal), UiFormat.Percent(side.Overheal / total) + " of healing",
-                "Healing that landed on a target with no room for it. Counted from this version on; older sessions show 0."));
-        return new ActivitySpellBreakdown(actorId, $"{player} · {what} by spell", metric, stats, rows,
-            $"No {what} recorded for {player} here.");
+            stats.Add(new(AppText.Get("meter.overheal"), UiFormat.Compact(side.Overheal), AppText.Get("meter.spells.ofHealing", ("percent", UiFormat.Percent(side.Overheal / total))),
+                AppText.Get("meter.spells.overhealTip")));
+        return new ActivitySpellBreakdown(actorId, words.Title, metric, stats, rows, words.Empty);
     }
 
-    private static string SpellName(int spell, ActivitySpellCatalog? catalog) => spell == ActivitySpellTotal.OtherSpells ? "Other spells"
-        : catalog?.Name(spell) ?? (spell > 0 ? $"Spell {spell}" : ActivitySpellCatalog.AutoAttackName);
+    private static string SpellName(int spell, ActivitySpellCatalog? catalog) => spell == ActivitySpellTotal.OtherSpells ? AppText.Get("meter.spells.other")
+        : catalog?.Name(spell) ?? (spell > 0 ? AppText.Get("meter.spells.unknown", ("number", spell.ToString(CultureInfo.InvariantCulture))) : AppText.Get("meter.spells.autoAttack"));
 }

@@ -1,3 +1,4 @@
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Ui;
 using CommunityToolkit.Mvvm.ComponentModel;
 using System;
@@ -16,13 +17,13 @@ public partial class ActivityTimeFilter : ObservableObject
     private static readonly TimeSpan EndOfDay = new(23, 59, 0);
 
     public IReadOnlyList<Option<ActivityTimePeriod>> PeriodOptions { get; } =
-        [new(ActivityTimePeriod.AllTime, "All time"), new(ActivityTimePeriod.Today, "Today"),
-         new(ActivityTimePeriod.Yesterday, "Yesterday"), new(ActivityTimePeriod.Last7Days, "Last 7 days"),
-         new(ActivityTimePeriod.Last30Days, "Last 30 days"), new(ActivityTimePeriod.Custom, "Custom range")];
+        [new(ActivityTimePeriod.AllTime, AppText.Get("activity.items.period.allTime")), new(ActivityTimePeriod.Today, AppText.Get("activity.items.period.today")),
+         new(ActivityTimePeriod.Yesterday, AppText.Get("activity.items.period.yesterday")), new(ActivityTimePeriod.Last7Days, AppText.Get("activity.items.period.last7Days")),
+         new(ActivityTimePeriod.Last30Days, AppText.Get("activity.items.period.last30Days")), new(ActivityTimePeriod.Custom, AppText.Get("activity.items.period.custom"))];
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsCustom), nameof(IsRangeReversed))]
-    private Option<ActivityTimePeriod> selectedPeriod = new(ActivityTimePeriod.AllTime, "All time");
+    private Option<ActivityTimePeriod> selectedPeriod = new(ActivityTimePeriod.AllTime, AppText.Get("activity.items.period.allTime"));
     // A custom range's empty date leaves that side open. Both times are whole minutes and the end's minute counts,
     // so 00:00 to 23:59 covers whole days.
     [ObservableProperty]

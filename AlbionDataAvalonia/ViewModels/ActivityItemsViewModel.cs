@@ -1,5 +1,6 @@
 using AlbionDataAvalonia.Activity;
 using AlbionDataAvalonia.Activity.Models;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Ui;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -22,10 +23,10 @@ public partial class ActivityItemsViewModel : ObservableObject, IDisposable
     private long itemReadVersion;
     private ActivityQuery? displayedGlobalLootQuery;
 
-    [ObservableProperty] private Option<ActivityScope> selectedLootScope = new(ActivityScope.Personal, "Personal");
+    [ObservableProperty] private Option<ActivityScope> selectedLootScope = new(ActivityScope.Personal, AppText.Get("activity.scope.personal"));
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ShowGlobalLootPanel), nameof(ShowGlobalLootList), nameof(GlobalLootTotalsText))]
-    private Option<ActivityItemSources> selectedItemSource = new(ActivityItemSources.All, "All items");
+    private Option<ActivityItemSources> selectedItemSource = new(ActivityItemSources.All, AppText.Get("activity.items.all"));
     [ObservableProperty] private string lootSearch = "";
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(GlobalLootTotalsText), nameof(GlobalLootDetailsText))]
@@ -54,14 +55,34 @@ public partial class ActivityItemsViewModel : ObservableObject, IDisposable
     // Like Gathered, the loot list hides when nothing matches.
     public bool ShowGlobalLootList => ShowGlobalLootPanel && HasGlobalLoot;
     // Starts with whose items and which period it adds up, so "Everyone, all time" isn't read as one party's take.
-    public string GlobalLootTotalsText => $"{SelectedLootScope.Label}, {Time.SelectedPeriod.Label.ToLowerInvariant()}: " + string.Join(" · ", new[]
+    public string GlobalLootTotalsText
     {
-        ShowGlobalLootPanel ? $"Loot {UiFormat.Compact(LootLeft)} {UiFormat.Noun(LootLeft, "item")} · EMV {GlobalLootSummary.LootValue}" : null,
-        SelectedItemSource.Value != ActivityItemSources.Loot ? $"Gathered {GlobalLootSummary.ResourceQuantityText} · EMV {GlobalLootSummary.ResourceValueText}" : null
-    }.Where(value => value is not null));
+        get
+        {
+            var totals = string.Join(UiText.Separator, new[]
+            {
+                ShowGlobalLootPanel ? AppText.Get("activity.items.totals.loot", ("count", LootLeft),
+                    ("amount", UiFormat.Compact(LootLeft)), ("value", GlobalLootSummary.LootValue)) : null,
+                SelectedItemSource.Value != ActivityItemSources.Loot ? AppText.Get("activity.gathered.total",
+                    ("amount", GlobalLootSummary.ResourceQuantityText), ("value", GlobalLootSummary.ResourceValueText)) : null
+            }.Where(value => value is not null));
+            var scope = SelectedLootScope.Label;
+            return Time.SelectedPeriod.Value switch
+            {
+                ActivityTimePeriod.Today => AppText.Get("activity.items.totals.today", ("scope", scope), ("totals", totals)),
+                ActivityTimePeriod.Yesterday => AppText.Get("activity.items.totals.yesterday", ("scope", scope), ("totals", totals)),
+                ActivityTimePeriod.Last7Days => AppText.Get("activity.items.totals.last7Days", ("scope", scope), ("totals", totals)),
+                ActivityTimePeriod.Last30Days => AppText.Get("activity.items.totals.last30Days", ("scope", scope), ("totals", totals)),
+                ActivityTimePeriod.Custom => AppText.Get("activity.items.totals.custom", ("scope", scope), ("totals", totals)),
+                _ => AppText.Get("activity.items.totals.allTime", ("scope", scope), ("totals", totals))
+            };
+        }
+    }
     // Counts what's left after trashing, like the EMV beside it.
     private long LootLeft => GlobalLootSummary.Summary.LootItems - GlobalLootSummary.Summary.TrashedLootItems;
-    public string GlobalLootDetailsText => $"Loot uses the {ActivityDisplay.LootEmvBasis}";
+    public string GlobalLootDetailsText => ActivityItemValuationService.LootEmvChoice == ActivityLootEmv.Royal
+        ? AppText.Get("activity.emv.lootUses.royal")
+        : AppText.Get("activity.emv.lootUses.blackMarket");
 
     // A period moves on at midnight, so the list reloads then even when no new items arrive.
     internal bool IsStale => itemReadVersion != page.ItemChangeVersion ||

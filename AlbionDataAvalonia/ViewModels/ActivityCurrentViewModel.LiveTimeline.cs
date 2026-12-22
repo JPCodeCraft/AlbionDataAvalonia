@@ -1,4 +1,5 @@
 using AlbionDataAvalonia.Activity;
+using AlbionDataAvalonia.Localization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Serilog;
 using System;
@@ -10,7 +11,7 @@ namespace AlbionDataAvalonia.ViewModels;
 
 public partial class ActivityCurrentViewModel
 {
-    private const string LiveTimelineReadError = "Could not update the chart. Retrying…";
+    private static string LiveTimelineReadError => AppText.Get("activity.errors.chart");
     private CancellationTokenSource liveTimelineCancellation = new();
     private bool liveTimelineRefreshing;
     private bool liveTimelineReadFailed;

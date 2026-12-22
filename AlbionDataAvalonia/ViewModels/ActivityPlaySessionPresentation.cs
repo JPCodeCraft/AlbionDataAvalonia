@@ -1,5 +1,6 @@
 using AlbionDataAvalonia.Activity;
 using AlbionDataAvalonia.Activity.Models;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Ui;
 using CommunityToolkit.Mvvm.ComponentModel;
 using System;
@@ -32,12 +33,22 @@ public sealed class ActivityPlaySessionRow : ObservableObject
     public string Title => ActivityDisplay.PlaySessionTitle(Runs);
     public string OwnerText => $"{Source.CharacterName} · {ActivityDisplay.Server(Source.Server)}";
     // An open session reads Active; a closed one says how long ago it ended, with the dates in its tooltip.
-    public string WhenText => IsOpen ? "Active" : UiFormat.TimeAgo(EndOf(Header), DateTime.UtcNow);
-    public string WhenDetailsText => $"Started {UiFormat.LocalDateTime(StartOf(Header))}" +
-        (IsOpen ? "" : $"\nEnded {UiFormat.LocalDateTime(EndOf(Header))}") +
-        (Source.State == ActivityState.Interrupted ? " when the game or app closed" : "") + $"\n{OwnerText}";
+    public string WhenText => IsOpen ? AppText.Get("activity.history.active") : UiFormat.TimeAgo(EndOf(Header), DateTime.UtcNow);
+    public string WhenDetailsText
+    {
+        get
+        {
+            var (started, ended) = (UiFormat.LocalDateTime(StartOf(Header)), UiFormat.LocalDateTime(EndOf(Header)));
+            var lines = new List<string> { AppText.Get("activity.history.started", ("time", started)) };
+            if (!IsOpen) lines.Add(Source.State == ActivityState.Interrupted
+                ? AppText.Get("activity.history.endedInterrupted", ("time", ended))
+                : AppText.Get("activity.history.ended", ("time", ended)));
+            lines.Add(OwnerText);
+            return string.Join("\n", lines);
+        }
+    }
     public string DurationText => UiFormat.Duration(ActivityPlaySessionProjection.Seconds(Source, Runs, DateTime.UtcNow));
-    public string RunsText => UiFormat.Count(Runs.Count, "run");
+    public string RunsText => AppText.Get("activity.counts.runs", ("count", Runs.Count));
     public bool HasSeveralRuns => Runs.Count > 1;
     public string TagsText => ActivityDisplay.Tags(summary.Tags);
     public string TotalSilverText => UiFormat.Compact(summary.Silver + summary.LootValue + summary.ResourceValue);
@@ -49,7 +60,7 @@ public sealed class ActivityPlaySessionRow : ObservableObject
     // Members are read again only after one of the runs changed.
     public bool NeedsParty => partyKey != PartyKey(Header) && !IsImported;
     public string PartyText => ActivityPartyText.With(partyMembers);
-    public string PartyDetailsText => HasParty ? $"Party members in this session ({partyMembers.Count:N0})\n{ActivityPartyText.Members(partyMembers)}" : "";
+    public string PartyDetailsText => HasParty ? AppText.Get("activity.party.inSession", ("count", partyMembers.Count)) + "\n" + ActivityPartyText.Members(partyMembers) : "";
     // The character and server show only on sessions played on another character or server than most.
     public string DetailsText => string.Join(" · ", new[] { showsOwner ? OwnerText : "", PartyText }.Where(text => text.Length > 0));
     public bool HasDetails => DetailsText.Length > 0;

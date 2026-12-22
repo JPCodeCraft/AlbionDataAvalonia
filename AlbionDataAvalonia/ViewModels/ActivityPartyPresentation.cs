@@ -1,5 +1,6 @@
 using AlbionDataAvalonia.Activity;
 using AlbionDataAvalonia.Activity.Models;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Ui;
 using System;
 using System.Collections.Generic;
@@ -15,10 +16,10 @@ public sealed record ActivityPartyChangeRow(DateTime AtUtc, bool Joined, IReadOn
     // Changes from several sessions can fall on different days.
     public bool WithDate { get; init; }
     public string TimeText => WithDate ? UiFormat.LocalDateTime(AtUtc) : UiFormat.LocalTime(AtUtc);
-    public string Change => Joined ? "Joined" : "Left";
+    public string Change => Joined ? AppText.Get("activity.party.joined") : AppText.Get("activity.party.left");
     public string Player => ActivityPartyText.Preview(Players);
     public string PlayerDetails => ActivityPartyText.Members(Players);
-    public string PartySizeText => PartySize <= 0 ? "" : PartySize == 1 ? "Solo" : PartySize.ToString("N0");
+    public string PartySizeText => PartySize <= 0 ? "" : PartySize == 1 ? AppText.Get("activity.party.solo") : PartySize.ToString("N0");
 }
 
 public sealed record ActivityPartyMemberRow(string Name, string JoinedText, string LeftText, string DurationText, bool StayedUntilEnd)
@@ -79,8 +80,8 @@ public sealed record ActivityPartyHistory(IReadOnlyList<ActivityPartyMemberRow> 
             var total = span.Total + (span.OpenedAt is { } open ? Positive(end - open) : TimeSpan.Zero);
             var stayed = span.OpenedAt is not null;
             return (Order: span.FirstJoined ?? DateTime.MaxValue, Row: new ActivityPartyMemberRow(x.Key,
-                span.AtStart ? "Session start" : span.FirstJoined is { } joined ? UiFormat.LocalTime(joined) : "",
-                stayed ? session.State == ActivityState.Open ? "Still in party" : "Session end" : span.LastLeft is { } left ? UiFormat.LocalTime(left) : "",
+                span.AtStart ? AppText.Get("activity.party.sessionStart") : span.FirstJoined is { } joined ? UiFormat.LocalTime(joined) : "",
+                stayed ? session.State == ActivityState.Open ? AppText.Get("activity.party.stillIn") : AppText.Get("activity.party.sessionEnd") : span.LastLeft is { } left ? UiFormat.LocalTime(left) : "",
                 UiFormat.Duration(total.TotalSeconds), stayed)
             {
                 Duration = total,
@@ -92,10 +93,10 @@ public sealed record ActivityPartyHistory(IReadOnlyList<ActivityPartyMemberRow> 
         foreach (var name in recordedMembers.Where(name => !members.ContainsKey(name)).Order(StringComparer.OrdinalIgnoreCase))
             rows.Add(new(name, UiText.NotRecorded, "", "", false));
         if (rows.Count == 0) return Empty;
-        var summary = $"{UiFormat.Count(rows.Count, "member")} besides you";
-        if (peak > 1) summary += $" · peak party size {peak:N0}";
-        if (changes.Count > 0) summary += $" · {UiFormat.Count(changes.Count, "change")}";
-        if (events.Count == 0) summary += " · joins and departures were not recorded for this session";
+        var summary = AppText.Get("activity.party.besidesYou", ("count", rows.Count));
+        if (peak > 1) summary += UiText.Separator + AppText.Get("activity.party.peak", ("count", peak));
+        if (changes.Count > 0) summary += UiText.Separator + AppText.Get("activity.party.changes", ("count", changes.Count));
+        if (events.Count == 0) summary += UiText.Separator + AppText.Get("activity.party.notRecorded");
         changes.Reverse();
         return new(rows, changes, summary);
     }
@@ -114,7 +115,7 @@ public sealed record ActivityPartyHistory(IReadOnlyList<ActivityPartyMemberRow> 
             var total = TimeSpan.FromSeconds(timed.Sum(x => x.Duration!.Value.TotalSeconds));
             return new ActivityPartyMemberRow(group.First().Name,
                 first?.FirstSeenUtc is { } joined ? UiFormat.LocalDateTime(joined) : UiText.NotRecorded,
-                last is { StillInParty: true } ? "Still in party" : last?.LastSeenUtc is { } left ? UiFormat.LocalDateTime(left) : "",
+                last is { StillInParty: true } ? AppText.Get("activity.party.stillIn") : last?.LastSeenUtc is { } left ? UiFormat.LocalDateTime(left) : "",
                 timed.Length > 0 ? UiFormat.Duration(total.TotalSeconds) : "", last?.StayedUntilEnd == true)
             {
                 Duration = timed.Length > 0 ? total : null,
@@ -125,8 +126,8 @@ public sealed record ActivityPartyHistory(IReadOnlyList<ActivityPartyMemberRow> 
         }).OrderBy(x => x.FirstSeenUtc ?? DateTime.MaxValue).ThenBy(x => x.Name, StringComparer.OrdinalIgnoreCase).ToArray();
         if (members.Length == 0) return Empty;
         var changes = sessions.SelectMany(x => x.Changes).OrderByDescending(x => x.AtUtc).Select(x => x with { WithDate = true }).ToArray();
-        var summary = $"{UiFormat.Count(members.Length, "member")} besides you across {UiFormat.Count(sessions.Count, "session")}";
-        if (changes.Length > 0) summary += $" · {UiFormat.Count(changes.Length, "change")}";
+        var summary = AppText.Get("activity.party.besidesYouAcross", ("count", members.Length), ("sessions", sessions.Count));
+        if (changes.Length > 0) summary += UiText.Separator + AppText.Get("activity.party.changes", ("count", changes.Length));
         return new(members, changes, summary);
     }
 
@@ -148,14 +149,14 @@ internal static class ActivityPartyText
     public static string With(IReadOnlyList<string> names) => names.Count switch
     {
         0 => "",
-        1 => $"With {names[0]}",
-        2 => $"With {names[0]} and {names[1]}",
-        _ => $"With {names[0]}, {names[1]} and {names.Count - 2:N0} {(names.Count == 3 ? "other" : "others")}"
+        1 => AppText.Get("activity.party.with1", ("first", names[0])),
+        2 => AppText.Get("activity.party.with2", ("first", names[0]), ("second", names[1])),
+        _ => AppText.Get("activity.party.withMore", ("count", names.Count - 2), ("first", names[0]), ("second", names[1]))
     };
 
     public static string Preview(IReadOnlyList<string> names) => names.Count <= 2
         ? string.Join(", ", names) : $"{names[0]}, {names[1]} +{names.Count - 2:N0}";
 
     public static string Members(IReadOnlyList<string> names, int limit = 20) => string.Join("\n", names.Take(limit)) +
-        (names.Count > limit ? $"\n+{names.Count - limit:N0} more" : "");
+        (names.Count > limit ? "\n" + AppText.Get("activity.party.more", ("count", names.Count - limit)) : "");
 }

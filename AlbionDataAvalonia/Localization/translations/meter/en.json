@@ -1,0 +1,93 @@
+{
+  "title": "DAMAGE METER",
+  "windowTitle": "AFM Damage meter",
+  "metricName": "What the meter shows",
+  "rangeName": "What the meter counts from",
+  "rangeTip": "This fight ends after 7 seconds without combat. Since reset counts from Reset meter, for long fights with pauses.",
+  "metric": {
+    "damage": "Damage",
+    "healing": "Healing",
+    "damageTaken": "Damage taken"
+  },
+  "range": {
+    "fight": "This fight",
+    "sinceReset": "Since reset"
+  },
+  "allTargets": "All targets",
+  "target": "Target",
+  "targetTip": "Count only the hits on, and from, one mob, such as a world boss",
+  "fightTime": "Fight time",
+  "fightTimeTip": "The party's fight time: everyone's hits, heals and hits taken, without pauses longer than 7 seconds",
+  "reset": "Reset meter",
+  "resetShort": "Reset",
+  "resetTip": "Starts a new count from now, here and in the meter window. Nothing is deleted.",
+  "resetWindowTip": "Starts a new count from now. Nothing is deleted.",
+  "copyTip": "Copies the top 5 as shown here, as one line for the game chat",
+  "popOutTip": "Opens the meter in its own window",
+  "player": "Player",
+  "you": "You",
+  "share": "Share",
+  "dps": "DPS",
+  "hps": "HPS",
+  "takenPerSecond": "Taken per second",
+  "takenRate": "taken/s",
+  "overheal": "Overheal",
+  "large": "Large",
+  "compact": "Compact",
+  "sizeTip": "Large lists everyone with the choices; compact shows the top 5 and you",
+  "spellsTip": "Show or hide this player's spells",
+  "footnote": "Click a player to see their spells. Fight time counts each player's own hits, heals and hits taken. Pauses longer than 7 seconds don't count.",
+  "totals": {
+    "damage": "Party {amount} damage · {rate} DPS · {players}",
+    "healing": "Party {amount} healing · {rate} HPS · {players}",
+    "damageTaken": "Party {amount} damage taken · {rate} taken/s · {players}"
+  },
+  "youRank": "You: #{rank} · {share}",
+  "empty": {
+    "fight": "No fight yet. The meter fills when you or your party hit or get hit.",
+    "reset": "Nothing since the reset at {time}.",
+    "none": "No combat recorded yet.",
+    "target": "No hits on {target} yet."
+  },
+  "spells": {
+    "damage": {
+      "title": "{player} · damage by spell",
+      "empty": "No damage recorded for {player} here.",
+      "hit": "Biggest hit",
+      "best5": "Best 5 s",
+      "best10": "Best 10 s",
+      "best5Tip": "The most damage in any 5 seconds, per second",
+      "best10Tip": "The most damage in any 10 seconds, per second"
+    },
+    "healing": {
+      "title": "{player} · healing by spell",
+      "empty": "No healing recorded for {player} here.",
+      "hit": "Biggest heal",
+      "best5": "Best 5 s",
+      "best10": "Best 10 s",
+      "best5Tip": "The most healing in any 5 seconds, per second",
+      "best10Tip": "The most healing in any 10 seconds, per second"
+    },
+    "damageTaken": {
+      "title": "{player} · damage taken by spell",
+      "empty": "No damage taken recorded for {player} here.",
+      "hit": "Biggest hit taken",
+      "best5": "Worst 5 s",
+      "best10": "Worst 10 s",
+      "best5Tip": "The most damage taken in any 5 seconds, per second",
+      "best10Tip": "The most damage taken in any 10 seconds, per second"
+    },
+    "hitTip": "The largest single hit",
+    "on": "{spell} on {target}",
+    "from": "{spell} from {source}",
+    "others": "{count, plural, one {# other spell} other {# other spells}}",
+    "other": "Other spells",
+    "unknown": "Spell {number}",
+    "autoAttack": "Auto attack",
+    "ofHealing": "{percent} of healing",
+    "overhealTip": "Healing that landed on a target with no room for it. Counted from this version on; older sessions show 0.",
+    "average": "avg {amount}",
+    "max": "max {amount}",
+    "hide": "Hide"
+  }
+}
