@@ -1,0 +1,93 @@
+{
+  "title": "COMPTEUR DE DÉGÂTS",
+  "windowTitle": "Compteur de dégâts AFM",
+  "metricName": "Ce que le compteur affiche",
+  "rangeName": "Depuis quand le compteur compte",
+  "rangeTip": "Ce combat se termine après 7 secondes sans combattre. Depuis le reset compte à partir de Remettre à zéro, pour les longs combats avec des pauses.",
+  "metric": {
+    "damage": "Dégâts",
+    "healing": "Soins",
+    "damageTaken": "Dégâts subis"
+  },
+  "range": {
+    "fight": "Ce combat",
+    "sinceReset": "Depuis le reset"
+  },
+  "allTargets": "Toutes les cibles",
+  "target": "Cible",
+  "targetTip": "Ne compte que les coups portés à un mob, et ceux qu’il porte, par exemple un boss du monde",
+  "fightTime": "Temps de combat",
+  "fightTimeTip": "Le temps de combat du groupe : coups, soins et coups reçus de tous, sans les pauses de plus de 7 secondes",
+  "reset": "Remettre à zéro",
+  "resetShort": "Reset",
+  "resetTip": "Recommence à compter à partir de maintenant, ici et dans la fenêtre du compteur. Rien n’est supprimé.",
+  "resetWindowTip": "Recommence à compter à partir de maintenant. Rien n’est supprimé.",
+  "copyTip": "Copie le top 5 affiché ici, sur une ligne pour le chat du jeu",
+  "popOutTip": "Ouvre le compteur dans sa propre fenêtre",
+  "player": "Joueur",
+  "you": "Vous",
+  "share": "Part",
+  "dps": "DPS",
+  "hps": "HPS",
+  "takenPerSecond": "Subis par seconde",
+  "takenRate": "subis/s",
+  "overheal": "Overheal",
+  "large": "Grand",
+  "compact": "Compact",
+  "sizeTip": "Grand affiche tout le monde et les options ; Compact affiche le top 5 et vous",
+  "spellsTip": "Afficher ou masquer les sorts de ce joueur",
+  "footnote": "Cliquez sur un joueur pour voir ses sorts. Le temps de combat compte les coups, les soins et les coups reçus de chaque joueur. Les pauses de plus de 7 secondes ne comptent pas.",
+  "totals": {
+    "damage": "Groupe : {amount} de dégâts · {rate} DPS · {players}",
+    "healing": "Groupe : {amount} de soins · {rate} HPS · {players}",
+    "damageTaken": "Groupe : {amount} de dégâts subis · {rate} subis/s · {players}"
+  },
+  "youRank": "Vous : n° {rank} · {share}",
+  "empty": {
+    "fight": "Pas encore de combat. Le compteur se remplit quand vous ou votre groupe donnez ou prenez des coups.",
+    "reset": "Rien depuis le reset de {time}.",
+    "none": "Aucun combat enregistré pour l’instant.",
+    "target": "Aucun coup sur {target} pour l’instant."
+  },
+  "spells": {
+    "damage": {
+      "title": "{player} · dégâts par sort",
+      "empty": "Aucun dégât enregistré pour {player} ici.",
+      "hit": "Plus gros coup",
+      "best5": "Meilleures 5 s",
+      "best10": "Meilleures 10 s",
+      "best5Tip": "Le maximum de dégâts sur 5 secondes, par seconde",
+      "best10Tip": "Le maximum de dégâts sur 10 secondes, par seconde"
+    },
+    "healing": {
+      "title": "{player} · soins par sort",
+      "empty": "Aucun soin enregistré pour {player} ici.",
+      "hit": "Plus gros soin",
+      "best5": "Meilleures 5 s",
+      "best10": "Meilleures 10 s",
+      "best5Tip": "Le maximum de soins sur 5 secondes, par seconde",
+      "best10Tip": "Le maximum de soins sur 10 secondes, par seconde"
+    },
+    "damageTaken": {
+      "title": "{player} · dégâts subis par sort",
+      "empty": "Aucun dégât subi enregistré pour {player} ici.",
+      "hit": "Plus gros coup reçu",
+      "best5": "Pires 5 s",
+      "best10": "Pires 10 s",
+      "best5Tip": "Le maximum de dégâts subis sur 5 secondes, par seconde",
+      "best10Tip": "Le maximum de dégâts subis sur 10 secondes, par seconde"
+    },
+    "hitTip": "Le plus gros coup unique",
+    "on": "{spell} sur {target}",
+    "from": "{spell} par {source}",
+    "others": "{count, plural, one {# autre sort} many {# autres sorts} other {# autres sorts}}",
+    "other": "Autres sorts",
+    "unknown": "Sort {number}",
+    "autoAttack": "Attaque automatique",
+    "ofHealing": "{percent} des soins",
+    "overhealTip": "Soins lancés sur une cible qui avait déjà tous ses PV. Compté à partir de cette version ; les sessions plus anciennes affichent 0.",
+    "average": "moy. {amount}",
+    "max": "max. {amount}",
+    "hide": "Masquer"
+  }
+}

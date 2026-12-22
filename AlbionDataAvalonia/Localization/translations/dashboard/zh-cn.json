@@ -1,0 +1,51 @@
+{
+  "detecting": "正在检测…",
+  "server": "服务器",
+  "character": "角色",
+  "location": "地点",
+  "live": "实时",
+  "premium": {
+    "yes": "尊享特权",
+    "no": "无尊享特权",
+    "unknown": "尊享特权未知"
+  },
+  "encrypted": {
+    "title": "市场订单目前已加密",
+    "text": "客户端无法读取购入和出售订单，因此无法上传。其他追踪照常进行。",
+    "link": "在 AFM Discord 查看最新消息"
+  },
+  "unrecognized": {
+    "title": "无法识别的区域",
+    "text": "市场上传会暂停，直到你到达城市或其他已知区域。"
+  },
+  "uploads": {
+    "public": "公开 · AODP",
+    "private": "私密 · AFM",
+    "sinceStart": "次上传 · 启动以来",
+    "failed": "{count} 次失败",
+    "privateMode": "私密模式已开启",
+    "signIn": "登录后可上传专精、岛屿数据和私密订单。",
+    "details": "上传详情",
+    "offers": "出售订单",
+    "requests": "购入订单",
+    "gold": "金币价格历史",
+    "monthly": "每月历史",
+    "weekly": "每周历史",
+    "daily": "每日历史",
+    "bandit": "山贼突袭",
+    "festivities": "每日加成",
+    "specs": "专精",
+    "multipliers": "全局倍率",
+    "emv": "估计市场价值",
+    "islands": "岛屿上传",
+    "islandsHint": "客户端本次运行期间成功上传的岛屿、地块和农场收获数据。"
+  },
+  "copyDiagnostics": "复制诊断信息",
+  "copied": "已复制",
+  "copyFailed": "无法复制",
+  "copyDiagnosticsHint": "复制一份报告，包含你的设置、适配器、上传和最近的警告，可粘贴到 AFM Discord。报告不含你的角色、公会、邮箱、IP 地址和文件路径。",
+  "copying": "正在复制…",
+  "uploading": "正在上传 {running} · 等待 {waiting}",
+  "idle": "没有正在进行的上传",
+  "startLater": "检测到你的角色后开始上传"
+}

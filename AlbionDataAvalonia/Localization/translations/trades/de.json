@@ -1,0 +1,107 @@
+{
+  "filters": {
+    "search": "Geladene Gegenstände durchsuchen",
+    "searchHint": "Gegenstandsname",
+    "count": "Zu ladende Trades",
+    "server": "Server",
+    "type": "Trade-Art",
+    "operation": "Vorgang",
+    "location": "Ort"
+  },
+  "actions": {
+    "refresh": "Aktualisieren",
+    "export": "CSV exportieren…",
+    "setQuality": "Qualität setzen…",
+    "addToPortfolio": "Zum Portfolio…",
+    "delete": "Auswahl löschen…"
+  },
+  "table": {
+    "server": "Server",
+    "player": "Spieler",
+    "premium": "Premium",
+    "received": "Erhalten",
+    "type": "Typ",
+    "operation": "Vorgang",
+    "quality": "Qualität",
+    "portfolio": "Portfolio",
+    "item": "Gegenstand",
+    "location": "Ort",
+    "amount": "Menge",
+    "unitSilver": "Silber/Stück",
+    "totalSilver": "Silber gesamt"
+  },
+  "type": {
+    "instant": "Sofort",
+    "order": "Order"
+  },
+  "operation": {
+    "buy": "Kauf",
+    "sell": "Verkauf",
+    "bought": "Gekauft",
+    "sold": "Verkauft"
+  },
+  "yes": "Ja",
+  "no": "Nein",
+  "ofOrder": "von {amount}",
+  "ofOrderTip": "Ausgeführte Menge der ganzen Order",
+  "none": "Keine Trades.",
+  "noneHint": "Hier erscheinen Markt-Trades, die du machst, während der Client läuft. Fehlt etwas, prüfe die Filter oben.",
+  "footer": {
+    "selected": "Ausgewählt:",
+    "items": "Gegenstände",
+    "silver": "Silber",
+    "average": "Durchschnitt:",
+    "copyItems": "Anzahl der Auswahl kopieren",
+    "copySilver": "Silber der Auswahl kopieren",
+    "copyAverage": "Durchschnitt in Silber kopieren"
+  },
+  "exporting": "CSV wird exportiert…",
+  "exportTitle": "Trades als CSV exportieren",
+  "exportFailed": "Export fehlgeschlagen. Die Datei ist vielleicht unvollständig.",
+  "loadFailed": "Trades konnten nicht geladen werden. Deine aktuelle Liste bleibt unverändert. Klicke auf Aktualisieren, um es noch einmal zu versuchen.",
+  "delete": {
+    "title": "{count, plural, one {Trade} other {Trades}} löschen?",
+    "heading": "{count, plural, one {# Trade} other {# Trades}} löschen?",
+    "text": "{count, plural, one {# Trade wird gelöscht und lässt} other {# Trades werden gelöscht und lassen}} sich in der App nicht wiederherstellen.",
+    "running": "Ausgewählte Trades werden gelöscht...",
+    "done": "Löschen: {count, plural, one {# Trade} other {# Trades}} gelöscht."
+  },
+  "quality": {
+    "title": "Trade-Qualität setzen",
+    "text": "Wähle die Qualität, die für {count, plural, one {# ausgewählten Trade} other {# ausgewählte Trades}} gespeichert wird.",
+    "name": "Trade-Qualität",
+    "invalid": "Qualität konnte nicht geändert werden. Wähle eine Qualität zwischen Unbekannt und Meisterwerk.",
+    "running": "Qualität der ausgewählten Trades wird geändert...",
+    "failed": "Qualität konnte nicht geändert werden. Details stehen in den Logs.",
+    "done": "Qualität: {count, plural, one {# Trade} other {# Trades}} auf {quality} gesetzt.",
+    "skipped": "{count, plural, one {# hochgeladener Trade} other {# hochgeladene Trades}} übersprungen."
+  },
+  "portfolio": {
+    "signInTitle": "Anmeldung erforderlich",
+    "signIn": "Melde dich bei AFM an, bevor du Trades zum Portfolio hinzufügst.",
+    "error": "Portfolio: {error}",
+    "adding": "Ausgewählte Trades werden zum Portfolio hinzugefügt…",
+    "failed": "Portfolio-Upload fehlgeschlagen. Details stehen in den Logs.",
+    "againTitle": "{count, plural, one {Trade} other {Trades}} erneut hochladen?",
+    "againText": "{count} von {selected, plural, one {# ausgewählten Trade} other {# ausgewählten Trades}} {count, plural, one {ist} other {sind}} schon als ins Portfolio hochgeladen markiert. Wenn du weitermachst, {count, plural, one {wird er noch einmal als neue Portfolio-Transaktion hinzugefügt} other {werden sie noch einmal als neue Portfolio-Transaktionen hinzugefügt}}.",
+    "againConfirm": "Erneut hochladen",
+    "confirmTitle": "Portfolio-Upload bestätigen",
+    "confirmText": "{count, plural, one {# ausgewählten Trade} other {# ausgewählte Trades}} ins Portfolio hochladen?",
+    "premium": "Premium aktiv bei {count, plural, one {# ausgewählten Verkauf} other {# ausgewählten Verkäufen}}",
+    "premiumMixed": "Die ausgewählten Verkäufe haben unterschiedlichen Premium-Status. Setzt oder entfernst du den Haken, gilt das für alle ausgewählten Verkäufe. Lass ihn gemischt, damit jeder Verkauf seinen Status behält.",
+    "premiumNote": "Ändere das nur, wenn der erfasste Premium-Status falsch war. Die Änderung wird bei den ausgewählten Verkäufen gespeichert.",
+    "premiumPurchases": "Der Premium-Status gilt nur für Verkäufe, alle ausgewählten Trades sind Käufe.",
+    "upload": "Hochladen",
+    "qualityTitle": "Portfolio-Qualität wählen",
+    "qualityText": "Einige ausgewählte Trades haben die Qualität Unbekannt. Wähle für jede Gegenstandsgruppe die Qualität fürs Portfolio.",
+    "qualityGroup": "{server} · {count, plural, one {# Trade} other {# Trades}}",
+    "qualityFor": "Qualität für {item}",
+    "loadFailed": "Portfolio-Positionen konnten nicht geladen werden.",
+    "imported": "{count} importiert",
+    "reuploaded": "{count} erneut hochgeladen",
+    "skipped": "{count} übersprungen",
+    "failedCount": "{count} fehlgeschlagen",
+    "result": "Portfolio: {parts}",
+    "resultNote": "Portfolio: {parts}. {note}"
+  }
+}

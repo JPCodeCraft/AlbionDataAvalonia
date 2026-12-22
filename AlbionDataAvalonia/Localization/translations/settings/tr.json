@@ -1,0 +1,304 @@
+{
+  "general": {
+    "tab": "Genel",
+    "language": {
+      "caption": "DİL",
+      "sameComputer": "Bu bilgisayarla aynı: {language}",
+      "restartHint": "Yeni dilde görmek için client'ı yeniden başlat: {language}.",
+      "restart": "Şimdi yeniden başlat"
+    },
+    "updates": {
+      "caption": "GÜNCELLEMELER",
+      "channel": "Güncelleme kanalı",
+      "stable": "Kararlı",
+      "beta": "Beta",
+      "stableHint": "Yalnızca kararlı sürümler.",
+      "betaHint": "Beta sürümler önce gelir ve hata içerebilir."
+    },
+    "startup": {
+      "caption": "BAŞLANGIÇ",
+      "whenStarts": "Client başladığında",
+      "whenStartsHint": "Client her modda yakalamaya devam eder.",
+      "showWindow": "Pencereyi göster",
+      "minimize": "Görev çubuğuna küçült",
+      "hideInTray": "Sistem tepsisine gizle",
+      "withWindows": "Windows ile başlat",
+      "withWindowsHint": "Windows'ta oturum açtığında AFM Data Client'ı aç."
+    },
+    "window": {
+      "caption": "PENCERE DÜĞMELERİ",
+      "minimizeToTray": "Küçültünce tepsiye gizle",
+      "minimizeToTrayHint": "Pencere görev çubuğundan kalkar. Tepsi simgesinden tekrar aç.",
+      "closeToTray": "Kapatınca tepsiye gizle",
+      "closeToTrayHint": "Client çalışmaya devam eder. Tepsi simgesinin menüsünden çık."
+    }
+  },
+  "uploads": {
+    "tab": "Yükleme ve paylaşım",
+    "signedOut": "Giriş yapılmadı. Pazar verileri Albion Online Data Project'e yüklenir. Gizli mod, paylaşım ve AFM hesap özelliklerini kullanmak için giriş yap.",
+    "orders": {
+      "caption": "PAZAR EMİRLERİ",
+      "public": "Herkese açık",
+      "publicHint": "Alım ve satış emirleri Albion Online Data Project'e gider; orada her site veya tablo onları kullanabilir.",
+      "private": "Gizli mod",
+      "privateHint": "Emirler, flipper'ın ve sitedeki fiyat araçların için yalnızca AFM'ye gider. Pazar geçmişi, altın fiyatları, haydut saldırıları ve şenlikler herkese açık kalır."
+    },
+    "sharing": {
+      "caption": "GİZLİ MODDA PAYLAŞIM",
+      "users": "Diğer AFM kullanıcılarıyla paylaş",
+      "usersHint": "Diğer AFM kullanıcıları emirlerini flipper'da ve fiyat araçlarında kullanabilir. AODP'ye gönderilmezler.",
+      "friends": "Arkadaşlarla paylaş",
+      "friendsHint": "İkiniz de birbirinizi ekledikten sonra, en fazla beş kişi. {count} / {max} arkadaş",
+      "friendInput": "Kullanıcı kimliği, e-posta veya AFM kullanıcı adı",
+      "friendInputName": "Eklenecek arkadaş",
+      "add": "Ekle",
+      "remove": "Paylaşımdan kaldır",
+      "yourId": "Arkadaşların seni kimliğinle ekler",
+      "copyId": "Kullanıcı kimliğini kopyala",
+      "turnOffNote": "Paylaşımı kapatınca yeni paylaşımlı yüklemeler durur. Daha önce paylaştığın özetlerin süresi iki gün içinde dolar.",
+      "status": {
+        "signIn": "Gizli paylaşımı yönetmek için giriş yap.",
+        "limit": "{max, plural, one {En fazla # arkadaşınla paylaşabilirsin.} other {En fazla # arkadaşınla paylaşabilirsin.}}",
+        "saving": "Paylaşım listesi kaydediliyor…",
+        "saveFailed": "Arkadaş listesi kaydedilemedi. Biraz sonra tekrar dene.",
+        "saved": "Paylaşım listesi güncellendi.",
+        "loadFailed": "Gizli paylaşım ayarları yüklenemedi.",
+        "loaded": "Gizli paylaşım ayarları yüklendi.",
+        "notAdded": "{count, plural, one {Eklenemedi: {entries}. Kullanıcı kimliğini, e-postayı veya AFM kullanıcı adını kontrol et. Birden fazla kişiyle eşleşiyorsa bunun yerine e-postayı kullan.} other {Eklenemedi: {entries}. Kullanıcı kimliklerini, e-postaları veya AFM kullanıcı adlarını kontrol et. Birden fazla kişiyle eşleşenler için e-postayı kullan.}}"
+      }
+    },
+    "account": {
+      "caption": "AFM HESABI",
+      "specs": "Karakter uzmanlıklarını yükle",
+      "specsHint": "Uzmanlıkların AFM sitesinde görünür.",
+      "island": "Ada takipçisi",
+      "islandHint": "AFM hesabın için ada arsalarını ve çiftlik hasatlarını takip eder. Tekrar açtıktan sonra adandan çıkıp yeniden gir."
+    },
+    "speed": {
+      "caption": "YÜKLEME HIZI",
+      "parallelUploads": "Eş zamanlı yüklemeler",
+      "parallelUploadsHint": "Daha fazla eş zamanlı yükleme kuyruğu daha hızlı bitirir, ama her yüklemenin gerektirdiği proof-of-work için daha fazla CPU kullanır."
+    }
+  },
+  "trackers": {
+    "tab": "Takip",
+    "activity": {
+      "caption": "AKTİVİTE",
+      "record": "Aktiviteyi kaydet",
+      "recordHint": "Savaş, toplayıcılık, balıkçılık ve lootu bu bilgisayardaki oturumlara kaydeder.",
+      "decimals": "Kısa sayılarda ondalık",
+      "decimalsHint": "Aktivite'deki gümüş, Nam, hasar ve eşya sayıları, örneğin {example}. Yüzlü sayılarda bir hane az gösterilir: {hundredsExample}.",
+      "sessions": "Oturumlar nasıl çalışır",
+      "sessionsText": "Savaş, toplayıcılık, balıkçılık ve loot, bu bilgisayardaki oturumlara birlikte kaydedilir. Bir şehirden, Rest'ten, portal şehrinden veya sığınaktan açık dünyaya, bir zindana ya da Sisli Diyar'a çıktığında veya Aktivite sayfasında Oturumu başlat'a bastığında oturum başlar. Şehirde yaptığın hiçbir şey oturum başlatmaz. Süre, sen Oturumu bitir'e basana, karakter değiştirene, kaydı kapatana ya da 30 dakika hareketsiz kalana kadar işler. Oyundan çıkmak veya uygulamayı kapatmak oturumu duraklatır; 30 dakika içinde dönersen devam eder. Her zindan, Sisli Diyar ziyareti veya açık dünyada geçirilen her bölüm, girdiğin andan itibaren oturumun içinde bir koşudur. Kayıtlar, sen Ayarlar › Veriler ve yedekler bölümünden silene kadar kalır.",
+      "partyText": "Grup filtreleri yalnızca gösterileni değiştirir. Kayıt açıkken görülen tüm loot kaydedilir."
+    },
+    "status": {
+      "kept": "Kayıtlı aktivite, sen silene kadar kalır.",
+      "enabled": "Kayıt açık.",
+      "disabled": "Kayıt kapalı. Kayıtlı geçmiş hâlâ görüntülenebilir.",
+      "suspended": "Kayıt askıda: veritabanı yetişemiyor. Alınan olaylar kaydedilmeyi bekliyor.",
+      "captureStopped": "Yakalama durdu.",
+      "waiting": "Karakterin ve haritanın doğrulanması bekleniyor. Yakındaki loot yine de görülebilir.",
+      "encounter": "Dövüş ve oturum aktivitesi kaydediliyor.",
+      "session": "Oturum aktivitesi kaydediliyor.",
+      "ready": "Hazır. Şehirden çıktığında veya Oturumu başlat'a bastığında oturum başlar."
+    },
+    "awakened": {
+      "caption": "UYANDIRILMIŞ EŞYALAR",
+      "track": "Uyandırılmış eşyaları takip et",
+      "trackHint": "Uyandırılmış eşyaları algılar ve saklar. Kapatınca mevcut kayıtlar kalır."
+    }
+  },
+  "streamer": {
+    "tab": "Yayıncı",
+    "intro": "Rakamlarını gösteren en fazla üç küçük pencere. Her birini yayın programında pencere kaynağı olarak yakala.",
+    "view": "Yayıncı görünümü",
+    "viewTab": "Görünüm {number} · {period}",
+    "addView": "Görünüm ekle",
+    "removeView": "Görünüm {number}: kaldır",
+    "counts": {
+      "caption": "NEYİ SAYAR",
+      "period": "Dönem",
+      "hoursName": "Saat",
+      "hours": "saat",
+      "startNow": "Şimdi başlat",
+      "startOver": "Baştan başlat",
+      "label": "Etiket",
+      "labelHint": "Rakamlarla birlikte gösterilir. İstemiyorsan boş bırak.",
+      "party": "Grup toplamları",
+      "partyHint": "Seninkiler yerine grubun rakamlarını gösterir. Küçük, Orta ve Büyük boyutlarda pencerenin içinden de değiştirebilirsin."
+    },
+    "periods": {
+      "currentRun": "Güncel koşu",
+      "thisRun": "Bu koşu",
+      "session": "Oturum",
+      "lastXHours": "Son X saat",
+      "lastHours": "{hours, plural, one {Son # saat} other {Son # saat}}",
+      "today": "Bugün",
+      "stream": "Bu yayın"
+    },
+    "periodHints": {
+      "currentRun": "İçinde olduğun koşu, örneğin tek bir zindan veya Sisli Diyar ziyareti.",
+      "session": "Aktivite sayfasındaki güncel oturumun.",
+      "lastHours": "{hours, plural, one {Son # saatteki oturumlarını toplar.} other {Son # saatteki oturumlarını toplar.}}",
+      "today": "Kendi saatine göre gece yarısından beri olan oturumlarını toplar.",
+      "streamSince": "Sayım başlangıcı: {time}. Baştan başlat, şu andan itibaren sayar.",
+      "stream": "Şimdi başlat'a bastığın andan itibaren sayar."
+    },
+    "layout": {
+      "caption": "DÜZEN",
+      "size": "Boyut",
+      "sizeName": "Yayıncı penceresi boyutu",
+      "silver": "Gümüş toplamları",
+      "combat": "Savaş",
+      "gathering": "Toplayıcılık",
+      "fame": "Nam",
+      "chart": "Grafik",
+      "chartShows": "Grafikte gösterilen",
+      "chartHint": "Orta ve Büyük boyutlarda gösterilir.",
+      "green": "Yeşil arka plan",
+      "greenHint": "Yayın programında chroma key için."
+    },
+    "sizes": {
+      "mini": "Mini",
+      "oneLine": "Tek satır",
+      "small": "Küçük",
+      "medium": "Orta",
+      "large": "Büyük"
+    },
+    "sizeHints": {
+      "mini": "Yalnızca süre, toplam gümüş ve saatlik gümüş, üç satırda.",
+      "oneLine": "Yalnızca süre, toplam gümüş ve saatlik gümüş, yan yana.",
+      "small": "Yalnızca ana rakamlar, grafik yok.",
+      "medium": "Rakamlar ve grafik.",
+      "large": "Dökümleri ve koşunun adını da ekler."
+    },
+    "openWindow": "Yayıncı penceresini aç",
+    "closeWindow": "Yayıncı penceresini kapat",
+    "openView": "Görünüm {number}: aç",
+    "closeView": "Görünüm {number}: kapat",
+    "reopenHint": "Açık bırakırsan client başladığında yeniden açılır."
+  },
+  "data": {
+    "tab": "Veriler ve yedekler",
+    "storage": {
+      "caption": "DEPOLAMA",
+      "refresh": "Yenile",
+      "measuring": "Ölçülüyor…",
+      "failed": "Veritabanı ölçülemedi",
+      "database": "Veritabanı {size}",
+      "backups": "Yedekler {size}",
+      "backupsEstimated": "Yedekler {size} · boyutlar tahminîdir",
+      "other": "Diğer"
+    },
+    "types": {
+      "activity": "Aktivite",
+      "trades": "Takaslar",
+      "mails": "Posta kayıtları",
+      "awakenedItems": "Uyandırılmış eşyalar"
+    },
+    "typesInSentence": {
+      "activity": "aktivite",
+      "trades": "takaslar",
+      "mails": "posta kayıtları",
+      "awakenedItems": "uyandırılmış eşyalar"
+    },
+    "counts": {
+      "activity": "{sessions, plural, one {# oturum} other {# oturum}} · {events, plural, one {# olay} other {# olay}}",
+      "trades": "{count, plural, one {# takas} other {# takas}}",
+      "mails": "{count, plural, one {# posta} other {# posta}}",
+      "awakenedItems": "{count, plural, one {# eşya} other {# eşya}}"
+    },
+    "ages": {
+      "days30": "30 gün",
+      "days90": "90 gün",
+      "months6": "6 ay",
+      "year1": "1 yıl",
+      "everything": "Her şey"
+    },
+    "agesInSentence": {
+      "days30": "30 günden eski",
+      "days90": "90 günden eski",
+      "months6": "6 aydan eski",
+      "year1": "1 yıldan eski"
+    },
+    "cleanup": {
+      "caption": "TEMİZLİK",
+      "outsideParty": "Ne kadar eski olursa olsun, grubun dışındakilerin aldığı loot da",
+      "olderThan": "Şundan eski",
+      "olderThanName": "Şundan eski kayıtları kaldır",
+      "compact": "Sonra sıkıştır",
+      "compactTip": "Küçülmesi için veritabanı dosyasını yeniden yazar. Bu sırada kayıt kısa süreliğine duraklar.",
+      "deleteButton": "Sil…",
+      "select": "Neyin kaldırılacağını seç.",
+      "checking": "Kontrol ediliyor…",
+      "checkFailed": "Kayıtlı veriler kontrol edilemedi. Tekrar dene.",
+      "nothing": "Kaldırılacak bir şey yok.",
+      "nothingOlder": "Kaldırılacak {age} kayıt yok.",
+      "removesAll": "Tüm kayıtlar kaldırılır: {types}.",
+      "removesOlder": "Şunların {age} kayıtları kaldırılır: {types}.",
+      "frees": "Yaklaşık {size} yer açılır.",
+      "freesCompacted": "Veritabanı sıkıştırılınca yaklaşık {size} yer açılır.",
+      "confirmTitle": "Kayıtlı veriler silinsin mi?",
+      "confirm": "Tüm karakterler ve sunucular genelinde {list} kalıcı olarak silinsin mi? Bu işlem geri alınamaz.",
+      "confirmKeepsSession": "Tüm karakterler ve sunucular genelinde {list} kalıcı olarak silinsin mi? Güncel aktivite oturumu korunur. Bu işlem geri alınamaz.",
+      "confirmActivity": "{sessions, plural, one {# aktivite oturumu} other {# aktivite oturumu}} ve {events, plural, one {# olay} other {# olay}}",
+      "confirmTrades": "{count, plural, one {# takas} other {# takas}}",
+      "confirmMails": "{count, plural, one {# posta kaydı} other {# posta kaydı}}",
+      "confirmAwakenedItems": "{count, plural, one {# uyandırılmış eşya} other {# uyandırılmış eşya}}",
+      "confirmAnd": "{list} ve {last}",
+      "deleting": "Siliniyor…",
+      "deletingCompacting": "Siliniyor ve sıkıştırılıyor. Bu bir dakika sürebilir…",
+      "deleted": "{count, plural, one {# kayıt silindi.} other {# kayıt silindi.}}",
+      "deletedCompacted": "{count, plural, one {# kayıt silindi ve veritabanı sıkıştırıldı.} other {# kayıt silindi ve veritabanı sıkıştırıldı.}}",
+      "failed": "Temizlik yarıda kaldı. Aşağıda ne kaldığına bak, sonra tekrar dene."
+    },
+    "backups": {
+      "caption": "YEDEKLER",
+      "automatic": "Otomatik, 24 saatte bir",
+      "automaticHint": "En yeni üç yedeği ve yaklaşık 5, 10 ve 15 günlük birer yedeği tutar. Yedeklerde geçmişin var ama girişin yok, bu yüzden geri yükledikten sonra tekrar giriş yap.",
+      "restore": "Yedek nasıl geri yüklenir",
+      "restoreStep1": "1. Sistem tepsisinden AFM'den çık ve artık çalışmadığından emin ol.",
+      "restoreStep2": "2. Aşağıdaki veri klasörünün bir kopyasını al.",
+      "restoreStep3": "3. Seçtiğin yedek ZIP dosyasını aç. İçinde afmdataclient.db var.",
+      "restoreStep4": "4. Veri klasöründe afmdataclient.db dosyasını ve varsa afmdataclient.db-wal ile afmdataclient.db-shm dosyalarını başka bir yere taşı.",
+      "restoreStep5": "5. ZIP'ten çıkan afmdataclient.db dosyasını veri klasörüne kopyala.",
+      "restoreStep6": "6. AFM'yi başlat, geri yüklenen geçmişi kontrol et ve tekrar giriş yap."
+    },
+    "folder": {
+      "caption": "VERİ KLASÖRÜ",
+      "history": "Geçmiş veritabanı",
+      "open": "Klasörü aç"
+    }
+  },
+  "about": {
+    "tab": "Hakkında",
+    "version": {
+      "caption": "SÜRÜM",
+      "updatesWindows": "Güncellemeler kendiliğinden iner ve client bir daha başladığında kurulur. Şimdi güncelle, hemen kurar.",
+      "updatesOther": "Güncelleme hazır olduğunda bir bildirim görürsün."
+    },
+    "links": {
+      "caption": "BAĞLANTILAR",
+      "discord": "AFM Discord"
+    },
+    "diagnostics": {
+      "caption": "TANILAMA",
+      "mode": "Tanılama modu",
+      "modeHint": "Hata bildirimleri için client'ın kullandığı her paketi ayrı bir dosyaya yazar. Dosyalar 2 gün sonra silinir. Client yeniden başlayınca kapanır.",
+      "recording": "Paketler kaydediliyor"
+    },
+    "pow": {
+      "title": "Proof-of-work performansı",
+      "summary": "Son {count} / {max} çözüm. Yavaş yüklemeleri bildirirken işe yarar.",
+      "latest": "En son:",
+      "average": "Ortalama:",
+      "median": "Medyan:",
+      "percentile95": "95. yüzdelik:",
+      "min": "Min:",
+      "max": "Maks:",
+      "stdDev": "Std. sapma:",
+      "samples": "Örnek:"
+    }
+  }
+}

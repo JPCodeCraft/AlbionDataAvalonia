@@ -1,0 +1,207 @@
+{
+  "filters": {
+    "search": "検索",
+    "server": "サーバー",
+    "ownership": "所有",
+    "attunedToMe": "自分のアチューンメント",
+    "saleStatus": "販売状況"
+  },
+  "attunedToMeHint": "アチューンメント主：{name} · {server}",
+  "attunedToMeUnknown": "ゲームに入るとキャラクターを判別できます。",
+  "refresh": "更新",
+  "deleteSelected": "選択分を削除…",
+  "table": {
+    "server": "サーバー",
+    "item": "アイテム",
+    "attunedTo": "アチューンメント主",
+    "rating": "評価",
+    "strain": "負担",
+    "pvpFame": "PvP名声",
+    "attunementSpent": "使用済みアチューンメント",
+    "lastSeen": "最終確認",
+    "saleStatus": "販売状況"
+  },
+  "status": {
+    "active": "出品中",
+    "sold": "売却済み",
+    "canceled": "取り消し済み",
+    "notListed": "未出品"
+  },
+  "empty": {
+    "failed": "覚醒アイテムを読み込めませんでした。",
+    "none": "記録された覚醒アイテムはありません",
+    "noMatch": "一致するアイテムはありません",
+    "select": "アイテムを選ぶと詳細が表示されます。"
+  },
+  "loadFailed": "覚醒アイテムを読み込めませんでした。今のリストはそのままです。「更新」を押してもう一度お試しください。",
+  "refreshFailed": "覚醒アイテムを更新できませんでした。「更新」を押してもう一度お試しください。",
+  "delete": {
+    "title": "{count, plural, other {覚醒アイテム}}を削除しますか？",
+    "heading": "{count, plural, other {覚醒アイテム#件}}を削除しますか？",
+    "text": "{count, plural, other {覚醒アイテム#件}}を削除します。アプリから元に戻すことはできません。",
+    "done": "{count, plural, other {覚醒アイテム#件}}を削除しました。"
+  },
+  "details": {
+    "calculator": "計算機で見る",
+    "listing": "出品",
+    "currentPrice": "現在の価格",
+    "lastListed": "最終出品",
+    "markSold": "売却済みにする",
+    "cancelListing": "出品を取り消す",
+    "noOrders": "売り注文の記録はありません。",
+    "contact": "連絡先",
+    "openDiscordPost": "Discordの投稿を開く",
+    "traits": "特性",
+    "noTraits": "特性はありません。",
+    "noTraitsShort": "特性なし",
+    "stats": "覚醒のステータス",
+    "pvpFameGained": "獲得したPvP名声",
+    "attunement": "アチューンメント",
+    "other": "その他の詳細",
+    "crafter": "製造者",
+    "location": "場所",
+    "firstSeen": "最初の確認",
+    "itemId": "アイテムID",
+    "latestOrder": "最新の注文",
+    "previousOrder": "前の注文",
+    "orders": "注文履歴 · {count, plural, other {#件}}",
+    "silver": "{amount}シルバー",
+    "contactDiscord": "{name} · Discord：{discord}"
+  },
+  "rarity": {
+    "common": "普通",
+    "uncommon": "非凡"
+  },
+  "listing": {
+    "none": "このアイテムは今AFMに出品されていません。",
+    "sold": "この出品は売却済みになっていて、現在は有効ではありません。",
+    "canceled": "この出品は取り消され、現在は有効ではありません。",
+    "live": "この出品はAFMに掲載中で、価格を変更できます。"
+  },
+  "action": {
+    "list": "出品する",
+    "updatePrice": "価格を変更",
+    "relist": "再出品する"
+  },
+  "discord": {
+    "posted": "Discordに投稿済み",
+    "notLinked": "Discord未連携",
+    "notMember": "AFM Discordに未参加",
+    "rateLimited": "Discordの投稿制限中",
+    "failed": "Discordへの投稿に失敗",
+    "pending": "Discordへの投稿待ち",
+    "unavailable": "Discordを利用できません"
+  },
+  "ready": {
+    "select": "出品するには、データがそろった覚醒アイテムを選んでください。",
+    "missing": "このアイテムには出品に必要なデータが足りません。",
+    "signIn": "覚醒アイテムを出品するにはAFMにサインインしてください。",
+    "sold": "このアイテムのAFMでの出品は売却済みになっています。",
+    "canceled": "このアイテムのAFMでの出品は取り消されています。",
+    "listed": "このアイテムは現在AFMに出品中です。",
+    "ready": "このアイテムはAFMに出品できます。"
+  },
+  "result": {
+    "selectFirst": "先に覚醒アイテムを選んでください。",
+    "signInToList": "覚醒アイテムを出品する前に、AFMにサインインしてください。",
+    "signInToUpdate": "覚醒アイテムの出品を変更する前に、AFMにサインインしてください。",
+    "noListing": "このアイテムは出品されていません。",
+    "noActiveListing": "このアイテムには有効な出品がありません。",
+    "listing": "覚醒アイテムを出品中...",
+    "markingSold": "売却済みに変更中...",
+    "markingAvailable": "販売中に変更中...",
+    "canceling": "出品を取り消し中...",
+    "discordRetry": "Discordへの投稿は{time}後にもう一度試せます。",
+    "noSoul": "このアイテムには覚醒の魂のデータがありません。",
+    "noRating": "このアイテムのレジェンダリー評価を計算できませんでした。",
+    "emptyResponse": "サーバーから空の応答が返されました。",
+    "noContact": "AFMの覚醒アイテム販売サービスに接続できませんでした。",
+    "requestFailed": "覚醒アイテムの販売リクエストに失敗しました（{status}）。",
+    "posted": "覚醒アイテムをAFMに出品し、Discordに投稿しました。",
+    "notLinked": "覚醒アイテムをAFMに出品しましたが、Discordには投稿されていません。AFMアカウントでDiscordを連携し、AFMのDiscordサーバーに参加しているか確認してください。",
+    "notMember": "覚醒アイテムをAFMに出品しましたが、Discordには投稿されていません。AFMと連携したDiscordアカウントが、AFMのDiscordサーバーに参加しているか確認してください。",
+    "rateLimited": "覚醒アイテムをAFMに出品しました。Discordでの告知は投稿制限にかかりました。",
+    "discordFailed": "覚醒アイテムをAFMに出品しましたが、Discordでの告知に失敗しました。",
+    "discordPending": "覚醒アイテムをAFMに出品しました。Discordでの告知は投稿待ちです。",
+    "discordUnavailable": "覚醒アイテムをAFMに出品しました。現在Discordには投稿できません。",
+    "markedSold": "覚醒アイテムを売却済みにしました。",
+    "listingCanceled": "覚醒アイテムの出品を取り消しました。",
+    "markedAvailable": "覚醒アイテムを販売中にしました。"
+  },
+  "sale": {
+    "price": "希望価格",
+    "priceName": "希望価格（シルバー）",
+    "silver": "シルバー",
+    "contact": "ゲーム内の連絡先",
+    "contactHint": "Albionのキャラクター名",
+    "checkAccount": "AFMアカウントを確認",
+    "openDiscord": "AFM Discordを開く",
+    "title": {
+      "list": "覚醒アイテムを出品",
+      "update": "覚醒アイテムの出品を変更",
+      "relist": "覚醒アイテムを再出品"
+    },
+    "preview": {
+      "list": "出品のプレビュー",
+      "update": "価格変更のプレビュー",
+      "relist": "再出品のプレビュー"
+    },
+    "website": {
+      "list": "AFMサイト：出品されます",
+      "update": "AFMサイト：出品価格が変更されます",
+      "relist": "AFMサイト：再出品されます"
+    },
+    "where": "この出品が表示される場所",
+    "discordAuto": "Discord：AFMが自動投稿を試みます",
+    "discordAutoHelp": "Discordに自動投稿するには、AFMアカウントでDiscordを連携し、AFMのDiscordサーバーに参加しているか確認してください。",
+    "discordSetupHelp": "今後Discordに自動投稿するには、AFMアカウントでDiscordを連携し、AFMのDiscordサーバーに参加しているか確認してください。",
+    "running": {
+      "list": "出品中…",
+      "update": "変更中…",
+      "relist": "再出品中…"
+    },
+    "badPrice": "価格は1以上の整数のシルバーで、18桁以内で入力してください。",
+    "badName": "ゲーム内のキャラクター名を100文字以内で入力してください。",
+    "failed": "出品できませんでした。もう一度お試しください。",
+    "doneTitle": {
+      "list": "覚醒アイテムを出品しました",
+      "update": "覚醒アイテムの出品を変更しました",
+      "relist": "覚醒アイテムを再出品しました"
+    },
+    "doneNow": {
+      "list": "たった今出品",
+      "update": "たった今変更",
+      "relist": "たった今再出品"
+    },
+    "doneDelivery": {
+      "list": "出品しました",
+      "update": "出品を変更しました",
+      "relist": "再出品しました"
+    },
+    "doneWebsite": {
+      "list": "AFMサイト：掲載済み",
+      "update": "AFMサイト：価格を変更済み",
+      "relist": "AFMサイト：再出品済み"
+    },
+    "discord": {
+      "posted": "Discord：投稿済み",
+      "postedHelp": "この出品はAFMサイトとDiscordの両方に掲載されています。",
+      "notLinked": "Discord：未投稿。AFMアカウントでDiscordを連携しているか確認してください。",
+      "notMember": "Discord：未投稿。AFMと連携したDiscordアカウントが、AFMのDiscordサーバーに参加しているか確認してください。",
+      "rateLimited": "Discord：投稿制限中。今のところこの出品はサイトのみに掲載されています。",
+      "rateLimitedHelp": "Discordへの投稿が制限されました。AFMサイトの出品は有効です。",
+      "failed": "Discord：投稿に失敗。この出品はサイトのみに掲載されています。",
+      "failedHelp": "AFMサイトには出品できましたが、Discordでの告知に失敗しました。",
+      "pending": "Discord：投稿待ち",
+      "pendingHelp": "AFMサイトには掲載済みです。Discordへの投稿はまだ処理中です。",
+      "unknown": "Discord：投稿を確認できませんでした。この出品はサイトのみに掲載されています。",
+      "notPosted": "Discord：未投稿"
+    },
+    "notUpdated": "変更は反映されていません",
+    "notPosted": "未出品",
+    "websiteUnchanged": "AFMサイト：既存の出品は変更されていません",
+    "websiteNotPosted": "AFMサイト：未掲載",
+    "unchangedHelp": "既存の出品はそのままです。問題を直して、もう一度お試しください。",
+    "notPostedHelp": "何も公開されていません。問題を直して、もう一度お試しください。"
+  }
+}

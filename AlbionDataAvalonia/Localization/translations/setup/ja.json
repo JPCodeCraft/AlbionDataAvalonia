@@ -1,0 +1,161 @@
+{
+  "steps": {
+    "macPermission": "キャプチャの権限",
+    "library": "キャプチャ用ライブラリ",
+    "driver": "キャプチャ用ドライバー",
+    "adapters": "ネットワークアダプター",
+    "traffic": "ゲームの通信",
+    "server": "サーバー",
+    "character": "キャラクター",
+    "location": "場所"
+  },
+  "actions": {
+    "downloadNpcap": "Npcapをダウンロード",
+    "checkAgain": "もう一度確認"
+  },
+  "checks": "{total}項目中{passed}項目クリア",
+  "step": "ステップ{number} / {total}",
+  "lastSession": "{name}（前回のセッション）",
+  "reading": "読み取り中…",
+  "notReadYet": "未読み取り",
+  "onZone": "ゾーンに入ると表示されます",
+  "starting": "開始中…",
+  "driver": {
+    "macBlocked": "macOSがブロック中",
+    "macBlockedHint": "ネットワークパケットを読み取るには、macOSの許可が一度だけ必要です。管理者の確認画面が出たあと、クライアントが再起動します。",
+    "checking": "確認中…",
+    "notFound": "見つかりません",
+    "notFoundHint": "クライアントはlibpcapを使ってゲームの通信を読み取ります。パッケージマネージャーでインストールしてから、もう一度確認してください：",
+    "eitherCommand": "{first}    または    {second}",
+    "notInstalled": "未インストール",
+    "notInstalledHint": "クライアントは、無料のネットワークキャプチャ用ドライバーNpcapを使ってゲームの通信を読み取ります。初期設定のままインストールしてから、もう一度確認してください。",
+    "allowed": "許可済み",
+    "libpcapFound": "libpcapを検出",
+    "installed": "インストール済み"
+  },
+  "adapters": {
+    "later": "キャプチャが動くと始まります",
+    "using": "{name}を使用中",
+    "listening": "{count, plural, other {#個のアダプターを監視中}}",
+    "none": "見つかりません",
+    "noneHint": "使えるネットワークアダプターがありません。このパソコンがネットにつながっているか確認してください。クライアントは探し続けます。",
+    "blocked": "開けません",
+    "blockedLinuxHint": "クライアントにキャプチャの権限が必要です。次のコマンドを一度実行してから、クライアントを再起動してください：",
+    "blockedMacHint": "macOSがキャプチャをブロックしました。サイドバーから権限をインストールして、クライアントを再起動してください。",
+    "blockedWindowsHint": "Npcapはインストールされていますが、アダプターを開けませんでした。初期設定のままNpcapを再インストールして、クライアントを再起動してください。"
+  },
+  "traffic": {
+    "receiving": "受信中",
+    "nothingFor": "{time}受信なし",
+    "stuckRouter": "Albion Onlineは起動していますが、ゲームの通信がクライアントに届いていません。{names}を一時停止してから、ゾーンを移動してください。",
+    "stuckSteps": "Albion Onlineは起動していますが、ゲームの通信がクライアントに届いていません。下の手順を試してください。",
+    "lastPacket": "最後のパケット：{time}前",
+    "loginAgain": "もう一度ログインすると、クライアントが続きから再開します。",
+    "waitingRouter": "まだ待機中です。{names}を一時停止してから、ゾーンを移動してください。",
+    "waitingSteps": "まだ待機中です。ゲームをすでに開いている場合は、下の手順を試してください。",
+    "waiting": "ゲームを待っています…",
+    "waitingHint": "Albion Onlineを起動して、キャラクターでログインしてください。"
+  },
+  "server": {
+    "later": "最初のゲームのパケットで判別します",
+    "unknown": "不明なサーバー",
+    "unknownHint": "クライアントが知らないサーバーから通信が届いています。下の「診断情報をコピー」を使って、AFM Discordに貼り付けてください。"
+  },
+  "character": {
+    "hint": "一度ゾーンを移動してください。出口でもポータルでも構いません。ログインの後にクライアントを開いたため、この情報を読み取れませんでした。"
+  },
+  "location": {
+    "unknown": "認識できないゾーン",
+    "unknownHint": "ここでは市場のアップロードを一時停止します。都市など認識できるゾーンに移動してください。",
+    "sameChange": "同じゾーン移動で更新されます",
+    "hint": "一度ゾーンを移動してください。出口かポータルを通ると、クライアントが今いる場所を読み取れます。"
+  },
+  "routers": {
+    "list": "{first}、{last}",
+    "running": "{count, plural, other {{names}が動いていて、クライアントから見えない経路でゲームの通信を送っている可能性があります。一時停止してから、ゾーンを移動してください。}}",
+    "exitLag": "ExitLagでは、代わりにTools › Packets redirection methodをLegacy - NDISに設定することもできます。"
+  },
+  "hero": {
+    "listening": "監視時間 {time}",
+    "macDriver": "このMacでパケットキャプチャを許可してください",
+    "linuxDriver": "libpcapをインストールしてキャプチャを始めましょう",
+    "windowsDriver": "Npcapをインストールしてキャプチャを始めましょう",
+    "driverText": "必要な準備はこれだけです。あとはすべて自動で検出されます。",
+    "checking": "キャプチャの準備を確認中…",
+    "checkingText": "少しだけお待ちください。",
+    "starting": "キャプチャを開始中…",
+    "startingText": "ネットワークアダプターを開いています。数秒かかります。",
+    "noAdapter": "ネットワークアダプターが見つかりません",
+    "noAdapterText": "クライアントは探し続け、使えるものが見つかるとすぐにキャプチャを始めます。",
+    "adaptersBlocked": "ネットワークアダプターを開けません",
+    "adaptersBlockedText": "下の手順を済ませてから、クライアントを再起動してください。",
+    "stuck": "ゲームは起動していますが、通信がクライアントに届いていません",
+    "stuckText": "多くの場合、ゲームとネットワークカードの間にある何かが原因です。",
+    "closed": "Albion Onlineが終了しました",
+    "closedText": "{character}を最後に確認した場所：{location}。もう一度ログインすると、クライアントが続きから再開します。",
+    "stillWaiting": "まだゲームの通信を待っています",
+    "stillWaitingText": "ゲームをすでに開いている場合は、何かが通信を隠しているかもしれません。たいていは下の手順で直ります。",
+    "waiting": "Albion Onlineを待っています",
+    "waitingText": "ゲームを起動してログインしてください。このページは自動で更新されるので、クライアントはトレイに置いたままで大丈夫です。",
+    "helpSoon": "1分後にヘルプが表示されます",
+    "loggingIn": "ログイン中…",
+    "loggingInText": "ゲームの通信を検出しました。キャラクターと場所を読み取っています。",
+    "unknownServer": "ゲームの通信を検出しましたが、サーバーが不明です",
+    "unknownServerText": "下の「診断情報をコピー」を使って、AFM Discordに貼り付けてください。サーバーを追加できるようになります。",
+    "changeZones": "あと1つ：ゾーンを移動してください",
+    "changeZonesText": "クライアントはログインの後に起動しました。ゾーンの出口かポータルを通ると、キャラクターと場所を読み取れます。"
+  },
+  "summary": {
+    "notSetUp": "キャプチャ未設定",
+    "checking": "準備を確認中…",
+    "starting": "キャプチャを開始中…",
+    "noAdapter": "アダプターなし",
+    "adaptersBlocked": "アダプターを開けません",
+    "waiting": "ゲームを待機中",
+    "noTraffic": "ゲームの通信なし",
+    "closed": "ゲーム終了",
+    "closedText": "ログインを待っています",
+    "loggingIn": "ログイン中…",
+    "changeZones": "一度ゾーンを移動",
+    "encrypted": "注文が暗号化中",
+    "encryptedText": "ほかの記録は続きます",
+    "encryptedHint": "現在、市場の注文は暗号化されているため、アップロードできません。",
+    "ready": "準備完了",
+    "readyHint": "クライアントに必要なものがすべて検出されました。"
+  },
+  "help": {
+    "title": "うまく動かない場合：{system}のトラブルシューティング",
+    "vpn": {
+      "title": "VPNとping軽減ツールを一時停止して、",
+      "text": "ゾーンを移動してください。"
+    },
+    "linuxRights": {
+      "title": "キャプチャの権限を付け直してください",
+      "text": "（アプリを移動したか置き換えた場合）。インストーラーが自動で行いますが、次のコマンドでもできます："
+    },
+    "restart": {
+      "title": "クライアントを再起動してください。",
+      "text": "トレイアイコンを右クリックして「終了」を選び、AFM Data Clientをもう一度開きます。"
+    },
+    "stuck": {
+      "title": "まだ直りませんか？",
+      "text": "下の「診断情報をコピー」を使って、AFM Discordに貼り付けてください。"
+    },
+    "macPermissions": {
+      "title": "キャプチャの権限を更新してください",
+      "text": "（サイドバーに表示されている場合）。そのあとクライアントを再起動します。"
+    },
+    "macDenied": {
+      "title": "まだ拒否されますか？",
+      "text": "macOSからログアウトしてログインし直すか、Macを再起動してください。"
+    },
+    "windowsVpn": {
+      "title": "ping軽減ツールとVPNを一時停止してください",
+      "text": "（ExitLag、WTFast、NoPingなど）。クライアントから見えない経路でゲームの通信を送ることがあります。そのあとゾーンを移動します。"
+    },
+    "npcap": {
+      "title": "Npcapを再インストールしてください",
+      "text": "（npcap.comから入手できます）。「インストールされているアプリ」にWinPcapがある場合は、先にアンインストールします。"
+    }
+  }
+}

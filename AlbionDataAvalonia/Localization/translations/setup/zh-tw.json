@@ -1,0 +1,161 @@
+{
+  "steps": {
+    "macPermission": "擷取權限",
+    "library": "擷取程式庫",
+    "driver": "擷取驅動程式",
+    "adapters": "網路介面卡",
+    "traffic": "遊戲流量",
+    "server": "伺服器",
+    "character": "角色",
+    "location": "位置"
+  },
+  "actions": {
+    "downloadNpcap": "下載 Npcap",
+    "checkAgain": "重新檢查"
+  },
+  "checks": "已通過 {passed} / {total} 項檢查",
+  "step": "步驟 {number} / {total}",
+  "lastSession": "{name}（上次）",
+  "reading": "正在讀取…",
+  "notReadYet": "尚未讀取",
+  "onZone": "進入區域時讀取",
+  "starting": "正在啟動…",
+  "driver": {
+    "macBlocked": "被 macOS 封鎖",
+    "macBlockedHint": "macOS 需要一次性授權，客戶端才能讀取網路封包。你會看到管理員提示，之後客戶端會重新啟動。",
+    "checking": "正在檢查…",
+    "notFound": "找不到",
+    "notFoundHint": "客戶端透過 libpcap 讀取遊戲流量。請用套件管理員安裝，然後重新檢查：",
+    "eitherCommand": "{first}    或    {second}",
+    "notInstalled": "未安裝",
+    "notInstalledHint": "客戶端透過 Npcap 讀取遊戲流量，這是免費的網路擷取驅動程式。請用預設選項安裝，然後重新檢查。",
+    "allowed": "已允許",
+    "libpcapFound": "已找到 libpcap",
+    "installed": "已安裝"
+  },
+  "adapters": {
+    "later": "擷取可用後開始",
+    "using": "正在使用 {name}",
+    "listening": "{count, plural, other {正在監聽 # 張介面卡}}",
+    "none": "找不到",
+    "noneHint": "沒有可用的網路介面卡。請確認這台電腦已連上網路。客戶端會持續尋找。",
+    "blocked": "無法開啟",
+    "blockedLinuxHint": "客戶端需要擷取權限。請執行一次這個指令，然後重新啟動客戶端：",
+    "blockedMacHint": "macOS 封鎖了擷取。請從側邊欄按「安裝權限」，然後重新啟動客戶端。",
+    "blockedWindowsHint": "已安裝 Npcap，但無法開啟任何介面卡。請用預設選項重新安裝 Npcap，然後重新啟動客戶端。"
+  },
+  "traffic": {
+    "receiving": "正在接收",
+    "nothingFor": "已 {time}沒有流量",
+    "stuckRouter": "Albion Online 正在執行，但客戶端沒有收到遊戲流量。請暫停 {names}，再切換區域。",
+    "stuckSteps": "Albion Online 正在執行，但客戶端沒有收到遊戲流量。請試試下方步驟。",
+    "lastPacket": "上個封包在 {time}前",
+    "loginAgain": "重新登入後，客戶端會接著繼續。",
+    "waitingRouter": "仍在等待。請暫停 {names}，再切換區域。",
+    "waitingSteps": "仍在等待。如果遊戲已經開啟，請試試下方步驟。",
+    "waiting": "正在等待遊戲…",
+    "waitingHint": "啟動 Albion Online 並登入角色。"
+  },
+  "server": {
+    "later": "從第一個遊戲封包取得",
+    "unknown": "未知伺服器",
+    "unknownHint": "遊戲流量來自客戶端不認識的伺服器。請用下方的「複製診斷資訊」，貼到 AFM Discord。"
+  },
+  "character": {
+    "hint": "請切換一次區域：走過任一區域出口或傳送門。客戶端是在你登入後才開啟的，所以沒讀到這項資訊。"
+  },
+  "location": {
+    "unknown": "無法辨識的區域",
+    "unknownHint": "市場上傳在這裡會暫停。請前往城市或其他已知區域。",
+    "sameChange": "同一次切換區域時更新",
+    "hint": "請切換一次區域：走過任一區域出口或傳送門，讓客戶端讀取你的位置。"
+  },
+  "routers": {
+    "list": "{first} 和 {last}",
+    "running": "{count, plural, other {{names} 正在執行，可能把遊戲流量送到客戶端看不到的地方。請先暫停，再切換區域。}}",
+    "exitLag": "使用 ExitLag 時，也可以改把 Tools › Packets redirection method 設為 Legacy - NDIS。"
+  },
+  "hero": {
+    "listening": "已監聽 {time}",
+    "macDriver": "允許在這台 Mac 上擷取封包",
+    "linuxDriver": "安裝 libpcap 以開始擷取",
+    "windowsDriver": "安裝 Npcap 以開始擷取",
+    "driverText": "這是唯一的設定步驟。之後的一切都會自動偵測。",
+    "checking": "正在檢查擷取設定…",
+    "checkingText": "請稍候片刻。",
+    "starting": "正在開始擷取…",
+    "startingText": "正在開啟你的網路介面卡。需要幾秒鐘。",
+    "noAdapter": "找不到網路介面卡",
+    "noAdapterText": "客戶端會持續尋找，一有可用的就會開始擷取。",
+    "adaptersBlocked": "客戶端無法開啟你的網路介面卡",
+    "adaptersBlockedText": "請修正下方步驟，然後重新啟動客戶端。",
+    "stuck": "遊戲正在執行，但客戶端沒有收到流量",
+    "stuckText": "通常是遊戲和網路卡之間有東西擋住了。",
+    "closed": "Albion Online 已關閉",
+    "closedText": "{character} 上次出現在 {location}。重新登入後，客戶端會接著繼續。",
+    "stillWaiting": "仍在等待遊戲流量",
+    "stillWaitingText": "如果遊戲已經開啟，可能有東西擋住了流量。下方步驟通常能解決。",
+    "waiting": "正在等待 Albion Online",
+    "waitingText": "啟動遊戲並登入。這個頁面會自動更新，可以把客戶端留在系統匣。",
+    "helpSoon": "1 分鐘後會顯示說明",
+    "loggingIn": "正在登入…",
+    "loggingInText": "已找到遊戲流量。正在讀取你的角色和位置。",
+    "unknownServer": "找到遊戲流量，但伺服器未知",
+    "unknownServerText": "請用下方的「複製診斷資訊」，貼到 AFM Discord，讓我們加入這個伺服器。",
+    "changeZones": "還差一步：切換區域",
+    "changeZonesText": "客戶端是在你登入後才啟動的。走過任一區域出口或傳送門，它就能讀取你的角色和位置。"
+  },
+  "summary": {
+    "notSetUp": "尚未設定擷取",
+    "checking": "正在檢查設定…",
+    "starting": "正在開始擷取…",
+    "noAdapter": "沒有網路介面卡",
+    "adaptersBlocked": "無法開啟介面卡",
+    "waiting": "正在等待遊戲",
+    "noTraffic": "沒有遊戲流量",
+    "closed": "遊戲已關閉",
+    "closedText": "正在等待你登入",
+    "loggingIn": "正在登入…",
+    "changeZones": "請切換一次區域",
+    "encrypted": "訂單已加密",
+    "encryptedText": "其他追蹤會繼續",
+    "encryptedHint": "市場訂單目前已加密，所以無法上傳。",
+    "ready": "一切就緒",
+    "readyHint": "客戶端需要的一切都已偵測到。"
+  },
+  "help": {
+    "title": "無法運作？{system} 疑難排解",
+    "vpn": {
+      "title": "暫停 VPN 和遊戲加速器，",
+      "text": "再切換區域。"
+    },
+    "linuxRights": {
+      "title": "重新授予擷取權限",
+      "text": "（移動或替換過應用程式時）。安裝程式會自動處理，也可以執行："
+    },
+    "restart": {
+      "title": "重新啟動客戶端。",
+      "text": "在系統匣圖示上按右鍵，選擇「結束」，再重新開啟 AFM Data Client。"
+    },
+    "stuck": {
+      "title": "還是不行？",
+      "text": "請用下方的「複製診斷資訊」，貼到 AFM Discord。"
+    },
+    "macPermissions": {
+      "title": "更新擷取權限",
+      "text": "（側邊欄有此選項時），然後重新啟動客戶端。"
+    },
+    "macDenied": {
+      "title": "仍被拒絕？",
+      "text": "登出 macOS 再登入，或重新啟動 Mac。"
+    },
+    "windowsVpn": {
+      "title": "暫停遊戲加速器和 VPN",
+      "text": "（ExitLag、WTFast、NoPing 等）。它們可能把遊戲流量送到客戶端看不到的地方。然後切換區域。"
+    },
+    "npcap": {
+      "title": "重新安裝 Npcap",
+      "text": "（從 npcap.com 下載）。如果「已安裝的應用程式」中有 WinPcap，請先解除安裝。"
+    }
+  }
+}

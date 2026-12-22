@@ -1,3 +1,4 @@
+using AFMDataClient.Core.Localization;
 using AlbionDataAvalonia.DB;
 using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Ui;
@@ -197,7 +198,7 @@ public partial class SettingsViewModel
             return;
         }
 
-        var types = string.Join(", ", CleanupRows.Where(row => row.IsSelected).Select(row => row.NameInSentence));
+        var types = AppText.Texts.List(CleanupRows.Where(row => row.IsSelected).Select(row => row.NameInSentence));
         var removes = age is null
             ? AppText.Get("settings.data.cleanup.removesAll", ("types", types))
             : AppText.Get("settings.data.cleanup.removesOlder", ("age", age), ("types", types));
@@ -238,7 +239,7 @@ public partial class SettingsViewModel
         if (preview.Mails > 0) parts.Add(AppText.Get("settings.data.cleanup.confirmMails", ("count", preview.Mails)));
         if (preview.AwakenedItems > 0) parts.Add(AppText.Get("settings.data.cleanup.confirmAwakenedItems", ("count", preview.AwakenedItems)));
         var list = parts.Count > 1
-            ? AppText.Get("settings.data.cleanup.confirmAnd", ("list", string.Join(", ", parts[..^1])), ("last", parts[^1]))
+            ? AppText.Get("settings.data.cleanup.confirmAnd", ("list", AppText.Texts.List(parts[..^1])), ("last", parts[^1]))
             : parts.FirstOrDefault() ?? "";
         return preview.Activity is null
             ? AppText.Get("settings.data.cleanup.confirm", ("list", list))

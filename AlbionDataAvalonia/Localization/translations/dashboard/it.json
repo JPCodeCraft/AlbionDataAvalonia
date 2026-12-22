@@ -1,0 +1,51 @@
+{
+  "detecting": "Rilevamento…",
+  "server": "SERVER",
+  "character": "PERSONAGGIO",
+  "location": "LUOGO",
+  "live": "Dal vivo",
+  "premium": {
+    "yes": "Premium",
+    "no": "Senza Premium",
+    "unknown": "Premium sconosciuto"
+  },
+  "encrypted": {
+    "title": "Gli ordini di mercato ora sono criptati",
+    "text": "Il client non riesce a leggere gli ordini di acquisto e di vendita, quindi non può inviarli. Il resto continua a essere registrato.",
+    "link": "Novità sul Discord di AFM"
+  },
+  "unrecognized": {
+    "title": "Zona non riconosciuta",
+    "text": "Gli invii del mercato sono in pausa finché non arrivi in una città o in un’altra zona conosciuta."
+  },
+  "uploads": {
+    "public": "PUBBLICO · AODP",
+    "private": "PRIVATO · AFM",
+    "sinceStart": "invii dall’avvio",
+    "failed": "{count} non riusciti",
+    "privateMode": "modalità privata attiva",
+    "signIn": "Accedi per inviare spec, dati dell’isola e ordini privati.",
+    "details": "Dettagli degli invii",
+    "offers": "Ordini di vendita",
+    "requests": "Ordini di acquisto",
+    "gold": "Storici dell’oro",
+    "monthly": "Storici mensili",
+    "weekly": "Storici settimanali",
+    "daily": "Storici giornalieri",
+    "bandit": "Assalti dei Banditi",
+    "festivities": "Festività",
+    "specs": "Spec",
+    "multipliers": "Moltiplicatori globali",
+    "emv": "Valori di mercato stimati",
+    "islands": "Invii dell’isola",
+    "islandsHint": "Invii riusciti dei dati di isola, lotti e raccolti agricoli da quando il client è aperto."
+  },
+  "copyDiagnostics": "Copia diagnostica",
+  "copied": "Copiato",
+  "copyFailed": "Copia non riuscita",
+  "copyDiagnosticsHint": "Copia un rapporto su configurazione, schede di rete, invii e avvisi recenti da incollare nel Discord di AFM. Non include personaggio, gilda, email, indirizzo IP né percorsi dei file.",
+  "copying": "Copia in corso…",
+  "uploading": "In invio {running} · {waiting} in attesa",
+  "idle": "Nessun invio in corso",
+  "startLater": "Gli invii partono quando vieni rilevato"
+}

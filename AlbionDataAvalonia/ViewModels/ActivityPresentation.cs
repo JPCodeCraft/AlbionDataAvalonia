@@ -388,7 +388,7 @@ public sealed class ActivityLootTotalRow(ActivityLootTotal source)
             var notes = new List<string>();
             if (source.BlackMarketPickups == source.PricedPickups) notes.Add(AppText.Get("shared.lootValue.blackMarket"));
             if (source.MissingPriceItems > 0) notes.Add(AppText.Get("activity.emv.withoutEmv", ("count", source.MissingPriceItems)));
-            return UiFormat.Compact(value) + (notes.Count > 0 ? $" ({string.Join(", ", notes)})" : "");
+            return UiFormat.Compact(value) + (notes.Count > 0 ? $" ({AppText.Texts.List(notes)})" : "");
         }
     }
     public long Pickups => source.Pickups;

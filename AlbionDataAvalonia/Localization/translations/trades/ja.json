@@ -1,0 +1,107 @@
+{
+  "filters": {
+    "search": "読み込んだアイテムを検索",
+    "searchHint": "アイテム名",
+    "count": "読み込む取引数",
+    "server": "サーバー",
+    "type": "取引の種類",
+    "operation": "売買",
+    "location": "場所"
+  },
+  "actions": {
+    "refresh": "更新",
+    "export": "CSVに出力…",
+    "setQuality": "品質を設定…",
+    "addToPortfolio": "ポートフォリオに追加…",
+    "delete": "選択分を削除…"
+  },
+  "table": {
+    "server": "サーバー",
+    "player": "プレイヤー",
+    "premium": "プレミアム",
+    "received": "受取日時",
+    "type": "種類",
+    "operation": "売買",
+    "quality": "品質",
+    "portfolio": "ポートフォリオ",
+    "item": "アイテム",
+    "location": "場所",
+    "amount": "数量",
+    "unitSilver": "単価",
+    "totalSilver": "合計シルバー"
+  },
+  "type": {
+    "instant": "即時",
+    "order": "注文"
+  },
+  "operation": {
+    "buy": "購入",
+    "sell": "販売",
+    "bought": "購入",
+    "sold": "販売"
+  },
+  "yes": "はい",
+  "no": "いいえ",
+  "ofOrder": "/ {amount}",
+  "ofOrderTip": "注文全体のうち成立した数量",
+  "none": "表示する取引はありません。",
+  "noneHint": "クライアントの起動中に行った市場の取引がここに表示されます。あるはずのものが見えない場合は、上のフィルターを確認してください。",
+  "footer": {
+    "selected": "選択中：",
+    "items": "個",
+    "silver": "シルバー",
+    "average": "平均：",
+    "copyItems": "選択中の個数をコピー",
+    "copySilver": "選択中のシルバーをコピー",
+    "copyAverage": "平均シルバーをコピー"
+  },
+  "exporting": "CSVをエクスポート中…",
+  "exportTitle": "取引をCSVにエクスポート",
+  "exportFailed": "エクスポートに失敗しました。ファイルが不完全な可能性があります。",
+  "loadFailed": "取引を読み込めませんでした。今のリストはそのままです。「更新」を押してもう一度お試しください。",
+  "delete": {
+    "title": "{count, plural, other {取引}}を削除しますか？",
+    "heading": "{count, plural, other {取引#件}}を削除しますか？",
+    "text": "{count, plural, other {取引#件}}を削除します。アプリから元に戻すことはできません。",
+    "running": "選択した取引を削除中...",
+    "done": "削除：{count, plural, other {取引#件}}を削除しました。"
+  },
+  "quality": {
+    "title": "取引の品質を設定",
+    "text": "{count, plural, other {選択した取引#件}}に保存する品質を選んでください。",
+    "name": "取引の品質",
+    "invalid": "品質を変更できませんでした。「不明」から「最高傑作」までの品質を選んでください。",
+    "running": "選択した取引の品質を変更中...",
+    "failed": "品質を変更できませんでした。詳しくはログを確認してください。",
+    "done": "品質：{count, plural, other {取引#件}}を{quality}に変更しました。",
+    "skipped": "{count, plural, other {アップロード済みの取引#件}}はスキップしました。"
+  },
+  "portfolio": {
+    "signInTitle": "サインインが必要です",
+    "signIn": "ポートフォリオに取引を追加するには、先にAFMにサインインしてください。",
+    "error": "ポートフォリオ：{error}",
+    "adding": "選択した取引をポートフォリオに追加中…",
+    "failed": "ポートフォリオにアップロードできませんでした。詳しくはログを確認してください。",
+    "againTitle": "{count, plural, other {取引}}をもう一度アップロードしますか？",
+    "againText": "{selected, plural, other {選択した取引#件}}のうち{count}件は、すでにポートフォリオにアップロード済みです。続けると、{count, plural, other {ポートフォリオの新しい取引としてもう一度追加されます}}。",
+    "againConfirm": "再アップロード",
+    "confirmTitle": "ポートフォリオへのアップロードの確認",
+    "confirmText": "{count, plural, other {選択した取引#件}}をポートフォリオにアップロードしますか？",
+    "premium": "{count, plural, other {選択した販売#件}}でプレミアム有効",
+    "premiumMixed": "選択した販売には、プレミアムの状態が異なるものがあります。チェックを付けるか外すと、選択したすべての販売が上書きされます。それぞれの状態を残すには、このままにしてください。",
+    "premiumNote": "記録されたプレミアムの状態が間違っている場合だけ変更してください。変更は選択した販売の記録に保存されます。",
+    "premiumPurchases": "プレミアムの状態は販売にだけ関係します。選択した取引はすべて購入です。",
+    "upload": "アップロード",
+    "qualityTitle": "ポートフォリオの品質を選択",
+    "qualityText": "選択した取引の一部は品質が不明です。アイテムのグループごとに、ポートフォリオで使う品質を選んでください。",
+    "qualityGroup": "{server} · {count, plural, other {取引#件}}",
+    "qualityFor": "{item}の品質",
+    "loadFailed": "ポートフォリオのポジションを読み込めませんでした。",
+    "imported": "{count}件をインポート",
+    "reuploaded": "{count}件を再アップロード",
+    "skipped": "{count}件をスキップ",
+    "failedCount": "{count}件失敗",
+    "result": "ポートフォリオ：{parts}",
+    "resultNote": "ポートフォリオ：{parts}。{note}"
+  }
+}

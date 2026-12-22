@@ -1,0 +1,93 @@
+{
+  "title": "DAMAGE METER",
+  "windowTitle": "Damage meter AFM",
+  "metricName": "Cosa mostra il meter",
+  "rangeName": "Da quando conta il meter",
+  "rangeTip": "Questo scontro finisce dopo 7 secondi senza combattere. Dall’azzeramento conta da quando premi Azzera meter, per scontri lunghi con pause.",
+  "metric": {
+    "damage": "Danni",
+    "healing": "Cure",
+    "damageTaken": "Danni subiti"
+  },
+  "range": {
+    "fight": "Questo scontro",
+    "sinceReset": "Dall’azzeramento"
+  },
+  "allTargets": "Tutti i bersagli",
+  "target": "Bersaglio",
+  "targetTip": "Conta solo i colpi dati a un mob, e quelli che dà lui, per esempio un boss del mondo",
+  "fightTime": "Tempo in lotta",
+  "fightTimeTip": "Il tempo in lotta del gruppo: colpi, cure e colpi subiti da tutti, senza le pause più lunghe di 7 secondi",
+  "reset": "Azzera meter",
+  "resetShort": "Azzera",
+  "resetTip": "Fa ripartire il conteggio da ora, qui e nella finestra del meter. Non elimina nulla.",
+  "resetWindowTip": "Fa ripartire il conteggio da ora. Non elimina nulla.",
+  "copyTip": "Copia la top 5 mostrata qui, in una riga per la chat del gioco",
+  "popOutTip": "Apre il meter in una finestra a parte",
+  "player": "Giocatore",
+  "you": "Tu",
+  "share": "Quota",
+  "dps": "DPS",
+  "hps": "HPS",
+  "takenPerSecond": "Subiti al secondo",
+  "takenRate": "subiti/s",
+  "overheal": "Overheal",
+  "large": "Grande",
+  "compact": "Compatta",
+  "sizeTip": "Grande elenca tutti, con le opzioni; Compatta mostra la top 5 e te",
+  "spellsTip": "Mostra o nascondi le abilità di questo giocatore",
+  "footnote": "Clicca su un giocatore per vederne le abilità. Il tempo in lotta conta i colpi, le cure e i colpi subiti di ogni giocatore. Le pause più lunghe di 7 secondi non contano.",
+  "totals": {
+    "damage": "Gruppo {amount} danni · {rate} DPS · {players}",
+    "healing": "Gruppo {amount} cure · {rate} HPS · {players}",
+    "damageTaken": "Gruppo {amount} danni subiti · {rate} subiti/s · {players}"
+  },
+  "youRank": "Tu: #{rank} · {share}",
+  "empty": {
+    "fight": "Ancora nessuno scontro. Il meter si riempie quando tu o il tuo gruppo colpite o venite colpiti.",
+    "reset": "Niente dall’azzeramento: {time}.",
+    "none": "Ancora nessun combattimento registrato.",
+    "target": "Ancora nessun colpo su {target}."
+  },
+  "spells": {
+    "damage": {
+      "title": "{player} · danni per abilità",
+      "empty": "Nessun danno registrato qui per {player}.",
+      "hit": "Colpo più forte",
+      "best5": "Migliori 5 s",
+      "best10": "Migliori 10 s",
+      "best5Tip": "Il massimo dei danni in 5 secondi qualsiasi, al secondo",
+      "best10Tip": "Il massimo dei danni in 10 secondi qualsiasi, al secondo"
+    },
+    "healing": {
+      "title": "{player} · cure per abilità",
+      "empty": "Nessuna cura registrata qui per {player}.",
+      "hit": "Cura più forte",
+      "best5": "Migliori 5 s",
+      "best10": "Migliori 10 s",
+      "best5Tip": "Il massimo delle cure in 5 secondi qualsiasi, al secondo",
+      "best10Tip": "Il massimo delle cure in 10 secondi qualsiasi, al secondo"
+    },
+    "damageTaken": {
+      "title": "{player} · danni subiti per abilità",
+      "empty": "Nessun danno subito registrato qui per {player}.",
+      "hit": "Colpo più forte subito",
+      "best5": "Peggiori 5 s",
+      "best10": "Peggiori 10 s",
+      "best5Tip": "Il massimo dei danni subiti in 5 secondi qualsiasi, al secondo",
+      "best10Tip": "Il massimo dei danni subiti in 10 secondi qualsiasi, al secondo"
+    },
+    "hitTip": "Il singolo colpo più forte",
+    "on": "{spell} su {target}",
+    "from": "{spell} da {source}",
+    "others": "{count, plural, one {# altra abilità} many {# altre abilità} other {# altre abilità}}",
+    "other": "Altre abilità",
+    "unknown": "Abilità {number}",
+    "autoAttack": "Attacco automatico",
+    "ofHealing": "{percent} delle cure",
+    "overhealTip": "Cure arrivate su un bersaglio che aveva già la vita piena. Si contano da questa versione in poi; le sessioni più vecchie mostrano 0.",
+    "average": "media {amount}",
+    "max": "max {amount}",
+    "hide": "Nascondi"
+  }
+}

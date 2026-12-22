@@ -1,0 +1,161 @@
+{
+  "steps": {
+    "macPermission": "抓包权限",
+    "library": "抓包库",
+    "driver": "抓包驱动",
+    "adapters": "网络适配器",
+    "traffic": "游戏流量",
+    "server": "服务器",
+    "character": "角色",
+    "location": "地点"
+  },
+  "actions": {
+    "downloadNpcap": "下载 Npcap",
+    "checkAgain": "重新检查"
+  },
+  "checks": "已通过 {passed} / {total} 项检查",
+  "step": "第 {number} 步，共 {total} 步",
+  "lastSession": "{name}（上一场次）",
+  "reading": "正在读取…",
+  "notReadYet": "尚未读取",
+  "onZone": "进入区域时读取",
+  "starting": "正在启动…",
+  "driver": {
+    "macBlocked": "被 macOS 阻止",
+    "macBlockedHint": "客户端读取网络数据包前，macOS 需要你授权一次。你会看到管理员提示，之后客户端会重启。",
+    "checking": "正在检查…",
+    "notFound": "未找到",
+    "notFoundHint": "客户端通过 libpcap 读取游戏流量。请用你的包管理器安装，然后重新检查：",
+    "eitherCommand": "{first}    或    {second}",
+    "notInstalled": "未安装",
+    "notInstalledHint": "客户端通过免费的抓包驱动 Npcap 读取游戏流量。请按默认选项安装，然后重新检查。",
+    "allowed": "已允许",
+    "libpcapFound": "已找到 libpcap",
+    "installed": "已安装"
+  },
+  "adapters": {
+    "later": "抓包可用后开始",
+    "using": "正在使用 {name}",
+    "listening": "{count, plural, other {正在监听 # 个适配器}}",
+    "none": "未找到",
+    "noneHint": "没有可用的网络适配器。请检查这台电脑是否联网。客户端会继续查找。",
+    "blocked": "无法打开",
+    "blockedLinuxHint": "客户端需要抓包权限。运行一次以下命令，然后重启客户端：",
+    "blockedMacHint": "macOS 阻止了抓包。请从侧边栏安装权限，然后重启客户端。",
+    "blockedWindowsHint": "Npcap 已安装，但无法打开任何适配器。请按默认选项重新安装 Npcap，然后重启客户端。"
+  },
+  "traffic": {
+    "receiving": "正在接收",
+    "nothingFor": "已 {time}没有流量",
+    "stuckRouter": "Albion Online 正在运行，但客户端没有收到游戏流量。请暂停 {names}，然后切换区域。",
+    "stuckSteps": "Albion Online 正在运行，但客户端没有收到游戏流量。请尝试下面的步骤。",
+    "lastPacket": "最后一个数据包：{time}前",
+    "loginAgain": "重新登录游戏，客户端会从中断处继续。",
+    "waitingRouter": "仍在等待。请暂停 {names}，然后切换区域。",
+    "waitingSteps": "仍在等待。如果游戏已经打开，请尝试下面的步骤。",
+    "waiting": "等待游戏…",
+    "waitingHint": "启动 Albion Online 并登录角色。"
+  },
+  "server": {
+    "later": "从第一个游戏数据包读取",
+    "unknown": "未知服务器",
+    "unknownHint": "游戏流量来自客户端不认识的服务器。请点击下方的“复制诊断信息”，并粘贴到 AFM Discord。"
+  },
+  "character": {
+    "hint": "切换一次区域：走任意区域出口或传送门。客户端是在你登录后才打开的，所以没有读到角色。"
+  },
+  "location": {
+    "unknown": "无法识别的区域",
+    "unknownHint": "在这里市场上传会暂停。请前往城市或其他已知区域。",
+    "sameChange": "同一次切换区域时更新",
+    "hint": "切换一次区域：走任意区域出口或传送门，让客户端读取你的位置。"
+  },
+  "routers": {
+    "list": "{first} 和 {last}",
+    "running": "{count, plural, other {{names} 正在运行，可能把游戏流量转到了客户端看不到的地方。请先暂停，然后切换区域。}}",
+    "exitLag": "使用 ExitLag 时，也可以把 Tools › Packets redirection method 设为 Legacy - NDIS。"
+  },
+  "hero": {
+    "listening": "已监听 {time}",
+    "macDriver": "允许在这台 Mac 上抓包",
+    "linuxDriver": "安装 libpcap 以开始抓包",
+    "windowsDriver": "安装 Npcap 以开始抓包",
+    "driverText": "只需要设置这一步。之后的一切都会自动检测。",
+    "checking": "正在检查抓包设置…",
+    "checkingText": "请稍等片刻。",
+    "starting": "正在启动抓包…",
+    "startingText": "正在打开你的网络适配器。需要几秒钟。",
+    "noAdapter": "未找到网络适配器",
+    "noAdapterText": "客户端会继续查找，一有可用的适配器就开始抓包。",
+    "adaptersBlocked": "客户端无法打开你的网络适配器",
+    "adaptersBlockedText": "请解决下方步骤中的问题，然后重启客户端。",
+    "stuck": "游戏正在运行，但客户端没有收到流量",
+    "stuckText": "通常是游戏和网卡之间有其他程序造成的。",
+    "closed": "Albion Online 已关闭",
+    "closedText": "最后一次看到 {character} 是在 {location}。重新登录游戏，客户端会从中断处继续。",
+    "stillWaiting": "仍在等待游戏流量",
+    "stillWaitingText": "如果游戏已经打开，可能有程序隐藏了它的流量。下面的步骤通常能解决。",
+    "waiting": "等待 Albion Online",
+    "waitingText": "启动游戏并登录。此页面会自动更新，你可以把客户端留在托盘里。",
+    "helpSoon": "1 分钟后显示帮助",
+    "loggingIn": "正在登录…",
+    "loggingInText": "已找到游戏流量。正在读取你的角色和地点。",
+    "unknownServer": "已找到游戏流量，但服务器未知",
+    "unknownServerText": "请点击下方的“复制诊断信息”，并粘贴到 AFM Discord，以便添加该服务器。",
+    "changeZones": "还差一步：切换区域",
+    "changeZonesText": "客户端是在你登录后才启动的。走任意区域出口或传送门，让它读取你的角色和位置。"
+  },
+  "summary": {
+    "notSetUp": "抓包未设置",
+    "checking": "正在检查设置…",
+    "starting": "正在启动抓包…",
+    "noAdapter": "没有网络适配器",
+    "adaptersBlocked": "无法打开适配器",
+    "waiting": "等待游戏",
+    "noTraffic": "没有游戏流量",
+    "closed": "游戏已关闭",
+    "closedText": "等待你登录",
+    "loggingIn": "正在登录…",
+    "changeZones": "切换一次区域",
+    "encrypted": "订单已加密",
+    "encryptedText": "其他追踪照常进行",
+    "encryptedHint": "市场订单目前已加密，因此无法上传。",
+    "ready": "一切就绪",
+    "readyHint": "客户端需要的一切都已检测到。"
+  },
+  "help": {
+    "title": "无法使用？{system} 故障排除",
+    "vpn": {
+      "title": "暂停 VPN 和游戏加速器，",
+      "text": "然后切换区域。"
+    },
+    "linuxRights": {
+      "title": "重新授予抓包权限",
+      "text": "（如果你移动或替换过应用）。安装程序会自动完成，也可以运行："
+    },
+    "restart": {
+      "title": "重启客户端。",
+      "text": "右键点击托盘图标，选择“退出”，然后重新打开 AFM Data Client。"
+    },
+    "stuck": {
+      "title": "还是不行？",
+      "text": "请点击下方的“复制诊断信息”，并粘贴到 AFM Discord。"
+    },
+    "macPermissions": {
+      "title": "更新抓包权限",
+      "text": "（如果侧边栏有此选项），然后重启客户端。"
+    },
+    "macDenied": {
+      "title": "仍被拒绝？",
+      "text": "退出 macOS 登录后重新登录，或重启 Mac。"
+    },
+    "windowsVpn": {
+      "title": "暂停游戏加速器和 VPN",
+      "text": "（ExitLag、WTFast、NoPing 等）。它们可能把游戏流量转到客户端看不到的地方。然后切换区域。"
+    },
+    "npcap": {
+      "title": "重新安装 Npcap",
+      "text": "（从 npcap.com 下载）。如果已安装的应用中有 WinPcap，请先卸载它。"
+    }
+  }
+}

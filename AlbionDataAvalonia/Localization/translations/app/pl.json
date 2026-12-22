@@ -1,0 +1,112 @@
+{
+  "window": {
+    "starting": "Uruchamianie Albion Data Client…",
+    "version": "Wersja aplikacji {version}"
+  },
+  "pages": {
+    "main": "Główna",
+    "activity": "Aktywność",
+    "awakened": "Przebudzone",
+    "trades": "Transakcje",
+    "settings": "Ustawienia",
+    "logs": "Logi"
+  },
+  "tray": {
+    "show": "Pokaż okno",
+    "exit": "Wyjdź"
+  },
+  "update": {
+    "ready": "Aktualizacja gotowa",
+    "updateNow": "Aktualizuj teraz",
+    "updating": "Aktualizowanie…",
+    "readyMessage": "Wersja {version} zainstaluje się przy następnym uruchomieniu klienta.",
+    "hint": "Zamyka klienta, instaluje aktualizację i otwiera klienta ponownie.",
+    "availableTitle": "Dostępna aktualizacja",
+    "availableHeading": "Dostępna aktualizacja ({channel})",
+    "availableText": "Dostępna jest wersja {version}. Na tym systemie nie ma automatycznych aktualizacji, więc pobierz i zainstaluj nową wersję ręcznie.",
+    "openReleases": "Otwórz stronę wersji",
+    "restartTitle": "Wymagane ponowne uruchomienie",
+    "failedHeading": "Aktualizacja do wersji {version} nie powiodła się",
+    "failedText": "Zapis zatrzymał się podczas przygotowywania aktualizacji. Aplikacja się zamknie. Otwórz AFM ponownie, żeby wznowić zapis i jeszcze raz spróbować aktualizacji.",
+    "closeApp": "Zamknij aplikację"
+  },
+  "diagnostics": {
+    "on": "Diagnostyka włączona",
+    "hint": "Każdy pakiet używany przez klienta trafia do pliku diagnostycznego. Wyłączysz to w Ustawienia › O aplikacji albo na karcie Logi."
+  },
+  "macPermissions": {
+    "install": "Nadaj uprawnienia",
+    "update": "Zaktualizuj uprawnienia",
+    "installing": "Instalowanie...",
+    "hint": "Uruchamia dołączoną konfigurację odczytu pakietów na macOS przez okno administratora Apple."
+  },
+  "account": {
+    "signedOut": "Nie zalogowano",
+    "signedOutHint": "Publiczne wysyłanie do AODP nadal działa.",
+    "signIn": "Zaloguj się",
+    "signInHint": "Zaloguj się przez Google, żeby prywatnie wysyłać zlecenia rynkowe do AFM, przesyłać specjalizacje i śledzić swoją wyspę.",
+    "signOut": "Wyloguj się",
+    "openBrowser": "Otwórz przeglądarkę ponownie",
+    "copyLink": "Kopiuj link do logowania",
+    "preparing": "Przygotowywanie logowania przez Google...",
+    "waiting": "Czekam na logowanie przez Google w przeglądarce...",
+    "notOpened": "AFM nie może otworzyć przeglądarki. Skopiuj link do logowania i otwórz go w przeglądarce na tym komputerze.",
+    "linkCopied": "Skopiowano link do logowania. Otwórz go w przeglądarce na tym komputerze.",
+    "linkNotCopied": "Nie udało się skopiować linku do logowania. Użyj zamiast tego Otwórz przeglądarkę ponownie.",
+    "linkNotReady": "Link do logowania nie jest jeszcze gotowy.",
+    "canceling": "Anulowanie logowania...",
+    "canceled": "Anulowano logowanie.",
+    "timedOut": "Czas na logowanie minął. Spróbuj ponownie.",
+    "failed": "Logowanie nie powiodło się. Sprawdź połączenie i spróbuj ponownie.",
+    "denied": "Logowanie przez Google anulowano lub odrzucono.",
+    "noPort": "AFM nie może zarezerwować lokalnego portu do logowania. Zamknij inne uruchomione kopie AFM i spróbuj ponownie."
+  },
+  "orders": {
+    "title": "ZLECENIA RYNKOWE",
+    "private": "Tryb prywatny",
+    "privateHint": "Wysyła zlecenia kupna i sprzedaży do AFM, do twojego flippera i narzędzi cenowych na stronie, zamiast do AODP. O udostępnianiu decydują opcje poniżej. Historia rynku, ceny złota, Ataki Bandytów i dzienne premie zostają publiczne. Wymaga zalogowania.",
+    "share": "Udostępniaj innym użytkownikom AFM",
+    "shareHint": "Pozwala innym użytkownikom AFM korzystać z twoich zleceń we flipperze i narzędziach cenowych na stronie. Te zlecenia nie trafiają do AODP. Wyłączenie zatrzymuje nowe udostępnianie. Udostępnione wcześniej podsumowania cen wygasają w swoim terminie, do dwóch dni.",
+    "friends": "Udostępniaj znajomym",
+    "friendsHint": "Udostępnia zlecenia rynkowe maksymalnie pięciu osobom z Ustawienia › Wysyłanie i udostępnianie, jeśli dodaliście się nawzajem. Mogą z nich korzystać we flipperze i narzędziach cenowych na stronie. Wyłączenie zatrzymuje nowe udostępnianie. Udostępnione wcześniej podsumowania cen wygasają w swoim terminie, do dwóch dni.",
+    "more": "Więcej ustawień wysyłania ›"
+  },
+  "words": {
+    "any": "Dowolne",
+    "all": "Wszystkie",
+    "unknown": "Nieznane",
+    "unavailable": "Niedostępne",
+    "notRecorded": "Nie zapisano"
+  },
+  "ago": {
+    "now": "przed chwilą",
+    "minutes": "{minutes} min temu",
+    "hours": "{hours}h {minutes}m temu",
+    "days": "{days}d {hours}h temu"
+  },
+  "rates": {
+    "perHour": "{amount} / godz.",
+    "perHourShort": "{amount} / h",
+    "dps": "{amount} DPS",
+    "hps": "{amount} HPS"
+  },
+  "csv": {
+    "title": "Eksport do CSV",
+    "text": "Wybierz separator CSV i symbol dziesiętny dla tego eksportu.",
+    "detected": "Wykryto na podstawie regionu ({region}): separator „{separator}”, symbol dziesiętny „{decimal}”.",
+    "separator": "Separator",
+    "decimal": "Symbol dziesiętny",
+    "noSeparator": "Wpisz separator.",
+    "noDecimal": "Wpisz symbol dziesiętny.",
+    "same": "Separator i symbol dziesiętny muszą być różne.",
+    "files": "Pliki CSV",
+    "preview": "Podgląd: {example}",
+    "previewEmpty": "Podgląd: wpisz obie wartości, żeby zobaczyć przykład.",
+    "space": "spacja"
+  },
+  "actions": {
+    "close": "Zamknij",
+    "continue": "Dalej",
+    "save": "Zapisz"
+  }
+}

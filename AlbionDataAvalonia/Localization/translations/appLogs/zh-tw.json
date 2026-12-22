@@ -1,0 +1,15 @@
+{
+  "diagnosticsOn": "診斷模式已開啟",
+  "diagnosticsText": "封包會寫入 {file}，並在 2 天後刪除。",
+  "turnOff": "關閉",
+  "search": "搜尋記錄",
+  "rows": "列數",
+  "show": "顯示",
+  "showTip": "只篩選這份清單。記錄檔一律保留 Debug 以上的內容。",
+  "andUp": "{level} 以上",
+  "time": "時間",
+  "level": "等級",
+  "message": "訊息",
+  "none": "沒有可顯示的記錄。",
+  "noneHint": "試試其他搜尋，或顯示更多等級。"
+}

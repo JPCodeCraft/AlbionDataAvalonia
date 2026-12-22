@@ -1,0 +1,112 @@
+{
+  "window": {
+    "starting": "Memulai Albion Data Client…",
+    "version": "Versi aplikasi {version}"
+  },
+  "pages": {
+    "main": "Utama",
+    "activity": "Aktivitas",
+    "awakened": "Terbangkitkan",
+    "trades": "Transaksi",
+    "settings": "Pengaturan",
+    "logs": "Log"
+  },
+  "tray": {
+    "show": "Tampilkan Jendela",
+    "exit": "Keluar"
+  },
+  "update": {
+    "ready": "Update siap",
+    "updateNow": "Update sekarang",
+    "updating": "Memperbarui…",
+    "readyMessage": "Versi {version} dipasang saat client dibuka lagi.",
+    "hint": "Menutup client, memasang update, lalu membuka client lagi.",
+    "availableTitle": "Update tersedia",
+    "availableHeading": "Update {channel} tersedia",
+    "availableText": "Versi {version} tersedia. Update otomatis tidak didukung di platform ini, jadi unduh dan pasang versi barunya secara manual.",
+    "openReleases": "Buka halaman rilis",
+    "restartTitle": "Perlu dibuka ulang",
+    "failedHeading": "Update ke versi {version} gagal",
+    "failedText": "Pencatatan berhenti saat update disiapkan. Aplikasi akan ditutup. Buka lagi AFM untuk melanjutkan pencatatan, lalu coba update lagi.",
+    "closeApp": "Tutup aplikasi"
+  },
+  "diagnostics": {
+    "on": "Diagnostik menyala",
+    "hint": "Menulis setiap paket yang dipakai client ke file diagnostik. Matikan di Pengaturan › Tentang atau di tab Log."
+  },
+  "macPermissions": {
+    "install": "Pasang izin",
+    "update": "Perbarui izin",
+    "installing": "Memasang...",
+    "hint": "Menjalankan penyiapan capture paket bawaan untuk macOS lewat permintaan administrator Apple."
+  },
+  "account": {
+    "signedOut": "Belum masuk",
+    "signedOutHint": "Unggahan publik ke AODP tetap jalan.",
+    "signIn": "Masuk",
+    "signInHint": "Masuk dengan Google untuk mengirim pesanan pasar secara privat ke AFM, mengunggah spesialisasi, dan melacak pulaumu.",
+    "signOut": "Keluar",
+    "openBrowser": "Buka browser lagi",
+    "copyLink": "Salin tautan masuk",
+    "preparing": "Menyiapkan halaman masuk Google...",
+    "waiting": "Menunggu kamu masuk dengan Google di browser...",
+    "notOpened": "AFM tidak bisa membuka browser. Salin tautan masuk dan buka di browser di komputer ini.",
+    "linkCopied": "Tautan masuk disalin. Buka di browser di komputer ini.",
+    "linkNotCopied": "Tautan masuk tidak bisa disalin. Pakai Buka browser lagi saja.",
+    "linkNotReady": "Tautan masuk belum siap.",
+    "canceling": "Membatalkan proses masuk...",
+    "canceled": "Proses masuk dibatalkan.",
+    "timedOut": "Waktu untuk masuk habis. Coba lagi.",
+    "failed": "Gagal masuk. Cek koneksimu dan coba lagi.",
+    "denied": "Proses masuk Google dibatalkan atau ditolak.",
+    "noPort": "AFM tidak mendapat port lokal untuk proses masuk. Tutup AFM lain yang sedang berjalan dan coba lagi."
+  },
+  "orders": {
+    "title": "PESANAN PASAR",
+    "private": "Mode privat",
+    "privateHint": "Kirim pesanan beli dan jual ke AFM untuk flipper dan tool harga milikmu di situs web, bukan ke AODP. Berbagi mengikuti opsi di bawah. Riwayat pasar, harga emas, event bandit, dan perayaan tetap publik. Kamu harus masuk dulu.",
+    "share": "Bagikan ke pengguna AFM lain",
+    "shareHint": "Izinkan pengguna AFM lain memakai pesanan pasarmu di flipper dan tool harga situs web. Pesanan ini tidak dikirim ke AODP. Kalau berbagi dimatikan, unggahan bersama yang baru berhenti. Ringkasan harga yang sudah dibagikan tetap berlaku sampai masa berlakunya habis, paling lama dua hari.",
+    "friends": "Bagikan ke teman",
+    "friendsHint": "Bagikan pesanan pasar ke maksimal lima orang di Pengaturan › Unggahan & berbagi, hanya kalau kalian sudah saling menambahkan. Mereka bisa memakainya di flipper dan tool harga situs web. Kalau berbagi dimatikan, unggahan bersama yang baru berhenti. Ringkasan harga yang sudah dibagikan tetap berlaku sampai masa berlakunya habis, paling lama dua hari.",
+    "more": "Pengaturan unggahan lainnya ›"
+  },
+  "words": {
+    "any": "Apa saja",
+    "all": "Semua",
+    "unknown": "Tidak diketahui",
+    "unavailable": "Tidak tersedia",
+    "notRecorded": "Tidak tercatat"
+  },
+  "ago": {
+    "now": "baru saja",
+    "minutes": "{minutes} mnt lalu",
+    "hours": "{hours}j {minutes}m lalu",
+    "days": "{days}h {hours}j lalu"
+  },
+  "rates": {
+    "perHour": "{amount} / jam",
+    "perHourShort": "{amount} / jam",
+    "dps": "{amount} DPS",
+    "hps": "{amount} HPS"
+  },
+  "csv": {
+    "title": "Ekspor ke CSV",
+    "text": "Pilih pemisah CSV dan simbol desimal untuk ekspor ini.",
+    "detected": "Terdeteksi dari {region}: pemisah ''{separator}'', desimal ''{decimal}''.",
+    "separator": "Pemisah",
+    "decimal": "Simbol desimal",
+    "noSeparator": "Isi pemisah.",
+    "noDecimal": "Isi simbol desimal.",
+    "same": "Pemisah dan simbol desimal harus berbeda.",
+    "files": "File CSV",
+    "preview": "Pratinjau: {example}",
+    "previewEmpty": "Pratinjau: isi kedua nilai untuk melihat contoh.",
+    "space": "spasi"
+  },
+  "actions": {
+    "close": "Tutup",
+    "continue": "Lanjutkan",
+    "save": "Simpan"
+  }
+}

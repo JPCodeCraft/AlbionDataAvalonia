@@ -1,0 +1,93 @@
+{
+  "title": "HASAR ÖLÇER",
+  "windowTitle": "AFM Hasar ölçer",
+  "metricName": "Ölçer neyi göstersin",
+  "rangeName": "Ölçer nereden itibaren saysın",
+  "rangeTip": "Bu dövüş seçeneği, 7 saniye savaş olmayınca biter. Sıfırlamadan beri seçeneği, Ölçeri sıfırla'ya bastığın andan itibaren sayar; aralar verilen uzun dövüşler içindir.",
+  "metric": {
+    "damage": "Hasar",
+    "healing": "İyileştirme",
+    "damageTaken": "Alınan hasar"
+  },
+  "range": {
+    "fight": "Bu dövüş",
+    "sinceReset": "Sıfırlamadan beri"
+  },
+  "allTargets": "Tüm hedefler",
+  "target": "Hedef",
+  "targetTip": "Yalnızca tek bir moba yapılan ve ondan gelen vuruşları say, örneğin bir dünya baş düşmanı",
+  "fightTime": "Dövüş süresi",
+  "fightTimeTip": "Grubun dövüş süresi: herkesin vuruşları, iyileştirmeleri ve aldığı vuruşlar; 7 saniyeden uzun aralar sayılmaz",
+  "reset": "Ölçeri sıfırla",
+  "resetShort": "Sıfırla",
+  "resetTip": "Burada ve ölçer penceresinde şu andan itibaren yeniden saymaya başlar. Hiçbir şey silinmez.",
+  "resetWindowTip": "Şu andan itibaren yeniden saymaya başlar. Hiçbir şey silinmez.",
+  "copyTip": "Burada gösterilen ilk 5'i oyun sohbeti için tek satır olarak kopyalar",
+  "popOutTip": "Ölçeri kendi penceresinde açar",
+  "player": "Oyuncu",
+  "you": "Sen",
+  "share": "Pay",
+  "dps": "DPS",
+  "hps": "HPS",
+  "takenPerSecond": "Saniyede alınan",
+  "takenRate": "alınan/sn",
+  "overheal": "Overheal",
+  "large": "Büyük",
+  "compact": "Kompakt",
+  "sizeTip": "Büyük, seçeneklerle birlikte herkesi listeler; kompakt, ilk 5'i ve seni gösterir",
+  "spellsTip": "Bu oyuncunun yeteneklerini göster veya gizle",
+  "footnote": "Yeteneklerini görmek için bir oyuncuya tıkla. Dövüş süresi, her oyuncunun kendi vuruşlarını, iyileştirmelerini ve aldığı vuruşları sayar. 7 saniyeden uzun aralar sayılmaz.",
+  "totals": {
+    "damage": "Grup: {amount} hasar · {rate} DPS · {players}",
+    "healing": "Grup: {amount} iyileştirme · {rate} HPS · {players}",
+    "damageTaken": "Grup: {amount} alınan hasar · {rate} alınan/sn · {players}"
+  },
+  "youRank": "Sen: #{rank} · {share}",
+  "empty": {
+    "fight": "Henüz dövüş yok. Sen veya grubun vurunca ya da vuruş alınca ölçer dolar.",
+    "reset": "Sıfırlamadan beri bir şey yok ({time}).",
+    "none": "Henüz kaydedilen savaş yok.",
+    "target": "Henüz vuruş yok: {target}."
+  },
+  "spells": {
+    "damage": {
+      "title": "{player} · yeteneklere göre hasar",
+      "empty": "{player} için burada kayıtlı hasar yok.",
+      "hit": "En büyük vuruş",
+      "best5": "En iyi 5 sn",
+      "best10": "En iyi 10 sn",
+      "best5Tip": "Herhangi bir 5 saniyedeki en yüksek hasar, saniye başına",
+      "best10Tip": "Herhangi bir 10 saniyedeki en yüksek hasar, saniye başına"
+    },
+    "healing": {
+      "title": "{player} · yeteneklere göre iyileştirme",
+      "empty": "{player} için burada kayıtlı iyileştirme yok.",
+      "hit": "En büyük iyileştirme",
+      "best5": "En iyi 5 sn",
+      "best10": "En iyi 10 sn",
+      "best5Tip": "Herhangi bir 5 saniyedeki en yüksek iyileştirme, saniye başına",
+      "best10Tip": "Herhangi bir 10 saniyedeki en yüksek iyileştirme, saniye başına"
+    },
+    "damageTaken": {
+      "title": "{player} · yeteneklere göre alınan hasar",
+      "empty": "{player} için burada kayıtlı alınan hasar yok.",
+      "hit": "Alınan en büyük vuruş",
+      "best5": "En kötü 5 sn",
+      "best10": "En kötü 10 sn",
+      "best5Tip": "Herhangi bir 5 saniyede alınan en yüksek hasar, saniye başına",
+      "best10Tip": "Herhangi bir 10 saniyede alınan en yüksek hasar, saniye başına"
+    },
+    "hitTip": "Tek seferdeki en büyük vuruş",
+    "on": "{spell} → {target}",
+    "from": "{spell} ← {source}",
+    "others": "{count, plural, one {# diğer yetenek} other {# diğer yetenek}}",
+    "other": "Diğer yetenekler",
+    "unknown": "Yetenek {number}",
+    "autoAttack": "Otomatik saldırı",
+    "ofHealing": "iyileştirmedeki payı {percent}",
+    "overhealTip": "Canı zaten dolu olan bir hedefe giden iyileştirme. Bu sürümden itibaren sayılır; eski oturumlarda 0 görünür.",
+    "average": "ort. {amount}",
+    "max": "maks. {amount}",
+    "hide": "Gizle"
+  }
+}

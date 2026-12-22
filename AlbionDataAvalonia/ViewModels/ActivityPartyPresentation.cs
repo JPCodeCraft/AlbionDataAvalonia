@@ -1,3 +1,4 @@
+using AFMDataClient.Core.Localization;
 using AlbionDataAvalonia.Activity;
 using AlbionDataAvalonia.Activity.Models;
 using AlbionDataAvalonia.Localization;
@@ -155,7 +156,7 @@ internal static class ActivityPartyText
     };
 
     public static string Preview(IReadOnlyList<string> names) => names.Count <= 2
-        ? string.Join(", ", names) : $"{names[0]}, {names[1]} +{names.Count - 2:N0}";
+        ? AppText.Texts.List(names) : $"{AppText.Texts.List(names.Take(2))} +{names.Count - 2:N0}";
 
     public static string Members(IReadOnlyList<string> names, int limit = 20) => string.Join("\n", names.Take(limit)) +
         (names.Count > limit ? "\n" + AppText.Get("activity.party.more", ("count", names.Count - limit)) : "");

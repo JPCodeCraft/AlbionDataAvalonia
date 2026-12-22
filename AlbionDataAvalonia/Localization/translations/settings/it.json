@@ -1,0 +1,304 @@
+{
+  "general": {
+    "tab": "Generale",
+    "language": {
+      "caption": "LINGUA",
+      "sameComputer": "Come questo computer: {language}",
+      "restartHint": "Riavvia il client per vederlo in {language}.",
+      "restart": "Riavvia ora"
+    },
+    "updates": {
+      "caption": "AGGIORNAMENTI",
+      "channel": "Canale di aggiornamento",
+      "stable": "Stabile",
+      "beta": "Beta",
+      "stableHint": "Solo versioni stabili.",
+      "betaHint": "Le versioni beta arrivano prima e possono avere bug."
+    },
+    "startup": {
+      "caption": "AVVIO",
+      "whenStarts": "All’avvio del client",
+      "whenStartsHint": "Il client continua a catturare in ogni modalità.",
+      "showWindow": "Mostra la finestra",
+      "minimize": "Riduci a icona",
+      "hideInTray": "Solo area di notifica",
+      "withWindows": "Avvia con Windows",
+      "withWindowsHint": "Apre AFM Data Client quando accedi a Windows."
+    },
+    "window": {
+      "caption": "PULSANTI DELLA FINESTRA",
+      "minimizeToTray": "Riduci nell’area di notifica",
+      "minimizeToTrayHint": "La finestra sparisce dalla barra delle applicazioni. Riaprila dall’icona nell’area di notifica.",
+      "closeToTray": "Chiudi nell’area di notifica",
+      "closeToTrayHint": "Il client resta aperto. Per uscire usa il menu dell’icona nell’area di notifica."
+    }
+  },
+  "uploads": {
+    "tab": "Invii e condivisione",
+    "signedOut": "Accesso non eseguito. I dati di mercato vanno all’Albion Online Data Project. Accedi per usare la modalità privata, la condivisione e le funzioni dell’account AFM.",
+    "orders": {
+      "caption": "ORDINI DI MERCATO",
+      "public": "Pubblico",
+      "publicHint": "Gli ordini di acquisto e di vendita vanno all’Albion Online Data Project, dove qualsiasi sito o foglio di calcolo può usarli.",
+      "private": "Modalità privata",
+      "privateHint": "Gli ordini vanno solo ad AFM, per il tuo flipper e gli strumenti di prezzo del sito. Cronologia di mercato, prezzi dell’oro, Assalti dei Banditi e festività restano pubblici."
+    },
+    "sharing": {
+      "caption": "CONDIVISIONE IN MODALITÀ PRIVATA",
+      "users": "Condividi con altri utenti AFM",
+      "usersHint": "Gli altri utenti AFM possono usare i tuoi ordini nel flipper e negli strumenti di prezzo. Non vanno ad AODP.",
+      "friends": "Condividi con gli amici",
+      "friendsHint": "Fino a cinque persone, dopo che vi siete aggiunti a vicenda. {count} / {max} amici",
+      "friendInput": "ID utente, email o nome utente AFM",
+      "friendInputName": "Amico da aggiungere",
+      "add": "Aggiungi",
+      "remove": "Rimuovi dalla condivisione",
+      "yourId": "Gli amici ti aggiungono con il tuo ID",
+      "copyId": "Copia il tuo ID utente",
+      "turnOffNote": "Se disattivi la condivisione, i nuovi invii non vengono più condivisi. I riepiloghi già condivisi scadono entro due giorni.",
+      "status": {
+        "signIn": "Accedi per gestire la condivisione privata.",
+        "limit": "{max, plural, one {Puoi condividere con # amico al massimo.} many {Puoi condividere con # amici al massimo.} other {Puoi condividere con # amici al massimo.}}",
+        "saving": "Salvataggio dell’elenco…",
+        "saveFailed": "Impossibile salvare l’elenco degli amici. Riprova tra poco.",
+        "saved": "Elenco di condivisione aggiornato.",
+        "loadFailed": "Impossibile caricare le impostazioni di condivisione privata.",
+        "loaded": "Impostazioni di condivisione privata caricate.",
+        "notAdded": "{count, plural, one {Impossibile aggiungere {entries}. Controlla l’ID utente, l’email o il nome utente AFM. Se corrisponde a più persone, usa l’email.} many {Impossibile aggiungere {entries}. Controlla gli ID utente, le email o i nomi utente AFM. Se uno corrisponde a più persone, usa l’email.} other {Impossibile aggiungere {entries}. Controlla gli ID utente, le email o i nomi utente AFM. Se uno corrisponde a più persone, usa l’email.}}"
+      }
+    },
+    "account": {
+      "caption": "ACCOUNT AFM",
+      "specs": "Invia le spec del personaggio",
+      "specsHint": "Le tue spec compaiono sul sito AFM.",
+      "island": "Tracker dell’isola",
+      "islandHint": "Registra i lotti dell’isola e i raccolti agricoli per il tuo account AFM. Dopo averlo riattivato, esci e rientra nella tua isola."
+    },
+    "speed": {
+      "caption": "VELOCITÀ DI INVIO",
+      "parallelUploads": "Invii in parallelo",
+      "parallelUploadsHint": "Con più invii in parallelo la coda si svuota prima, ma si usa più CPU per il proof-of-work richiesto da ogni invio."
+    }
+  },
+  "trackers": {
+    "tab": "Tracciamento",
+    "activity": {
+      "caption": "ATTIVITÀ",
+      "record": "Registra attività",
+      "recordHint": "Salva combattimenti, raccolta, pesca e bottino in sessioni locali.",
+      "decimals": "Decimali nei numeri abbreviati",
+      "decimalsHint": "Argento, Fama, danni e numero di oggetti in Attività, per esempio {example}. Le centinaia ne mostrano uno in meno: {hundredsExample}.",
+      "sessions": "Come funzionano le sessioni",
+      "sessionsText": "Combattimenti, raccolta, pesca e bottino vengono salvati insieme in sessioni locali. Una sessione parte quando lasci una città, un Rest, una città del portale o un nascondiglio per il mondo aperto, un dungeon o le Nebbie, oppure quando premi Avvia sessione nella pagina Attività. Niente di ciò che fai in città ne avvia una. Il tempo scorre finché non premi Termina sessione, cambi personaggio o disattivi la registrazione, oppure finché non resti fermo per 30 minuti. Se esci dal gioco o chiudi l’app va in pausa, e continua se torni entro 30 minuti. Ogni dungeon, visita alle Nebbie o tratto di mondo aperto è una run della sessione, da quando ci entri. I dati restano finché non li elimini in Impostazioni › Dati e backup.",
+      "partyText": "I filtri del gruppo cambiano solo ciò che vedi. Con la registrazione attiva, viene registrato tutto il bottino visto."
+    },
+    "status": {
+      "kept": "L’attività salvata resta disponibile finché non la elimini tu.",
+      "enabled": "Registrazione attivata.",
+      "disabled": "Registrazione disattivata. La cronologia salvata resta disponibile.",
+      "suspended": "Registrazione sospesa: il database è in ritardo. Gli eventi già ricevuti sono in attesa.",
+      "captureStopped": "Cattura fermata.",
+      "waiting": "In attesa di conferma di personaggio e mappa. Il bottino nelle vicinanze si vede comunque.",
+      "encounter": "Registrazione dello scontro e della sessione in corso.",
+      "session": "Registrazione della sessione in corso.",
+      "ready": "Pronto. Una sessione parte quando esci dalla città o premi Avvia sessione."
+    },
+    "awakened": {
+      "caption": "OGGETTI RISVEGLIATI",
+      "track": "Registra oggetti risvegliati",
+      "trackHint": "Rileva e salva gli oggetti risvegliati. Se la disattivi, quelli già salvati restano."
+    }
+  },
+  "streamer": {
+    "tab": "Streamer",
+    "intro": "Fino a tre finestre compatte con i tuoi numeri. Aggiungi ognuna come cattura finestra nella tua app di streaming.",
+    "view": "Vista streamer",
+    "viewTab": "Vista {number} · {period}",
+    "addView": "Aggiungi vista",
+    "removeView": "Rimuovi vista {number}",
+    "counts": {
+      "caption": "COSA CONTA",
+      "period": "Periodo",
+      "hoursName": "Ore",
+      "hours": "ore",
+      "startNow": "Inizia ora",
+      "startOver": "Ricomincia",
+      "label": "Etichetta",
+      "labelHint": "Compare accanto ai numeri. Lasciala vuota per non averla.",
+      "party": "Totali del gruppo",
+      "partyHint": "Mostra i numeri del gruppo invece dei tuoi. Con le dimensioni Piccola, Media e Grande puoi cambiarlo anche nella finestra."
+    },
+    "periods": {
+      "currentRun": "Run attuale",
+      "thisRun": "Questa run",
+      "session": "Sessione",
+      "lastXHours": "Ultime X ore",
+      "lastHours": "{hours, plural, one {Ultima ora} many {Ultime # ore} other {Ultime # ore}}",
+      "today": "Oggi",
+      "stream": "Questa live"
+    },
+    "periodHints": {
+      "currentRun": "La run in cui sei, per esempio un dungeon o una visita alle Nebbie.",
+      "session": "La tua sessione attuale, come nella pagina Attività.",
+      "lastHours": "{hours, plural, one {Somma le tue sessioni dell’ultima ora.} many {Somma le tue sessioni delle ultime # ore.} other {Somma le tue sessioni delle ultime # ore.}}",
+      "today": "Somma le tue sessioni da mezzanotte, nel tuo fuso orario.",
+      "streamSince": "Inizio del conteggio: {time}. Ricomincia riparte da ora.",
+      "stream": "Conta da quando premi Inizia ora."
+    },
+    "layout": {
+      "caption": "ASPETTO",
+      "size": "Dimensione",
+      "sizeName": "Dimensione della finestra streamer",
+      "silver": "Totali di argento",
+      "combat": "Combattimento",
+      "gathering": "Raccolta",
+      "fame": "Fama",
+      "chart": "Grafico",
+      "chartShows": "Il grafico mostra",
+      "chartHint": "Si vede con le dimensioni Media e Grande.",
+      "green": "Sfondo verde",
+      "greenHint": "Per il chroma key nella tua app di streaming."
+    },
+    "sizes": {
+      "mini": "Mini",
+      "oneLine": "Una riga",
+      "small": "Piccola",
+      "medium": "Media",
+      "large": "Grande"
+    },
+    "sizeHints": {
+      "mini": "Solo tempo, argento totale e argento all’ora, su tre righe.",
+      "oneLine": "Solo tempo, argento totale e argento all’ora, uno accanto all’altro.",
+      "small": "Solo i numeri principali, senza grafico.",
+      "medium": "Numeri e grafico.",
+      "large": "Aggiunge i dettagli e il nome della run."
+    },
+    "openWindow": "Apri finestra streamer",
+    "closeWindow": "Chiudi finestra streamer",
+    "openView": "Apri vista {number}",
+    "closeView": "Chiudi vista {number}",
+    "reopenHint": "Se la lasci aperta, si riapre all’avvio del client."
+  },
+  "data": {
+    "tab": "Dati e backup",
+    "storage": {
+      "caption": "SPAZIO USATO",
+      "refresh": "Aggiorna",
+      "measuring": "Calcolo…",
+      "failed": "Impossibile calcolare la dimensione del database",
+      "database": "Database {size}",
+      "backups": "Backup {size}",
+      "backupsEstimated": "Backup {size} · dimensioni stimate",
+      "other": "Altro"
+    },
+    "types": {
+      "activity": "Attività",
+      "trades": "Scambi",
+      "mails": "Mail salvate",
+      "awakenedItems": "Oggetti risvegliati"
+    },
+    "typesInSentence": {
+      "activity": "attività",
+      "trades": "scambi",
+      "mails": "mail salvate",
+      "awakenedItems": "oggetti risvegliati"
+    },
+    "counts": {
+      "activity": "{sessions, plural, one {# sessione} many {# sessioni} other {# sessioni}} · {events, plural, one {# evento} many {# eventi} other {# eventi}}",
+      "trades": "{count, plural, one {# scambio} many {# scambi} other {# scambi}}",
+      "mails": "{count, plural, one {# mail} many {# mail} other {# mail}}",
+      "awakenedItems": "{count, plural, one {# oggetto} many {# oggetti} other {# oggetti}}"
+    },
+    "ages": {
+      "days30": "30 giorni",
+      "days90": "90 giorni",
+      "months6": "6 mesi",
+      "year1": "1 anno",
+      "everything": "Tutto"
+    },
+    "agesInSentence": {
+      "days30": "più vecchi di 30 giorni",
+      "days90": "più vecchi di 90 giorni",
+      "months6": "più vecchi di 6 mesi",
+      "year1": "più vecchi di 1 anno"
+    },
+    "cleanup": {
+      "caption": "PULIZIA",
+      "outsideParty": "Anche il bottino preso da chi è fuori dal tuo gruppo, di qualsiasi età",
+      "olderThan": "Più vecchi di",
+      "olderThanName": "Rimuovi i dati più vecchi di",
+      "compact": "Compatta alla fine",
+      "compactTip": "Riscrive il file del database per farlo diventare più piccolo. Nel frattempo la registrazione va in pausa per poco.",
+      "deleteButton": "Elimina…",
+      "select": "Scegli cosa rimuovere.",
+      "checking": "Controllo…",
+      "checkFailed": "Impossibile controllare i dati salvati. Riprova.",
+      "nothing": "Niente da rimuovere.",
+      "nothingOlder": "Non ci sono dati {age} da rimuovere.",
+      "removesAll": "Rimuove tutti i dati di: {types}.",
+      "removesOlder": "Rimuove i dati {age} di: {types}.",
+      "frees": "Libera circa {size}.",
+      "freesCompacted": "Libera circa {size} dopo aver compattato il database.",
+      "confirmTitle": "Eliminare i dati salvati?",
+      "confirm": "Eliminare per sempre {list} di tutti i personaggi e server? L’operazione non si può annullare.",
+      "confirmKeepsSession": "Eliminare per sempre {list} di tutti i personaggi e server? La sessione di attività attuale resta. L’operazione non si può annullare.",
+      "confirmActivity": "{sessions, plural, one {# sessione di attività} many {# sessioni di attività} other {# sessioni di attività}} e {events, plural, one {# evento} many {# eventi} other {# eventi}}",
+      "confirmTrades": "{count, plural, one {# scambio} many {# scambi} other {# scambi}}",
+      "confirmMails": "{count, plural, one {# mail salvata} many {# mail salvate} other {# mail salvate}}",
+      "confirmAwakenedItems": "{count, plural, one {# oggetto risvegliato} many {# oggetti risvegliati} other {# oggetti risvegliati}}",
+      "confirmAnd": "{list} e {last}",
+      "deleting": "Eliminazione…",
+      "deletingCompacting": "Eliminazione e compattazione. Può volerci un minuto…",
+      "deleted": "{count, plural, one {# voce eliminata.} many {# voci eliminate.} other {# voci eliminate.}}",
+      "deletedCompacted": "{count, plural, one {# voce eliminata e database compattato.} many {# voci eliminate e database compattato.} other {# voci eliminate e database compattato.}}",
+      "failed": "La pulizia si è interrotta a metà. Controlla qui sotto cosa è rimasto, poi riprova."
+    },
+    "backups": {
+      "caption": "BACKUP",
+      "automatic": "Automatici, ogni 24 ore",
+      "automaticHint": "Conserva i tre più recenti, più altri di circa 5, 10 e 15 giorni fa. I backup includono la cronologia ma non l’accesso, quindi accedi di nuovo dopo il ripristino.",
+      "restore": "Come ripristinare un backup",
+      "restoreStep1": "1. Esci da AFM dall’area di notifica e verifica che non sia più in esecuzione.",
+      "restoreStep2": "2. Fai una copia di sicurezza della cartella dei dati indicata qui sotto.",
+      "restoreStep3": "3. Estrai lo ZIP del backup scelto. Contiene afmdataclient.db.",
+      "restoreStep4": "4. Nella cartella dei dati, sposta altrove afmdataclient.db e gli eventuali file afmdataclient.db-wal o afmdataclient.db-shm.",
+      "restoreStep5": "5. Copia nella cartella dei dati il file afmdataclient.db estratto.",
+      "restoreStep6": "6. Avvia AFM, controlla la cronologia ripristinata e accedi di nuovo."
+    },
+    "folder": {
+      "caption": "CARTELLA DEI DATI",
+      "history": "Database della cronologia",
+      "open": "Apri cartella"
+    }
+  },
+  "about": {
+    "tab": "Info",
+    "version": {
+      "caption": "VERSIONE",
+      "updatesWindows": "Gli aggiornamenti si scaricano da soli e si installano al prossimo avvio del client. Aggiorna ora li installa subito.",
+      "updatesOther": "Vedrai un avviso quando c’è un aggiornamento pronto."
+    },
+    "links": {
+      "caption": "LINK",
+      "discord": "Discord di AFM"
+    },
+    "diagnostics": {
+      "caption": "DIAGNOSTICA",
+      "mode": "Modalità diagnostica",
+      "modeHint": "Scrive ogni pacchetto usato dal client in un file a parte, per le segnalazioni di bug. I file vengono eliminati dopo 2 giorni. Si disattiva quando il client si riavvia.",
+      "recording": "Registrazione dei pacchetti"
+    },
+    "pow": {
+      "title": "Prestazioni del proof-of-work",
+      "summary": "Ultimi {count} calcoli su {max}. Utile per segnalare invii lenti.",
+      "latest": "Ultimo:",
+      "average": "Media:",
+      "median": "Mediana:",
+      "percentile95": "95° percentile:",
+      "min": "Min:",
+      "max": "Max:",
+      "stdDev": "Dev. std:",
+      "samples": "Campioni:"
+    }
+  }
+}

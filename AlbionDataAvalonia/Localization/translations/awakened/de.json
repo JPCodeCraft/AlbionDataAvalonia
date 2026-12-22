@@ -1,0 +1,207 @@
+{
+  "filters": {
+    "search": "Suchen",
+    "server": "Server",
+    "ownership": "Besitz",
+    "attunedToMe": "Auf mich eingestimmt",
+    "saleStatus": "Verkaufsstatus"
+  },
+  "attunedToMeHint": "Eingestimmt auf {name} · {server}",
+  "attunedToMeUnknown": "Geh ins Spiel, damit dein Charakter erkannt wird.",
+  "refresh": "Aktualisieren",
+  "deleteSelected": "Auswahl löschen…",
+  "table": {
+    "server": "Server",
+    "item": "Gegenstand",
+    "attunedTo": "Eingestimmt auf",
+    "rating": "Wertung",
+    "strain": "Belastung",
+    "pvpFame": "PvP-Ruhm",
+    "attunementSpent": "Genutzte Einstimmung",
+    "lastSeen": "Zuletzt gesehen",
+    "saleStatus": "Verkaufsstatus"
+  },
+  "status": {
+    "active": "Aktiv",
+    "sold": "Verkauft",
+    "canceled": "Zurückgezogen",
+    "notListed": "Nicht angeboten"
+  },
+  "empty": {
+    "failed": "Erweckte Gegenstände konnten nicht geladen werden.",
+    "none": "Noch keine erweckten Gegenstände erfasst",
+    "noMatch": "Keine passenden Gegenstände",
+    "select": "Wähle einen Gegenstand, um seine Details zu sehen."
+  },
+  "loadFailed": "Erweckte Gegenstände konnten nicht geladen werden. Deine aktuelle Liste bleibt unverändert. Klicke auf Aktualisieren, um es noch einmal zu versuchen.",
+  "refreshFailed": "Erweckte Gegenstände konnten nicht aktualisiert werden. Klicke auf Aktualisieren, um es noch einmal zu versuchen.",
+  "delete": {
+    "title": "{count, plural, one {Erweckten Gegenstand} other {Erweckte Gegenstände}} löschen?",
+    "heading": "{count, plural, one {# erweckten Gegenstand} other {# erweckte Gegenstände}} löschen?",
+    "text": "{count, plural, one {# erweckter Gegenstand wird gelöscht und lässt} other {# erweckte Gegenstände werden gelöscht und lassen}} sich in der App nicht wiederherstellen.",
+    "done": "{count, plural, one {# erweckter Gegenstand} other {# erweckte Gegenstände}} gelöscht."
+  },
+  "details": {
+    "calculator": "Im Rechner ansehen",
+    "listing": "Verkaufsangebot",
+    "currentPrice": "Aktueller Preis",
+    "lastListed": "Zuletzt angeboten",
+    "markSold": "Als verkauft markieren",
+    "cancelListing": "Angebot zurückziehen",
+    "noOrders": "Noch keine Verkaufsorders erfasst.",
+    "contact": "Kontakt",
+    "openDiscordPost": "Discord-Post öffnen",
+    "traits": "Eigenschaften",
+    "noTraits": "Keine Eigenschaften.",
+    "noTraitsShort": "Keine Eigenschaften",
+    "stats": "Erweckte Werte",
+    "pvpFameGained": "Erhaltener PvP-Ruhm",
+    "attunement": "Einstimmung",
+    "other": "Weitere Details",
+    "crafter": "Handwerker",
+    "location": "Ort",
+    "firstSeen": "Zuerst gesehen",
+    "itemId": "Gegenstands-ID",
+    "latestOrder": "Neueste Order",
+    "previousOrder": "Frühere Order",
+    "orders": "Orderverlauf · {count, plural, one {# Order} other {# Orders}}",
+    "silver": "{amount} Silber",
+    "contactDiscord": "{name} · Discord: {discord}"
+  },
+  "rarity": {
+    "common": "Normal",
+    "uncommon": "Ungewöhnlich"
+  },
+  "listing": {
+    "none": "Dieser Gegenstand wird gerade nicht auf AFM angeboten.",
+    "sold": "Dieses Angebot ist als verkauft markiert und nicht mehr aktiv.",
+    "canceled": "Dieses Angebot wurde zurückgezogen und ist nicht mehr aktiv.",
+    "live": "Dieses Angebot ist live auf AFM. Den Preis kannst du jederzeit ändern."
+  },
+  "action": {
+    "list": "Zum Verkauf anbieten",
+    "updatePrice": "Preis ändern",
+    "relist": "Neu anbieten"
+  },
+  "discord": {
+    "posted": "Auf Discord gepostet",
+    "notLinked": "Discord nicht verknüpft",
+    "notMember": "Nicht im AFM-Discord",
+    "rateLimited": "Discord-Limit erreicht",
+    "failed": "Discord-Post fehlgeschlagen",
+    "pending": "Discord-Post steht aus",
+    "unavailable": "Discord nicht verfügbar"
+  },
+  "ready": {
+    "select": "Wähle einen vollständigen erweckten Gegenstand, um ihn zum Verkauf anzubieten.",
+    "missing": "Diesem Gegenstand fehlen Daten, die ein Verkaufsangebot braucht.",
+    "signIn": "Melde dich bei AFM an, um erweckte Gegenstände anzubieten.",
+    "sold": "Das AFM-Angebot für diesen Gegenstand ist als verkauft markiert.",
+    "canceled": "Das AFM-Angebot für diesen Gegenstand wurde zurückgezogen.",
+    "listed": "Dieser Gegenstand wird gerade auf AFM zum Verkauf angeboten.",
+    "ready": "Dieser Gegenstand kann auf AFM zum Verkauf angeboten werden."
+  },
+  "result": {
+    "selectFirst": "Wähle zuerst einen erweckten Gegenstand.",
+    "signInToList": "Melde dich bei AFM an, bevor du einen erweckten Gegenstand anbietest.",
+    "signInToUpdate": "Melde dich bei AFM an, bevor du ein Angebot änderst.",
+    "noListing": "Für diesen Gegenstand gibt es kein Verkaufsangebot.",
+    "noActiveListing": "Für diesen Gegenstand gibt es kein aktives Verkaufsangebot.",
+    "listing": "Erweckter Gegenstand wird zum Verkauf angeboten...",
+    "markingSold": "Erweckter Gegenstand wird als verkauft markiert...",
+    "markingAvailable": "Erweckter Gegenstand wird als verfügbar markiert...",
+    "canceling": "Angebot wird zurückgezogen...",
+    "discordRetry": "Discord geht wieder in {time}.",
+    "noSoul": "Diesem Gegenstand fehlen die Daten seiner erweckten Seele.",
+    "noRating": "Die Legendenwertung dieses Gegenstands konnte nicht berechnet werden.",
+    "emptyResponse": "Der AFM-Server hat für das Verkaufsangebot eine leere Antwort geschickt.",
+    "noContact": "Der AFM-Dienst für erweckte Gegenstände ist nicht erreichbar.",
+    "requestFailed": "Anfrage zum Verkaufsangebot fehlgeschlagen ({status}).",
+    "posted": "Erweckter Gegenstand wird auf AFM angeboten und wurde auf Discord gepostet.",
+    "notLinked": "Erweckter Gegenstand wird auf AFM angeboten, wurde aber nicht auf Discord gepostet. Dafür muss Discord mit deinem AFM-Konto verknüpft sein und du musst dem AFM-Discord beigetreten sein.",
+    "notMember": "Erweckter Gegenstand wird auf AFM angeboten, wurde aber nicht auf Discord gepostet. Dafür muss das mit AFM verknüpfte Discord-Konto dem AFM-Discord beigetreten sein.",
+    "rateLimited": "Erweckter Gegenstand wird auf AFM angeboten. Für die Ankündigung ist das Discord-Limit erreicht.",
+    "discordFailed": "Erweckter Gegenstand wird auf AFM angeboten, aber die Discord-Ankündigung ist fehlgeschlagen.",
+    "discordPending": "Erweckter Gegenstand wird auf AFM angeboten. Die Discord-Ankündigung steht noch aus.",
+    "discordUnavailable": "Erweckter Gegenstand wird auf AFM angeboten. Discord ist gerade nicht verfügbar.",
+    "markedSold": "Erweckter Gegenstand als verkauft markiert.",
+    "listingCanceled": "Angebot für den erweckten Gegenstand zurückgezogen.",
+    "markedAvailable": "Erweckter Gegenstand als verfügbar markiert."
+  },
+  "sale": {
+    "price": "Verlangter Preis",
+    "priceName": "Verlangter Preis in Silber",
+    "silver": "Silber",
+    "contact": "Kontakt im Spiel",
+    "contactHint": "Name des Albion-Charakters",
+    "checkAccount": "AFM-Konto prüfen",
+    "openDiscord": "AFM-Discord öffnen",
+    "title": {
+      "list": "Erweckten Gegenstand zum Verkauf anbieten",
+      "update": "Angebot ändern",
+      "relist": "Erweckten Gegenstand neu anbieten"
+    },
+    "preview": {
+      "list": "Vorschau des Angebots",
+      "update": "Vorschau der Preisänderung",
+      "relist": "Vorschau des neuen Angebots"
+    },
+    "website": {
+      "list": "AFM-Website: Wird angeboten",
+      "update": "AFM-Website: Preis wird geändert",
+      "relist": "AFM-Website: Wird neu angeboten"
+    },
+    "where": "Wo dieses Angebot erscheint",
+    "discordAuto": "Discord: AFM versucht einen automatischen Post",
+    "discordAutoHelp": "Für den automatischen Discord-Post muss Discord mit deinem AFM-Konto verknüpft sein und du musst dem AFM-Discord beigetreten sein.",
+    "discordSetupHelp": "Für künftige automatische Discord-Posts muss Discord mit deinem AFM-Konto verknüpft sein und du musst dem AFM-Discord beigetreten sein.",
+    "running": {
+      "list": "Wird gepostet…",
+      "update": "Wird geändert…",
+      "relist": "Wird neu angeboten…"
+    },
+    "badPrice": "Gib einen positiven Preis in ganzem Silber mit höchstens 18 Ziffern ein.",
+    "badName": "Gib einen Charakternamen mit höchstens 100 Zeichen ein.",
+    "failed": "Das Angebot konnte nicht gepostet werden. Bitte versuch es noch einmal.",
+    "doneTitle": {
+      "list": "Erweckter Gegenstand angeboten",
+      "update": "Angebot geändert",
+      "relist": "Erweckter Gegenstand neu angeboten"
+    },
+    "doneNow": {
+      "list": "Gerade eben angeboten",
+      "update": "Gerade eben geändert",
+      "relist": "Gerade eben neu angeboten"
+    },
+    "doneDelivery": {
+      "list": "Angebot gepostet",
+      "update": "Angebot geändert",
+      "relist": "Gegenstand neu angeboten"
+    },
+    "doneWebsite": {
+      "list": "AFM-Website: Gepostet",
+      "update": "AFM-Website: Preis geändert",
+      "relist": "AFM-Website: Neu angeboten"
+    },
+    "discord": {
+      "posted": "Discord: Gepostet",
+      "postedHelp": "Dieses Angebot ist auf der AFM-Website und auf Discord live.",
+      "notLinked": "Discord: Nicht gepostet. Discord muss mit deinem AFM-Konto verknüpft sein.",
+      "notMember": "Discord: Nicht gepostet. Das mit AFM verknüpfte Discord-Konto muss dem AFM-Discord beigetreten sein.",
+      "rateLimited": "Discord: Limit erreicht. Dieses Angebot steht vorerst nur auf der Website.",
+      "rateLimitedHelp": "Das Discord-Limit ist erreicht. Das Angebot auf der AFM-Website ist trotzdem aktiv.",
+      "failed": "Discord: Post fehlgeschlagen. Dieses Angebot steht nur auf der Website.",
+      "failedHelp": "Das Angebot auf der AFM-Website hat geklappt, aber die Discord-Ankündigung ist fehlgeschlagen.",
+      "pending": "Discord: Post steht aus",
+      "pendingHelp": "Das Angebot auf der AFM-Website ist live, der Discord-Post wird noch verarbeitet.",
+      "unknown": "Discord: Post nicht bestätigt. Dieses Angebot steht nur auf der Website.",
+      "notPosted": "Discord: Nicht gepostet"
+    },
+    "notUpdated": "Änderung nicht übernommen",
+    "notPosted": "Nicht gepostet",
+    "websiteUnchanged": "AFM-Website: Bestehendes Angebot nicht geändert",
+    "websiteNotPosted": "AFM-Website: Nicht gepostet",
+    "unchangedHelp": "Das bestehende Angebot ist unverändert. Behebe das Problem und versuch es noch einmal.",
+    "notPostedHelp": "Es wurde nichts veröffentlicht. Behebe das Problem und versuch es noch einmal."
+  }
+}

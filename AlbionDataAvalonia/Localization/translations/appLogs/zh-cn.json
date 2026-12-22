@@ -1,0 +1,15 @@
+{
+  "diagnosticsOn": "诊断模式已开启",
+  "diagnosticsText": "数据包会写入 {file}，2 天后删除。",
+  "turnOff": "关闭",
+  "search": "搜索日志",
+  "rows": "行数",
+  "show": "显示",
+  "showTip": "只筛选此列表。日志文件始终保留 Debug 及以上级别。",
+  "andUp": "{level} 及以上",
+  "time": "时间",
+  "level": "级别",
+  "message": "消息",
+  "none": "没有可显示的日志。",
+  "noneHint": "请换个关键词搜索，或显示更多级别。"
+}

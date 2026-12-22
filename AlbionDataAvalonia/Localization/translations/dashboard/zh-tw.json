@@ -1,0 +1,51 @@
+{
+  "detecting": "正在偵測…",
+  "server": "伺服器",
+  "character": "角色",
+  "location": "位置",
+  "live": "即時",
+  "premium": {
+    "yes": "高級會員",
+    "no": "無高級會員",
+    "unknown": "高級會員未知"
+  },
+  "encrypted": {
+    "title": "市場訂單目前已加密",
+    "text": "客戶端無法讀取購入和出售訂單，所以無法上傳。其他追蹤會繼續。",
+    "link": "在 AFM Discord 檢視最新消息"
+  },
+  "unrecognized": {
+    "title": "無法辨識的區域",
+    "text": "市場上傳會暫停，直到你抵達城市或其他已知區域。"
+  },
+  "uploads": {
+    "public": "公開 · AODP",
+    "private": "私密 · AFM",
+    "sinceStart": "次上傳（啟動以來）",
+    "failed": "{count} 次失敗",
+    "privateMode": "私密模式已開啟",
+    "signIn": "登入即可上傳專精、島嶼資料和私密訂單。",
+    "details": "上傳詳情",
+    "offers": "出售訂單",
+    "requests": "購入訂單",
+    "gold": "金價歷史",
+    "monthly": "每月歷史",
+    "weekly": "每週歷史",
+    "daily": "每日歷史",
+    "bandit": "強盜襲擊",
+    "festivities": "節慶",
+    "specs": "專精",
+    "multipliers": "全域倍率",
+    "emv": "預估市場價值",
+    "islands": "島嶼上傳",
+    "islandsHint": "客戶端這次啟動後，成功上傳的島嶼、地塊和農場收穫資料。"
+  },
+  "copyDiagnostics": "複製診斷資訊",
+  "copied": "已複製",
+  "copyFailed": "無法複製",
+  "copyDiagnosticsHint": "複製一份包含設定、介面卡、上傳和最近警告的報告，可貼到 AFM Discord。內容不含你的角色、公會、電子郵件、IP 位址和檔案路徑。",
+  "copying": "正在複製…",
+  "uploading": "正在上傳 {running} · {waiting} 等待中",
+  "idle": "目前沒有上傳",
+  "startLater": "偵測到你的角色後就會開始上傳"
+}

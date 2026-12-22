@@ -1,0 +1,15 @@
+{
+  "diagnosticsOn": "Tryb diagnostyczny jest włączony",
+  "diagnosticsText": "Pakiety trafiają do {file} i są usuwane po 2 dniach.",
+  "turnOff": "Wyłącz",
+  "search": "Szukaj w logach",
+  "rows": "Wiersze",
+  "show": "Pokaż",
+  "showTip": "Filtruje tylko tę listę. Plik logu zawsze zachowuje poziom Debug i wyższe.",
+  "andUp": "{level} i wyższe",
+  "time": "Czas",
+  "level": "Poziom",
+  "message": "Wiadomość",
+  "none": "Brak wpisów do pokazania.",
+  "noneHint": "Spróbuj innego wyszukiwania albo pokaż więcej poziomów."
+}

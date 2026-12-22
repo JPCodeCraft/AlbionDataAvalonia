@@ -1,3 +1,4 @@
+using AFMDataClient.Core.Localization;
 using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Network.Models;
 using AlbionDataAvalonia.Network.Services;
@@ -131,7 +132,7 @@ public sealed class PortfolioImportCoordinator(PortfolioUploadService uploads, T
         if (result.SkippedCount > 0) counts.Add(AppText.Get("trades.portfolio.skipped", ("count", result.SkippedCount)));
         var failedCount = result.FailedCount + invalidTrades;
         if (failedCount > 0) counts.Add(AppText.Get("trades.portfolio.failedCount", ("count", failedCount)));
-        var parts = string.Join(", ", counts);
+        var parts = AppText.Texts.List(counts);
         return result.Errors.Concat(result.Warnings).FirstOrDefault() is { } note
             ? AppText.Get("trades.portfolio.resultNote", ("parts", parts), ("note", note))
             : AppText.Get("trades.portfolio.result", ("parts", parts));

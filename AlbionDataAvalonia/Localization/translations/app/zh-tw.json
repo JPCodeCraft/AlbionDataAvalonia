@@ -1,0 +1,112 @@
+{
+  "window": {
+    "starting": "正在啟動 Albion Data Client…",
+    "version": "應用程式版本 {version}"
+  },
+  "pages": {
+    "main": "主頁",
+    "activity": "活動",
+    "awakened": "覺醒物品",
+    "trades": "交易",
+    "settings": "設定",
+    "logs": "記錄檔"
+  },
+  "tray": {
+    "show": "顯示視窗",
+    "exit": "結束"
+  },
+  "update": {
+    "ready": "更新已就緒",
+    "updateNow": "立即更新",
+    "updating": "正在更新…",
+    "readyMessage": "版本 {version} 會在下次啟動客戶端時安裝。",
+    "hint": "關閉客戶端、安裝更新，然後重新開啟客戶端。",
+    "availableTitle": "有可用更新",
+    "availableHeading": "{channel}有可用更新",
+    "availableText": "版本 {version} 已推出。這個平台不支援自動更新，請手動下載並安裝新版本。",
+    "openReleases": "開啟版本頁面",
+    "restartTitle": "需要重新啟動",
+    "failedHeading": "更新到版本 {version} 失敗",
+    "failedText": "準備更新時已停止記錄。應用程式即將關閉。請重新開啟 AFM 以繼續記錄，並再試一次更新。",
+    "closeApp": "關閉應用程式"
+  },
+  "diagnostics": {
+    "on": "診斷已開啟",
+    "hint": "正在把客戶端使用的每個封包寫入診斷檔案。可在「設定 › 關於」或「記錄檔」分頁關閉。"
+  },
+  "macPermissions": {
+    "install": "安裝權限",
+    "update": "更新權限",
+    "installing": "正在安裝...",
+    "hint": "透過 Apple 的管理員提示，執行內附的 macOS 封包擷取設定。"
+  },
+  "account": {
+    "signedOut": "未登入",
+    "signedOutHint": "仍可公開上傳到 AODP。",
+    "signIn": "登入",
+    "signInHint": "使用 Google 登入，即可把市場訂單私密傳送到 AFM、上傳專精並追蹤你的島嶼。",
+    "signOut": "登出",
+    "openBrowser": "重新開啟瀏覽器",
+    "copyLink": "複製登入連結",
+    "preparing": "正在準備 Google 登入...",
+    "waiting": "正在等待你在瀏覽器完成 Google 登入...",
+    "notOpened": "AFM 無法開啟瀏覽器。請複製登入連結，在這台電腦的瀏覽器中開啟。",
+    "linkCopied": "已複製登入連結。請在這台電腦的瀏覽器中開啟。",
+    "linkNotCopied": "無法複製登入連結。請改用「重新開啟瀏覽器」。",
+    "linkNotReady": "登入連結還沒準備好。",
+    "canceling": "正在取消登入...",
+    "canceled": "已取消登入。",
+    "timedOut": "登入逾時。請再試一次。",
+    "failed": "登入失敗。請檢查網路連線後再試一次。",
+    "denied": "Google 登入已取消或遭拒。",
+    "noPort": "AFM 無法保留本機登入用的連接埠。請關閉其他執行中的 AFM，然後再試一次。"
+  },
+  "orders": {
+    "title": "市場訂單",
+    "private": "私密模式",
+    "privateHint": "把購入和出售訂單傳送到 AFM 而不是 AODP，供你的轉賣工具和網站價格工具使用。是否分享取決於下方選項。市場歷史、金幣價格、強盜襲擊和節慶仍會公開。需要登入。",
+    "share": "與其他 AFM 使用者分享",
+    "shareHint": "讓其他 AFM 使用者在轉賣工具和網站價格工具中使用你的市場訂單。這些訂單不會傳送到 AODP。關閉分享後，不會再有新的分享上傳。先前分享的價格彙總會依原本期限到期，最長兩天。",
+    "friends": "與好友分享",
+    "friendsHint": "可在「設定 › 上傳與分享」與最多五人分享市場訂單，雙方必須互加。他們可以在轉賣工具和網站價格工具中使用。關閉分享後，不會再有新的分享上傳。先前分享的價格彙總會依原本期限到期，最長兩天。",
+    "more": "更多上傳設定 ›"
+  },
+  "words": {
+    "any": "不限",
+    "all": "全部",
+    "unknown": "未知",
+    "unavailable": "無法取得",
+    "notRecorded": "未記錄"
+  },
+  "ago": {
+    "now": "剛剛",
+    "minutes": "{minutes} 分鐘前",
+    "hours": "{hours} 小時 {minutes} 分前",
+    "days": "{days} 天 {hours} 小時前"
+  },
+  "rates": {
+    "perHour": "{amount} / 小時",
+    "perHourShort": "{amount} / 小時",
+    "dps": "{amount} DPS",
+    "hps": "{amount} HPS"
+  },
+  "csv": {
+    "title": "匯出為 CSV",
+    "text": "選擇這次匯出使用的 CSV 分隔符號和小數點符號。",
+    "detected": "依 {region} 偵測：分隔符號「{separator}」，小數點「{decimal}」。",
+    "separator": "分隔符號",
+    "decimal": "小數點符號",
+    "noSeparator": "請輸入分隔符號。",
+    "noDecimal": "請輸入小數點符號。",
+    "same": "分隔符號和小數點符號不能相同。",
+    "files": "CSV 檔案",
+    "preview": "預覽：{example}",
+    "previewEmpty": "預覽：輸入兩個值即可看到範例。",
+    "space": "空格"
+  },
+  "actions": {
+    "close": "關閉",
+    "continue": "繼續",
+    "save": "儲存"
+  }
+}

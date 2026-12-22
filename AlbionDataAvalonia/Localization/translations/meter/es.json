@@ -1,0 +1,93 @@
+{
+  "title": "MEDIDOR DE DAÑO",
+  "windowTitle": "Medidor de daño de AFM",
+  "metricName": "Qué muestra el medidor",
+  "rangeName": "Desde cuándo cuenta el medidor",
+  "rangeTip": "Esta pelea termina tras 7 segundos sin combate. Desde el reinicio cuenta desde que pulsas Reiniciar medidor, para peleas largas con pausas.",
+  "metric": {
+    "damage": "Daño",
+    "healing": "Curación",
+    "damageTaken": "Daño recibido"
+  },
+  "range": {
+    "fight": "Esta pelea",
+    "sinceReset": "Desde el reinicio"
+  },
+  "allTargets": "Todos los objetivos",
+  "target": "Objetivo",
+  "targetTip": "Cuenta solo los golpes a un mob, y los que da él, como un jefe de mundo",
+  "fightTime": "Tiempo de pelea",
+  "fightTimeTip": "El tiempo de pelea del grupo: los golpes, curaciones y golpes recibidos de todos, sin las pausas de más de 7 segundos",
+  "reset": "Reiniciar medidor",
+  "resetShort": "Reiniciar",
+  "resetTip": "Empieza a contar de cero desde ahora, aquí y en la ventana del medidor. No se elimina nada.",
+  "resetWindowTip": "Empieza a contar de cero desde ahora. No se elimina nada.",
+  "copyTip": "Copia el top 5 tal como se ve aquí, en una línea para el chat del juego",
+  "popOutTip": "Abre el medidor en su propia ventana",
+  "player": "Jugador",
+  "you": "Tú",
+  "share": "Parte",
+  "dps": "DPS",
+  "hps": "HPS",
+  "takenPerSecond": "Recibido por segundo",
+  "takenRate": "recibido/s",
+  "overheal": "Sobrecuración",
+  "large": "Grande",
+  "compact": "Compacto",
+  "sizeTip": "Grande muestra a todos y las opciones; compacto muestra el top 5 y a ti",
+  "spellsTip": "Mostrar u ocultar los hechizos de este jugador",
+  "footnote": "Haz clic en un jugador para ver sus hechizos. El tiempo de pelea cuenta los golpes, curaciones y golpes recibidos de cada jugador. Las pausas de más de 7 segundos no cuentan.",
+  "totals": {
+    "damage": "Grupo: {amount} de daño · {rate} DPS · {players}",
+    "healing": "Grupo: {amount} de curación · {rate} HPS · {players}",
+    "damageTaken": "Grupo: {amount} de daño recibido · {rate} recibido/s · {players}"
+  },
+  "youRank": "Tú: n.º {rank} · {share}",
+  "empty": {
+    "fight": "Aún no hay ninguna pelea. El medidor se llena cuando tú o alguien de tu grupo da o recibe un golpe.",
+    "reset": "Nada desde el reinicio ({time}).",
+    "none": "Aún no hay combate registrado.",
+    "target": "Aún no hay golpes a {target}."
+  },
+  "spells": {
+    "damage": {
+      "title": "{player} · daño por hechizo",
+      "empty": "Aquí no hay daño registrado de {player}.",
+      "hit": "Mayor golpe",
+      "best5": "Mejores 5 s",
+      "best10": "Mejores 10 s",
+      "best5Tip": "El mayor daño en 5 segundos seguidos, por segundo",
+      "best10Tip": "El mayor daño en 10 segundos seguidos, por segundo"
+    },
+    "healing": {
+      "title": "{player} · curación por hechizo",
+      "empty": "Aquí no hay curación registrada de {player}.",
+      "hit": "Mayor curación",
+      "best5": "Mejores 5 s",
+      "best10": "Mejores 10 s",
+      "best5Tip": "La mayor curación en 5 segundos seguidos, por segundo",
+      "best10Tip": "La mayor curación en 10 segundos seguidos, por segundo"
+    },
+    "damageTaken": {
+      "title": "{player} · daño recibido por hechizo",
+      "empty": "Aquí no hay daño recibido registrado de {player}.",
+      "hit": "Mayor golpe recibido",
+      "best5": "Peores 5 s",
+      "best10": "Peores 10 s",
+      "best5Tip": "El mayor daño recibido en 5 segundos seguidos, por segundo",
+      "best10Tip": "El mayor daño recibido en 10 segundos seguidos, por segundo"
+    },
+    "hitTip": "El golpe individual más fuerte",
+    "on": "{spell} a {target}",
+    "from": "{spell} de {source}",
+    "others": "{count, plural, one {# hechizo más} many {# hechizos más} other {# hechizos más}}",
+    "other": "Otros hechizos",
+    "unknown": "Hechizo {number}",
+    "autoAttack": "Ataque automático",
+    "ofHealing": "{percent} de la curación",
+    "overhealTip": "Curación que llegó a un objetivo que ya tenía la vida llena. Se cuenta a partir de esta versión; las sesiones anteriores muestran 0.",
+    "average": "media {amount}",
+    "max": "máx. {amount}",
+    "hide": "Ocultar"
+  }
+}

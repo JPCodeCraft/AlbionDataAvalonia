@@ -1,0 +1,107 @@
+{
+  "filters": {
+    "search": "Szukaj we wczytanych",
+    "searchHint": "Nazwa przedmiotu",
+    "count": "Ile transakcji wczytać",
+    "server": "Serwer",
+    "type": "Typ transakcji",
+    "operation": "Operacja",
+    "location": "Lokacja"
+  },
+  "actions": {
+    "refresh": "Odśwież",
+    "export": "Eksportuj CSV…",
+    "setQuality": "Ustaw jakość…",
+    "addToPortfolio": "Dodaj do Portfela…",
+    "delete": "Usuń zaznaczone…"
+  },
+  "table": {
+    "server": "Serwer",
+    "player": "Gracz",
+    "premium": "Premium",
+    "received": "Data",
+    "type": "Typ",
+    "operation": "Operacja",
+    "quality": "Jakość",
+    "portfolio": "Portfel",
+    "item": "Przedmiot",
+    "location": "Lokacja",
+    "amount": "Ilość",
+    "unitSilver": "Srebro / szt.",
+    "totalSilver": "Łącznie srebra"
+  },
+  "type": {
+    "instant": "Od ręki",
+    "order": "Zlecenie"
+  },
+  "operation": {
+    "buy": "Kupno",
+    "sell": "Sprzedaż",
+    "bought": "Kupno",
+    "sold": "Sprzedaż"
+  },
+  "yes": "Tak",
+  "no": "Nie",
+  "ofOrder": "z {amount}",
+  "ofOrderTip": "Zrealizowana część całego zlecenia",
+  "none": "Brak transakcji do pokazania.",
+  "noneHint": "Tu pojawiają się transakcje rynkowe zrobione przy włączonym kliencie. Jeśli czegoś brakuje, sprawdź filtry powyżej.",
+  "footer": {
+    "selected": "Zaznaczone:",
+    "items": "szt.",
+    "silver": "srebra",
+    "average": "Średnia:",
+    "copyItems": "Kopiuj liczbę zaznaczonych przedmiotów",
+    "copySilver": "Kopiuj sumę zaznaczonego srebra",
+    "copyAverage": "Kopiuj średnią srebra"
+  },
+  "exporting": "Eksportowanie CSV…",
+  "exportTitle": "Eksport transakcji do CSV",
+  "exportFailed": "Eksport nie powiódł się. Plik może być niekompletny.",
+  "loadFailed": "Nie udało się wczytać transakcji. Twoja obecna lista się nie zmieniła. Kliknij Odśwież, żeby spróbować ponownie.",
+  "delete": {
+    "title": "Usunąć {count, plural, one {transakcję} few {transakcje} many {transakcje} other {transakcje}}?",
+    "heading": "Usunąć {count, plural, one {# transakcję} few {# transakcje} many {# transakcji} other {# transakcji}}?",
+    "text": "Usunie to {count, plural, one {# transakcję} few {# transakcje} many {# transakcji} other {# transakcji}}. W aplikacji nie da się tego przywrócić.",
+    "running": "Usuwanie zaznaczonych transakcji...",
+    "done": "Usunięto {count, plural, one {# transakcję} few {# transakcje} many {# transakcji} other {# transakcji}}."
+  },
+  "quality": {
+    "title": "Ustaw jakość transakcji",
+    "text": "Wybierz jakość do zapisania dla {count, plural, one {# zaznaczonej transakcji} few {# zaznaczonych transakcji} many {# zaznaczonych transakcji} other {# zaznaczonej transakcji}}.",
+    "name": "Jakość transakcji",
+    "invalid": "Nie udało się zmienić jakości. Wybierz jakość od Nieznana do Legendarna.",
+    "running": "Zmienianie jakości zaznaczonych transakcji...",
+    "failed": "Nie udało się zmienić jakości. Szczegóły znajdziesz w logach.",
+    "done": "Jakość {quality}: zmieniono {count, plural, one {# transakcję} few {# transakcje} many {# transakcji} other {# transakcji}}.",
+    "skipped": "Pominięto {count, plural, one {# wysłaną transakcję} few {# wysłane transakcje} many {# wysłanych transakcji} other {# wysłanej transakcji}}."
+  },
+  "portfolio": {
+    "signInTitle": "Wymagane logowanie",
+    "signIn": "Zaloguj się do AFM, żeby dodawać transakcje do Portfela.",
+    "error": "Portfel: {error}",
+    "adding": "Dodawanie zaznaczonych transakcji do Portfela…",
+    "failed": "Wysyłanie do Portfela nie powiodło się. Szczegóły znajdziesz w logach.",
+    "againTitle": "Wysłać {count, plural, one {transakcję} few {transakcje} many {transakcje} other {transakcje}} ponownie?",
+    "againText": "Już wysłane do Portfela: {count} z {selected, plural, one {# zaznaczonej transakcji} few {# zaznaczonych transakcji} many {# zaznaczonych transakcji} other {# zaznaczonej transakcji}}. Jeśli przejdziesz dalej, {count, plural, one {zostanie dodana ponownie jako nowa transakcja w Portfelu} few {zostaną dodane ponownie jako nowe transakcje w Portfelu} many {zostaną dodane ponownie jako nowe transakcje w Portfelu} other {zostaną dodane ponownie jako nowe transakcje w Portfelu}}.",
+    "againConfirm": "Wyślij ponownie",
+    "confirmTitle": "Potwierdź wysłanie do Portfela",
+    "confirmText": "Wysłać {count, plural, one {# zaznaczoną transakcję} few {# zaznaczone transakcje} many {# zaznaczonych transakcji} other {# zaznaczonej transakcji}} do Portfela?",
+    "premium": "Premium aktywne dla {count, plural, one {# zaznaczonej sprzedaży} few {# zaznaczonych sprzedaży} many {# zaznaczonych sprzedaży} other {# zaznaczonej sprzedaży}}",
+    "premiumMixed": "Zaznaczone sprzedaże mają różny status Premium. Zaznaczenie lub odznaczenie tego pola zmieni go we wszystkich; zostaw stan mieszany, żeby każda zachowała swój.",
+    "premiumNote": "Zmień to tylko wtedy, gdy zapisany status Premium był błędny. Zmiana zapisze się w zaznaczonych sprzedażach.",
+    "premiumPurchases": "Status Premium dotyczy tylko sprzedaży, a wszystkie zaznaczone transakcje to kupna.",
+    "upload": "Wyślij",
+    "qualityTitle": "Wybierz jakość do Portfela",
+    "qualityText": "Niektóre zaznaczone transakcje mają nieznaną jakość. Wybierz jakość w Portfelu dla każdej grupy przedmiotów.",
+    "qualityGroup": "{server} · {count, plural, one {# transakcja} few {# transakcje} many {# transakcji} other {# transakcji}}",
+    "qualityFor": "Jakość: {item}",
+    "loadFailed": "Nie udało się wczytać pozycji z Portfela.",
+    "imported": "zaimportowane: {count}",
+    "reuploaded": "wysłane ponownie: {count}",
+    "skipped": "pominięte: {count}",
+    "failedCount": "nieudane: {count}",
+    "result": "Portfel: {parts}",
+    "resultNote": "Portfel: {parts}. {note}"
+  }
+}

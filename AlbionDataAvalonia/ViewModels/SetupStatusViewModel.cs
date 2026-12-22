@@ -525,7 +525,7 @@ public sealed partial class SetupStatusViewModel : ViewModelBase
 
     private static string JoinNames(IReadOnlyList<string> names) => names.Count == 1
         ? names[0]
-        : AppText.Get("setup.routers.list", ("first", string.Join(", ", names.Take(names.Count - 1))), ("last", names[^1]));
+        : AppText.Get("setup.routers.list", ("first", AppText.Texts.List(names.Take(names.Count - 1))), ("last", names[^1]));
 
     private void UpdateHero(TimeSpan quietFor, TimeSpan sinceLastPacket, string character, AlbionLocation location, string? routerAdvice)
     {

@@ -1,0 +1,93 @@
+{
+  "title": "SCHADENSMETER",
+  "windowTitle": "AFM Schadensmeter",
+  "metricName": "Was das Meter zeigt",
+  "rangeName": "Ab wann das Meter zählt",
+  "rangeTip": "Dieser Kampf endet nach 7 Sekunden ohne Kampf. Seit Reset zählt ab Meter zurücksetzen, für lange Kämpfe mit Pausen.",
+  "metric": {
+    "damage": "Schaden",
+    "healing": "Heilung",
+    "damageTaken": "Erlitten"
+  },
+  "range": {
+    "fight": "Dieser Kampf",
+    "sinceReset": "Seit Reset"
+  },
+  "allTargets": "Alle Ziele",
+  "target": "Ziel",
+  "targetTip": "Nur Treffer an und von einem Mob zählen, z. B. einem Weltboss",
+  "fightTime": "Kampfzeit",
+  "fightTimeTip": "Die Kampfzeit der Gruppe: Treffer, Heilungen und erlittene Treffer von allen, ohne Pausen über 7 Sekunden",
+  "reset": "Meter zurücksetzen",
+  "resetShort": "Reset",
+  "resetTip": "Zählt ab jetzt neu, hier und im Meter-Fenster. Nichts wird gelöscht.",
+  "resetWindowTip": "Zählt ab jetzt neu. Nichts wird gelöscht.",
+  "copyTip": "Kopiert die Top 5 wie hier angezeigt als eine Zeile für den Spielchat",
+  "popOutTip": "Öffnet das Meter in einem eigenen Fenster",
+  "player": "Spieler",
+  "you": "Du",
+  "share": "Anteil",
+  "dps": "DPS",
+  "hps": "HPS",
+  "takenPerSecond": "Erlitten pro Sekunde",
+  "takenRate": "erlitten/s",
+  "overheal": "Überheilung",
+  "large": "Groß",
+  "compact": "Kompakt",
+  "sizeTip": "Groß listet alle mit den Auswahlfeldern, Kompakt zeigt die Top 5 und dich",
+  "spellsTip": "Zauber dieses Spielers ein- oder ausblenden",
+  "footnote": "Klicke auf einen Spieler, um seine Zauber zu sehen. Die Kampfzeit zählt für jeden Spieler eigene Treffer, Heilungen und erlittene Treffer. Pausen über 7 Sekunden zählen nicht.",
+  "totals": {
+    "damage": "Gruppe {amount} Schaden · {rate} DPS · {players}",
+    "healing": "Gruppe {amount} Heilung · {rate} HPS · {players}",
+    "damageTaken": "Gruppe {amount} Schaden erlitten · {rate} erlitten/s · {players}"
+  },
+  "youRank": "Du: #{rank} · {share}",
+  "empty": {
+    "fight": "Noch kein Kampf. Das Meter füllt sich, sobald du oder deine Gruppe kämpft.",
+    "reset": "Nichts seit dem Reset um {time}.",
+    "none": "Noch kein Kampf aufgezeichnet.",
+    "target": "Noch keine Treffer auf {target}."
+  },
+  "spells": {
+    "damage": {
+      "title": "{player} · Schaden nach Zauber",
+      "empty": "Hier wurde kein Schaden von {player} aufgezeichnet.",
+      "hit": "Größter Treffer",
+      "best5": "Beste 5 s",
+      "best10": "Beste 10 s",
+      "best5Tip": "Der meiste Schaden innerhalb von 5 Sekunden, pro Sekunde",
+      "best10Tip": "Der meiste Schaden innerhalb von 10 Sekunden, pro Sekunde"
+    },
+    "healing": {
+      "title": "{player} · Heilung nach Zauber",
+      "empty": "Hier wurde keine Heilung von {player} aufgezeichnet.",
+      "hit": "Größte Heilung",
+      "best5": "Beste 5 s",
+      "best10": "Beste 10 s",
+      "best5Tip": "Die meiste Heilung innerhalb von 5 Sekunden, pro Sekunde",
+      "best10Tip": "Die meiste Heilung innerhalb von 10 Sekunden, pro Sekunde"
+    },
+    "damageTaken": {
+      "title": "{player} · erlittener Schaden nach Zauber",
+      "empty": "Hier wurde kein erlittener Schaden für {player} aufgezeichnet.",
+      "hit": "Größter Treffer",
+      "best5": "Üble 5 s",
+      "best10": "Üble 10 s",
+      "best5Tip": "Der meiste erlittene Schaden innerhalb von 5 Sekunden, pro Sekunde",
+      "best10Tip": "Der meiste erlittene Schaden innerhalb von 10 Sekunden, pro Sekunde"
+    },
+    "hitTip": "Der größte einzelne Treffer",
+    "on": "{spell} auf {target}",
+    "from": "{spell} von {source}",
+    "others": "{count, plural, one {# weiterer Zauber} other {# weitere Zauber}}",
+    "other": "Andere Zauber",
+    "unknown": "Zauber {number}",
+    "autoAttack": "Auto-Angriff",
+    "ofHealing": "{percent} der Heilung",
+    "overhealTip": "Heilung auf ein Ziel, das schon volle HP hatte. Zählt erst ab dieser Version, ältere Sessions zeigen 0.",
+    "average": "Ø {amount}",
+    "max": "max. {amount}",
+    "hide": "Ausblenden"
+  }
+}

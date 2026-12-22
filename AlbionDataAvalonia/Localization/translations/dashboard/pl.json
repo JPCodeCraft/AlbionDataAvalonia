@@ -1,0 +1,51 @@
+{
+  "detecting": "Wykrywanie…",
+  "server": "SERWER",
+  "character": "POSTAĆ",
+  "location": "LOKACJA",
+  "live": "Na żywo",
+  "premium": {
+    "yes": "Premium",
+    "no": "Bez Premium",
+    "unknown": "Premium nieznane"
+  },
+  "encrypted": {
+    "title": "Zlecenia rynkowe są teraz zaszyfrowane",
+    "text": "Klient nie może odczytać zleceń kupna i sprzedaży, więc ich nie wyśle. Reszta śledzenia działa dalej.",
+    "link": "Nowe informacje na Discordzie AFM"
+  },
+  "unrecognized": {
+    "title": "Nierozpoznana strefa",
+    "text": "Wysyłanie danych rynkowych jest wstrzymane, dopóki nie dotrzesz do miasta lub innej znanej strefy."
+  },
+  "uploads": {
+    "public": "PUBLICZNE · AODP",
+    "private": "PRYWATNE · AFM",
+    "sinceStart": "wysłane od uruchomienia",
+    "failed": "nieudane: {count}",
+    "privateMode": "tryb prywatny włączony",
+    "signIn": "Zaloguj się, żeby wysyłać specjalizacje, dane wysp i prywatne zlecenia.",
+    "details": "Szczegóły wysyłania",
+    "offers": "Zlecenia sprzedaży",
+    "requests": "Zlecenia kupna",
+    "gold": "Historie cen złota",
+    "monthly": "Historie miesięczne",
+    "weekly": "Historie tygodniowe",
+    "daily": "Historie dzienne",
+    "bandit": "Ataki Bandytów",
+    "festivities": "Dzienne premie",
+    "specs": "Specjalizacje",
+    "multipliers": "Mnożniki globalne",
+    "emv": "Szacowane wartości rynkowe",
+    "islands": "Dane wysp",
+    "islandsHint": "Udane wysłania danych o wyspach, działkach i zbiorach od uruchomienia klienta."
+  },
+  "copyDiagnostics": "Kopiuj diagnostykę",
+  "copied": "Skopiowano",
+  "copyFailed": "Nie skopiowano",
+  "copyDiagnosticsHint": "Kopiuje raport o konfiguracji, kartach sieciowych, wysyłaniu i ostatnich ostrzeżeniach, do wklejenia na Discordzie AFM. Nie zawiera twojej postaci, gildii, e-maila, adresu IP ani ścieżek plików.",
+  "copying": "Kopiowanie…",
+  "uploading": "Wysyłane: {running} · w kolejce: {waiting}",
+  "idle": "Nic się nie wysyła",
+  "startLater": "Wysyłanie zacznie się, gdy klient cię wykryje"
+}

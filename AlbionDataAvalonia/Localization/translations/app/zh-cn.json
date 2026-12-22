@@ -1,0 +1,112 @@
+{
+  "window": {
+    "starting": "正在启动 Albion Data Client…",
+    "version": "应用版本 {version}"
+  },
+  "pages": {
+    "main": "主页",
+    "activity": "活动",
+    "awakened": "觉醒物品",
+    "trades": "交易",
+    "settings": "设置",
+    "logs": "日志"
+  },
+  "tray": {
+    "show": "显示窗口",
+    "exit": "退出"
+  },
+  "update": {
+    "ready": "更新已就绪",
+    "updateNow": "立即更新",
+    "updating": "正在更新…",
+    "readyMessage": "客户端下次启动时会安装版本 {version}。",
+    "hint": "关闭客户端，安装更新，然后重新打开。",
+    "availableTitle": "有可用更新",
+    "availableHeading": "有可用的{channel}更新",
+    "availableText": "版本 {version} 已发布。此平台不支持自动更新，请手动下载并安装新版本。",
+    "openReleases": "打开发布页面",
+    "restartTitle": "需要重启",
+    "failedHeading": "更新到版本 {version} 失败",
+    "failedText": "准备更新时记录已停止。应用即将关闭。重新打开 AFM 即可继续记录，并再次尝试更新。",
+    "closeApp": "关闭应用"
+  },
+  "diagnostics": {
+    "on": "诊断已开启",
+    "hint": "客户端使用的每个数据包都会写入诊断文件。可在设置 › 关于或日志标签页中关闭。"
+  },
+  "macPermissions": {
+    "install": "安装权限",
+    "update": "更新权限",
+    "installing": "正在安装...",
+    "hint": "通过 Apple 的管理员提示，运行自带的 macOS 抓包设置。"
+  },
+  "account": {
+    "signedOut": "未登录",
+    "signedOutHint": "仍可公开上传到 AODP。",
+    "signIn": "登录",
+    "signInHint": "使用 Google 登录，即可把市场订单私密发送到 AFM、上传专精并追踪你的岛屿。",
+    "signOut": "退出登录",
+    "openBrowser": "重新打开浏览器",
+    "copyLink": "复制登录链接",
+    "preparing": "正在准备 Google 登录...",
+    "waiting": "等待你在浏览器中完成 Google 登录...",
+    "notOpened": "AFM 无法打开浏览器。请复制登录链接，在这台电脑的浏览器中打开。",
+    "linkCopied": "登录链接已复制。请在这台电脑的浏览器中打开。",
+    "linkNotCopied": "无法复制登录链接。请改用“重新打开浏览器”。",
+    "linkNotReady": "登录链接还没准备好。",
+    "canceling": "正在取消登录...",
+    "canceled": "已取消登录。",
+    "timedOut": "登录超时。请重试。",
+    "failed": "登录失败。请检查网络连接后重试。",
+    "denied": "Google 登录已取消或被拒绝。",
+    "noPort": "AFM 无法占用本地登录端口。请关闭其他正在运行的 AFM 后重试。"
+  },
+  "orders": {
+    "title": "市场订单",
+    "private": "私密模式",
+    "privateHint": "购入和出售订单不发送到 AODP，而是发送到 AFM，供你的倒卖工具和网站价格工具使用。是否共享由下方选项决定。市场历史、金币价格、山贼突袭和每日加成仍然公开。需要登录。",
+    "share": "与其他 AFM 用户共享",
+    "shareHint": "让其他 AFM 用户在倒卖工具和网站价格工具中使用你的市场订单。这些订单不会发送到 AODP。关闭共享后，不再上传新的共享订单。已共享的价格汇总按原定时间过期，最长两天。",
+    "friends": "与好友共享",
+    "friendsHint": "在设置 › 上传与共享中，与最多五人共享市场订单，双方都添加对方后才会生效。他们可以在倒卖工具和网站价格工具中使用。关闭共享后，不再上传新的共享订单。已共享的价格汇总按原定时间过期，最长两天。",
+    "more": "更多上传设置 ›"
+  },
+  "words": {
+    "any": "任意",
+    "all": "全部",
+    "unknown": "未知",
+    "unavailable": "暂无",
+    "notRecorded": "未记录"
+  },
+  "ago": {
+    "now": "刚刚",
+    "minutes": "{minutes} 分钟前",
+    "hours": "{hours}小时{minutes}分前",
+    "days": "{days}天{hours}小时前"
+  },
+  "rates": {
+    "perHour": "{amount} / 小时",
+    "perHourShort": "{amount} / 小时",
+    "dps": "{amount} DPS",
+    "hps": "{amount} HPS"
+  },
+  "csv": {
+    "title": "导出为 CSV",
+    "text": "选择此次导出使用的 CSV 分隔符和小数点符号。",
+    "detected": "根据{region}检测：分隔符“{separator}”，小数点“{decimal}”。",
+    "separator": "分隔符",
+    "decimal": "小数点符号",
+    "noSeparator": "请输入分隔符。",
+    "noDecimal": "请输入小数点符号。",
+    "same": "分隔符和小数点符号不能相同。",
+    "files": "CSV 文件",
+    "preview": "预览：{example}",
+    "previewEmpty": "预览：填写两项后即可看到示例。",
+    "space": "空格"
+  },
+  "actions": {
+    "close": "关闭",
+    "continue": "继续",
+    "save": "保存"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "window": {
+    "starting": "Démarrage d’Albion Data Client…",
+    "version": "Version de l’app {version}"
+  },
+  "pages": {
+    "main": "Accueil",
+    "activity": "Activité",
+    "awakened": "Éveillés",
+    "trades": "Échanges",
+    "settings": "Paramètres",
+    "logs": "Logs"
+  },
+  "tray": {
+    "show": "Afficher la fenêtre",
+    "exit": "Quitter"
+  },
+  "update": {
+    "ready": "Mise à jour prête",
+    "updateNow": "Mettre à jour",
+    "updating": "Mise à jour…",
+    "readyMessage": "La version {version} s’installe au prochain démarrage du client.",
+    "hint": "Ferme le client, installe la mise à jour et rouvre le client.",
+    "availableTitle": "Mise à jour disponible",
+    "availableHeading": "Mise à jour {channel} disponible",
+    "availableText": "La version {version} est disponible. Les mises à jour automatiques ne fonctionnent pas sur ce système : téléchargez et installez la nouvelle version vous-même.",
+    "openReleases": "Voir les versions",
+    "restartTitle": "Redémarrage requis",
+    "failedHeading": "La mise à jour vers la version {version} a échoué",
+    "failedText": "L’enregistrement s’est arrêté pendant la préparation de la mise à jour. L’app va se fermer. Rouvrez AFM pour reprendre l’enregistrement et retenter la mise à jour.",
+    "closeApp": "Fermer l’app"
+  },
+  "diagnostics": {
+    "on": "Diagnostic activé",
+    "hint": "Chaque paquet utilisé par le client est écrit dans un fichier de diagnostic. Désactivez-le dans Paramètres › À propos ou dans l’onglet Logs."
+  },
+  "macPermissions": {
+    "install": "Installer les autorisations",
+    "update": "Mettre à jour les autorisations",
+    "installing": "Installation...",
+    "hint": "Lance la configuration de capture de paquets macOS fournie, via la demande administrateur d’Apple."
+  },
+  "account": {
+    "signedOut": "Déconnecté",
+    "signedOutHint": "Les envois publics vers l’AODP fonctionnent toujours.",
+    "signIn": "Se connecter",
+    "signInHint": "Connectez-vous avec Google pour envoyer vos ordres du marché à AFM en privé, envoyer vos specs et suivre votre île.",
+    "signOut": "Se déconnecter",
+    "openBrowser": "Rouvrir le navigateur",
+    "copyLink": "Copier le lien de connexion",
+    "preparing": "Préparation de la connexion Google...",
+    "waiting": "En attente de la connexion Google dans votre navigateur...",
+    "notOpened": "AFM n’a pas pu ouvrir votre navigateur. Copiez le lien de connexion et ouvrez-le dans un navigateur sur cet ordinateur.",
+    "linkCopied": "Lien de connexion copié. Ouvrez-le dans un navigateur sur cet ordinateur.",
+    "linkNotCopied": "Impossible de copier le lien de connexion. Utilisez plutôt Rouvrir le navigateur.",
+    "linkNotReady": "Le lien de connexion n’est pas encore prêt.",
+    "canceling": "Annulation de la connexion...",
+    "canceled": "Connexion annulée.",
+    "timedOut": "La connexion a expiré. Réessayez.",
+    "failed": "La connexion a échoué. Vérifiez votre connexion internet et réessayez.",
+    "denied": "La connexion Google a été annulée ou refusée.",
+    "noPort": "AFM n’a pas pu réserver de port local pour la connexion. Fermez les autres fenêtres d’AFM et réessayez."
+  },
+  "orders": {
+    "title": "ORDRES DU MARCHÉ",
+    "private": "Mode privé",
+    "privateHint": "Envoie vos ordres d’achat et de vente à AFM, pour votre flipper et les outils de prix du site, au lieu de l’AODP. Le partage suit les options ci-dessous. L’historique du marché, les prix de l’or, les événements de bandits et les festivités restent publics. Connexion requise.",
+    "share": "Partager avec les autres utilisateurs d’AFM",
+    "shareHint": "Permet aux autres utilisateurs d’AFM d’utiliser vos ordres du marché dans le flipper et les outils de prix du site. Ces ordres ne sont pas envoyés à l’AODP. Désactiver le partage arrête les nouveaux envois partagés. Les résumés de prix déjà partagés gardent leur date d’expiration, deux jours au maximum.",
+    "friends": "Partager avec des amis",
+    "friendsHint": "Partagez vos ordres du marché avec cinq personnes au maximum dans Paramètres › Envois et partage, une fois que vous vous êtes ajoutés mutuellement. Elles peuvent les utiliser dans le flipper et les outils de prix du site. Désactiver le partage arrête les nouveaux envois partagés. Les résumés de prix déjà partagés gardent leur date d’expiration, deux jours au maximum.",
+    "more": "Plus d’options d’envoi ›"
+  },
+  "words": {
+    "any": "Tous",
+    "all": "Tous",
+    "unknown": "Inconnu",
+    "unavailable": "Indisponible",
+    "notRecorded": "Non enregistré"
+  },
+  "ago": {
+    "now": "à l’instant",
+    "minutes": "il y a {minutes} min",
+    "hours": "il y a {hours}h {minutes}m",
+    "days": "il y a {days}j {hours}h"
+  },
+  "rates": {
+    "perHour": "{amount} / heure",
+    "perHourShort": "{amount} / h",
+    "dps": "{amount} DPS",
+    "hps": "{amount} HPS"
+  },
+  "csv": {
+    "title": "Exporter en CSV",
+    "text": "Choisissez le séparateur CSV et le symbole décimal pour cet export.",
+    "detected": "Détecté d’après {region} : séparateur « {separator} », décimale « {decimal} ».",
+    "separator": "Séparateur",
+    "decimal": "Symbole décimal",
+    "noSeparator": "Saisissez un séparateur.",
+    "noDecimal": "Saisissez un symbole décimal.",
+    "same": "Le séparateur et le symbole décimal doivent être différents.",
+    "files": "Fichiers CSV",
+    "preview": "Aperçu : {example}",
+    "previewEmpty": "Aperçu : saisissez les deux valeurs pour voir un exemple.",
+    "space": "espace"
+  },
+  "actions": {
+    "close": "Fermer",
+    "continue": "Continuer",
+    "save": "Enregistrer"
+  }
+}

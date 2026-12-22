@@ -1,0 +1,15 @@
+{
+  "diagnosticsOn": "Le mode diagnostic est activé",
+  "diagnosticsText": "Les paquets vont dans {file} et sont supprimés après 2 jours.",
+  "turnOff": "Désactiver",
+  "search": "Rechercher dans les logs",
+  "rows": "Lignes",
+  "show": "Afficher",
+  "showTip": "Filtre uniquement cette liste. Le fichier de log garde toujours Debug et plus.",
+  "andUp": "{level} et plus",
+  "time": "Heure",
+  "level": "Niveau",
+  "message": "Message",
+  "none": "Aucune entrée de log à afficher.",
+  "noneHint": "Essayez une autre recherche, ou affichez plus de niveaux."
+}

@@ -1,0 +1,51 @@
+{
+  "detecting": "Mendeteksi…",
+  "server": "SERVER",
+  "character": "KARAKTER",
+  "location": "LOKASI",
+  "live": "Live",
+  "premium": {
+    "yes": "Premium",
+    "no": "Tanpa Premium",
+    "unknown": "Premium tidak diketahui"
+  },
+  "encrypted": {
+    "title": "Pesanan pasar sedang dienkripsi",
+    "text": "Client tidak bisa membaca pesanan beli dan jual, jadi tidak bisa mengunggahnya. Pelacakan lain tetap jalan.",
+    "link": "Info terbaru di Discord AFM"
+  },
+  "unrecognized": {
+    "title": "Zona tidak dikenali",
+    "text": "Unggahan pasar dijeda sampai kamu tiba di kota atau zona lain yang dikenal."
+  },
+  "uploads": {
+    "public": "PUBLIK · AODP",
+    "private": "PRIVAT · AFM",
+    "sinceStart": "unggahan sejak dibuka",
+    "failed": "{count} gagal",
+    "privateMode": "mode privat aktif",
+    "signIn": "Masuk untuk mengunggah spesialisasi, data pulau, dan pesanan privat.",
+    "details": "Detail unggahan",
+    "offers": "Pesanan jual pasar",
+    "requests": "Pesanan beli pasar",
+    "gold": "Riwayat harga emas",
+    "monthly": "Riwayat bulanan",
+    "weekly": "Riwayat mingguan",
+    "daily": "Riwayat harian",
+    "bandit": "Event bandit",
+    "festivities": "Perayaan",
+    "specs": "Spesialisasi",
+    "multipliers": "Pengali global",
+    "emv": "Perkiraan nilai pasar",
+    "islands": "Unggahan pulau",
+    "islandsHint": "Unggahan data pulau, petak, dan panen pertanian yang berhasil sejak client dibuka."
+  },
+  "copyDiagnostics": "Salin diagnostik",
+  "copied": "Disalin",
+  "copyFailed": "Gagal menyalin",
+  "copyDiagnosticsHint": "Menyalin laporan tentang penyiapan, adaptor, unggahan, dan peringatan terbarumu untuk ditempel di Discord AFM. Karakter, guild, email, alamat IP, dan lokasi file tidak ikut disalin.",
+  "copying": "Menyalin…",
+  "uploading": "Mengunggah {running} · {waiting} menunggu",
+  "idle": "Tidak ada unggahan",
+  "startLater": "Unggahan dimulai setelah kamu terdeteksi"
+}

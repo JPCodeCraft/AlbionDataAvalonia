@@ -1,0 +1,51 @@
+{
+  "detecting": "Wird erkannt…",
+  "server": "SERVER",
+  "character": "CHARAKTER",
+  "location": "ORT",
+  "live": "Live",
+  "premium": {
+    "yes": "Premium",
+    "no": "Kein Premium",
+    "unknown": "Premium unbekannt"
+  },
+  "encrypted": {
+    "title": "Marktorders sind gerade verschlüsselt",
+    "text": "Der Client kann Kauf- und Verkaufsorders nicht lesen und deshalb nicht hochladen. Alles andere wird weiter erfasst.",
+    "link": "Neuigkeiten im AFM-Discord"
+  },
+  "unrecognized": {
+    "title": "Unbekannte Zone",
+    "text": "Markt-Uploads pausieren, bis du in einer Stadt oder einer anderen bekannten Zone bist."
+  },
+  "uploads": {
+    "public": "ÖFFENTLICH · AODP",
+    "private": "PRIVAT · AFM",
+    "sinceStart": "Uploads seit dem Start",
+    "failed": "{count} fehlgeschlagen",
+    "privateMode": "privater Modus an",
+    "signIn": "Melde dich an, um Specs, Inseldaten und private Orders hochzuladen.",
+    "details": "Upload-Details",
+    "offers": "Verkaufsorders",
+    "requests": "Kauforders",
+    "gold": "Goldverläufe",
+    "monthly": "Monatsverläufe",
+    "weekly": "Wochenverläufe",
+    "daily": "Tagesverläufe",
+    "bandit": "Banditen-Events",
+    "festivities": "Tagesboni",
+    "specs": "Specs",
+    "multipliers": "Globale Multiplikatoren",
+    "emv": "Geschätzte Marktwerte",
+    "islands": "Insel-Uploads",
+    "islandsHint": "Erfolgreiche Uploads von Insel-, Parzellen- und Erntedaten, seit der Client läuft."
+  },
+  "copyDiagnostics": "Diagnose kopieren",
+  "copied": "Kopiert",
+  "copyFailed": "Kopieren fehlgeschlagen",
+  "copyDiagnosticsHint": "Kopiert einen Bericht zu Einrichtung, Adaptern, Uploads und letzten Warnungen, den du im AFM-Discord einfügen kannst. Charakter, Gilde, E-Mail, IP-Adresse und Dateipfade sind nicht dabei.",
+  "copying": "Wird kopiert…",
+  "uploading": "{running} laden hoch · {waiting} warten",
+  "idle": "Keine Uploads aktiv",
+  "startLater": "Uploads starten, sobald du erkannt wirst"
+}

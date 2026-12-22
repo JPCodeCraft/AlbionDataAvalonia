@@ -1,0 +1,304 @@
+{
+  "general": {
+    "tab": "一般",
+    "language": {
+      "caption": "語言",
+      "sameComputer": "與電腦相同：{language}",
+      "restartHint": "重新啟動客戶端後會以 {language} 顯示。",
+      "restart": "立即重新啟動"
+    },
+    "updates": {
+      "caption": "更新",
+      "channel": "更新頻道",
+      "stable": "穩定版",
+      "beta": "Beta 版",
+      "stableHint": "只接收穩定版。",
+      "betaHint": "Beta 版會先推出，可能有錯誤。"
+    },
+    "startup": {
+      "caption": "啟動",
+      "whenStarts": "客戶端啟動時",
+      "whenStartsHint": "不論哪種模式，客戶端都會持續擷取。",
+      "showWindow": "顯示視窗",
+      "minimize": "最小化到工作列",
+      "hideInTray": "隱藏到系統匣",
+      "withWindows": "隨 Windows 啟動",
+      "withWindowsHint": "登入 Windows 時開啟 AFM Data Client。"
+    },
+    "window": {
+      "caption": "視窗按鈕",
+      "minimizeToTray": "最小化時隱藏到系統匣",
+      "minimizeToTrayHint": "視窗會從工作列消失。可從系統匣圖示重新開啟。",
+      "closeToTray": "關閉時隱藏到系統匣",
+      "closeToTrayHint": "客戶端會繼續執行。可從系統匣圖示選單結束。"
+    }
+  },
+  "uploads": {
+    "tab": "上傳與分享",
+    "signedOut": "未登入。市場資料會上傳到 Albion Online Data Project。登入即可使用私密模式、分享和 AFM 帳號功能。",
+    "orders": {
+      "caption": "市場訂單",
+      "public": "公開",
+      "publicHint": "購入和出售訂單會傳送到 Albion Online Data Project，任何網站或試算表都能使用。",
+      "private": "私密模式",
+      "privateHint": "訂單只會傳送到 AFM，供你的轉賣工具和網站價格工具使用。市場歷史、金幣價格、強盜襲擊和節慶仍會公開。"
+    },
+    "sharing": {
+      "caption": "私密模式的分享",
+      "users": "與其他 AFM 使用者分享",
+      "usersHint": "其他 AFM 使用者可以在轉賣工具和價格工具中使用你的訂單。這些訂單不會傳送到 AODP。",
+      "friends": "與好友分享",
+      "friendsHint": "最多五人，雙方必須互加。{count} / {max} 位好友",
+      "friendInput": "使用者 ID、電子郵件或 AFM 使用者名稱",
+      "friendInputName": "要新增的好友",
+      "add": "新增",
+      "remove": "從分享中移除",
+      "yourId": "好友可用你的 ID 加你",
+      "copyId": "複製你的使用者 ID",
+      "turnOffNote": "關閉分享後，不會再有新的分享上傳。已分享的彙總會在兩天內到期。",
+      "status": {
+        "signIn": "登入即可管理私密分享。",
+        "limit": "{max, plural, other {最多可與 # 位好友分享。}}",
+        "saving": "正在儲存分享名單…",
+        "saveFailed": "無法儲存好友名單。請稍後再試。",
+        "saved": "分享名單已更新。",
+        "loadFailed": "無法載入私密分享設定。",
+        "loaded": "已載入私密分享設定。",
+        "notAdded": "{count, plural, other {無法新增 {entries}。請檢查使用者 ID、電子郵件或 AFM 使用者名稱。如果對應到多位使用者，請改用電子郵件。}}"
+      }
+    },
+    "account": {
+      "caption": "AFM 帳號",
+      "specs": "上傳角色專精",
+      "specsHint": "你的專精會顯示在 AFM 網站上。",
+      "island": "島嶼追蹤器",
+      "islandHint": "為你的 AFM 帳號追蹤島嶼地塊和農場收穫。重新開啟後，請離開島嶼再重新進入。"
+    },
+    "speed": {
+      "caption": "上傳速度",
+      "parallelUploads": "同時上傳數",
+      "parallelUploadsHint": "同時上傳越多，佇列清得越快，但每次上傳所需的工作量證明會用掉更多 CPU。"
+    }
+  },
+  "trackers": {
+    "tab": "追蹤器",
+    "activity": {
+      "caption": "活動",
+      "record": "記錄活動",
+      "recordHint": "把戰鬥、採集、釣魚和戰利品儲存為本機場次。",
+      "decimals": "縮寫數字的小數位數",
+      "decimalsHint": "套用於「活動」中的銀幣、聲望、傷害和物品數量，例如 {example}。百位數會少一位小數：{hundredsExample}。",
+      "sessions": "場次如何運作",
+      "sessionsText": "戰鬥、採集、釣魚和戰利品會一起儲存在本機場次。當你離開城市、Rest、傳送門城鎮或藏身地堡，前往開放世界、地下城或迷霧，或在「活動」頁面按「開始場次」時，場次就會開始。在城鎮裡做任何事都不會開始場次。時間會持續計算，直到你按「結束場次」、切換角色、關閉記錄，或停止移動 30 分鐘。離開遊戲或關閉應用程式會暫停場次，30 分鐘內回來就會繼續。每個地下城、每次進入迷霧或每段開放世界，都是場次中的一段行程，從你進入時開始計算。記錄會一直保留，直到你在「設定 › 資料與備份」刪除。",
+      "partyText": "隊伍篩選只會改變顯示的內容。開啟記錄時，所有看到的戰利品拾取都會記錄。"
+    },
+    "status": {
+      "kept": "已儲存的活動會一直保留，直到你手動刪除。",
+      "enabled": "已開啟記錄。",
+      "disabled": "已關閉記錄。已儲存的歷史仍可檢視。",
+      "suspended": "記錄已暫停：資料庫處理不及。已接收的事件正在等待寫入。",
+      "captureStopped": "擷取已停止。",
+      "waiting": "正在等待確認角色和地圖。仍可看到附近的戰利品。",
+      "encounter": "正在記錄遭遇戰和場次活動。",
+      "session": "正在記錄場次活動。",
+      "ready": "已就緒。離開城鎮或按「開始場次」時就會開始場次。"
+    },
+    "awakened": {
+      "caption": "覺醒物品",
+      "track": "追蹤覺醒物品",
+      "trackHint": "偵測並儲存覺醒物品。關閉後會保留現有記錄。"
+    }
+  },
+  "streamer": {
+    "tab": "實況",
+    "intro": "最多三個顯示你數據的精簡視窗。請在實況軟體中把每個視窗加為視窗擷取來源。",
+    "view": "實況畫面",
+    "viewTab": "畫面 {number} · {period}",
+    "addView": "新增畫面",
+    "removeView": "移除畫面 {number}",
+    "counts": {
+      "caption": "計算內容",
+      "period": "時段",
+      "hoursName": "小時數",
+      "hours": "小時",
+      "startNow": "立即開始",
+      "startOver": "重新開始",
+      "label": "標籤",
+      "labelHint": "與數據一起顯示。不需要就留空。",
+      "party": "隊伍總計",
+      "partyHint": "顯示隊伍的數據，而不是你的。使用小型、中型和大型時，也可以直接在視窗中切換。"
+    },
+    "periods": {
+      "currentRun": "目前行程",
+      "thisRun": "這段行程",
+      "session": "場次",
+      "lastXHours": "最近 X 小時",
+      "lastHours": "{hours, plural, other {最近 # 小時}}",
+      "today": "今天",
+      "stream": "這次實況"
+    },
+    "periodHints": {
+      "currentRun": "你正在進行的行程，例如一個地下城或一次迷霧。",
+      "session": "你的目前場次，與「活動」頁面相同。",
+      "lastHours": "{hours, plural, other {加總你最近 # 小時的場次。}}",
+      "today": "加總你從今天午夜（當地時間）起的場次。",
+      "streamSince": "從 {time} 開始計算。按「重新開始」會從現在重新計算。",
+      "stream": "從你按下「立即開始」時開始計算。"
+    },
+    "layout": {
+      "caption": "版面",
+      "size": "大小",
+      "sizeName": "實況視窗大小",
+      "silver": "銀幣總計",
+      "combat": "戰鬥",
+      "gathering": "採集",
+      "fame": "聲望",
+      "chart": "圖表",
+      "chartShows": "圖表顯示",
+      "chartHint": "在中型和大型時顯示。",
+      "green": "綠色背景",
+      "greenHint": "供實況軟體去背使用。"
+    },
+    "sizes": {
+      "mini": "迷你",
+      "oneLine": "單行",
+      "small": "小型",
+      "medium": "中型",
+      "large": "大型"
+    },
+    "sizeHints": {
+      "mini": "只有時間、總銀幣和每小時銀幣，分成三行。",
+      "oneLine": "只有時間、總銀幣和每小時銀幣，並排顯示。",
+      "small": "只有主要數據，沒有圖表。",
+      "medium": "數據和圖表。",
+      "large": "再加上明細和行程名稱。"
+    },
+    "openWindow": "開啟實況視窗",
+    "closeWindow": "關閉實況視窗",
+    "openView": "開啟畫面 {number}",
+    "closeView": "關閉畫面 {number}",
+    "reopenHint": "如果保持開啟，下次啟動客戶端時會自動重新開啟。"
+  },
+  "data": {
+    "tab": "資料與備份",
+    "storage": {
+      "caption": "儲存空間",
+      "refresh": "重新整理",
+      "measuring": "正在計算…",
+      "failed": "無法計算資料庫大小",
+      "database": "資料庫 {size}",
+      "backups": "備份 {size}",
+      "backupsEstimated": "備份 {size} · 大小為估計值",
+      "other": "其他"
+    },
+    "types": {
+      "activity": "活動",
+      "trades": "交易",
+      "mails": "郵件記錄",
+      "awakenedItems": "覺醒物品"
+    },
+    "typesInSentence": {
+      "activity": "活動",
+      "trades": "交易",
+      "mails": "郵件記錄",
+      "awakenedItems": "覺醒物品"
+    },
+    "counts": {
+      "activity": "{sessions, plural, other {# 個場次}} · {events, plural, other {# 個事件}}",
+      "trades": "{count, plural, other {# 筆交易}}",
+      "mails": "{count, plural, other {# 封郵件}}",
+      "awakenedItems": "{count, plural, other {# 件物品}}"
+    },
+    "ages": {
+      "days30": "30 天",
+      "days90": "90 天",
+      "months6": "6 個月",
+      "year1": "1 年",
+      "everything": "全部"
+    },
+    "agesInSentence": {
+      "days30": "超過 30 天",
+      "days90": "超過 90 天",
+      "months6": "超過 6 個月",
+      "year1": "超過 1 年"
+    },
+    "cleanup": {
+      "caption": "清理",
+      "outsideParty": "同時移除隊伍外其他人拾取的戰利品，不限時間",
+      "olderThan": "早於",
+      "olderThanName": "移除早於此時間的記錄",
+      "compact": "完成後壓縮",
+      "compactTip": "重寫資料庫檔案以縮小大小。執行時會短暫暫停記錄。",
+      "deleteButton": "刪除…",
+      "select": "選擇要移除的內容。",
+      "checking": "正在檢查…",
+      "checkFailed": "無法檢查已儲存的資料。請再試一次。",
+      "nothing": "沒有可移除的內容。",
+      "nothingOlder": "沒有{age}的內容可移除。",
+      "removesAll": "移除所有記錄：{types}。",
+      "removesOlder": "移除{age}的記錄：{types}。",
+      "frees": "約可釋放 {size}。",
+      "freesCompacted": "壓縮資料庫後約可釋放 {size}。",
+      "confirmTitle": "要刪除已儲存的資料嗎？",
+      "confirm": "要永久刪除所有角色和伺服器的 {list}嗎？此操作無法復原。",
+      "confirmKeepsSession": "要永久刪除所有角色和伺服器的 {list}嗎？目前的活動場次會保留。此操作無法復原。",
+      "confirmActivity": "{sessions, plural, other {# 個活動場次}}和{events, plural, other { # 個事件}}",
+      "confirmTrades": "{count, plural, other {# 筆交易}}",
+      "confirmMails": "{count, plural, other {# 筆郵件記錄}}",
+      "confirmAwakenedItems": "{count, plural, other {# 件覺醒物品}}",
+      "confirmAnd": "{list}和 {last}",
+      "deleting": "正在刪除…",
+      "deletingCompacting": "正在刪除並壓縮。可能需要一分鐘…",
+      "deleted": "{count, plural, other {已刪除 # 筆記錄。}}",
+      "deletedCompacted": "{count, plural, other {已刪除 # 筆記錄並壓縮資料庫。}}",
+      "failed": "清理中途失敗。請檢查下方剩餘的內容，然後再試一次。"
+    },
+    "backups": {
+      "caption": "備份",
+      "automatic": "自動備份，每 24 小時一次",
+      "automaticHint": "保留最新三份，以及約 5、10 和 15 天前的備份。備份包含你的歷史，但不含登入資訊，所以還原後請重新登入。",
+      "restore": "如何還原備份",
+      "restoreStep1": "1. 從系統匣結束 AFM，並確認它已不在執行。",
+      "restoreStep2": "2. 為下方的資料夾另存一份安全副本。",
+      "restoreStep3": "3. 解壓縮所選的備份 ZIP。裡面有 afmdataclient.db。",
+      "restoreStep4": "4. 在資料夾中，把 afmdataclient.db 以及任何 afmdataclient.db-wal 或 afmdataclient.db-shm 檔案移到別處。",
+      "restoreStep5": "5. 把解壓縮的 afmdataclient.db 複製到資料夾。",
+      "restoreStep6": "6. 啟動 AFM，確認還原的歷史，然後重新登入。"
+    },
+    "folder": {
+      "caption": "資料夾",
+      "history": "歷史資料庫",
+      "open": "開啟資料夾"
+    }
+  },
+  "about": {
+    "tab": "關於",
+    "version": {
+      "caption": "版本",
+      "updatesWindows": "更新會自動下載，並在下次啟動客戶端時安裝。按「立即更新」可馬上安裝。",
+      "updatesOther": "有更新時會顯示通知。"
+    },
+    "links": {
+      "caption": "連結",
+      "discord": "AFM Discord"
+    },
+    "diagnostics": {
+      "caption": "診斷",
+      "mode": "診斷模式",
+      "modeHint": "把客戶端使用的每個封包寫入獨立檔案，供回報錯誤使用。檔案會在 2 天後刪除。客戶端重新啟動時會自動關閉。",
+      "recording": "正在記錄封包"
+    },
+    "pow": {
+      "title": "工作量證明效能",
+      "summary": "最近 {count} / {max} 次運算。回報上傳緩慢時很有用。",
+      "latest": "最新：",
+      "average": "平均：",
+      "median": "中位數：",
+      "percentile95": "第 95 百分位：",
+      "min": "最小：",
+      "max": "最大：",
+      "stdDev": "標準差：",
+      "samples": "樣本數："
+    }
+  }
+}

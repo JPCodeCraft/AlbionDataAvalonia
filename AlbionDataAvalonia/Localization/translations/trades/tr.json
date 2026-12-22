@@ -1,0 +1,107 @@
+{
+  "filters": {
+    "search": "Yüklenen eşyalarda ara",
+    "searchHint": "Eşya adı",
+    "count": "Yüklenecek takas",
+    "server": "Sunucu",
+    "type": "Takas türü",
+    "operation": "İşlem",
+    "location": "Konum"
+  },
+  "actions": {
+    "refresh": "Yenile",
+    "export": "CSV dışa aktar…",
+    "setQuality": "Kaliteyi ayarla…",
+    "addToPortfolio": "Portföye ekle…",
+    "delete": "Seçilenleri sil…"
+  },
+  "table": {
+    "server": "Sunucu",
+    "player": "Oyuncu",
+    "premium": "Premium",
+    "received": "Tarih",
+    "type": "Tür",
+    "operation": "İşlem",
+    "quality": "Kalite",
+    "portfolio": "Portföy",
+    "item": "Eşya",
+    "location": "Konum",
+    "amount": "Miktar",
+    "unitSilver": "Birim gümüş",
+    "totalSilver": "Toplam gümüş"
+  },
+  "type": {
+    "instant": "Anında",
+    "order": "Emir"
+  },
+  "operation": {
+    "buy": "Alış",
+    "sell": "Satış",
+    "bought": "Alındı",
+    "sold": "Satıldı"
+  },
+  "yes": "Evet",
+  "no": "Hayır",
+  "ofOrder": "/ {amount}",
+  "ofOrderTip": "Tüm emrin dolan miktarı",
+  "none": "Gösterilecek takas yok.",
+  "noneHint": "Client açıkken pazarda yaptığın takaslar burada görünür. Burada bir şeyler olmalıysa yukarıdaki filtreleri kontrol et.",
+  "footer": {
+    "selected": "Seçilen:",
+    "items": "eşya",
+    "silver": "gümüş",
+    "average": "Ortalama:",
+    "copyItems": "Seçilen eşya sayısını kopyala",
+    "copySilver": "Seçilen gümüşü kopyala",
+    "copyAverage": "Ortalama gümüşü kopyala"
+  },
+  "exporting": "CSV dışa aktarılıyor…",
+  "exportTitle": "Takasları CSV olarak dışa aktar",
+  "exportFailed": "Dışa aktarma başarısız. Dosya eksik olabilir.",
+  "loadFailed": "Takaslar yüklenemedi. Mevcut listen değişmedi. Tekrar denemek için Yenile'yi seç.",
+  "delete": {
+    "title": "{count, plural, one {Takas} other {Takaslar}} silinsin mi?",
+    "heading": "{count, plural, one {# takas} other {# takas}} silinsin mi?",
+    "text": "{count, plural, one {# takas} other {# takas}} silinecek ve uygulamadan geri getirilemez.",
+    "running": "Seçilen takaslar siliniyor...",
+    "done": "Silme: {count, plural, one {# takas} other {# takas}} silindi."
+  },
+  "quality": {
+    "title": "Takas kalitesini ayarla",
+    "text": "{count, plural, one {Seçilen # takas} other {Seçilen # takas}} için kaydedilecek kaliteyi seç.",
+    "name": "Takas kalitesi",
+    "invalid": "Kalite güncellenemedi. Bilinmiyor ile Başyapıt arasında bir kalite seç.",
+    "running": "Seçilen takasların kalitesi güncelleniyor...",
+    "failed": "Kalite güncellenemedi. Ayrıntılar için günlüklere bak.",
+    "done": "Kalite: {count, plural, one {# takas} other {# takas}} güncellendi, yeni kalite: {quality}.",
+    "skipped": "{count, plural, one {Yüklenmiş # takas} other {Yüklenmiş # takas}} atlandı."
+  },
+  "portfolio": {
+    "signInTitle": "Giriş gerekli",
+    "signIn": "Takasları Portföye eklemeden önce AFM'ye giriş yap.",
+    "error": "Portföy: {error}",
+    "adding": "Seçilen takaslar Portföye ekleniyor…",
+    "failed": "Portföye yükleme başarısız. Ayrıntılar için günlüklere bak.",
+    "againTitle": "{count, plural, one {Takas} other {Takaslar}} tekrar yüklensin mi?",
+    "againText": "{selected, plural, one {Seçilen # takastan} other {Seçilen # takastan}} {count} tanesi zaten Portföye yüklendi olarak işaretli. Devam edersen {count, plural, one {yeni bir Portföy işlemi olarak tekrar eklenecek} other {yeni Portföy işlemleri olarak tekrar eklenecekler}}.",
+    "againConfirm": "Tekrar yükle",
+    "confirmTitle": "Portföye yüklemeyi onayla",
+    "confirmText": "{count, plural, one {Seçilen # takas} other {Seçilen # takas}} Portföye yüklensin mi?",
+    "premium": "{count, plural, one {Seçilen # satışta} other {Seçilen # satışta}} Premium aktif",
+    "premiumMixed": "Seçilen satışların Premium durumları farklı. Bunu işaretlersen veya işaretini kaldırırsan seçilen tüm satışlar değişir; her satışın kendi durumunu korumak için karışık bırak.",
+    "premiumNote": "Bunu yalnızca kaydedilen Premium durumu yanlışsa değiştir. Değişiklik, seçilen satış kayıtlarına kaydedilir.",
+    "premiumPurchases": "Premium durumu yalnızca satışlar için geçerli; seçilen takasların hepsi alış.",
+    "upload": "Yükle",
+    "qualityTitle": "Portföy kalitesini seç",
+    "qualityText": "Seçilen bazı takasların kalitesi bilinmiyor. Her eşya grubu için kullanılacak Portföy kalitesini seç.",
+    "qualityGroup": "{server} · {count, plural, one {# takas} other {# takas}}",
+    "qualityFor": "Kalite: {item}",
+    "loadFailed": "Portföy pozisyonları yüklenemedi.",
+    "imported": "{count} içe aktarıldı",
+    "reuploaded": "{count} tekrar yüklendi",
+    "skipped": "{count} atlandı",
+    "failedCount": "{count} başarısız",
+    "result": "Portföy: {parts}",
+    "resultNote": "Portföy: {parts}. {note}"
+  }
+}

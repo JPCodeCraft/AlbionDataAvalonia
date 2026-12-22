@@ -1,0 +1,207 @@
+{
+  "filters": {
+    "search": "Cari",
+    "server": "Server",
+    "ownership": "Kepemilikan",
+    "attunedToMe": "Diselaraskan ke saya",
+    "saleStatus": "Status jual"
+  },
+  "attunedToMeHint": "Diselaraskan ke {name} · {server}",
+  "attunedToMeUnknown": "Masuk ke game supaya karaktermu dikenali.",
+  "refresh": "Segarkan",
+  "deleteSelected": "Hapus yang dipilih…",
+  "table": {
+    "server": "Server",
+    "item": "Item",
+    "attunedTo": "Diselaraskan ke",
+    "rating": "Nilai",
+    "strain": "Beban",
+    "pvpFame": "Ketenaran PvP",
+    "attunementSpent": "Penyelarasan digunakan",
+    "lastSeen": "Terakhir dilihat",
+    "saleStatus": "Status jual"
+  },
+  "status": {
+    "active": "Aktif",
+    "sold": "Terjual",
+    "canceled": "Dibatalkan",
+    "notListed": "Tidak dijual"
+  },
+  "empty": {
+    "failed": "Item terbangkitkan tidak bisa dimuat.",
+    "none": "Belum ada item terbangkitkan yang tercatat",
+    "noMatch": "Tidak ada item yang cocok",
+    "select": "Pilih item untuk melihat detailnya."
+  },
+  "loadFailed": "Item terbangkitkan tidak bisa dimuat. Daftarmu saat ini tidak berubah. Pilih Segarkan untuk mencoba lagi.",
+  "refreshFailed": "Item terbangkitkan tidak bisa disegarkan. Pilih Segarkan untuk mencoba lagi.",
+  "delete": {
+    "title": "Hapus {count, plural, other {item terbangkitkan}}?",
+    "heading": "Hapus {count, plural, other {# item terbangkitkan}}?",
+    "text": "Ini akan menghapus {count, plural, other {# item terbangkitkan}} dan tidak bisa dipulihkan dari aplikasi.",
+    "done": "{count, plural, other {# item terbangkitkan}} dihapus."
+  },
+  "details": {
+    "calculator": "Lihat di kalkulator",
+    "listing": "Listing jual",
+    "currentPrice": "Harga saat ini",
+    "lastListed": "Terakhir dipasang",
+    "markSold": "Tandai terjual",
+    "cancelListing": "Batalkan listing",
+    "noOrders": "Belum ada pesanan jual yang tercatat.",
+    "contact": "Kontak",
+    "openDiscordPost": "Buka post Discord",
+    "traits": "Sifat",
+    "noTraits": "Tidak ada sifat.",
+    "noTraitsShort": "Tidak ada sifat",
+    "stats": "Statistik terbangkitkan",
+    "pvpFameGained": "Ketenaran PvP didapat",
+    "attunement": "Penyelarasan",
+    "other": "Detail lainnya",
+    "crafter": "Pembuat",
+    "location": "Lokasi",
+    "firstSeen": "Pertama dilihat",
+    "itemId": "ID item",
+    "latestOrder": "Pesanan terbaru",
+    "previousOrder": "Pesanan sebelumnya",
+    "orders": "Riwayat pesanan · {count, plural, other {# pesanan}}",
+    "silver": "{amount} perak",
+    "contactDiscord": "{name} · Discord: {discord}"
+  },
+  "rarity": {
+    "common": "Biasa",
+    "uncommon": "Tidak Biasa"
+  },
+  "listing": {
+    "none": "Item ini sedang tidak dijual di AFM.",
+    "sold": "Listing ini ditandai terjual dan tidak aktif lagi.",
+    "canceled": "Listing ini dibatalkan dan tidak aktif lagi.",
+    "live": "Listing ini tayang di AFM dan harganya bisa diperbarui."
+  },
+  "action": {
+    "list": "Jual item",
+    "updatePrice": "Perbarui harga",
+    "relist": "Jual lagi"
+  },
+  "discord": {
+    "posted": "Diposting ke Discord",
+    "notLinked": "Discord belum terhubung",
+    "notMember": "Belum di Discord AFM",
+    "rateLimited": "Dibatasi Discord",
+    "failed": "Gagal posting ke Discord",
+    "pending": "Menunggu post Discord",
+    "unavailable": "Discord tidak tersedia"
+  },
+  "ready": {
+    "select": "Pilih item terbangkitkan yang datanya lengkap untuk dijual.",
+    "missing": "Data item ini belum cukup untuk membuat listing jual.",
+    "signIn": "Masuk ke AFM untuk menjual item terbangkitkan.",
+    "sold": "Listing AFM item ini ditandai terjual.",
+    "canceled": "Listing AFM item ini dibatalkan.",
+    "listed": "Item ini sedang dijual di AFM.",
+    "ready": "Item ini siap dijual di AFM."
+  },
+  "result": {
+    "selectFirst": "Pilih item terbangkitkan dulu.",
+    "signInToList": "Masuk ke AFM dulu sebelum menjual item terbangkitkan.",
+    "signInToUpdate": "Masuk ke AFM dulu sebelum memperbarui listing.",
+    "noListing": "Item ini tidak punya listing jual.",
+    "noActiveListing": "Item ini tidak punya listing jual yang aktif.",
+    "listing": "Memasang listing item terbangkitkan...",
+    "markingSold": "Menandai item terbangkitkan sebagai terjual...",
+    "markingAvailable": "Menandai item terbangkitkan sebagai tersedia...",
+    "canceling": "Membatalkan listing item terbangkitkan...",
+    "discordRetry": "Discord bisa dicoba lagi dalam {time}.",
+    "noSoul": "Item ini tidak punya metadata jiwa terbangkitkan.",
+    "noRating": "Nilai Legendaris item ini tidak bisa dihitung.",
+    "emptyResponse": "Backend mengirim respons listing yang kosong.",
+    "noContact": "Gagal menghubungi layanan jual item terbangkitkan AFM.",
+    "requestFailed": "Permintaan jual item terbangkitkan gagal ({status}).",
+    "posted": "Item terbangkitkan dijual di AFM dan diposting ke Discord.",
+    "notLinked": "Item terbangkitkan dijual di AFM tetapi tidak diposting ke Discord. Pastikan Discord terhubung ke akun AFM kamu dan kamu sudah bergabung ke server Discord AFM.",
+    "notMember": "Item terbangkitkan dijual di AFM tetapi tidak diposting ke Discord. Pastikan akun Discord yang terhubung ke AFM sudah bergabung ke server Discord AFM.",
+    "rateLimited": "Item terbangkitkan dijual di AFM. Pengumuman Discord kena batas kirim.",
+    "discordFailed": "Item terbangkitkan dijual di AFM, tetapi pengumuman Discord gagal.",
+    "discordPending": "Item terbangkitkan dijual di AFM. Pengumuman Discord masih menunggu.",
+    "discordUnavailable": "Item terbangkitkan dijual di AFM. Pengiriman ke Discord sedang tidak tersedia.",
+    "markedSold": "Item terbangkitkan ditandai terjual.",
+    "listingCanceled": "Listing item terbangkitkan dibatalkan.",
+    "markedAvailable": "Item terbangkitkan ditandai tersedia."
+  },
+  "sale": {
+    "price": "Harga yang diminta",
+    "priceName": "Harga yang diminta dalam perak",
+    "silver": "perak",
+    "contact": "Kontak dalam game",
+    "contactHint": "Nama karakter Albion",
+    "checkAccount": "Cek akun AFM",
+    "openDiscord": "Buka Discord AFM",
+    "title": {
+      "list": "Jual item terbangkitkan",
+      "update": "Perbarui listing item terbangkitkan",
+      "relist": "Jual lagi item terbangkitkan"
+    },
+    "preview": {
+      "list": "Pratinjau listing",
+      "update": "Pratinjau harga baru",
+      "relist": "Pratinjau listing ulang"
+    },
+    "website": {
+      "list": "Situs web AFM: listing akan dipasang",
+      "update": "Situs web AFM: harga listing akan diperbarui",
+      "relist": "Situs web AFM: item akan dijual lagi"
+    },
+    "where": "Tempat listing ini akan muncul",
+    "discordAuto": "Discord: AFM akan mencoba posting otomatis",
+    "discordAutoHelp": "Untuk post Discord otomatis, pastikan Discord terhubung ke akun AFM kamu dan kamu sudah bergabung ke server Discord AFM.",
+    "discordSetupHelp": "Untuk post Discord otomatis berikutnya, pastikan Discord terhubung ke akun AFM kamu dan kamu sudah bergabung ke server Discord AFM.",
+    "running": {
+      "list": "Memposting…",
+      "update": "Memperbarui…",
+      "relist": "Memasang ulang…"
+    },
+    "badPrice": "Isi harga perak berupa bilangan bulat positif, maksimal 18 digit.",
+    "badName": "Isi nama karakter dalam game, maksimal 100 karakter.",
+    "failed": "Listing tidak bisa diposting. Coba lagi.",
+    "doneTitle": {
+      "list": "Item terbangkitkan dijual",
+      "update": "Listing diperbarui",
+      "relist": "Item terbangkitkan dijual lagi"
+    },
+    "doneNow": {
+      "list": "Baru saja dijual",
+      "update": "Baru saja diperbarui",
+      "relist": "Baru saja dijual lagi"
+    },
+    "doneDelivery": {
+      "list": "Listing diposting",
+      "update": "Listing diperbarui",
+      "relist": "Item dijual lagi"
+    },
+    "doneWebsite": {
+      "list": "Situs web AFM: diposting",
+      "update": "Situs web AFM: harga diperbarui",
+      "relist": "Situs web AFM: dijual lagi"
+    },
+    "discord": {
+      "posted": "Discord: diposting",
+      "postedHelp": "Listing ini tayang di situs web AFM dan Discord.",
+      "notLinked": "Discord: tidak diposting. Pastikan Discord terhubung ke akun AFM kamu.",
+      "notMember": "Discord: tidak diposting. Pastikan akun Discord yang terhubung ke AFM sudah bergabung ke server Discord AFM.",
+      "rateLimited": "Discord: kena batas kirim; untuk sekarang listing ini hanya ada di situs web.",
+      "rateLimitedHelp": "Pengiriman ke Discord kena batas. Listing di situs web AFM tetap aktif.",
+      "failed": "Discord: gagal posting; listing ini hanya ada di situs web.",
+      "failedHelp": "Listing di situs web AFM berhasil, tetapi pengumuman Discord-nya gagal.",
+      "pending": "Discord: menunggu pengiriman",
+      "pendingHelp": "Listing di situs web AFM sudah tayang, sedangkan pengiriman ke Discord masih diproses.",
+      "unknown": "Discord: pengiriman tidak bisa dipastikan; listing ini hanya ada di situs web.",
+      "notPosted": "Discord: tidak diposting"
+    },
+    "notUpdated": "Perubahan tidak diterapkan",
+    "notPosted": "Tidak diposting",
+    "websiteUnchanged": "Situs web AFM: listing yang ada tidak berubah",
+    "websiteNotPosted": "Situs web AFM: tidak diposting",
+    "unchangedHelp": "Listing yang ada tidak berubah. Perbaiki masalahnya dan coba lagi.",
+    "notPostedHelp": "Tidak ada yang dipublikasikan. Perbaiki masalahnya dan coba lagi."
+  }
+}

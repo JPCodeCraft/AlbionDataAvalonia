@@ -1,0 +1,107 @@
+{
+  "filters": {
+    "search": "Cerca tra gli oggetti caricati",
+    "searchHint": "Nome oggetto",
+    "count": "Scambi da caricare",
+    "server": "Server",
+    "type": "Tipo di scambio",
+    "operation": "Operazione",
+    "location": "Luogo"
+  },
+  "actions": {
+    "refresh": "Aggiorna",
+    "export": "Esporta CSV…",
+    "setQuality": "Imposta qualità…",
+    "addToPortfolio": "Aggiungi al Portfolio…",
+    "delete": "Elimina selezionati…"
+  },
+  "table": {
+    "server": "Server",
+    "player": "Giocatore",
+    "premium": "Premium",
+    "received": "Ricevuto",
+    "type": "Tipo",
+    "operation": "Operazione",
+    "quality": "Qualità",
+    "portfolio": "Portfolio",
+    "item": "Oggetto",
+    "location": "Luogo",
+    "amount": "Quantità",
+    "unitSilver": "Argento unitario",
+    "totalSilver": "Argento totale"
+  },
+  "type": {
+    "instant": "Istantaneo",
+    "order": "Ordine"
+  },
+  "operation": {
+    "buy": "Acquisto",
+    "sell": "Vendita",
+    "bought": "Comprato",
+    "sold": "Venduto"
+  },
+  "yes": "Sì",
+  "no": "No",
+  "ofOrder": "di {amount}",
+  "ofOrderTip": "Quantità completata dell’ordine intero",
+  "none": "Nessuno scambio da mostrare.",
+  "noneHint": "Qui compaiono gli scambi che fai al mercato mentre il client è aperto. Se te ne aspettavi qualcuno, controlla i filtri qui sopra.",
+  "footer": {
+    "selected": "Selezionati:",
+    "items": "oggetti",
+    "silver": "di argento",
+    "average": "Media:",
+    "copyItems": "Copia oggetti selezionati",
+    "copySilver": "Copia argento selezionato",
+    "copyAverage": "Copia argento medio"
+  },
+  "exporting": "Esportazione CSV…",
+  "exportTitle": "Esporta scambi in CSV",
+  "exportFailed": "Esportazione non riuscita. Il file potrebbe essere incompleto.",
+  "loadFailed": "Impossibile caricare gli scambi. L’elenco attuale non è cambiato. Premi Aggiorna per riprovare.",
+  "delete": {
+    "title": "Eliminare {count, plural, one {lo scambio} many {gli scambi} other {gli scambi}}?",
+    "heading": "Eliminare {count, plural, one {# scambio} many {# scambi} other {# scambi}}?",
+    "text": "{count, plural, one {# scambio verrà eliminato e non si potrà recuperare dall’app.} many {# scambi verranno eliminati e non si potranno recuperare dall’app.} other {# scambi verranno eliminati e non si potranno recuperare dall’app.}}",
+    "running": "Eliminazione degli scambi selezionati...",
+    "done": "Eliminazione: {count, plural, one {# scambio eliminato} many {# scambi eliminati} other {# scambi eliminati}}."
+  },
+  "quality": {
+    "title": "Imposta qualità",
+    "text": "Scegli la qualità da salvare per {count, plural, one {# scambio selezionato} many {# scambi selezionati} other {# scambi selezionati}}.",
+    "name": "Qualità dello scambio",
+    "invalid": "Aggiornamento della qualità non riuscito. Scegli una qualità tra Sconosciuta e Capolavoro.",
+    "running": "Aggiornamento della qualità degli scambi selezionati...",
+    "failed": "Aggiornamento della qualità non riuscito. Controlla i log per i dettagli.",
+    "done": "Qualità: {count, plural, one {# scambio aggiornato} many {# scambi aggiornati} other {# scambi aggiornati}} a {quality}.",
+    "skipped": "{count, plural, one {# scambio già inviato è stato saltato.} many {# scambi già inviati sono stati saltati.} other {# scambi già inviati sono stati saltati.}}"
+  },
+  "portfolio": {
+    "signInTitle": "Accesso richiesto",
+    "signIn": "Accedi ad AFM prima di aggiungere scambi al Portfolio.",
+    "error": "Portfolio: {error}",
+    "adding": "Aggiunta degli scambi selezionati al Portfolio…",
+    "failed": "Invio al Portfolio non riuscito. Controlla i log per i dettagli.",
+    "againTitle": "Inviare di nuovo {count, plural, one {lo scambio} many {gli scambi} other {gli scambi}}?",
+    "againText": "Già inviati al Portfolio: {count} su {selected, plural, one {# scambio selezionato} many {# scambi selezionati} other {# scambi selezionati}}. Se continui, {count, plural, one {verrà aggiunto di nuovo come nuova transazione} many {verranno aggiunti di nuovo come nuove transazioni} other {verranno aggiunti di nuovo come nuove transazioni}} del Portfolio.",
+    "againConfirm": "Invia di nuovo",
+    "confirmTitle": "Conferma invio al Portfolio",
+    "confirmText": "Inviare {count, plural, one {# scambio selezionato} many {# scambi selezionati} other {# scambi selezionati}} al Portfolio?",
+    "premium": "Premium attivo per {count, plural, one {# vendita selezionata} many {# vendite selezionate} other {# vendite selezionate}}",
+    "premiumMixed": "Le vendite selezionate hanno stati Premium diversi. Se metti o togli la spunta, cambia per tutte; lasciala mista per mantenere lo stato di ogni vendita.",
+    "premiumNote": "Cambialo solo se lo stato Premium registrato era sbagliato. La modifica viene salvata nelle vendite selezionate.",
+    "premiumPurchases": "Lo stato Premium vale solo per le vendite; gli scambi selezionati sono tutti acquisti.",
+    "upload": "Invia",
+    "qualityTitle": "Scegli la qualità per il Portfolio",
+    "qualityText": "Alcuni scambi selezionati hanno qualità Sconosciuta. Scegli la qualità da usare nel Portfolio per ogni gruppo di oggetti.",
+    "qualityGroup": "{server} · {count, plural, one {# scambio} many {# scambi} other {# scambi}}",
+    "qualityFor": "Qualità per {item}",
+    "loadFailed": "Impossibile caricare le posizioni del Portfolio.",
+    "imported": "{count} importati",
+    "reuploaded": "{count} inviati di nuovo",
+    "skipped": "{count} saltati",
+    "failedCount": "{count} non riusciti",
+    "result": "Portfolio: {parts}",
+    "resultNote": "Portfolio: {parts}. {note}"
+  }
+}

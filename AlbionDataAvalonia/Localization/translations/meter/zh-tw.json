@@ -1,0 +1,93 @@
+{
+  "title": "傷害統計",
+  "windowTitle": "AFM 傷害統計",
+  "metricName": "統計顯示的內容",
+  "rangeName": "統計的起點",
+  "rangeTip": "「這場戰鬥」在 7 秒沒有戰鬥後結束。「重設後」從按下「重設統計」開始計算，適合中間有停頓的長時間戰鬥。",
+  "metric": {
+    "damage": "傷害",
+    "healing": "治療",
+    "damageTaken": "承受傷害"
+  },
+  "range": {
+    "fight": "這場戰鬥",
+    "sinceReset": "重設後"
+  },
+  "allTargets": "所有目標",
+  "target": "目標",
+  "targetTip": "只計算對某一隻野怪造成和受到的攻擊，例如世界級首領",
+  "fightTime": "戰鬥時間",
+  "fightTimeTip": "隊伍的戰鬥時間：所有人的攻擊、治療和受到的攻擊，不含超過 7 秒的停頓",
+  "reset": "重設統計",
+  "resetShort": "重設",
+  "resetTip": "這裡和傷害統計視窗都從現在重新計算。不會刪除任何資料。",
+  "resetWindowTip": "從現在重新計算。不會刪除任何資料。",
+  "copyTip": "把這裡顯示的前 5 名複製成一行，可貼到遊戲聊天",
+  "popOutTip": "在獨立視窗中開啟傷害統計",
+  "player": "玩家",
+  "you": "你",
+  "share": "佔比",
+  "dps": "DPS",
+  "hps": "HPS",
+  "takenPerSecond": "每秒承受傷害",
+  "takenRate": "承受/秒",
+  "overheal": "過量治療",
+  "large": "大型",
+  "compact": "精簡",
+  "sizeTip": "「大型」列出所有人並顯示選項；「精簡」只顯示前 5 名和你",
+  "spellsTip": "顯示或隱藏這位玩家的技能",
+  "footnote": "點選玩家可檢視其技能。戰鬥時間計算每位玩家自己的攻擊、治療和受到的攻擊，超過 7 秒的停頓不計。",
+  "totals": {
+    "damage": "隊伍傷害 {amount} · {rate} DPS · {players}",
+    "healing": "隊伍治療 {amount} · {rate} HPS · {players}",
+    "damageTaken": "隊伍承受傷害 {amount} · 每秒 {rate} · {players}"
+  },
+  "youRank": "你：#{rank} · {share}",
+  "empty": {
+    "fight": "還沒有戰鬥。你或隊友攻擊或被攻擊時就會開始統計。",
+    "reset": "{time} 重設後還沒有資料。",
+    "none": "還沒有記錄到戰鬥。",
+    "target": "還沒有對 {target} 的攻擊。"
+  },
+  "spells": {
+    "damage": {
+      "title": "{player} · 各技能傷害",
+      "empty": "這裡沒有 {player} 的傷害記錄。",
+      "hit": "最高單次傷害",
+      "best5": "最佳 5 秒",
+      "best10": "最佳 10 秒",
+      "best5Tip": "任意 5 秒內的最高傷害，以每秒計",
+      "best10Tip": "任意 10 秒內的最高傷害，以每秒計"
+    },
+    "healing": {
+      "title": "{player} · 各技能治療",
+      "empty": "這裡沒有 {player} 的治療記錄。",
+      "hit": "最高單次治療",
+      "best5": "最佳 5 秒",
+      "best10": "最佳 10 秒",
+      "best5Tip": "任意 5 秒內的最高治療，以每秒計",
+      "best10Tip": "任意 10 秒內的最高治療，以每秒計"
+    },
+    "damageTaken": {
+      "title": "{player} · 各技能承受傷害",
+      "empty": "這裡沒有 {player} 的承受傷害記錄。",
+      "hit": "最高單次承受",
+      "best5": "最痛 5 秒",
+      "best10": "最痛 10 秒",
+      "best5Tip": "任意 5 秒內承受的最高傷害，以每秒計",
+      "best10Tip": "任意 10 秒內承受的最高傷害，以每秒計"
+    },
+    "hitTip": "單次最高數值",
+    "on": "{spell} → {target}",
+    "from": "{spell}（來自 {source}）",
+    "others": "{count, plural, other {其他 # 個技能}}",
+    "other": "其他技能",
+    "unknown": "技能 {number}",
+    "autoAttack": "自動攻擊",
+    "ofHealing": "佔治療的 {percent}",
+    "overhealTip": "目標血量已滿時多出來的治療。從這個版本開始計算；較舊的場次顯示 0。",
+    "average": "平均 {amount}",
+    "max": "最高 {amount}",
+    "hide": "隱藏"
+  }
+}

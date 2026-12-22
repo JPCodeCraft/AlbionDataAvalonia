@@ -1,0 +1,207 @@
+{
+  "filters": {
+    "search": "Rechercher",
+    "server": "Serveur",
+    "ownership": "Propriétaire",
+    "attunedToMe": "En harmonie avec moi",
+    "saleStatus": "Statut de vente"
+  },
+  "attunedToMeHint": "En harmonie avec {name} · {server}",
+  "attunedToMeUnknown": "Entrez en jeu pour que votre personnage soit identifié.",
+  "refresh": "Actualiser",
+  "deleteSelected": "Supprimer la sélection…",
+  "table": {
+    "server": "Serveur",
+    "item": "Objet",
+    "attunedTo": "En harmonie avec",
+    "rating": "Valeur",
+    "strain": "Tension",
+    "pvpFame": "Renommée PvP",
+    "attunementSpent": "Harmonisation dépensée",
+    "lastSeen": "Vu en dernier",
+    "saleStatus": "Statut de vente"
+  },
+  "status": {
+    "active": "En vente",
+    "sold": "Vendu",
+    "canceled": "Annulé",
+    "notListed": "Pas en vente"
+  },
+  "empty": {
+    "failed": "Impossible de charger les objets éveillés.",
+    "none": "Aucun objet éveillé enregistré",
+    "noMatch": "Aucun objet correspondant",
+    "select": "Sélectionnez un objet pour voir ses détails."
+  },
+  "loadFailed": "Impossible de charger les objets éveillés. Votre liste actuelle n’a pas changé. Cliquez sur Actualiser pour réessayer.",
+  "refreshFailed": "Impossible d’actualiser les objets éveillés. Cliquez sur Actualiser pour réessayer.",
+  "delete": {
+    "title": "Supprimer {count, plural, one {l’objet éveillé} many {les objets éveillés} other {les objets éveillés}} ?",
+    "heading": "Supprimer {count, plural, one {# objet éveillé} many {# objets éveillés} other {# objets éveillés}} ?",
+    "text": "{count, plural, one {# objet éveillé sera supprimé et ne pourra pas être récupéré depuis l’app.} many {# objets éveillés seront supprimés et ne pourront pas être récupérés depuis l’app.} other {# objets éveillés seront supprimés et ne pourront pas être récupérés depuis l’app.}}",
+    "done": "{count, plural, one {# objet éveillé supprimé.} many {# objets éveillés supprimés.} other {# objets éveillés supprimés.}}"
+  },
+  "details": {
+    "calculator": "Voir dans le calculateur",
+    "listing": "Annonce de vente",
+    "currentPrice": "Prix actuel",
+    "lastListed": "Dernière annonce",
+    "markSold": "Marquer comme vendu",
+    "cancelListing": "Annuler l’annonce",
+    "noOrders": "Aucun ordre de vente enregistré.",
+    "contact": "Contact",
+    "openDiscordPost": "Ouvrir le post Discord",
+    "traits": "Caractéristiques",
+    "noTraits": "Aucune caractéristique.",
+    "noTraitsShort": "Aucune caractéristique",
+    "stats": "Statistiques d’éveil",
+    "pvpFameGained": "Renommée PvP gagnée",
+    "attunement": "Harmonisation",
+    "other": "Autres détails",
+    "crafter": "Artisan",
+    "location": "Lieu",
+    "firstSeen": "Vu en premier",
+    "itemId": "ID de l’objet",
+    "latestOrder": "Dernier ordre",
+    "previousOrder": "Ordre précédent",
+    "orders": "Historique des ordres · {count, plural, one {# ordre} many {# ordres} other {# ordres}}",
+    "silver": "{amount} d’argent",
+    "contactDiscord": "{name} · Discord : {discord}"
+  },
+  "rarity": {
+    "common": "Commune",
+    "uncommon": "Peu commune"
+  },
+  "listing": {
+    "none": "Cet objet n’est pas en vente sur AFM actuellement.",
+    "sold": "Cette annonce est marquée comme vendue et n’est plus active.",
+    "canceled": "Cette annonce a été annulée et n’est plus active.",
+    "live": "Cette annonce est en ligne sur AFM et son prix peut être modifié."
+  },
+  "action": {
+    "list": "Mettre en vente",
+    "updatePrice": "Modifier le prix",
+    "relist": "Remettre en vente"
+  },
+  "discord": {
+    "posted": "Publié sur Discord",
+    "notLinked": "Discord non lié",
+    "notMember": "Absent du Discord d’AFM",
+    "rateLimited": "Limite Discord atteinte",
+    "failed": "Échec du post Discord",
+    "pending": "Post Discord en attente",
+    "unavailable": "Discord indisponible"
+  },
+  "ready": {
+    "select": "Sélectionnez un objet éveillé complet pour le mettre en vente.",
+    "missing": "Il manque à cet objet des données nécessaires pour une annonce.",
+    "signIn": "Connectez-vous à AFM pour mettre en vente des objets éveillés.",
+    "sold": "L’annonce AFM de cet objet est marquée comme vendue.",
+    "canceled": "L’annonce AFM de cet objet est annulée.",
+    "listed": "Cet objet est actuellement en vente sur AFM.",
+    "ready": "Cet objet est prêt à être mis en vente sur AFM."
+  },
+  "result": {
+    "selectFirst": "Sélectionnez d’abord un objet éveillé.",
+    "signInToList": "Connectez-vous à AFM avant de mettre en vente un objet éveillé.",
+    "signInToUpdate": "Connectez-vous à AFM avant de modifier une annonce.",
+    "noListing": "Cet objet n’a pas d’annonce de vente.",
+    "noActiveListing": "Cet objet n’a pas d’annonce de vente active.",
+    "listing": "Mise en vente de l’objet éveillé...",
+    "markingSold": "Marquage de l’objet éveillé comme vendu...",
+    "markingAvailable": "Marquage de l’objet éveillé comme disponible...",
+    "canceling": "Annulation de l’annonce...",
+    "discordRetry": "Vous pourrez réessayer Discord dans {time}.",
+    "noSoul": "Il manque les données d’éveil de cet objet.",
+    "noRating": "Impossible de calculer la Valeur légendaire de cet objet.",
+    "emptyResponse": "Le serveur AFM a renvoyé une réponse vide pour l’annonce.",
+    "noContact": "Impossible de joindre le service d’annonces d’AFM.",
+    "requestFailed": "La demande d’annonce a échoué ({status}).",
+    "posted": "Objet éveillé mis en vente sur AFM et publié sur Discord.",
+    "notLinked": "Objet éveillé mis en vente sur AFM, mais pas publié sur Discord. Vérifiez que Discord est lié à votre compte AFM et que vous avez rejoint le serveur Discord d’AFM.",
+    "notMember": "Objet éveillé mis en vente sur AFM, mais pas publié sur Discord. Vérifiez que le compte Discord lié à AFM a rejoint le serveur Discord d’AFM.",
+    "rateLimited": "Objet éveillé mis en vente sur AFM. Le post Discord a été bloqué par la limite d’envois.",
+    "discordFailed": "Objet éveillé mis en vente sur AFM, mais le post Discord a échoué.",
+    "discordPending": "Objet éveillé mis en vente sur AFM. Le post Discord est en attente.",
+    "discordUnavailable": "Objet éveillé mis en vente sur AFM. L’envoi vers Discord est indisponible pour le moment.",
+    "markedSold": "Objet éveillé marqué comme vendu.",
+    "listingCanceled": "Annonce annulée.",
+    "markedAvailable": "Objet éveillé marqué comme disponible."
+  },
+  "sale": {
+    "price": "Prix demandé",
+    "priceName": "Prix demandé en argent",
+    "silver": "d’argent",
+    "contact": "Contact en jeu",
+    "contactHint": "Nom du personnage Albion",
+    "checkAccount": "Voir le compte AFM",
+    "openDiscord": "Ouvrir le Discord d’AFM",
+    "title": {
+      "list": "Mettre en vente un objet éveillé",
+      "update": "Modifier l’annonce",
+      "relist": "Remettre en vente l’objet éveillé"
+    },
+    "preview": {
+      "list": "Aperçu de l’annonce",
+      "update": "Aperçu du nouveau prix",
+      "relist": "Aperçu de la nouvelle annonce"
+    },
+    "website": {
+      "list": "Site AFM : l’objet sera mis en vente",
+      "update": "Site AFM : le prix de l’annonce sera modifié",
+      "relist": "Site AFM : l’objet sera remis en vente"
+    },
+    "where": "Où cette annonce apparaîtra",
+    "discordAuto": "Discord : AFM tentera une publication automatique",
+    "discordAutoHelp": "Pour la publication automatique sur Discord, vérifiez que Discord est lié à votre compte AFM et que vous avez rejoint le serveur Discord d’AFM.",
+    "discordSetupHelp": "Pour les prochaines publications automatiques sur Discord, vérifiez que Discord est lié à votre compte AFM et que vous avez rejoint le serveur Discord d’AFM.",
+    "running": {
+      "list": "Publication…",
+      "update": "Modification…",
+      "relist": "Remise en vente…"
+    },
+    "badPrice": "Saisissez un prix en argent entier et positif, de 18 chiffres au maximum.",
+    "badName": "Saisissez un nom de personnage du jeu de 100 caractères au maximum.",
+    "failed": "Impossible de publier l’annonce. Réessayez.",
+    "doneTitle": {
+      "list": "Objet éveillé mis en vente",
+      "update": "Annonce modifiée",
+      "relist": "Objet éveillé remis en vente"
+    },
+    "doneNow": {
+      "list": "Mis en vente à l’instant",
+      "update": "Modifiée à l’instant",
+      "relist": "Remis en vente à l’instant"
+    },
+    "doneDelivery": {
+      "list": "Annonce publiée",
+      "update": "Annonce modifiée",
+      "relist": "Objet remis en vente"
+    },
+    "doneWebsite": {
+      "list": "Site AFM : publiée",
+      "update": "Site AFM : prix modifié",
+      "relist": "Site AFM : objet remis en vente"
+    },
+    "discord": {
+      "posted": "Discord : publiée",
+      "postedHelp": "Cette annonce est en ligne sur le site AFM et sur Discord.",
+      "notLinked": "Discord : non publiée. Vérifiez que Discord est lié à votre compte AFM.",
+      "notMember": "Discord : non publiée. Vérifiez que le compte Discord lié à AFM a rejoint le serveur Discord d’AFM.",
+      "rateLimited": "Discord : limite d’envois atteinte ; pour l’instant, l’annonce est uniquement sur le site.",
+      "rateLimitedHelp": "L’envoi vers Discord a été bloqué par la limite. L’annonce sur le site AFM reste active.",
+      "failed": "Discord : échec de la publication ; l’annonce est uniquement sur le site.",
+      "failedHelp": "L’annonce est bien en ligne sur le site AFM, mais le post Discord a échoué.",
+      "pending": "Discord : envoi en attente",
+      "pendingHelp": "L’annonce est en ligne sur le site AFM pendant que l’envoi vers Discord est traité.",
+      "unknown": "Discord : envoi non confirmé ; l’annonce est uniquement sur le site.",
+      "notPosted": "Discord : non publiée"
+    },
+    "notUpdated": "Modification non appliquée",
+    "notPosted": "Non publiée",
+    "websiteUnchanged": "Site AFM : l’annonce existante n’a pas changé",
+    "websiteNotPosted": "Site AFM : non publiée",
+    "unchangedHelp": "L’annonce existante n’a pas changé. Corrigez le problème et réessayez.",
+    "notPostedHelp": "Rien n’a été publié. Corrigez le problème et réessayez."
+  }
+}

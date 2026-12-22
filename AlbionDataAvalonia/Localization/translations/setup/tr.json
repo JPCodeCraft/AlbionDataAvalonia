@@ -1,0 +1,161 @@
+{
+  "steps": {
+    "macPermission": "Yakalama izni",
+    "library": "Yakalama kitaplığı",
+    "driver": "Yakalama sürücüsü",
+    "adapters": "Ağ bağdaştırıcıları",
+    "traffic": "Oyun trafiği",
+    "server": "Sunucu",
+    "character": "Karakter",
+    "location": "Konum"
+  },
+  "actions": {
+    "downloadNpcap": "Npcap'i indir",
+    "checkAgain": "Tekrar kontrol et"
+  },
+  "checks": "{passed} / {total} kontrol tamam",
+  "step": "Adım {number} / {total}",
+  "lastSession": "{name} (son oturum)",
+  "reading": "Okunuyor…",
+  "notReadYet": "Henüz okunmadı",
+  "onZone": "Bir bölgeye girdiğinde",
+  "starting": "Başlatılıyor…",
+  "driver": {
+    "macBlocked": "macOS engelledi",
+    "macBlockedHint": "Client'ın ağ paketlerini okuyabilmesi için macOS'ta bir kez izin vermen gerekir. Bir yönetici penceresi açılır, sonra client yeniden başlar.",
+    "checking": "Kontrol ediliyor…",
+    "notFound": "Bulunamadı",
+    "notFoundHint": "Client, oyun trafiğini libpcap ile okur. Paket yöneticinle kur, sonra tekrar kontrol et:",
+    "eitherCommand": "{first}    veya    {second}",
+    "notInstalled": "Kurulu değil",
+    "notInstalledHint": "Client, oyun trafiğini ücretsiz bir ağ yakalama sürücüsü olan Npcap ile okur. Varsayılan seçeneklerle kur, sonra tekrar kontrol et.",
+    "allowed": "İzin verildi",
+    "libpcapFound": "libpcap bulundu",
+    "installed": "Kurulu"
+  },
+  "adapters": {
+    "later": "Yakalama çalışınca başlar",
+    "using": "Kullanılan: {name}",
+    "listening": "{count, plural, one {# bağdaştırıcı dinleniyor} other {# bağdaştırıcı dinleniyor}}",
+    "none": "Bulunamadı",
+    "noneHint": "Kullanılabilir ağ bağdaştırıcısı yok. Bu bilgisayarın internete bağlı olduğunu kontrol et. Client aramaya devam eder.",
+    "blocked": "Açılamıyor",
+    "blockedLinuxHint": "Client'ın yakalama için izne ihtiyacı var. Bunu bir kez çalıştır, sonra client'ı yeniden başlat:",
+    "blockedMacHint": "macOS yakalamayı engelledi. Kenar çubuğundan izinleri kur, sonra client'ı yeniden başlat.",
+    "blockedWindowsHint": "Npcap kurulu ama hiçbir bağdaştırıcıyı açamadı. Npcap'i varsayılan seçeneklerle yeniden kur, sonra client'ı yeniden başlat."
+  },
+  "traffic": {
+    "receiving": "Alınıyor",
+    "nothingFor": "{time} boyunca veri yok",
+    "stuckRouter": "Albion Online çalışıyor ama client'a hiç oyun trafiği ulaşmadı. Şunu duraklat: {names}. Sonra bölge değiştir.",
+    "stuckSteps": "Albion Online çalışıyor ama client'a hiç oyun trafiği ulaşmadı. Aşağıdaki adımları dene.",
+    "lastPacket": "Son paket {time} önce",
+    "loginAgain": "Tekrar oyuna gir, client kaldığı yerden devam eder.",
+    "waitingRouter": "Hâlâ bekleniyor. Şunu duraklat: {names}. Sonra bölge değiştir.",
+    "waitingSteps": "Hâlâ bekleniyor. Oyun zaten açıksa aşağıdaki adımları dene.",
+    "waiting": "Oyun bekleniyor…",
+    "waitingHint": "Albion Online'ı başlat ve bir karakterle oyuna gir."
+  },
+  "server": {
+    "later": "İlk oyun paketinden",
+    "unknown": "Bilinmeyen sunucu",
+    "unknownHint": "Oyun trafiği, client'ın tanımadığı bir sunucudan geliyor. Aşağıdaki Tanılamayı kopyala'yı kullan ve AFM Discord'una yapıştır."
+  },
+  "character": {
+    "hint": "Bir kez bölge değiştir: herhangi bir bölge çıkışından veya portaldan geç. Client sen oyuna girdikten sonra açıldığı için bunu kaçırdı."
+  },
+  "location": {
+    "unknown": "Tanınmayan bölge",
+    "unknownHint": "Pazar yüklemeleri burada duraklar. Bir şehre veya bilinen başka bir bölgeye git.",
+    "sameChange": "Aynı bölge değişimiyle güncellenir",
+    "hint": "Bir kez bölge değiştir: client'ın nerede olduğunu okuyabilmesi için herhangi bir bölge çıkışından veya portaldan geç."
+  },
+  "routers": {
+    "list": "{first} ve {last}",
+    "running": "{count, plural, one {{names} çalışıyor ve oyunun trafiğini client'ın göremediği bir yoldan gönderiyor olabilir. Onu duraklat, sonra bölge değiştir.} other {{names} çalışıyor ve oyunun trafiğini client'ın göremediği bir yoldan gönderiyor olabilir. Onları duraklat, sonra bölge değiştir.}}",
+    "exitLag": "ExitLag'de bunun yerine Tools › Packets redirection method ayarını Legacy - NDIS yapabilirsin."
+  },
+  "hero": {
+    "listening": "Dinleniyor: {time}",
+    "macDriver": "Bu Mac'te paket yakalamaya izin ver",
+    "linuxDriver": "Yakalamaya başlamak için libpcap'i kur",
+    "windowsDriver": "Yakalamaya başlamak için Npcap'i kur",
+    "driverText": "Tek kurulum adımı bu. Sonrasındaki her şey kendiliğinden algılanır.",
+    "checking": "Yakalama kurulumu kontrol ediliyor…",
+    "checkingText": "Bu biraz sürebilir.",
+    "starting": "Yakalama başlatılıyor…",
+    "startingText": "Ağ bağdaştırıcıların açılıyor. Bu birkaç saniye sürer.",
+    "noAdapter": "Ağ bağdaştırıcısı bulunamadı",
+    "noAdapterText": "Client aramaya devam eder ve biri kullanılabilir olur olmaz yakalamaya başlar.",
+    "adaptersBlocked": "Client ağ bağdaştırıcılarını açamıyor",
+    "adaptersBlockedText": "Aşağıdaki adımı düzelt, sonra client'ı yeniden başlat.",
+    "stuck": "Oyun çalışıyor ama client'a trafik ulaşmıyor",
+    "stuckText": "Bunun nedeni genelde oyunla ağ kartın arasına giren bir programdır.",
+    "closed": "Albion Online kapandı",
+    "closedText": "{character} son görüldüğü yer: {location}. Tekrar oyuna gir, client kaldığı yerden devam eder.",
+    "stillWaiting": "Oyun trafiği hâlâ bekleniyor",
+    "stillWaitingText": "Oyun zaten açıksa bir şey trafiğini gizliyor olabilir. Aşağıdaki adımlar genelde bunu çözer.",
+    "waiting": "Albion Online bekleniyor",
+    "waitingText": "Oyunu başlat ve giriş yap. Bu sayfa kendiliğinden güncellenir, client'ı tepside bırakabilirsin.",
+    "helpSoon": "Yardım 1 dakika sonra açılır",
+    "loggingIn": "Oyuna giriliyor…",
+    "loggingInText": "Oyun trafiği bulundu. Karakterin ve konumun okunuyor.",
+    "unknownServer": "Oyun trafiği bulundu ama sunucu bilinmiyor",
+    "unknownServerText": "Sunucunun eklenebilmesi için aşağıdaki Tanılamayı kopyala'yı kullan ve AFM Discord'una yapıştır.",
+    "changeZones": "Bir adım kaldı: bölge değiştir",
+    "changeZonesText": "Client, sen oyuna girdikten sonra başladı. Kim olduğunu ve nerede olduğunu okuyabilmesi için herhangi bir bölge çıkışından veya portaldan geç."
+  },
+  "summary": {
+    "notSetUp": "Yakalama kurulmadı",
+    "checking": "Kurulum kontrol ediliyor…",
+    "starting": "Yakalama başlatılıyor…",
+    "noAdapter": "Ağ bağdaştırıcısı yok",
+    "adaptersBlocked": "Bağdaştırıcılar açılamıyor",
+    "waiting": "Oyun bekleniyor",
+    "noTraffic": "Oyun trafiği yok",
+    "closed": "Oyun kapandı",
+    "closedText": "Oyuna girmen bekleniyor",
+    "loggingIn": "Oyuna giriliyor…",
+    "changeZones": "Bir kez bölge değiştir",
+    "encrypted": "Emirler şifreli",
+    "encryptedText": "Diğer takipler devam ediyor",
+    "encryptedHint": "Pazar emirleri şu anda şifreli olduğu için yüklenemiyor.",
+    "ready": "Her şey hazır",
+    "readyHint": "Client'ın ihtiyacı olan her şey algılandı."
+  },
+  "help": {
+    "title": "Çalışmıyor mu? {system} için sorun giderme",
+    "vpn": {
+      "title": "VPN'leri ve ping düşürücüleri duraklat,",
+      "text": "sonra bölge değiştir."
+    },
+    "linuxRights": {
+      "title": "Yakalama izinlerini yeniden ver:",
+      "text": "uygulamayı taşıdıysan veya değiştirdiysen gerekir. Yükleyici bunu senin için yapar, ya da şunu çalıştır:"
+    },
+    "restart": {
+      "title": "Client'ı yeniden başlat.",
+      "text": "Tepsi simgesine sağ tıkla, Çıkış'ı seç ve AFM Data Client'ı tekrar aç."
+    },
+    "stuck": {
+      "title": "Hâlâ olmuyor mu?",
+      "text": "Aşağıdaki Tanılamayı kopyala'yı kullan ve AFM Discord'una yapıştır."
+    },
+    "macPermissions": {
+      "title": "Yakalama izinlerini güncelle:",
+      "text": "kenar çubuğunda bu seçenek varsa kullan, sonra client'ı yeniden başlat."
+    },
+    "macDenied": {
+      "title": "Hâlâ reddediliyor mu?",
+      "text": "macOS oturumunu kapatıp yeniden aç ya da Mac'i yeniden başlat."
+    },
+    "windowsVpn": {
+      "title": "Ping düşürücüleri ve VPN'leri duraklat",
+      "text": "(ExitLag, WTFast, NoPing ve benzerleri). Oyun trafiğini client'ın göremediği bir yoldan geçirebilirler. Sonra bölge değiştir."
+    },
+    "npcap": {
+      "title": "Npcap'i yeniden kur:",
+      "text": "npcap.com adresinden indir. Yüklü uygulamalar arasında WinPcap görünüyorsa önce onu kaldır."
+    }
+  }
+}

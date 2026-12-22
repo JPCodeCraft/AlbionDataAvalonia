@@ -1,0 +1,107 @@
+{
+  "filters": {
+    "search": "搜尋已載入的物品",
+    "searchHint": "物品名稱",
+    "count": "載入的交易數",
+    "server": "伺服器",
+    "type": "交易類型",
+    "operation": "操作",
+    "location": "地點"
+  },
+  "actions": {
+    "refresh": "重新整理",
+    "export": "匯出 CSV…",
+    "setQuality": "設定品質…",
+    "addToPortfolio": "加入投資組合…",
+    "delete": "刪除所選…"
+  },
+  "table": {
+    "server": "伺服器",
+    "player": "玩家",
+    "premium": "高級會員",
+    "received": "收到時間",
+    "type": "類型",
+    "operation": "操作",
+    "quality": "品質",
+    "portfolio": "投資組合",
+    "item": "物品",
+    "location": "地點",
+    "amount": "數量",
+    "unitSilver": "單價",
+    "totalSilver": "總銀幣"
+  },
+  "type": {
+    "instant": "即時",
+    "order": "訂單"
+  },
+  "operation": {
+    "buy": "買入",
+    "sell": "賣出",
+    "bought": "買入",
+    "sold": "賣出"
+  },
+  "yes": "是",
+  "no": "否",
+  "ofOrder": "/ {amount}",
+  "ofOrderTip": "整筆訂單中已成交的數量",
+  "none": "沒有可顯示的交易。",
+  "noneHint": "客戶端執行期間的市場交易會顯示在這裡。如果少了什麼，請檢查上方的篩選條件。",
+  "footer": {
+    "selected": "已選取：",
+    "items": "件物品",
+    "silver": "銀幣",
+    "average": "平均：",
+    "copyItems": "複製所選物品數",
+    "copySilver": "複製所選銀幣",
+    "copyAverage": "複製平均銀幣"
+  },
+  "exporting": "正在匯出 CSV…",
+  "exportTitle": "匯出交易為 CSV",
+  "exportFailed": "匯出失敗。檔案可能不完整。",
+  "loadFailed": "無法載入交易。目前的清單沒有變動。請按「重新整理」再試一次。",
+  "delete": {
+    "title": "要刪除{count, plural, other {交易}}嗎？",
+    "heading": "要刪除{count, plural, other { # 筆交易}}嗎？",
+    "text": "這會刪除{count, plural, other { # 筆交易}}，且無法從應用程式復原。",
+    "running": "正在刪除所選交易...",
+    "done": "刪除：已刪除{count, plural, other { # 筆交易}}。"
+  },
+  "quality": {
+    "title": "設定交易品質",
+    "text": "選擇要為{count, plural, other { # 筆所選交易}}儲存的品質。",
+    "name": "交易品質",
+    "invalid": "品質更新失敗。請選擇「未知」到「傑出」之間的品質。",
+    "running": "正在更新所選交易的品質...",
+    "failed": "品質更新失敗。詳情請查看記錄檔。",
+    "done": "品質：已將{count, plural, other { # 筆交易}}更新為{quality}。",
+    "skipped": "已略過{count, plural, other { # 筆已上傳的交易}}。"
+  },
+  "portfolio": {
+    "signInTitle": "需要登入",
+    "signIn": "請先登入 AFM，再把交易加入投資組合。",
+    "error": "投資組合：{error}",
+    "adding": "正在將所選交易加入投資組合…",
+    "failed": "上傳到投資組合失敗。詳情請查看記錄檔。",
+    "againTitle": "要再次上傳{count, plural, other {交易}}嗎？",
+    "againText": "{selected, plural, other {所選的 # 筆交易}}中，有 {count} 筆已標記為上傳到投資組合。如果繼續，{count, plural, other {這些交易會再次加入，成為新的投資組合交易}}。",
+    "againConfirm": "再次上傳",
+    "confirmTitle": "確認上傳到投資組合",
+    "confirmText": "要將{count, plural, other {所選的 # 筆交易}}上傳到投資組合嗎？",
+    "premium": "{count, plural, other {所選的 # 筆賣出}}有高級會員",
+    "premiumMixed": "所選賣出交易的高級會員狀態不同。勾選或取消勾選會套用到所有所選賣出；保持混合狀態則保留每筆原本的狀態。",
+    "premiumNote": "只有在擷取到的高級會員狀態有誤時才需要變更。變更會儲存到所選的賣出記錄。",
+    "premiumPurchases": "高級會員狀態只適用於賣出；所選交易全部是買入。",
+    "upload": "上傳",
+    "qualityTitle": "選擇投資組合品質",
+    "qualityText": "部分所選交易的品質是「未知」。請為每組物品選擇要在投資組合使用的品質。",
+    "qualityGroup": "{server} · {count, plural, other {# 筆交易}}",
+    "qualityFor": "{item} 的品質",
+    "loadFailed": "無法載入投資組合持倉。",
+    "imported": "已匯入 {count} 筆",
+    "reuploaded": "已重新上傳 {count} 筆",
+    "skipped": "已略過 {count} 筆",
+    "failedCount": "{count} 筆失敗",
+    "result": "投資組合：{parts}",
+    "resultNote": "投資組合：{parts}。{note}"
+  }
+}

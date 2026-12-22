@@ -1,0 +1,15 @@
+{
+  "diagnosticsOn": "El modo de diagnóstico está activado",
+  "diagnosticsText": "Los paquetes se guardan en {file} y se eliminan a los 2 días.",
+  "turnOff": "Desactivar",
+  "search": "Buscar en los logs",
+  "rows": "Filas",
+  "show": "Mostrar",
+  "showTip": "Filtra solo esta lista. El archivo de log siempre guarda desde Debug hacia arriba.",
+  "andUp": "{level} y superiores",
+  "time": "Hora",
+  "level": "Nivel",
+  "message": "Mensaje",
+  "none": "No hay entradas de log que mostrar.",
+  "noneHint": "Prueba otra búsqueda o muestra más niveles."
+}

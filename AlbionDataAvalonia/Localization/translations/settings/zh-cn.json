@@ -1,0 +1,304 @@
+{
+  "general": {
+    "tab": "通用",
+    "language": {
+      "caption": "语言",
+      "sameComputer": "与这台电脑相同：{language}",
+      "restartHint": "重启客户端后显示{language}。",
+      "restart": "立即重启"
+    },
+    "updates": {
+      "caption": "更新",
+      "channel": "更新渠道",
+      "stable": "稳定版",
+      "beta": "测试版",
+      "stableHint": "只接收稳定版。",
+      "betaHint": "测试版会更早收到，但可能有 bug。"
+    },
+    "startup": {
+      "caption": "启动",
+      "whenStarts": "客户端启动时",
+      "whenStartsHint": "无论选择哪种方式，客户端都会持续抓包。",
+      "showWindow": "显示窗口",
+      "minimize": "最小化到任务栏",
+      "hideInTray": "隐藏到托盘",
+      "withWindows": "随 Windows 启动",
+      "withWindowsHint": "登录 Windows 时打开 AFM Data Client。"
+    },
+    "window": {
+      "caption": "窗口按钮",
+      "minimizeToTray": "最小化时隐藏到托盘",
+      "minimizeToTrayHint": "窗口会从任务栏消失。可从托盘图标重新打开。",
+      "closeToTray": "关闭时隐藏到托盘",
+      "closeToTrayHint": "客户端会继续运行。可从托盘图标菜单退出。"
+    }
+  },
+  "uploads": {
+    "tab": "上传与共享",
+    "signedOut": "未登录。市场数据会上传到 Albion Online Data Project。登录后可使用私密模式、共享和 AFM 账号功能。",
+    "orders": {
+      "caption": "市场订单",
+      "public": "公开",
+      "publicHint": "购入和出售订单会发送到 Albion Online Data Project，任何网站或表格都能使用。",
+      "private": "私密模式",
+      "privateHint": "订单只发送到 AFM，供你的倒卖工具和网站价格工具使用。市场历史、金币价格、山贼突袭和每日加成仍然公开。"
+    },
+    "sharing": {
+      "caption": "私密模式下的共享",
+      "users": "与其他 AFM 用户共享",
+      "usersHint": "其他 AFM 用户可以在倒卖工具和价格工具中使用你的订单。这些订单不会发送到 AODP。",
+      "friends": "与好友共享",
+      "friendsHint": "最多五人，双方都添加对方后生效。{count} / {max} 位好友",
+      "friendInput": "用户 ID、邮箱或 AFM 用户名",
+      "friendInputName": "要添加的好友",
+      "add": "添加",
+      "remove": "从共享中移除",
+      "yourId": "好友用你的 ID 添加你",
+      "copyId": "复制你的用户 ID",
+      "turnOffNote": "关闭共享后，不再上传新的共享订单。已共享的汇总会在两天内过期。",
+      "status": {
+        "signIn": "登录后可管理私密共享。",
+        "limit": "{max, plural, other {最多可与 # 位好友共享。}}",
+        "saving": "正在保存共享列表…",
+        "saveFailed": "无法保存好友列表。请稍后重试。",
+        "saved": "共享列表已更新。",
+        "loadFailed": "加载私密共享设置失败。",
+        "loaded": "私密共享设置已加载。",
+        "notAdded": "{count, plural, other {无法添加 {entries}。请检查用户 ID、邮箱或 AFM 用户名。如果无法确定是哪位用户，请改用邮箱。}}"
+      }
+    },
+    "account": {
+      "caption": "AFM 账号",
+      "specs": "上传角色专精",
+      "specsHint": "你的专精会显示在 AFM 网站上。",
+      "island": "岛屿追踪器",
+      "islandHint": "为你的 AFM 账号追踪岛屿地块和农场收获。重新开启后，请离开岛屿再进入。"
+    },
+    "speed": {
+      "caption": "上传速度",
+      "parallelUploads": "同时上传数",
+      "parallelUploadsHint": "同时上传越多，队列清空越快，但每次上传都需要工作量证明，会占用更多 CPU。"
+    }
+  },
+  "trackers": {
+    "tab": "追踪器",
+    "activity": {
+      "caption": "活动",
+      "record": "记录活动",
+      "recordHint": "将战斗、采集、钓鱼和战利品保存为本地场次。",
+      "decimals": "缩写数字的小数位",
+      "decimalsHint": "用于活动中的银币、声望、伤害和物品数量，例如 {example}。数值达到三位数时少显示一位：{hundredsExample}。",
+      "sessions": "场次如何运作",
+      "sessionsText": "战斗、采集、钓鱼和战利品会一起保存在本地场次中。当你离开城市、长眠处、传送门城镇或藏身地堡，前往开放世界、地下城或迷雾时，或在活动页面点击“开始场次”时，场次就会开始。在城里做什么都不会开始场次。场次会一直计时，直到你点击“结束场次”、切换角色、关闭记录，或 30 分钟没有移动。退出游戏或关闭应用会暂停场次，30 分钟内回来就会继续。每个地下城、每次进入迷雾或每段开放世界都是场次中的一段行程，从你进入时算起。记录会一直保留，直到你在设置 › 数据与备份中删除。",
+      "partyText": "队伍筛选只改变显示的内容。开启记录时，所有看到的战利品拾取都会被记录。"
+    },
+    "status": {
+      "kept": "已保存的活动会一直保留，直到你主动删除。",
+      "enabled": "记录已开启。",
+      "disabled": "记录已关闭。已保存的历史仍可查看。",
+      "suspended": "记录已暂停：数据库处理不过来。已接收的事件正在等待保存。",
+      "captureStopped": "抓包已停止。",
+      "waiting": "等待确认角色和地图。仍可看到附近的战利品。",
+      "encounter": "正在记录遭遇战和场次活动。",
+      "session": "正在记录场次活动。",
+      "ready": "已就绪。离开城市或点击“开始场次”后，场次就会开始。"
+    },
+    "awakened": {
+      "caption": "觉醒物品",
+      "track": "追踪觉醒物品",
+      "trackHint": "检测并保存觉醒物品。关闭后会保留现有记录。"
+    }
+  },
+  "streamer": {
+    "tab": "主播",
+    "intro": "最多三个显示你数据的小窗口。在直播软件中把每个窗口添加为窗口采集来源。",
+    "view": "主播视图",
+    "viewTab": "视图 {number} · {period}",
+    "addView": "添加视图",
+    "removeView": "移除视图 {number}",
+    "counts": {
+      "caption": "统计内容",
+      "period": "时间段",
+      "hoursName": "小时数",
+      "hours": "小时",
+      "startNow": "立即开始",
+      "startOver": "重新开始",
+      "label": "名称",
+      "labelHint": "与数据一起显示。留空则不显示。",
+      "party": "队伍总计",
+      "partyHint": "显示队伍的数据，而不是你自己的。使用小型、中型和大型尺寸时，也可以直接在窗口中切换。"
+    },
+    "periods": {
+      "currentRun": "当前行程",
+      "thisRun": "本次行程",
+      "session": "场次",
+      "lastXHours": "最近 X 小时",
+      "lastHours": "{hours, plural, other {最近 # 小时}}",
+      "today": "今天",
+      "stream": "本次直播"
+    },
+    "periodHints": {
+      "currentRun": "你正在进行的行程，例如一个地下城或一次迷雾。",
+      "session": "你的当前场次，与活动页面相同。",
+      "lastHours": "{hours, plural, other {合计你最近 # 小时的场次。}}",
+      "today": "合计你当地时间零点以来的场次。",
+      "streamSince": "从 {time} 开始统计。点击“重新开始”会从现在重新计算。",
+      "stream": "从你点击“立即开始”时开始统计。"
+    },
+    "layout": {
+      "caption": "布局",
+      "size": "尺寸",
+      "sizeName": "主播窗口尺寸",
+      "silver": "银币总计",
+      "combat": "战斗",
+      "gathering": "采集",
+      "fame": "声望",
+      "chart": "图表",
+      "chartShows": "图表显示",
+      "chartHint": "在中型和大型尺寸下显示。",
+      "green": "绿色背景",
+      "greenHint": "用于直播软件的绿幕抠像。"
+    },
+    "sizes": {
+      "mini": "迷你",
+      "oneLine": "单行",
+      "small": "小型",
+      "medium": "中型",
+      "large": "大型"
+    },
+    "sizeHints": {
+      "mini": "只显示时间、总银币和每小时银币，分三行。",
+      "oneLine": "只显示时间、总银币和每小时银币，并排一行。",
+      "small": "只显示主要数据，没有图表。",
+      "medium": "数据和图表。",
+      "large": "增加明细和行程名称。"
+    },
+    "openWindow": "打开主播窗口",
+    "closeWindow": "关闭主播窗口",
+    "openView": "打开视图 {number}",
+    "closeView": "关闭视图 {number}",
+    "reopenHint": "如果退出时窗口仍打开，客户端启动时会重新打开它。"
+  },
+  "data": {
+    "tab": "数据与备份",
+    "storage": {
+      "caption": "存储",
+      "refresh": "刷新",
+      "measuring": "正在计算…",
+      "failed": "无法计算数据库大小",
+      "database": "数据库 {size}",
+      "backups": "备份 {size}",
+      "backupsEstimated": "备份 {size} · 大小为估计值",
+      "other": "其他"
+    },
+    "types": {
+      "activity": "活动",
+      "trades": "交易",
+      "mails": "邮件记录",
+      "awakenedItems": "觉醒物品"
+    },
+    "typesInSentence": {
+      "activity": "活动",
+      "trades": "交易",
+      "mails": "邮件记录",
+      "awakenedItems": "觉醒物品"
+    },
+    "counts": {
+      "activity": "{sessions, plural, other {# 个场次}} · {events, plural, other {# 个事件}}",
+      "trades": "{count, plural, other {# 笔交易}}",
+      "mails": "{count, plural, other {# 封邮件}}",
+      "awakenedItems": "{count, plural, other {# 件物品}}"
+    },
+    "ages": {
+      "days30": "30 天",
+      "days90": "90 天",
+      "months6": "6 个月",
+      "year1": "1 年",
+      "everything": "全部"
+    },
+    "agesInSentence": {
+      "days30": "超过 30 天",
+      "days90": "超过 90 天",
+      "months6": "超过 6 个月",
+      "year1": "超过 1 年"
+    },
+    "cleanup": {
+      "caption": "清理",
+      "outsideParty": "同时删除队伍外其他人拾取的战利品，不限时间",
+      "olderThan": "超过",
+      "olderThanName": "移除超过此时间的记录",
+      "compact": "完成后压缩",
+      "compactTip": "重写数据库文件，让它变小。运行期间会短暂暂停记录。",
+      "deleteButton": "删除…",
+      "select": "请选择要移除的内容。",
+      "checking": "正在检查…",
+      "checkFailed": "无法检查已保存的数据。请重试。",
+      "nothing": "没有可移除的内容。",
+      "nothingOlder": "没有{age}的内容可移除。",
+      "removesAll": "移除以下类型的所有记录：{types}。",
+      "removesOlder": "移除以下类型中{age}的记录：{types}。",
+      "frees": "约可释放 {size}。",
+      "freesCompacted": "压缩数据库后约可释放 {size}。",
+      "confirmTitle": "删除已保存的数据？",
+      "confirm": "永久删除所有角色和服务器的 {list}？此操作无法撤销。",
+      "confirmKeepsSession": "永久删除所有角色和服务器的 {list}？当前活动场次会保留。此操作无法撤销。",
+      "confirmActivity": "{sessions, plural, other {# 个活动场次}}和 {events, plural, other {# 个事件}}",
+      "confirmTrades": "{count, plural, other {# 笔交易}}",
+      "confirmMails": "{count, plural, other {# 条邮件记录}}",
+      "confirmAwakenedItems": "{count, plural, other {# 件觉醒物品}}",
+      "confirmAnd": "{list} 以及 {last}",
+      "deleting": "正在删除…",
+      "deletingCompacting": "正在删除并压缩。可能需要一分钟…",
+      "deleted": "{count, plural, other {已删除 # 条记录。}}",
+      "deletedCompacted": "{count, plural, other {已删除 # 条记录并压缩数据库。}}",
+      "failed": "清理中途失败。请查看下方剩余的内容，然后重试。"
+    },
+    "backups": {
+      "caption": "备份",
+      "automatic": "自动，每 24 小时一次",
+      "automaticHint": "保留最新的三份，以及大约 5、10 和 15 天前的备份。备份包含你的历史，但不含登录信息，恢复后请重新登录。",
+      "restore": "如何恢复备份",
+      "restoreStep1": "1. 从系统托盘退出 AFM，并确认它已不再运行。",
+      "restoreStep2": "2. 为下方的数据文件夹另存一份副本，以防万一。",
+      "restoreStep3": "3. 解压所选的备份 ZIP。其中包含 afmdataclient.db。",
+      "restoreStep4": "4. 在数据文件夹中，移走 afmdataclient.db 以及 afmdataclient.db-wal 或 afmdataclient.db-shm 文件（如果有）。",
+      "restoreStep5": "5. 将解压出的 afmdataclient.db 复制到数据文件夹。",
+      "restoreStep6": "6. 启动 AFM，检查恢复的历史，然后重新登录。"
+    },
+    "folder": {
+      "caption": "数据文件夹",
+      "history": "历史数据库",
+      "open": "打开文件夹"
+    }
+  },
+  "about": {
+    "tab": "关于",
+    "version": {
+      "caption": "版本",
+      "updatesWindows": "更新会自动下载，并在客户端下次启动时安装。点击“立即更新”可马上安装。",
+      "updatesOther": "有可用更新时，你会看到提示。"
+    },
+    "links": {
+      "caption": "链接",
+      "discord": "AFM Discord"
+    },
+    "diagnostics": {
+      "caption": "诊断",
+      "mode": "诊断模式",
+      "modeHint": "把客户端使用的每个数据包写入单独的文件，用于反馈 bug。文件会在 2 天后删除。客户端重启后会自动关闭。",
+      "recording": "正在记录数据包"
+    },
+    "pow": {
+      "title": "工作量证明性能",
+      "summary": "最近 {count} 次求解（最多 {max} 次）。反馈上传缓慢时很有用。",
+      "latest": "最新：",
+      "average": "平均：",
+      "median": "中位数：",
+      "percentile95": "第 95 百分位：",
+      "min": "最小：",
+      "max": "最大：",
+      "stdDev": "标准差：",
+      "samples": "样本数："
+    }
+  }
+}

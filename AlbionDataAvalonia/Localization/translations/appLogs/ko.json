@@ -1,0 +1,15 @@
+{
+  "diagnosticsOn": "진단 모드가 켜져 있습니다",
+  "diagnosticsText": "패킷은 {file} 파일에 저장되며 2일 뒤 삭제됩니다.",
+  "turnOff": "끄기",
+  "search": "로그 검색",
+  "rows": "줄 수",
+  "show": "표시",
+  "showTip": "이 목록만 필터링합니다. 로그 파일에는 항상 디버그 이상이 모두 저장됩니다.",
+  "andUp": "{level} 이상",
+  "time": "시간",
+  "level": "수준",
+  "message": "메시지",
+  "none": "표시할 로그가 없습니다.",
+  "noneHint": "검색어를 바꾸거나 더 많은 수준을 표시해 보세요."
+}

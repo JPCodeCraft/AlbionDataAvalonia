@@ -1,0 +1,15 @@
+{
+  "diagnosticsOn": "Tanılama modu açık",
+  "diagnosticsText": "Paketler şu dosyaya yazılır ve 2 gün sonra silinir: {file}",
+  "turnOff": "Kapat",
+  "search": "Günlüklerde ara",
+  "rows": "Satır",
+  "show": "Göster",
+  "showTip": "Yalnızca bu listeyi filtreler. Günlük dosyası her zaman Debug ve üstünü tutar.",
+  "andUp": "{level} ve üstü",
+  "time": "Saat",
+  "level": "Seviye",
+  "message": "Mesaj",
+  "none": "Gösterilecek günlük kaydı yok.",
+  "noneHint": "Başka bir arama dene ya da daha fazla seviye göster."
+}

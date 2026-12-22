@@ -1,0 +1,161 @@
+{
+  "steps": {
+    "macPermission": "Permesso di cattura",
+    "library": "Libreria di cattura",
+    "driver": "Driver di cattura",
+    "adapters": "Schede di rete",
+    "traffic": "Traffico del gioco",
+    "server": "Server",
+    "character": "Personaggio",
+    "location": "Luogo"
+  },
+  "actions": {
+    "downloadNpcap": "Scarica Npcap",
+    "checkAgain": "Controlla di nuovo"
+  },
+  "checks": "{passed} controlli superati su {total}",
+  "step": "Passo {number} di {total}",
+  "lastSession": "{name} (ultima sessione)",
+  "reading": "Lettura…",
+  "notReadYet": "Non ancora letto",
+  "onZone": "Quando entri in una zona",
+  "starting": "Avvio…",
+  "driver": {
+    "macBlocked": "Bloccato da macOS",
+    "macBlockedHint": "macOS chiede un permesso, una sola volta, perché il client possa leggere i pacchetti di rete. Vedrai una richiesta di amministratore, poi il client si riavvia.",
+    "checking": "Controllo…",
+    "notFound": "Non trovata",
+    "notFoundHint": "Il client legge il traffico del gioco tramite libpcap. Installala con il tuo gestore di pacchetti, poi controlla di nuovo:",
+    "eitherCommand": "{first}    oppure    {second}",
+    "notInstalled": "Non installato",
+    "notInstalledHint": "Il client legge il traffico del gioco tramite Npcap, un driver gratuito di cattura di rete. Installalo con le opzioni predefinite, poi controlla di nuovo.",
+    "allowed": "Concesso",
+    "libpcapFound": "libpcap trovata",
+    "installed": "Installato"
+  },
+  "adapters": {
+    "later": "Parte quando la cattura funziona",
+    "using": "In uso: {name}",
+    "listening": "In ascolto su {count, plural, one {# scheda} many {# schede} other {# schede}}",
+    "none": "Nessuna trovata",
+    "noneHint": "Nessuna scheda di rete disponibile. Controlla che questo computer sia online. Il client continua a cercare.",
+    "blocked": "Impossibile aprire",
+    "blockedLinuxHint": "Il client ha bisogno del permesso di catturare. Esegui questo comando una volta, poi riavvia il client:",
+    "blockedMacHint": "macOS ha bloccato la cattura. Premi Installa permessi nella barra laterale, poi riavvia il client.",
+    "blockedWindowsHint": "Npcap è installato ma non è riuscito ad aprire nessuna scheda. Reinstalla Npcap con le opzioni predefinite, poi riavvia il client."
+  },
+  "traffic": {
+    "receiving": "In ricezione",
+    "nothingFor": "Niente da {time}",
+    "stuckRouter": "Albion Online è aperto, ma al client non è arrivato traffico del gioco. Metti in pausa {names}, poi cambia zona.",
+    "stuckSteps": "Albion Online è aperto, ma al client non è arrivato traffico del gioco. Prova i passaggi qui sotto.",
+    "lastPacket": "Ultimo pacchetto {time} fa",
+    "loginAgain": "Rientra nel gioco e il client riprende da dove era rimasto.",
+    "waitingRouter": "Ancora in attesa. Metti in pausa {names}, poi cambia zona.",
+    "waitingSteps": "Ancora in attesa. Se il gioco è già aperto, prova i passaggi qui sotto.",
+    "waiting": "In attesa del gioco…",
+    "waitingHint": "Avvia Albion Online ed entra con un personaggio."
+  },
+  "server": {
+    "later": "Dal primo pacchetto del gioco",
+    "unknown": "Server sconosciuto",
+    "unknownHint": "Il traffico del gioco arriva da un server che il client non conosce. Usa Copia diagnostica qui sotto e incolla il testo nel Discord di AFM."
+  },
+  "character": {
+    "hint": "Cambia zona una volta: usa un’uscita o un portale qualsiasi. Il client si è aperto quando eri già nel gioco, quindi si è perso questo dato."
+  },
+  "location": {
+    "unknown": "Zona non riconosciuta",
+    "unknownHint": "Qui gli invii del mercato sono in pausa. Vai in una città o in un’altra zona conosciuta.",
+    "sameChange": "Si aggiorna con lo stesso cambio di zona",
+    "hint": "Cambia zona una volta: usa un’uscita o un portale qualsiasi, così il client può leggere dove sei."
+  },
+  "routers": {
+    "list": "{first} e {last}",
+    "running": "{count, plural, one {{names} è in esecuzione e potrebbe far passare il traffico del gioco dove il client non lo vede. Mettilo in pausa, poi cambia zona.} many {{names} sono in esecuzione e potrebbero far passare il traffico del gioco dove il client non lo vede. Mettili in pausa, poi cambia zona.} other {{names} sono in esecuzione e potrebbero far passare il traffico del gioco dove il client non lo vede. Mettili in pausa, poi cambia zona.}}",
+    "exitLag": "In ExitLag puoi invece impostare Tools › Packets redirection method su Legacy - NDIS."
+  },
+  "hero": {
+    "listening": "In ascolto da {time}",
+    "macDriver": "Consenti la cattura dei pacchetti su questo Mac",
+    "linuxDriver": "Installa libpcap per iniziare a catturare",
+    "windowsDriver": "Installa Npcap per iniziare a catturare",
+    "driverText": "È l’unico passo da fare. Tutto il resto viene rilevato da solo.",
+    "checking": "Controllo della configurazione di cattura…",
+    "checkingText": "Ci vuole un attimo.",
+    "starting": "Avvio della cattura…",
+    "startingText": "Apertura delle tue schede di rete. Ci vuole qualche secondo.",
+    "noAdapter": "Nessuna scheda di rete trovata",
+    "noAdapterText": "Il client continua a cercare e inizia a catturare appena ne trova una.",
+    "adaptersBlocked": "Il client non riesce ad aprire le tue schede di rete",
+    "adaptersBlockedText": "Risolvi il passo qui sotto, poi riavvia il client.",
+    "stuck": "Il gioco è aperto, ma al client non arriva traffico",
+    "stuckText": "Di solito la causa è qualcosa tra il gioco e la tua scheda di rete.",
+    "closed": "Albion Online chiuso",
+    "closedText": "Ultima posizione di {character}: {location}. Rientra nel gioco e il client riprende da dove era rimasto.",
+    "stillWaiting": "Ancora in attesa del traffico del gioco",
+    "stillWaitingText": "Se il gioco è già aperto, forse qualcosa ne nasconde il traffico. Di solito i passaggi qui sotto risolvono.",
+    "waiting": "In attesa di Albion Online",
+    "waitingText": "Avvia il gioco ed entra. Questa pagina si aggiorna da sola, quindi puoi lasciare il client nell’area di notifica.",
+    "helpSoon": "L’aiuto compare dopo 1 minuto",
+    "loggingIn": "Ingresso nel gioco…",
+    "loggingInText": "Traffico del gioco trovato. Lettura di personaggio e luogo.",
+    "unknownServer": "Traffico del gioco trovato, ma il server è sconosciuto",
+    "unknownServerText": "Usa Copia diagnostica qui sotto e incolla il testo nel Discord di AFM, così possiamo aggiungere il server.",
+    "changeZones": "Ancora un passo: cambia zona",
+    "changeZonesText": "Il client si è avviato quando eri già nel gioco. Attraversa un’uscita o un portale qualsiasi, così può leggere chi sei e dove sei."
+  },
+  "summary": {
+    "notSetUp": "Cattura non configurata",
+    "checking": "Controllo…",
+    "starting": "Avvio della cattura…",
+    "noAdapter": "Nessuna scheda di rete",
+    "adaptersBlocked": "Schede bloccate",
+    "waiting": "In attesa del gioco",
+    "noTraffic": "Nessun traffico del gioco",
+    "closed": "Gioco chiuso",
+    "closedText": "In attesa che tu rientri",
+    "loggingIn": "Ingresso nel gioco…",
+    "changeZones": "Cambia zona una volta",
+    "encrypted": "Ordini criptati",
+    "encryptedText": "Il resto viene registrato",
+    "encryptedHint": "Gli ordini di mercato ora sono criptati, quindi non si possono inviare.",
+    "ready": "Tutto pronto",
+    "readyHint": "Tutto ciò che serve al client è stato rilevato."
+  },
+  "help": {
+    "title": "Non funziona? Soluzioni per {system}",
+    "vpn": {
+      "title": "Metti in pausa VPN e ping booster,",
+      "text": "poi cambia zona."
+    },
+    "linuxRights": {
+      "title": "Concedi di nuovo i permessi di cattura",
+      "text": "se hai spostato o sostituito l’app. Il programma di installazione lo fa per te, oppure esegui:"
+    },
+    "restart": {
+      "title": "Riavvia il client.",
+      "text": "Fai clic destro sull’icona nell’area di notifica, scegli Esci e riapri AFM Data Client."
+    },
+    "stuck": {
+      "title": "Ancora niente?",
+      "text": "Usa Copia diagnostica qui sotto e incolla il testo nel Discord di AFM."
+    },
+    "macPermissions": {
+      "title": "Aggiorna i permessi di cattura",
+      "text": "se la barra laterale lo propone, poi riavvia il client."
+    },
+    "macDenied": {
+      "title": "Permesso ancora negato?",
+      "text": "Esci da macOS e accedi di nuovo, oppure riavvia il Mac."
+    },
+    "windowsVpn": {
+      "title": "Metti in pausa ping booster e VPN",
+      "text": "(ExitLag, WTFast, NoPing e simili). Possono far passare il traffico del gioco dove il client non lo vede. Poi cambia zona."
+    },
+    "npcap": {
+      "title": "Reinstalla Npcap",
+      "text": "da npcap.com. Se tra le App installate c’è WinPcap, disinstallalo prima."
+    }
+  }
+}

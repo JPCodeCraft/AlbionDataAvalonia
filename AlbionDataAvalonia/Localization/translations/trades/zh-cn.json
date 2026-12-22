@@ -1,0 +1,107 @@
+{
+  "filters": {
+    "search": "搜索已加载的物品",
+    "searchHint": "物品名称",
+    "count": "加载的交易数",
+    "server": "服务器",
+    "type": "交易类型",
+    "operation": "操作",
+    "location": "地点"
+  },
+  "actions": {
+    "refresh": "刷新",
+    "export": "导出 CSV…",
+    "setQuality": "设置品质…",
+    "addToPortfolio": "添加到投资组合…",
+    "delete": "删除所选…"
+  },
+  "table": {
+    "server": "服务器",
+    "player": "玩家",
+    "premium": "尊享特权",
+    "received": "接收时间",
+    "type": "类型",
+    "operation": "操作",
+    "quality": "品质",
+    "portfolio": "投资组合",
+    "item": "物品",
+    "location": "地点",
+    "amount": "数量",
+    "unitSilver": "单价",
+    "totalSilver": "总银币"
+  },
+  "type": {
+    "instant": "即时",
+    "order": "订单"
+  },
+  "operation": {
+    "buy": "买入",
+    "sell": "卖出",
+    "bought": "买入",
+    "sold": "卖出"
+  },
+  "yes": "是",
+  "no": "否",
+  "ofOrder": "/ {amount}",
+  "ofOrderTip": "整个订单中已成交的数量",
+  "none": "没有可显示的交易。",
+  "noneHint": "客户端运行期间你在市场上的交易会显示在这里。如果应该有交易却没看到，请检查上方的筛选。",
+  "footer": {
+    "selected": "已选：",
+    "items": "件物品",
+    "silver": "银币",
+    "average": "平均：",
+    "copyItems": "复制所选物品数量",
+    "copySilver": "复制所选银币总额",
+    "copyAverage": "复制平均银币"
+  },
+  "exporting": "正在导出 CSV…",
+  "exportTitle": "将交易导出为 CSV",
+  "exportFailed": "导出失败。文件可能不完整。",
+  "loadFailed": "无法加载交易。当前列表没有变化。请点击“刷新”重试。",
+  "delete": {
+    "title": "删除{count, plural, other {交易}}？",
+    "heading": "删除 {count, plural, other {# 笔交易}}？",
+    "text": "将删除 {count, plural, other {# 笔交易}}，删除后无法在应用中恢复。",
+    "running": "正在删除所选交易...",
+    "done": "删除：已删除 {count, plural, other {# 笔交易}}。"
+  },
+  "quality": {
+    "title": "设置交易品质",
+    "text": "选择要为 {count, plural, other {# 笔所选交易}}保存的品质。",
+    "name": "交易品质",
+    "invalid": "更新品质失败。请选择“未知”到“不凡”之间的品质。",
+    "running": "正在更新所选交易的品质...",
+    "failed": "更新品质失败。详情请查看日志。",
+    "done": "品质：{count, plural, other {# 笔交易}}已更新为{quality}。",
+    "skipped": "{count, plural, other {已跳过 # 笔已上传的交易。}}"
+  },
+  "portfolio": {
+    "signInTitle": "需要登录",
+    "signIn": "将交易添加到投资组合前，请先登录 AFM。",
+    "error": "投资组合：{error}",
+    "adding": "正在将所选交易添加到投资组合…",
+    "failed": "上传到投资组合失败。详情请查看日志。",
+    "againTitle": "再次上传{count, plural, other {交易}}？",
+    "againText": "{selected, plural, other {# 笔所选交易}}中有 {count} 笔已标记为上传到投资组合。如果继续，{count, plural, other {它们会作为新的投资组合交易再次添加}}。",
+    "againConfirm": "再次上传",
+    "confirmTitle": "确认上传到投资组合",
+    "confirmText": "将 {count, plural, other {# 笔所选交易}}上传到投资组合？",
+    "premium": "{count, plural, other {# 笔所选卖出交易}}有尊享特权",
+    "premiumMixed": "所选卖出交易的尊享特权状态不同。勾选或取消勾选会覆盖所有所选卖出交易；保持混合状态则保留每笔交易的状态。",
+    "premiumNote": "只有记录的尊享特权状态有误时才需要更改。更改会保存到所选卖出交易的记录中。",
+    "premiumPurchases": "尊享特权状态只适用于卖出，所选交易全部是买入。",
+    "upload": "上传",
+    "qualityTitle": "选择投资组合品质",
+    "qualityText": "部分所选交易的品质未知。请为每组物品选择投资组合中使用的品质。",
+    "qualityGroup": "{server} · {count, plural, other {# 笔交易}}",
+    "qualityFor": "{item} 的品质",
+    "loadFailed": "加载投资组合持仓失败。",
+    "imported": "已导入 {count} 笔",
+    "reuploaded": "已重新上传 {count} 笔",
+    "skipped": "已跳过 {count} 笔",
+    "failedCount": "失败 {count} 笔",
+    "result": "投资组合：{parts}",
+    "resultNote": "投资组合：{parts}。{note}"
+  }
+}

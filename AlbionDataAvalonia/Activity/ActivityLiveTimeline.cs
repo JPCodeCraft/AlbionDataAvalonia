@@ -203,8 +203,8 @@ internal static class ActivityLiveTimeline
             events.Select(x => x.Id).Distinct().Take(250).ToArray(), null, joined.Length, false, PartyValue(joined.Length, left.Length),
             tooltip, events[^1].CapturedAtUtc, left.Length);
 
-        static string Names(string[] names) => names.Length <= 5 ? string.Join(", ", names)
-            : AppText.Get("chart.marker.moreNames", ("names", string.Join(", ", names.Take(5))), ("count", names.Length - 5));
+        static string Names(string[] names) => names.Length <= 5 ? AppText.Texts.List(names)
+            : AppText.Get("chart.marker.moreNames", ("names", AppText.Texts.List(names.Take(5))), ("count", names.Length - 5));
     }
 
     private static string PartyValue(double joined, double left) => string.Join(" ", new[]

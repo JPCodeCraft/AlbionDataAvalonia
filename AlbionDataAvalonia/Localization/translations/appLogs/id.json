@@ -1,0 +1,15 @@
+{
+  "diagnosticsOn": "Mode diagnostik menyala",
+  "diagnosticsText": "Paket ditulis ke {file} dan dihapus setelah 2 hari.",
+  "turnOff": "Matikan",
+  "search": "Cari di log",
+  "rows": "Baris",
+  "show": "Tampilkan",
+  "showTip": "Hanya memfilter daftar ini. File log selalu menyimpan Debug ke atas.",
+  "andUp": "{level} ke atas",
+  "time": "Waktu",
+  "level": "Level",
+  "message": "Pesan",
+  "none": "Tidak ada entri log untuk ditampilkan.",
+  "noneHint": "Coba pencarian lain, atau tampilkan lebih banyak level."
+}

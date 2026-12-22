@@ -1,0 +1,51 @@
+{
+  "detecting": "検出中…",
+  "server": "サーバー",
+  "character": "キャラクター",
+  "location": "場所",
+  "live": "ライブ",
+  "premium": {
+    "yes": "プレミアム",
+    "no": "プレミアムなし",
+    "unknown": "プレミアム不明"
+  },
+  "encrypted": {
+    "title": "現在、市場の注文は暗号化されています",
+    "text": "購入注文と売り注文を読み取れないため、アップロードできません。ほかの記録は続きます。",
+    "link": "最新情報はAFM Discordで"
+  },
+  "unrecognized": {
+    "title": "認識できないゾーン",
+    "text": "都市など認識できるゾーンに着くまで、市場のアップロードを一時停止します。"
+  },
+  "uploads": {
+    "public": "公開 · AODP",
+    "private": "非公開 · AFM",
+    "sinceStart": "起動後のアップロード",
+    "failed": "{count}件失敗",
+    "privateMode": "プライベートモードがオン",
+    "signIn": "サインインすると、スペック、島のデータ、非公開の注文をアップロードできます。",
+    "details": "アップロードの詳細",
+    "offers": "売り注文",
+    "requests": "購入注文",
+    "gold": "ゴールド価格の履歴",
+    "monthly": "月ごとの履歴",
+    "weekly": "週ごとの履歴",
+    "daily": "日ごとの履歴",
+    "bandit": "山賊の襲撃",
+    "festivities": "デイリーボーナス",
+    "specs": "スペック",
+    "multipliers": "グローバル倍率",
+    "emv": "推定市場価値",
+    "islands": "島のアップロード",
+    "islandsHint": "クライアントの起動後に成功した、島、区画、農業の収穫データのアップロード数です。"
+  },
+  "copyDiagnostics": "診断情報をコピー",
+  "copied": "コピー済み",
+  "copyFailed": "コピーできませんでした",
+  "copyDiagnosticsHint": "AFM Discordに貼り付けるための、設定、アダプター、アップロード、最近の警告のレポートをコピーします。キャラクター、ギルド、メールアドレス、IPアドレス、ファイルパスは含まれません。",
+  "copying": "コピー中…",
+  "uploading": "アップロード中{running} · 待機中{waiting}",
+  "idle": "アップロード待機中",
+  "startLater": "キャラクターが検出されるとアップロードが始まります"
+}

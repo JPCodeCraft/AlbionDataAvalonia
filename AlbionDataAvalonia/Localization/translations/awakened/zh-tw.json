@@ -1,0 +1,207 @@
+{
+  "filters": {
+    "search": "搜尋",
+    "server": "伺服器",
+    "ownership": "歸屬",
+    "attunedToMe": "與我協調",
+    "saleStatus": "出售狀態"
+  },
+  "attunedToMeHint": "協調者：{name} · {server}",
+  "attunedToMeUnknown": "請進入遊戲以識別你的角色。",
+  "refresh": "重新整理",
+  "deleteSelected": "刪除所選…",
+  "table": {
+    "server": "伺服器",
+    "item": "物品",
+    "attunedTo": "協調者",
+    "rating": "評級",
+    "strain": "壓力",
+    "pvpFame": "PvP 聲望",
+    "attunementSpent": "已花費協調點數",
+    "lastSeen": "最後看到",
+    "saleStatus": "出售狀態"
+  },
+  "status": {
+    "active": "刊登中",
+    "sold": "已售出",
+    "canceled": "已取消",
+    "notListed": "未刊登"
+  },
+  "empty": {
+    "failed": "無法載入覺醒物品。",
+    "none": "沒有記錄到覺醒物品",
+    "noMatch": "沒有符合的物品",
+    "select": "選擇物品來檢視詳情。"
+  },
+  "loadFailed": "無法載入覺醒物品。目前的清單沒有變動。請按「重新整理」再試一次。",
+  "refreshFailed": "無法重新整理覺醒物品。請按「重新整理」再試一次。",
+  "delete": {
+    "title": "要刪除{count, plural, other {覺醒物品}}嗎？",
+    "heading": "要刪除{count, plural, other { # 件覺醒物品}}嗎？",
+    "text": "這會刪除{count, plural, other { # 件覺醒物品}}，且無法從應用程式復原。",
+    "done": "已刪除{count, plural, other { # 件覺醒物品}}。"
+  },
+  "details": {
+    "calculator": "在計算器中檢視",
+    "listing": "出售刊登",
+    "currentPrice": "目前價格",
+    "lastListed": "上次刊登",
+    "markSold": "標記為已售出",
+    "cancelListing": "取消刊登",
+    "noOrders": "沒有出售刊登的記錄。",
+    "contact": "聯絡",
+    "openDiscordPost": "開啟 Discord 貼文",
+    "traits": "特性",
+    "noTraits": "沒有特性。",
+    "noTraitsShort": "沒有特性",
+    "stats": "覺醒屬性",
+    "pvpFameGained": "獲得的 PvP 聲望",
+    "attunement": "協調",
+    "other": "其他詳情",
+    "crafter": "工匠",
+    "location": "地點",
+    "firstSeen": "首次看到",
+    "itemId": "物品 ID",
+    "latestOrder": "最新刊登",
+    "previousOrder": "先前刊登",
+    "orders": "刊登歷史 · {count, plural, other {# 筆刊登}}",
+    "silver": "{amount} 銀幣",
+    "contactDiscord": "{name} · Discord：{discord}"
+  },
+  "rarity": {
+    "common": "普通",
+    "uncommon": "非凡"
+  },
+  "listing": {
+    "none": "這件物品目前沒有刊登在 AFM。",
+    "sold": "這筆刊登已標記為售出，不再有效。",
+    "canceled": "這筆刊登已取消，不再有效。",
+    "live": "這筆刊登正在 AFM 上顯示，可以更新價格。"
+  },
+  "action": {
+    "list": "刊登出售",
+    "updatePrice": "更新價格",
+    "relist": "重新刊登"
+  },
+  "discord": {
+    "posted": "已發布到 Discord",
+    "notLinked": "未連結 Discord",
+    "notMember": "不在 AFM Discord",
+    "rateLimited": "Discord 限制了發文頻率",
+    "failed": "Discord 發文失敗",
+    "pending": "等待發布到 Discord",
+    "unavailable": "Discord 無法使用"
+  },
+  "ready": {
+    "select": "選擇一件資料完整的覺醒物品來刊登出售。",
+    "missing": "這件物品缺少刊登出售所需的資料。",
+    "signIn": "登入 AFM 即可刊登覺醒物品。",
+    "sold": "這件物品在 AFM 的出售刊登已標記為售出。",
+    "canceled": "這件物品在 AFM 的出售刊登已取消。",
+    "listed": "這件物品目前正在 AFM 刊登出售。",
+    "ready": "這件物品可以在 AFM 刊登出售。"
+  },
+  "result": {
+    "selectFirst": "請先選擇一件覺醒物品。",
+    "signInToList": "請先登入 AFM，再刊登覺醒物品。",
+    "signInToUpdate": "請先登入 AFM，再更新覺醒物品的刊登。",
+    "noListing": "這件物品沒有出售刊登。",
+    "noActiveListing": "這件物品沒有有效的出售刊登。",
+    "listing": "正在刊登覺醒物品...",
+    "markingSold": "正在將覺醒物品標記為已售出...",
+    "markingAvailable": "正在將覺醒物品標記為可購買...",
+    "canceling": "正在取消覺醒物品的刊登...",
+    "discordRetry": "{time}後可以再次嘗試 Discord。",
+    "noSoul": "這件物品缺少覺醒精魂的資料。",
+    "noRating": "無法計算這件物品的傳奇評級。",
+    "emptyResponse": "後端回傳了空白的刊登回應。",
+    "noContact": "無法連線到 AFM 覺醒物品出售服務。",
+    "requestFailed": "覺醒物品出售要求失敗（{status}）。",
+    "posted": "覺醒物品已刊登在 AFM，並發布到 Discord。",
+    "notLinked": "覺醒物品已刊登在 AFM，但沒有發布到 Discord。請確認你的 AFM 帳號已連結 Discord，且你已加入 AFM Discord 伺服器。",
+    "notMember": "覺醒物品已刊登在 AFM，但沒有發布到 Discord。請確認 AFM 連結的 Discord 帳號已加入 AFM Discord 伺服器。",
+    "rateLimited": "覺醒物品已刊登在 AFM。Discord 公告因發文頻率受限而未送出。",
+    "discordFailed": "覺醒物品已刊登在 AFM，但 Discord 公告失敗。",
+    "discordPending": "覺醒物品已刊登在 AFM。Discord 公告等待發布中。",
+    "discordUnavailable": "覺醒物品已刊登在 AFM。目前無法發布到 Discord。",
+    "markedSold": "覺醒物品已標記為售出。",
+    "listingCanceled": "已取消覺醒物品的刊登。",
+    "markedAvailable": "覺醒物品已標記為可購買。"
+  },
+  "sale": {
+    "price": "要價",
+    "priceName": "要價（銀幣）",
+    "silver": "銀幣",
+    "contact": "遊戲內聯絡人",
+    "contactHint": "Albion 角色名稱",
+    "checkAccount": "檢查 AFM 帳號",
+    "openDiscord": "開啟 AFM Discord",
+    "title": {
+      "list": "刊登覺醒物品",
+      "update": "更新覺醒物品刊登",
+      "relist": "重新刊登覺醒物品"
+    },
+    "preview": {
+      "list": "刊登預覽",
+      "update": "價格更新預覽",
+      "relist": "重新刊登預覽"
+    },
+    "website": {
+      "list": "AFM 網站：將會刊登",
+      "update": "AFM 網站：將會更新刊登價格",
+      "relist": "AFM 網站：將會重新刊登"
+    },
+    "where": "這筆刊登會出現在哪裡",
+    "discordAuto": "Discord：AFM 會嘗試自動發文",
+    "discordAutoHelp": "若要自動發布到 Discord，請確認你的 AFM 帳號已連結 Discord，且你已加入 AFM Discord 伺服器。",
+    "discordSetupHelp": "若之後要自動發布到 Discord，請確認你的 AFM 帳號已連結 Discord，且你已加入 AFM Discord 伺服器。",
+    "running": {
+      "list": "正在發布…",
+      "update": "正在更新…",
+      "relist": "正在重新刊登…"
+    },
+    "badPrice": "請輸入大於零的整數銀幣價格，最多 18 位數。",
+    "badName": "請輸入遊戲內角色名稱，最多 100 個字元。",
+    "failed": "無法發布這筆刊登。請再試一次。",
+    "doneTitle": {
+      "list": "覺醒物品已刊登",
+      "update": "覺醒物品刊登已更新",
+      "relist": "覺醒物品已重新刊登"
+    },
+    "doneNow": {
+      "list": "剛剛刊登",
+      "update": "剛剛更新",
+      "relist": "剛剛重新刊登"
+    },
+    "doneDelivery": {
+      "list": "刊登已發布",
+      "update": "刊登已更新",
+      "relist": "物品已重新刊登"
+    },
+    "doneWebsite": {
+      "list": "AFM 網站：已發布",
+      "update": "AFM 網站：價格已更新",
+      "relist": "AFM 網站：已重新刊登"
+    },
+    "discord": {
+      "posted": "Discord：已發布",
+      "postedHelp": "這筆刊登已在 AFM 網站和 Discord 上顯示。",
+      "notLinked": "Discord：未發布。請確認你的 AFM 帳號已連結 Discord。",
+      "notMember": "Discord：未發布。請確認 AFM 連結的 Discord 帳號已加入 AFM Discord 伺服器。",
+      "rateLimited": "Discord：發文頻率受限，這筆刊登目前只在網站上顯示。",
+      "rateLimitedHelp": "Discord 限制了發文頻率。AFM 網站上的刊登仍然有效。",
+      "failed": "Discord：發文失敗，這筆刊登只在網站上顯示。",
+      "failedHelp": "AFM 網站刊登成功，但 Discord 公告失敗。",
+      "pending": "Discord：等待發布",
+      "pendingHelp": "AFM 網站上的刊登已生效，Discord 仍在處理中。",
+      "unknown": "Discord：無法確認是否發布，這筆刊登只在網站上顯示。",
+      "notPosted": "Discord：未發布"
+    },
+    "notUpdated": "未套用更新",
+    "notPosted": "未發布",
+    "websiteUnchanged": "AFM 網站：現有刊登沒有變動",
+    "websiteNotPosted": "AFM 網站：未發布",
+    "unchangedHelp": "現有刊登沒有變動。請修正問題後再試一次。",
+    "notPostedHelp": "沒有發布任何內容。請修正問題後再試一次。"
+  }
+}
