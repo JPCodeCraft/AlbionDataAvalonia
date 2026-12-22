@@ -164,7 +164,7 @@
                 </controls:ActionRow>
                 <WrapPanel>
                     <controls:FilterField Label="FilterField">
-                        <TextBox Width="230" Watermark="Search" />
+                        <TextBox Width="230" PlaceholderText="Search" />
                     </controls:FilterField>
                     <controls:FilterField Label="With a combo box">
                         <ComboBox Width="140" ItemsSource="{Binding Choices}" SelectedIndex="0" />

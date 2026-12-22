@@ -59,7 +59,7 @@ public sealed class CsvExportDialog : AppDialog<CsvExportOptions>
 
     private TextBox Field(string name, string value, string watermark)
     {
-        var box = new TextBox { Text = value, MaxLength = 4, MinWidth = 120, Watermark = watermark };
+        var box = new TextBox { Text = value, MaxLength = 4, MinWidth = 120, PlaceholderText = watermark };
         AutomationProperties.SetName(box, name);
         box.TextChanged += (_, _) =>
         {

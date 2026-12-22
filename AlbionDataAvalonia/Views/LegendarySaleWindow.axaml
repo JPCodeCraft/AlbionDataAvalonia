@@ -32,7 +32,7 @@
                                      AutomationProperties.Name="{l:T awakened.sale.priceName}"
                                      FontSize="{DynamicResource UiFontSizeHeading}"
                                      FontWeight="SemiBold"
-                                     Watermark="{l:T awakened.sale.price}"
+                                     PlaceholderText="{l:T awakened.sale.price}"
                                      MaxLength="18" />
                             <TextBlock Grid.Column="1"
                                        Classes="UiSectionTitle"
@@ -120,7 +120,7 @@
                             <TextBox Text="{Binding InGameName}"
                                      IsEnabled="{Binding CanEditInputs}"
                                      AutomationProperties.Name="{l:T awakened.sale.contact}"
-                                     Watermark="{l:T awakened.sale.contactHint}"
+                                     PlaceholderText="{l:T awakened.sale.contactHint}"
                                      MaxLength="100" />
                         </StackPanel>
                     </StackPanel>

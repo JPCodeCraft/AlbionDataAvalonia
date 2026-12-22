@@ -112,7 +112,7 @@
                         <controls:SettingsRow Classes="Inset" Padding="30,10,14,12" IsEnabled="{Binding Sharing.CanEdit}">
                             <StackPanel Spacing="8">
                                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                                    <TextBox Text="{Binding Sharing.FriendInput}" Watermark="{l:T settings.uploads.sharing.friendInput}" AutomationProperties.Name="{l:T settings.uploads.sharing.friendInputName}" />
+                                    <TextBox Text="{Binding Sharing.FriendInput}" PlaceholderText="{l:T settings.uploads.sharing.friendInput}" AutomationProperties.Name="{l:T settings.uploads.sharing.friendInputName}" />
                                     <Button Grid.Column="1" Classes="UiAction" Content="{l:T settings.uploads.sharing.add}"
                                             Command="{Binding Sharing.AddCommand}" IsEnabled="{Binding Sharing.CanAdd}" />
                                 </Grid>

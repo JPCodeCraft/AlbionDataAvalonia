@@ -13,7 +13,7 @@
     <Grid RowDefinitions="Auto,Auto,Auto,*,Auto">
         <WrapPanel Margin="0,8,0,0">
             <controls:FilterField Label="{l:T trades.filters.search}">
-                <TextBox Text="{Binding FilterText}" Name="FilterBox" Width="230" Watermark="{l:T trades.filters.searchHint}" />
+                <TextBox Text="{Binding FilterText}" Name="FilterBox" Width="230" PlaceholderText="{l:T trades.filters.searchHint}" />
             </controls:FilterField>
             <controls:FilterField Label="{l:T trades.filters.count}">
                 <ComboBox ItemsSource="{Binding TradesToLoadOptions}" SelectedItem="{Binding SelectedTradesToLoad}" Width="120" />

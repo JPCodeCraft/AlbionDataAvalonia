@@ -204,7 +204,7 @@ public sealed class LazyItemImage
 
     private static bool IsAttached(Image image)
     {
-        return image.GetVisualRoot() is not null;
+        return image.IsAttachedToVisualTree();
     }
 
     private static int NormalizeQuality(int quality)

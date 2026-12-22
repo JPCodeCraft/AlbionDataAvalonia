@@ -665,18 +665,18 @@
                             <!-- An empty date leaves that side of the range open; the time shows once a date is set. -->
                             <controls:FilterField Label="{l:T activity.items.from}" IsVisible="{Binding Time.IsCustom}">
                                 <StackPanel Orientation="Horizontal" Spacing="6">
-                                    <CalendarDatePicker SelectedDate="{Binding Time.FromDate}" Watermark="{l:T activity.items.earliest}" Width="150" AutomationProperties.Name="{l:T activity.items.fromDate}" />
+                                    <CalendarDatePicker SelectedDate="{Binding Time.FromDate}" PlaceholderText="{l:T activity.items.earliest}" Width="150" AutomationProperties.Name="{l:T activity.items.fromDate}" />
                                     <TimePicker SelectedTime="{Binding Time.FromTime}" IsVisible="{Binding Time.HasFromDate}" AutomationProperties.Name="{l:T activity.items.fromTime}" />
                                 </StackPanel>
                             </controls:FilterField>
                             <controls:FilterField Label="{l:T activity.items.to}" IsVisible="{Binding Time.IsCustom}">
                                 <StackPanel Orientation="Horizontal" Spacing="6">
-                                    <CalendarDatePicker SelectedDate="{Binding Time.ToDate}" Watermark="{l:T activity.items.now}" Width="150" AutomationProperties.Name="{l:T activity.items.toDate}" />
+                                    <CalendarDatePicker SelectedDate="{Binding Time.ToDate}" PlaceholderText="{l:T activity.items.now}" Width="150" AutomationProperties.Name="{l:T activity.items.toDate}" />
                                     <TimePicker SelectedTime="{Binding Time.ToTime}" IsVisible="{Binding Time.HasToDate}" AutomationProperties.Name="{l:T activity.items.toTime}" />
                                 </StackPanel>
                             </controls:FilterField>
                             <controls:FilterField Label="{l:T activity.items.searchLoot}">
-                                <TextBox Text="{Binding LootSearch}" Watermark="{l:T activity.items.searchHint}" Width="230">
+                                <TextBox Text="{Binding LootSearch}" PlaceholderText="{l:T activity.items.searchHint}" Width="230">
                                     <TextBox.KeyBindings>
                                         <KeyBinding Gesture="Enter" Command="{Binding ApplyLootFiltersCommand}" />
                                     </TextBox.KeyBindings>
