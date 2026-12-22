@@ -181,9 +181,9 @@
                             <controls:SegmentedSelector ItemsSource="{Binding LootEmvOptions}" SelectedIndex="{Binding UserSettings.LootEmvIndex}"
                                                         AutomationProperties.Name="Loot value" />
                         </controls:SettingsRow>
-                        <controls:SettingsRow Title="Silver decimals" Hint="{Binding SilverDecimalsText}">
-                            <controls:SegmentedSelector ItemsSource="{Binding SilverDecimalOptions}" SelectedItem="{Binding SelectedSilverDecimals, Mode=TwoWay}"
-                                                        AutomationProperties.Name="Silver decimals" />
+                        <controls:SettingsRow Title="Decimals in short numbers" Hint="{Binding NumberDecimalsText}">
+                            <controls:SegmentedSelector ItemsSource="{Binding NumberDecimalOptions}" SelectedItem="{Binding SelectedNumberDecimals, Mode=TwoWay}"
+                                                        AutomationProperties.Name="Decimals in short numbers" />
                         </controls:SettingsRow>
                         <controls:SettingsRow>
                             <Expander Classes="Plain" Header="How sessions work" IsExpanded="False"

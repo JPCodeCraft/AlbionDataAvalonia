@@ -260,8 +260,9 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
     {
         shownSeconds = snapshot.PartySeconds;
         ClockText = UiFormat.Clock(TimeSpan.FromSeconds(snapshot.PartySeconds));
-        // Rows are rebuilt only when the counts, a weapon, a choice or the open player changed, or the spell names arrived.
-        var key = (version, tracker?.Meter.WeaponVersion ?? 0, Metric, Range, rangeLabel, target, expandedActorId, tracker?.Spells.IsLoaded ?? false);
+        // Rows are rebuilt only when the counts, a weapon, a choice, the decimals or the open player changed, or the spell names arrived.
+        var key = (version, tracker?.Meter.WeaponVersion ?? 0, Metric, Range, rangeLabel, target, expandedActorId, tracker?.Spells.IsLoaded ?? false,
+            UiFormat.CompactDecimals);
         if (Equals(key, shownKey)) return;
         shownKey = key;
         ApplyTargets(snapshot.Targets, target);

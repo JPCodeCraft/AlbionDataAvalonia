@@ -113,9 +113,9 @@ public partial class ActivityCurrentViewModel : ObservableObject, IDisposable
         CurrentLiveTimeline = null;
     }
 
-    internal void OnSilverDecimalsChanged()
+    internal void OnNumberDecimalsChanged()
     {
-        foreach (var row in CurrentRuns) row.RefreshSilver();
+        foreach (var row in CurrentRuns) row.RefreshNumbers();
         // Everything else is read again, as for another scope.
         OnScopeChanged();
     }

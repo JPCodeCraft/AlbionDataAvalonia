@@ -159,7 +159,8 @@ internal sealed class ActivityLiveTimelineCanvas : Control
         {
             var y = plot.Bottom - plot.Height * line / 3;
             context.DrawLine(GridPen, new Point(plot.Left, y), new Point(plot.Right, y));
-            Text(context, UiFormat.Compact(max * line / 3), new Point(plot.Left - 7, y - 7), 11, UiPalette.Muted, rightAligned: true);
+            // The scale is round and its margin narrow, so it keeps one decimal.
+            Text(context, UiFormat.Compact(max * line / 3, 1), new Point(plot.Left - 7, y - 7), 11, UiPalette.Muted, rightAligned: true);
         }
         Text(context, RateUnit, new Point(3, ChartTop - 19), 10, UiPalette.Muted);
         using (context.PushClip(plot))
@@ -478,9 +479,9 @@ internal sealed class ActivityLiveTimelineCanvas : Control
             Add("Healing done", summary.HealingDone, $" ({UiFormat.Compact(rates.HealingPerSecond)} HPS)");
             Add("Healing received", summary.HealingReceived);
             Add("Combat fame", summary.CombatFame, summary.PvpFame > 0 ? $" (PvP {UiFormat.Compact(summary.PvpFame)})" : "");
-            if (summary.Silver > 0) lines.Add($"Silver: {UiFormat.Silver(summary.Silver)}");
+            Add("Silver", summary.Silver);
             if (summary.LootItems > 0)
-                lines.Add($"Loot: {UiFormat.Compact(summary.LootItems)} items · " + (summary.LootValue > 0 ? $"EMV {UiFormat.Silver(summary.LootValue)} silver" : "EMV unavailable"));
+                lines.Add($"Loot: {UiFormat.Compact(summary.LootItems)} items · " + (summary.LootValue > 0 ? $"EMV {UiFormat.Compact(summary.LootValue)} silver" : "EMV unavailable"));
             var kills = new List<string>();
             if (summary.MobKills > 0) kills.Add(UiFormat.Count(summary.MobKills, "mob"));
             if (summary.PlayerKills > 0) kills.Add(UiFormat.Count(summary.PlayerKills, "player") + ActivityDisplay.NonLethal(summary.NonLethalPlayerKills));

@@ -361,22 +361,22 @@ public partial class MainViewModel : ViewModelBase
     }
 
     // Settings > Uploads & sharing edits the same saved values as the sidebar quick settings, and Settings > Trackers
-    // the decimals the Activity page shows silver with.
+    // the decimals of the Activity page's short numbers.
     private void OnUserSettingsPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName is not (nameof(UserSettings.UploadToAfmOnly)
             or nameof(UserSettings.ContributeToPublic)
             or nameof(UserSettings.ShareWithFriends)
-            or nameof(UserSettings.SilverDecimals)))
+            or nameof(UserSettings.NumberDecimals)))
         {
             return;
         }
 
         if (UiDispatch.Repost(() => OnUserSettingsPropertyChanged(sender, e))) return;
 
-        if (e.PropertyName == nameof(UserSettings.SilverDecimals))
+        if (e.PropertyName == nameof(UserSettings.NumberDecimals))
         {
-            _activityViewModel.OnSilverDecimalsChanged();
+            _activityViewModel.OnNumberDecimalsChanged();
             return;
         }
 

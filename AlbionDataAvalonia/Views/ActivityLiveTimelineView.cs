@@ -526,7 +526,7 @@ public sealed class ActivityLiveTimelineView : UserControl
         };
         var value = new TextBlock
         {
-            Text = mob ? "×" + UiFormat.Whole(entry.Count) : entry.Unpriced > 0 && entry.Value <= 0 ? "no price" : UiFormat.Silver(entry.Value),
+            Text = mob ? "×" + UiFormat.Whole(entry.Count) : entry.Unpriced > 0 && entry.Value <= 0 ? "no price" : UiFormat.Compact(entry.Value),
             FontSize = ChartDrawing.TooltipLineSize,
             FontWeight = FontWeight.SemiBold,
             VerticalAlignment = VerticalAlignment.Center

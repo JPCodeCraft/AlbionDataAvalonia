@@ -267,12 +267,12 @@ public partial class ActivityViewModel : ViewModelBase, IDisposable
         if (isActive) _ = RunSafelyAsync(RefreshVisibleAsync);
     }
 
-    /// <summary>Shows silver with the decimals now set in <see cref="Ui.UiFormat.SilverDecimals"/>.</summary>
-    internal void OnSilverDecimalsChanged()
+    /// <summary>Shows short numbers with the decimals now set in <see cref="Ui.UiFormat.CompactDecimals"/>.</summary>
+    internal void OnNumberDecimalsChanged()
     {
-        Current.OnSilverDecimalsChanged();
-        History.OnSilverDecimalsChanged();
-        Items.OnSilverDecimalsChanged();
+        Current.OnNumberDecimalsChanged();
+        History.OnNumberDecimalsChanged();
+        Items.OnNumberDecimalsChanged();
         if (isActive) _ = RunSafelyAsync(RefreshVisibleAsync);
     }
 

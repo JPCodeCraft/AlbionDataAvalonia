@@ -60,21 +60,21 @@ public sealed partial class ActivityStreamerViewModel : ViewModelBase, IDisposab
     public bool IsLarge => Settings.StreamerSizeIndex == 2;
     public bool ShowCards => Settings.StreamerSizeIndex is 1 or 2;
     // Mini has a fixed width that fits totals in the hundreds of millions, so a crop in the streaming app stays put as numbers grow.
-    // Each silver decimal more than one widens the sizes whose silver lines have no room for another digit.
+    // Each decimal more than one widens the sizes whose lines have no room for another digit.
     public double WindowWidth
     {
         get
         {
-            var extraDigits = Settings.SilverDecimals - 1;
+            var extraDigits = Settings.NumberDecimals - 1;
             return Settings.StreamerSizeIndex switch { 3 => 96 + 8 * extraDigits, 0 => 250 + 22 * extraDigits, 1 => 330, _ => 380 + 24 * extraDigits };
         }
     }
-    public string SilverPerHourShortText => SilverPerHourShort(Summary.Rates.SilverPerHour + Summary.Rates.LootValuePerHour + Summary.Rates.ResourceValuePerHour);
+    public string SilverPerHourShortText => PerHourShort(Summary.Rates.SilverPerHour + Summary.Rates.LootValuePerHour + Summary.Rates.ResourceValuePerHour);
     // Small's fame is the total, as on the Activity page, so it shows with either section it comes from.
     public bool ShowFame => Settings.StreamerShowCombat || Settings.StreamerShowGathering;
-    public string FamePerHourShortText => Summary.HasRecordedDuration ? $"{UiFormat.Compact(Summary.Rates.FamePerHour)} / h" : "";
+    public string FamePerHourShortText => PerHourShort(Summary.Rates.FamePerHour);
     public string DpsShortText => Summary.IsImported ? "" : $"{UiFormat.Compact(Summary.Rates.DamagePerSecond)} DPS";
-    public string GatheredPerHourShortText => SilverPerHourShort(Summary.Rates.ResourceValuePerHour);
+    public string GatheredPerHourShortText => PerHourShort(Summary.Rates.ResourceValuePerHour);
     public bool ShowChart => Settings.StreamerShowChart && HasSession && !IsSmall && !IsMini;
     public bool ShowNothingSelected => !IsMini && !Settings.StreamerShowSilver && !Settings.StreamerShowCombat &&
         !Settings.StreamerShowGathering && !Settings.StreamerShowChart;
@@ -107,14 +107,14 @@ public sealed partial class ActivityStreamerViewModel : ViewModelBase, IDisposab
         OnPropertyChanged(nameof(GatheredPerHourShortText));
     }
 
-    private string SilverPerHourShort(double rate) => Summary.HasRecordedDuration ? $"{UiFormat.Silver(rate)} / h" : "";
+    private string PerHourShort(double rate) => Summary.HasRecordedDuration ? $"{UiFormat.Compact(rate)} / h" : "";
 
     partial void OnHasSessionChanged(bool value) => OnPropertyChanged(nameof(ShowChart));
 
     private void OnSettingsChanged(object? sender, PropertyChangedEventArgs args)
     {
         if (isDisposed || args.PropertyName is not { } name ||
-            !name.StartsWith("Streamer", StringComparison.Ordinal) && name != nameof(UserSettings.SilverDecimals)) return;
+            !name.StartsWith("Streamer", StringComparison.Ordinal) && name != nameof(UserSettings.NumberDecimals)) return;
         Dispatcher.UIThread.Post(() =>
         {
             if (isDisposed) return;

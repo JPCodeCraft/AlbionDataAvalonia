@@ -40,7 +40,7 @@ public sealed class ActivityPlaySessionRow : ObservableObject
     public string RunsText => UiFormat.Count(Runs.Count, "run");
     public bool HasSeveralRuns => Runs.Count > 1;
     public string TagsText => ActivityDisplay.Tags(summary.Tags);
-    public string TotalSilverText => UiFormat.Silver(summary.Silver + summary.LootValue + summary.ResourceValue);
+    public string TotalSilverText => UiFormat.Compact(summary.Silver + summary.LootValue + summary.ResourceValue);
     public bool HasTotalSilver => summary.Silver + summary.LootValue + summary.ResourceValue > 0;
     public bool IsImported => summary.IsLegacyAggregate;
     public bool IsPartial => Runs.Any(x => x.IsPartial);
@@ -88,7 +88,7 @@ public sealed class ActivityPlaySessionRow : ObservableObject
 
     public void RefreshDuration() => OnPropertyChanged(nameof(DurationText));
     public void RefreshWhen() => OnPropertyChanged(nameof(WhenText));
-    public void RefreshSilver() => OnPropertyChanged(nameof(TotalSilverText));
+    public void RefreshNumbers() => OnPropertyChanged(string.Empty);
 
     public void SetParty(ActivityPlaySessionHeader source, IReadOnlyList<string> members)
     {

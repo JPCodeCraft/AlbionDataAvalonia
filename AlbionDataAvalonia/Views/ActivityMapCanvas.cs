@@ -538,7 +538,7 @@ public sealed class ActivityMapCanvas : Control
 
     private static ItemRow ItemLine(string uniqueName, int quality, string name, long quantity, long? value, bool missing) =>
         new(uniqueName, quality, $"{name}{(quality > 1 ? $" ({ItemQuality.Format(quality)})" : "")} ×{UiFormat.Whole(quantity)}",
-            missing && value is not > 0 ? "no price" : UiFormat.Silver(value ?? 0));
+            missing && value is not > 0 ? "no price" : UiFormat.Compact(value ?? 0));
 
     // Pickups and gathering list their items, most valuable first; kills list their mobs, the most common first.
     private static IReadOnlyList<ItemRow> GroupItems(ActivityMapMarkerKind kind, IReadOnlyList<ActivityMapMarker> members) =>
@@ -593,7 +593,7 @@ public sealed class ActivityMapCanvas : Control
         return lines;
     }
 
-    private static string Emv(long silver) => $"EMV {UiFormat.Silver(silver)}";
+    private static string Emv(long silver) => $"EMV {UiFormat.Compact(silver)}";
 
     // Kill diamonds and gathering triangles are shared shapes around the origin, moved into place when drawn.
     private static StreamGeometry MarkerShape(ActivityMapMarkerKind kind, double radius)

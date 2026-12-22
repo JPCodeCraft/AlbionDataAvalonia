@@ -159,10 +159,10 @@ public partial class App : Application
         var settings = services.GetRequiredService<SettingsManager>();
         await settings.InitializeSettings();
         // Subscribed before the view models, so they already format with the new decimals when they hear of a change.
-        UiFormat.SilverDecimals = settings.UserSettings.SilverDecimals;
+        UiFormat.CompactDecimals = settings.UserSettings.NumberDecimals;
         settings.UserSettings.PropertyChanged += (_, e) =>
         {
-            if (e.PropertyName == nameof(UserSettings.SilverDecimals)) UiFormat.SilverDecimals = settings.UserSettings.SilverDecimals;
+            if (e.PropertyName == nameof(UserSettings.NumberDecimals)) UiFormat.CompactDecimals = settings.UserSettings.NumberDecimals;
         };
         // The CDN sends the JSON 6 to 18 times smaller when asked; otherwise each start downloads about 26 MB.
         var referenceDataHandler = new System.Net.Http.SocketsHttpHandler { AutomaticDecompression = System.Net.DecompressionMethods.All };

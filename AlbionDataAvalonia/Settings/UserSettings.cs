@@ -274,18 +274,18 @@ public class UserSettings : INotifyPropertyChanged
         }
     }
 
-    // Decimals of short silver amounts, EMV included: 11.2M with one, 11.25M with two, 11.254M with three.
-    private int silverDecimals = 1;
-    public int SilverDecimals
+    // Decimals of short numbers such as silver, fame and damage: 11.3M with one, 11.25M with two, 11.254M with three.
+    private int numberDecimals = 1;
+    public int NumberDecimals
     {
-        get => silverDecimals;
+        get => numberDecimals;
         set
         {
             var clamped = Math.Clamp(value, 1, 3);
-            if (silverDecimals == clamped) return;
-            silverDecimals = clamped;
-            OnPropertyChanged(nameof(SilverDecimals));
-            Log.Information("Silver decimals set to {SilverDecimals}", silverDecimals);
+            if (numberDecimals == clamped) return;
+            numberDecimals = clamped;
+            OnPropertyChanged(nameof(NumberDecimals));
+            Log.Information("Decimals in short numbers set to {NumberDecimals}", numberDecimals);
         }
     }
 

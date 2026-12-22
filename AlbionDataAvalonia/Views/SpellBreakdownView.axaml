@@ -9,7 +9,7 @@
          damage meter and in History › Players; IsCompact keeps each row to name, share and amount for a narrow window. -->
     <UserControl.Resources>
         <DataTemplate x:Key="WideSpell" x:DataType="vm:ActivitySpellRow">
-            <Grid ColumnDefinitions="22,*,90,52,64,210" ColumnSpacing="8" Height="26">
+            <Grid ColumnDefinitions="22,*,90,52,64,240" ColumnSpacing="8" Height="26">
                 <Image Width="22" Height="22" Stretch="Uniform" items:LazySpellImage.SpellUniqueName="{Binding Icon}" />
                 <TextBlock Grid.Column="1" Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                 <ProgressBar Grid.Column="2" Classes="UiMeterBar" Value="{Binding ShareBar}"
@@ -23,7 +23,7 @@
             </Grid>
         </DataTemplate>
         <DataTemplate x:Key="CompactSpell" x:DataType="vm:ActivitySpellRow">
-            <Grid ColumnDefinitions="18,*,Auto,48" ColumnSpacing="6" Height="22">
+            <Grid ColumnDefinitions="18,*,Auto,58" ColumnSpacing="6" Height="22">
                 <ToolTip.Tip>
                     <TextBlock><Run Text="{Binding HitsText, Mode=OneWay}" /><Run Text=" · avg " /><Run Text="{Binding AverageText, Mode=OneWay}" /><Run Text=" · max " /><Run Text="{Binding BiggestText, Mode=OneWay}" /></TextBlock>
                 </ToolTip.Tip>
