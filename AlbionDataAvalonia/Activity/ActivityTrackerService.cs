@@ -1,6 +1,7 @@
 using Albion.Network;
 using AlbionDataAvalonia.Activity.Models;
 using AlbionDataAvalonia.Items.Services;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Locations;
 using AlbionDataAvalonia.Network.Events;
 using AlbionDataAvalonia.Network.Requests;
@@ -131,13 +132,13 @@ public sealed partial class ActivityTrackerService : IDisposable
         {
             lock (sync)
             {
-                if (storageSuspended) return "Recording suspended: database backlog. Accepted events are pending.";
-                if (!enabled) return "Recording disabled. Saved history remains available.";
-                if (captureSuspended) return "Capture stopped.";
-                if (awaitingContext) return "Waiting for character and map confirmation. Nearby loot can still be observed.";
-                return encounter is not null ? "Recording encounter and session activity."
-                    : session is not null || playSession is not null ? "Recording session activity."
-                    : "Ready. A session starts when you leave town or press Start session.";
+                if (storageSuspended) return AppText.Get("settings.trackers.status.suspended");
+                if (!enabled) return AppText.Get("settings.trackers.status.disabled");
+                if (captureSuspended) return AppText.Get("settings.trackers.status.captureStopped");
+                if (awaitingContext) return AppText.Get("settings.trackers.status.waiting");
+                return encounter is not null ? AppText.Get("settings.trackers.status.encounter")
+                    : session is not null || playSession is not null ? AppText.Get("settings.trackers.status.session")
+                    : AppText.Get("settings.trackers.status.ready");
             }
         }
     }

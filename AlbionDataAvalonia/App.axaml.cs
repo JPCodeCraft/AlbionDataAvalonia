@@ -4,6 +4,7 @@ using AlbionDataAvalonia.DB;
 using AlbionDataAvalonia.Legendary;
 using AlbionDataAvalonia.Items;
 using AlbionDataAvalonia.Items.Services;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Locations;
 using AlbionDataAvalonia.Logging;
 using AlbionDataAvalonia.Maps;
@@ -53,12 +54,16 @@ public partial class App : Application
     private readonly object _shownManualUpdateDialogsLock = new();
     private bool _showMainWindowWhenReady;
 
+    // Set for the copy that Restart now starts, to the process ID of the one that is closing.
+    private const string RestartedFromVariable = "AFM_RESTARTED_FROM";
+
     MainViewModel? vm;
 
     public override void Initialize()
     {
         try
         {
+            WaitForRestartedApp();
             CheckAppAlreadyRunning();
         }
         catch (Exception ex)
@@ -66,6 +71,8 @@ public partial class App : Application
             Log.Warning(ex, "Failed to check whether app is already running.");
         }
 
+        // Before any XAML: the tray menu reads its texts here.
+        AppText.Use(SettingsManager.ReadSavedLanguage());
         AvaloniaXamlLoader.Load(this);
     }
 
@@ -158,6 +165,7 @@ public partial class App : Application
         //INITIALIZE SETTINGS
         var settings = services.GetRequiredService<SettingsManager>();
         await settings.InitializeSettings();
+        StreamerSettingsViewModel.TranslateDefaultLabels(settings.UserSettings);
         // Subscribed before the view models, so they already format with the new decimals when they hear of a change.
         UiFormat.CompactDecimals = settings.UserSettings.NumberDecimals;
         settings.UserSettings.PropertyChanged += (_, e) =>
@@ -493,6 +501,27 @@ public partial class App : Application
         lock (app._shutdownLock) return app._shutdownTask ??= app.StopServicesAsync();
     }
 
+    /// <summary>Closes the app as Exit does and opens it again, with its window on screen whatever the startup setting.</summary>
+    public static async Task RestartAsync()
+    {
+        if (Environment.ProcessPath is not { } path) return;
+        Log.Information("Restarting the application");
+        await ShutdownAsync();
+        var start = new ProcessStartInfo(path) { UseShellExecute = false };
+        start.Environment[RestartedFromVariable] = Environment.ProcessId.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        try
+        {
+            Process.Start(start);
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "Could not open the application again. It closes and has to be opened by hand.");
+        }
+
+        Log.CloseAndFlush();
+        Environment.Exit(0);
+    }
+
     public static bool IsShuttingDown => Current is App { _shutdownTask: not null };
 
     private async Task StopServicesAsync()
@@ -554,6 +583,23 @@ public partial class App : Application
         desktop.MainWindow.WindowState = WindowState.Normal;
         desktop.MainWindow.IsVisible = true;
         desktop.MainWindow.Activate();
+    }
+
+    // The closing app still runs for a moment, and a second one with its name would stop itself.
+    private void WaitForRestartedApp()
+    {
+        var restartedFrom = Environment.GetEnvironmentVariable(RestartedFromVariable);
+        if (restartedFrom is null) return;
+        Environment.SetEnvironmentVariable(RestartedFromVariable, null);
+        _showMainWindowWhenReady = true;
+        try
+        {
+            if (int.TryParse(restartedFrom, out var id)) Process.GetProcessById(id).WaitForExit(TimeSpan.FromSeconds(10));
+        }
+        catch (ArgumentException)
+        {
+            // It has already closed.
+        }
     }
 
     private void CheckAppAlreadyRunning()

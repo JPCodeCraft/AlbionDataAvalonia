@@ -3,19 +3,20 @@
              xmlns:vm="clr-namespace:AlbionDataAvalonia.ViewModels"
              xmlns:views="clr-namespace:AlbionDataAvalonia.Views"
              xmlns:controls="using:AlbionDataAvalonia.Views.Controls"
+             xmlns:l="using:AlbionDataAvalonia.Localization"
              x:Class="AlbionDataAvalonia.Views.StreamerSettingsView"
              x:DataType="vm:StreamerSettingsViewModel">
     <!-- The Page class comes from SettingsView, which holds this tab. -->
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
         <StackPanel Classes="Page">
             <TextBlock Classes="UiLabel" Margin="2,0,0,0" TextWrapping="Wrap"
-                       Text="Up to three compact windows with your numbers. Capture each one as a window source in your streaming app." />
+                       Text="{l:T settings.streamer.intro}" />
 
             <controls:ActionRow>
                 <WrapPanel>
                     <controls:SegmentedSelector ItemsSource="{Binding Tabs}" SelectedItem="{Binding SelectedTab, Mode=TwoWay}"
-                                                AutomationProperties.Name="Streamer view" />
-                    <Button Content="Add view" Command="{Binding AddViewCommand}" IsVisible="{Binding CanAddView}" Height="32" VerticalContentAlignment="Center" Margin="4,0,0,4" />
+                                                AutomationProperties.Name="{l:T settings.streamer.view}" />
+                    <Button Content="{l:T settings.streamer.addView}" Command="{Binding AddViewCommand}" IsVisible="{Binding CanAddView}" Height="32" VerticalContentAlignment="Center" Margin="4,0,0,4" />
                 </WrapPanel>
                 <Button Classes="UiGhost" Content="{Binding RemoveViewText}" Command="{Binding RemoveViewCommand}" IsVisible="{Binding CanRemoveView}" Height="32" VerticalContentAlignment="Center" VerticalAlignment="Top" />
             </controls:ActionRow>
@@ -28,57 +29,57 @@
                 </Border>
             </Border>
 
-            <controls:SettingsGroup Header="WHAT IT COUNTS">
-                <controls:SettingsRow Classes="Stacked" Title="Period" Hint="{Binding PeriodText}">
+            <controls:SettingsGroup Header="{l:T settings.streamer.counts.caption}">
+                <controls:SettingsRow Classes="Stacked" Title="{l:T settings.streamer.counts.period}" Hint="{Binding PeriodText}">
                     <WrapPanel>
                         <controls:SegmentedSelector ItemsSource="{Binding PeriodOptions}" SelectedItem="{Binding SelectedPeriod, Mode=TwoWay}"
-                                                    AutomationProperties.Name="Period" />
+                                                    AutomationProperties.Name="{l:T settings.streamer.counts.period}" />
                         <StackPanel Orientation="Horizontal" Spacing="6" Margin="4,0,0,4" IsVisible="{Binding IsLastHours}">
                             <NumericUpDown Value="{Binding LastHours, Mode=TwoWay}" Minimum="1" Maximum="168" Increment="1" FormatString="0" Width="124" Height="32" VerticalContentAlignment="Center"
-                                           AutomationProperties.Name="Hours" />
-                            <TextBlock Classes="UiLabel" Text="hours" VerticalAlignment="Center" />
+                                           AutomationProperties.Name="{l:T settings.streamer.counts.hoursName}" />
+                            <TextBlock Classes="UiLabel" Text="{l:T settings.streamer.counts.hours}" VerticalAlignment="Center" />
                         </StackPanel>
                         <Button Content="{Binding StartStreamText}" Command="{Binding StartStreamCommand}" IsVisible="{Binding IsStream}" Height="32" VerticalContentAlignment="Center" Margin="4,0,0,4" />
                     </WrapPanel>
                 </controls:SettingsRow>
-                <controls:SettingsRow Title="Label" Hint="Shown with the numbers. Leave it empty for none.">
+                <controls:SettingsRow Title="{l:T settings.streamer.counts.label}" Hint="{l:T settings.streamer.counts.labelHint}">
                     <TextBox Text="{Binding View.Label}" MaxLength="30" Width="180" VerticalContentAlignment="Center" />
                 </controls:SettingsRow>
-                <controls:SettingsRow Title="Party totals" Hint="Show the party's numbers instead of yours. At Small, Medium and Large sizes, you can also switch it in the window itself.">
+                <controls:SettingsRow Title="{l:T settings.streamer.counts.party}" Hint="{l:T settings.streamer.counts.partyHint}">
                     <ToggleSwitch IsChecked="{Binding View.PartyTotals}" />
                 </controls:SettingsRow>
             </controls:SettingsGroup>
 
-            <controls:SettingsGroup Header="LAYOUT">
-                <controls:SettingsRow Title="Size" Hint="{Binding SizeText}">
+            <controls:SettingsGroup Header="{l:T settings.streamer.layout.caption}">
+                <controls:SettingsRow Title="{l:T settings.streamer.layout.size}" Hint="{Binding SizeText}">
                     <controls:SegmentedSelector ItemsSource="{Binding SizeOptions}" SelectedItem="{Binding SelectedSize, Mode=TwoWay}"
-                                                AutomationProperties.Name="Streamer size" />
+                                                AutomationProperties.Name="{l:T settings.streamer.layout.sizeName}" />
                 </controls:SettingsRow>
-                <controls:SettingsRow Title="Silver totals" IsEnabled="{Binding SectionsApply}">
+                <controls:SettingsRow Title="{l:T settings.streamer.layout.silver}" IsEnabled="{Binding SectionsApply}">
                     <ToggleSwitch IsChecked="{Binding View.ShowSilver}" />
                 </controls:SettingsRow>
-                <controls:SettingsRow Title="Combat" IsEnabled="{Binding SectionsApply}">
+                <controls:SettingsRow Title="{l:T settings.streamer.layout.combat}" IsEnabled="{Binding SectionsApply}">
                     <ToggleSwitch IsChecked="{Binding View.ShowCombat}" />
                 </controls:SettingsRow>
-                <controls:SettingsRow Title="Gathering" IsEnabled="{Binding SectionsApply}">
+                <controls:SettingsRow Title="{l:T settings.streamer.layout.gathering}" IsEnabled="{Binding SectionsApply}">
                     <ToggleSwitch IsChecked="{Binding View.ShowGathering}" />
                 </controls:SettingsRow>
-                <controls:SettingsRow Title="Chart" Hint="{Binding ChartText}" IsEnabled="{Binding SectionsApply}">
+                <controls:SettingsRow Title="{l:T settings.streamer.layout.chart}" Hint="{Binding ChartText}" IsEnabled="{Binding SectionsApply}">
                     <StackPanel Orientation="Horizontal" Spacing="12">
                         <controls:SegmentedSelector ItemsSource="{Binding ChartModeOptions}" SelectedIndex="{Binding View.ChartModeIndex}"
                                                     IsVisible="{Binding View.ShowChart}" VerticalAlignment="Center"
-                                                    AutomationProperties.Name="Chart shows" />
-                        <ToggleSwitch IsChecked="{Binding View.ShowChart}" AutomationProperties.Name="Chart" />
+                                                    AutomationProperties.Name="{l:T settings.streamer.layout.chartShows}" />
+                        <ToggleSwitch IsChecked="{Binding View.ShowChart}" AutomationProperties.Name="{l:T settings.streamer.layout.chart}" />
                     </StackPanel>
                 </controls:SettingsRow>
-                <controls:SettingsRow Title="Green background" Hint="For chroma key in your streaming app.">
+                <controls:SettingsRow Title="{l:T settings.streamer.layout.green}" Hint="{l:T settings.streamer.layout.greenHint}">
                     <ToggleSwitch IsChecked="{Binding View.ChromaKey}" />
                 </controls:SettingsRow>
             </controls:SettingsGroup>
 
             <WrapPanel IsVisible="{Binding CanOpenWindow}">
                 <Button Classes="UiAction UiPrimary" Content="{Binding WindowButtonText}" Command="{Binding ToggleWindowCommand}" Margin="0,0,12,4" />
-                <TextBlock Classes="UiLabel" VerticalAlignment="Center" Text="Left open, it reopens when the client starts." />
+                <TextBlock Classes="UiLabel" VerticalAlignment="Center" Text="{l:T settings.streamer.reopenHint}" />
             </WrapPanel>
         </StackPanel>
     </ScrollViewer>

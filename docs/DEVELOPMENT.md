@@ -94,6 +94,12 @@ reach AODP. Verify history/gold/bandit/festivities uploads remain public. Check 
 Sharing field on a narrow window, and add/remove friends by all three identifiers.
 These UI/capture checks require a signed-in client and live game traffic.
 
+## Languages
+
+The app starts in the language chosen in Settings › General, or the computer's (`AppText.Use` in `App.Initialize`). XAML and view models read each text once, when a screen is built, so another language needs a restart. Restart now closes the app like Exit and starts it again with `AFM_RESTARTED_FROM` set to the closing process's ID: the new copy waits for that process to end, because two copies with the same name would stop each other, and always shows its window.
+
+Streamer view labels are saved as text. The ones the app wrote itself ("Today") are put in the new language at the next start (`StreamerSettingsViewModel.TranslateDefaultLabels`); the player's own stay as typed.
+
 ## macOS packaging
 
 The release workflow seals each macOS `.app` with an ad-hoc signature (`scripts/sign-macos-app.sh`) before zipping it. Without that, only the main executable carries the signature .NET adds, `codesign --verify` reports "code has no resources but signature indicates they must be present", and macOS calls a downloaded copy "damaged" with no way to open it except removing the quarantine flag in Terminal. A sealed ad-hoc bundle gets the "Apple could not verify" prompt instead, and players open it from System Settings › Privacy & Security › Open Anyway.

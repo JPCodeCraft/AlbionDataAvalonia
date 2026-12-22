@@ -76,6 +76,7 @@
 	</ItemGroup>
 	<ItemGroup>
 		<EmbeddedResource Include="ReferenceData\*.gz" LogicalName="ReferenceData.%(Filename)%(Extension)" />
+		<EmbeddedResource Include="Localization\translations\**\*.json" WithCulture="false" LogicalName="Text/%(RecursiveDir)%(Filename).json" />
 	</ItemGroup>
 	<ItemGroup>
 		<Folder Include="Themes\" />

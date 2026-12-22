@@ -1,4 +1,5 @@
 using AlbionDataAvalonia.DB;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Ui;
 using AlbionDataAvalonia.Views;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -13,10 +14,13 @@ using System.Threading.Tasks;
 
 namespace AlbionDataAvalonia.ViewModels;
 
-public sealed partial class DataCleanupRowViewModel(DataCleanupType type, string label) : ObservableObject
+/// <param name="label">The name on its own line.</param>
+/// <param name="nameInSentence">The name inside "Removes all records from trades, mail records."</param>
+public sealed partial class DataCleanupRowViewModel(DataCleanupType type, string label, string nameInSentence) : ObservableObject
 {
     public DataCleanupType Type { get; } = type;
     public string Label { get; } = label;
+    public string NameInSentence { get; } = nameInSentence;
     public bool IsActivity => Type == DataCleanupType.Activity;
     public long Bytes { get; set; }
     public long Rows { get; set; }
@@ -39,25 +43,27 @@ public partial class SettingsViewModel
 
     public IReadOnlyList<DataCleanupRowViewModel> CleanupRows { get; } =
     [
-        new(DataCleanupType.Activity, "Activity"),
-        new(DataCleanupType.Trades, "Trades"),
-        new(DataCleanupType.Mails, "Mail records"),
-        new(DataCleanupType.AwakenedItems, "Awakened items")
+        new(DataCleanupType.Activity, AppText.Get("settings.data.types.activity"), AppText.Get("settings.data.typesInSentence.activity")),
+        new(DataCleanupType.Trades, AppText.Get("settings.data.types.trades"), AppText.Get("settings.data.typesInSentence.trades")),
+        new(DataCleanupType.Mails, AppText.Get("settings.data.types.mails"), AppText.Get("settings.data.typesInSentence.mails")),
+        new(DataCleanupType.AwakenedItems, AppText.Get("settings.data.types.awakenedItems"), AppText.Get("settings.data.typesInSentence.awakenedItems"))
     ];
 
     // Zero days means everything; the open activity session is still kept.
     public IReadOnlyList<Option<int>> CleanupAgeOptions { get; } =
-        [new(30, "30 days"), new(90, "90 days"), new(180, "6 months"), new(365, "1 year"), new(0, "Everything")];
+        [new(30, AppText.Get("settings.data.ages.days30")), new(90, AppText.Get("settings.data.ages.days90")),
+         new(180, AppText.Get("settings.data.ages.months6")), new(365, AppText.Get("settings.data.ages.year1")),
+         new(0, AppText.Get("settings.data.ages.everything"))];
 
     [ObservableProperty] private int selectedCleanupAgeIndex = 1;
     [ObservableProperty] private bool removeOutsidePartyLoot;
     [ObservableProperty] private bool compactAfterCleanup = true;
     [ObservableProperty] private bool isMeasuringStorage;
-    [ObservableProperty] private string databaseSizeText = "Measuring…";
+    [ObservableProperty] private string databaseSizeText = AppText.Get("settings.data.storage.measuring");
     [ObservableProperty] private string storageNoteText = "";
     [ObservableProperty] private IReadOnlyList<StorageSegment> storageSegments = [];
     [ObservableProperty] private IReadOnlyList<StorageLegendItem> storageLegend = [];
-    [ObservableProperty] private string cleanupPreviewText = "Select what to remove.";
+    [ObservableProperty] private string cleanupPreviewText = AppText.Get("settings.data.cleanup.select");
     [ObservableProperty] private string cleanupStatusText = "";
 
     [ObservableProperty]
@@ -108,24 +114,27 @@ public partial class SettingsViewModel
                 row.SizeText = UiFormat.Bytes(measured.Bytes);
                 row.CountText = measured.Type switch
                 {
-                    DataCleanupType.Activity => $"{UiFormat.Count(measured.Sessions ?? 0, "session")} · {UiFormat.Count(measured.Rows, "event")}",
-                    DataCleanupType.Trades => UiFormat.Count(measured.Rows, "trade"),
-                    DataCleanupType.Mails => UiFormat.Count(measured.Rows, "mail"),
-                    _ => UiFormat.Count(measured.Rows, "item")
+                    DataCleanupType.Activity => AppText.Get("settings.data.counts.activity", ("sessions", measured.Sessions ?? 0), ("events", measured.Rows)),
+                    DataCleanupType.Trades => AppText.Get("settings.data.counts.trades", ("count", measured.Rows)),
+                    DataCleanupType.Mails => AppText.Get("settings.data.counts.mails", ("count", measured.Rows)),
+                    _ => AppText.Get("settings.data.counts.awakenedItems", ("count", measured.Rows))
                 };
             }
 
-            DatabaseSizeText = $"Database {UiFormat.Bytes(storage.DatabaseBytes)}";
-            StorageNoteText = $"Backups {UiFormat.Bytes(storage.BackupBytes)}" + (storage.IsEstimated ? " · sizes are estimates" : "");
+            DatabaseSizeText = AppText.Get("settings.data.storage.database", ("size", UiFormat.Bytes(storage.DatabaseBytes)));
+            var backupSize = UiFormat.Bytes(storage.BackupBytes);
+            StorageNoteText = storage.IsEstimated
+                ? AppText.Get("settings.data.storage.backupsEstimated", ("size", backupSize))
+                : AppText.Get("settings.data.storage.backups", ("size", backupSize));
             StorageSegments = CleanupRows.Select(row => new StorageSegment(row.Bytes, row.Type))
                 .Append(new StorageSegment(storage.OtherBytes, null)).ToArray();
             StorageLegend = CleanupRows.Select(row => new StorageLegendItem(row.Label, row.SizeText, row.Type))
-                .Append(new StorageLegendItem("Other", UiFormat.Bytes(storage.OtherBytes), null)).ToArray();
+                .Append(new StorageLegendItem(AppText.Get("settings.data.storage.other"), UiFormat.Bytes(storage.OtherBytes), null)).ToArray();
         }
         catch (Exception error)
         {
             Log.Warning(error, "Could not measure stored data.");
-            DatabaseSizeText = "Could not measure the database";
+            DatabaseSizeText = AppText.Get("settings.data.storage.failed");
         }
         finally
         {
@@ -146,11 +155,11 @@ public partial class SettingsViewModel
         var types = CleanupRows.Where(row => row.IsSelected).Select(row => row.Type).ToHashSet();
         if (dataCleanup is null || types.Count == 0)
         {
-            CleanupPreviewText = "Select what to remove.";
+            CleanupPreviewText = AppText.Get("settings.data.cleanup.select");
             return;
         }
 
-        CleanupPreviewText = "Checking…";
+        CleanupPreviewText = AppText.Get("settings.data.cleanup.checking");
         var days = CleanupAgeOptions[Math.Clamp(SelectedCleanupAgeIndex, 0, CleanupAgeOptions.Count - 1)].Value;
         var cutoff = days == 0 ? DateTime.UtcNow : DateTime.UtcNow.AddDays(-days);
         try
@@ -164,26 +173,45 @@ public partial class SettingsViewModel
         catch (Exception error)
         {
             Log.Warning(error, "Could not preview data cleanup.");
-            CleanupPreviewText = "Could not check stored data. Try again.";
+            CleanupPreviewText = AppText.Get("settings.data.cleanup.checkFailed");
         }
     }
 
     private void UpdateCleanupPreviewText()
     {
         if (CleanupPreview is not { } preview) return;
-        var age = CleanupAgeOptions[Math.Clamp(SelectedCleanupAgeIndex, 0, CleanupAgeOptions.Count - 1)];
+        // Null for everything, which has no age to name.
+        var age = CleanupAgeOptions[Math.Clamp(SelectedCleanupAgeIndex, 0, CleanupAgeOptions.Count - 1)].Value switch
+        {
+            30 => AppText.Get("settings.data.agesInSentence.days30"),
+            90 => AppText.Get("settings.data.agesInSentence.days90"),
+            180 => AppText.Get("settings.data.agesInSentence.months6"),
+            365 => AppText.Get("settings.data.agesInSentence.year1"),
+            _ => null
+        };
         if (!preview.HasData)
         {
-            CleanupPreviewText = age.Value == 0 ? "Nothing to remove." : $"Nothing older than {age.Label} to remove.";
+            CleanupPreviewText = age is null
+                ? AppText.Get("settings.data.cleanup.nothing")
+                : AppText.Get("settings.data.cleanup.nothingOlder", ("age", age));
             return;
         }
 
-        var scope = age.Value == 0 ? "Removes all records from" : $"Removes records older than {age.Label} from";
-        var types = string.Join(", ", CleanupRows.Where(row => row.IsSelected).Select(row => row.Label.ToLowerInvariant()));
+        var types = string.Join(", ", CleanupRows.Where(row => row.IsSelected).Select(row => row.NameInSentence));
+        var removes = age is null
+            ? AppText.Get("settings.data.cleanup.removesAll", ("types", types))
+            : AppText.Get("settings.data.cleanup.removesOlder", ("age", age), ("types", types));
         var freed = EstimateFreedBytes(preview);
-        CleanupPreviewText = freed > 0
-            ? $"{scope} {types}. Frees about {UiFormat.Bytes(freed)}{(CompactAfterCleanup ? "" : " once the database is compacted")}."
-            : $"{scope} {types}.";
+        if (freed <= 0)
+        {
+            CleanupPreviewText = removes;
+            return;
+        }
+
+        var size = UiFormat.Bytes(freed);
+        CleanupPreviewText = removes + " " + (CompactAfterCleanup
+            ? AppText.Get("settings.data.cleanup.frees", ("size", size))
+            : AppText.Get("settings.data.cleanup.freesCompacted", ("size", size)));
     }
 
     private long EstimateFreedBytes(DataCleanupPreview preview)
@@ -204,13 +232,17 @@ public partial class SettingsViewModel
     {
         if (CleanupPreview is not { } preview) return "";
         var parts = new List<string>();
-        if (preview.Activity?.HasData == true) parts.Add($"{UiFormat.Count(preview.Activity.Sessions, "activity session")} and {UiFormat.Count(preview.Activity.Events, "event")}");
-        if (preview.Trades > 0) parts.Add(UiFormat.Count(preview.Trades, "trade"));
-        if (preview.Mails > 0) parts.Add(UiFormat.Count(preview.Mails, "mail record"));
-        if (preview.AwakenedItems > 0) parts.Add(UiFormat.Count(preview.AwakenedItems, "awakened item"));
-        var kept = preview.Activity is not null ? " The current activity session is kept." : "";
-        var list = parts.Count > 1 ? $"{string.Join(", ", parts[..^1])} and {parts[^1]}" : parts.FirstOrDefault() ?? "";
-        return $"Permanently delete {list} across all characters and servers?{kept} This cannot be undone.";
+        if (preview.Activity?.HasData == true)
+            parts.Add(AppText.Get("settings.data.cleanup.confirmActivity", ("sessions", preview.Activity.Sessions), ("events", preview.Activity.Events)));
+        if (preview.Trades > 0) parts.Add(AppText.Get("settings.data.cleanup.confirmTrades", ("count", preview.Trades)));
+        if (preview.Mails > 0) parts.Add(AppText.Get("settings.data.cleanup.confirmMails", ("count", preview.Mails)));
+        if (preview.AwakenedItems > 0) parts.Add(AppText.Get("settings.data.cleanup.confirmAwakenedItems", ("count", preview.AwakenedItems)));
+        var list = parts.Count > 1
+            ? AppText.Get("settings.data.cleanup.confirmAnd", ("list", string.Join(", ", parts[..^1])), ("last", parts[^1]))
+            : parts.FirstOrDefault() ?? "";
+        return preview.Activity is null
+            ? AppText.Get("settings.data.cleanup.confirm", ("list", list))
+            : AppText.Get("settings.data.cleanup.confirmKeepsSession", ("list", list));
     }
 
     [RelayCommand]
@@ -219,7 +251,7 @@ public partial class SettingsViewModel
         try
         {
             if (dialogs is null || !CanDeleteData) return;
-            if (await dialogs.ConfirmAsync("Delete stored data?", CleanupConfirmationText(), "Delete")) await ApplyCleanupAsync();
+            if (await dialogs.ConfirmAsync(AppText.Get("settings.data.cleanup.confirmTitle"), CleanupConfirmationText(), AppText.Get("shared.actions.delete"))) await ApplyCleanupAsync();
         }
         catch (Exception error)
         {
@@ -231,17 +263,19 @@ public partial class SettingsViewModel
     {
         if (dataCleanup is null || CleanupPreview is not { HasData: true } preview || IsCleanupBusy) return;
         IsCleanupBusy = true;
-        CleanupStatusText = CompactAfterCleanup ? "Deleting and compacting. This can take a minute…" : "Deleting…";
+        CleanupStatusText = CompactAfterCleanup ? AppText.Get("settings.data.cleanup.deletingCompacting") : AppText.Get("settings.data.cleanup.deleting");
         try
         {
             var deleted = await dataCleanup.CleanupAsync(preview, CompactAfterCleanup);
             var removed = (deleted.Activity?.Events ?? 0) + deleted.Trades + deleted.Mails + deleted.AwakenedItems;
-            CleanupStatusText = $"Deleted {UiFormat.Count(removed, "record")}{(CompactAfterCleanup ? " and compacted the database" : "")}.";
+            CleanupStatusText = CompactAfterCleanup
+                ? AppText.Get("settings.data.cleanup.deletedCompacted", ("count", removed))
+                : AppText.Get("settings.data.cleanup.deleted", ("count", removed));
         }
         catch (Exception error)
         {
             Log.Error(error, "Data cleanup failed.");
-            CleanupStatusText = "Cleanup failed partway. Check what is left below, then try again.";
+            CleanupStatusText = AppText.Get("settings.data.cleanup.failed");
         }
         finally
         {

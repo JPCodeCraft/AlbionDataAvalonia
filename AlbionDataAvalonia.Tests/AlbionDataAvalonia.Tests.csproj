@@ -14,4 +14,7 @@
     </PackageReference>
     <ProjectReference Include="..\AlbionDataAvalonia\AlbionDataAvalonia.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\shared\AFMDataClientCore\tests\Shared\TextProblems.cs" Link="TextProblems.cs" />
+  </ItemGroup>
 </Project>

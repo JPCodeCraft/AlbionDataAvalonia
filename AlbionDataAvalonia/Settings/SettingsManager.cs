@@ -26,6 +26,25 @@ public class SettingsManager
         this.windowsStartupService = windowsStartupService;
     }
 
+    /// <summary>
+    /// The saved language alone. The tray menu is built before the settings load, which can wait for the network.
+    /// </summary>
+    public static string ReadSavedLanguage()
+    {
+        try
+        {
+            var path = Path.Combine(AppData.LocalPath, "UserSettings.json");
+            if (!File.Exists(path)) return "";
+            using var document = JsonDocument.Parse(File.ReadAllText(path));
+            return document.RootElement.TryGetProperty(nameof(UserSettings.Language), out var language) ? language.GetString() ?? "" : "";
+        }
+        catch (Exception ex)
+        {
+            Log.Warning(ex, "Could not read the saved language; following the computer's.");
+            return "";
+        }
+    }
+
     public async Task InitializeSettings()
     {
         LoadUserSettings();

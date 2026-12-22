@@ -1,3 +1,5 @@
+using AFMDataClient.Core.Localization;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Settings;
 using AlbionDataAvalonia.Ui;
 using AlbionDataAvalonia.Views;
@@ -15,7 +17,8 @@ namespace AlbionDataAvalonia.ViewModels;
 public sealed partial class StreamerViewTab(StreamerViewSettings view) : ObservableObject, IOption
 {
     public StreamerViewSettings View { get; } = view;
-    public string Label => $"View {View.Id} · {StreamerSettingsViewModel.PeriodName(View.Period, View.LastHours)}";
+    public string Label => AppText.Get("settings.streamer.viewTab",
+        ("number", View.Id), ("period", StreamerSettingsViewModel.PeriodName(View.Period, View.LastHours)));
     public string? Tip => null;
     public void Refresh() => OnPropertyChanged(nameof(Label));
 }
@@ -70,7 +73,7 @@ public sealed partial class StreamerSettingsViewModel : ViewModelBase
     public bool CanAddView => Tabs.Count < StreamerViewSettings.MaxViews;
     // The first view always stays, so there is something to open.
     public bool CanRemoveView => View.Id != 1;
-    public string RemoveViewText => $"Remove view {View.Id}";
+    public string RemoveViewText => AppText.Get("settings.streamer.removeView", ("number", View.Id));
 
     /// <summary>Adds a view that looks like the selected one and shows a period no other view does.</summary>
     [RelayCommand]
@@ -93,8 +96,9 @@ public sealed partial class StreamerSettingsViewModel : ViewModelBase
     }
 
     public IReadOnlyList<Option<StreamerPeriod>> PeriodOptions { get; } =
-        [new(StreamerPeriod.CurrentRun, "Current run"), new(StreamerPeriod.Session, "Session"), new(StreamerPeriod.LastHours, "Last X hours"),
-         new(StreamerPeriod.Today, "Today"), new(StreamerPeriod.Stream, "This stream")];
+        [new(StreamerPeriod.CurrentRun, AppText.Get("settings.streamer.periods.currentRun")), new(StreamerPeriod.Session, AppText.Get("settings.streamer.periods.session")),
+         new(StreamerPeriod.LastHours, AppText.Get("settings.streamer.periods.lastXHours")), new(StreamerPeriod.Today, AppText.Get("settings.streamer.periods.today")),
+         new(StreamerPeriod.Stream, AppText.Get("settings.streamer.periods.stream"))];
 
     public Option<StreamerPeriod> SelectedPeriod
     {
@@ -110,17 +114,18 @@ public sealed partial class StreamerSettingsViewModel : ViewModelBase
 
     public bool IsLastHours => View.Period == StreamerPeriod.LastHours;
     public bool IsStream => View.Period == StreamerPeriod.Stream;
-    public string StartStreamText => View.StreamStartedAtUtc is null ? "Start now" : "Start over";
+    public string StartStreamText => View.StreamStartedAtUtc is null
+        ? AppText.Get("settings.streamer.counts.startNow") : AppText.Get("settings.streamer.counts.startOver");
     [RelayCommand] private void StartStream() => View.StreamStartedAtUtc = DateTime.UtcNow;
 
     public string PeriodText => View.Period switch
     {
-        StreamerPeriod.CurrentRun => "The run you're in, such as one dungeon or Mists visit.",
-        StreamerPeriod.LastHours => $"Adds up your sessions from the last {UiFormat.Count(View.LastHours, "hour")}.",
-        StreamerPeriod.Today => "Adds up your sessions since midnight, your time.",
-        StreamerPeriod.Stream when View.StreamStartedAtUtc is { } started => $"Counting since {StartText(started)}. Start over counts from now.",
-        StreamerPeriod.Stream => "Counts from when you press Start now.",
-        _ => "Your current session, as on the Activity page."
+        StreamerPeriod.CurrentRun => AppText.Get("settings.streamer.periodHints.currentRun"),
+        StreamerPeriod.LastHours => AppText.Get("settings.streamer.periodHints.lastHours", ("hours", View.LastHours)),
+        StreamerPeriod.Today => AppText.Get("settings.streamer.periodHints.today"),
+        StreamerPeriod.Stream when View.StreamStartedAtUtc is { } started => AppText.Get("settings.streamer.periodHints.streamSince", ("time", StartText(started))),
+        StreamerPeriod.Stream => AppText.Get("settings.streamer.periodHints.stream"),
+        _ => AppText.Get("settings.streamer.periodHints.session")
     };
 
     private static string StartText(DateTime startedAtUtc) => UiFormat.ToLocal(startedAtUtc).Date == DateTime.Today
@@ -135,21 +140,44 @@ public sealed partial class StreamerSettingsViewModel : ViewModelBase
         if (followsPeriod) View.Label = DefaultLabel(period, lastHours);
     }
 
-    internal static string PeriodName(StreamerPeriod period, int lastHours) => period switch
+    internal static string PeriodName(StreamerPeriod period, int lastHours) => AppText.Get(PeriodKey(period), ("hours", lastHours));
+
+    private static string PeriodKey(StreamerPeriod period) => "settings.streamer.periods." + period switch
     {
-        StreamerPeriod.CurrentRun => "Current run",
-        StreamerPeriod.LastHours => $"Last {UiFormat.Count(lastHours, "hour")}",
-        StreamerPeriod.Today => "Today",
-        StreamerPeriod.Stream => "This stream",
-        _ => "Session"
+        StreamerPeriod.CurrentRun => "currentRun",
+        StreamerPeriod.LastHours => "lastHours",
+        StreamerPeriod.Today => "today",
+        StreamerPeriod.Stream => "stream",
+        _ => "session"
     };
 
-    private static string DefaultLabel(StreamerPeriod period, int lastHours) =>
-        period == StreamerPeriod.CurrentRun ? "This run" : PeriodName(period, lastHours);
+    private static string DefaultLabel(StreamerPeriod period, int lastHours) => AppText.Get(DefaultLabelKey(period), ("hours", lastHours));
+
+    private static string DefaultLabelKey(StreamerPeriod period) =>
+        period == StreamerPeriod.CurrentRun ? "settings.streamer.periods.thisRun" : PeriodKey(period);
+
+    /// <summary>
+    /// Labels are saved as text, so one the player didn't write is still in the language of the last start. Puts those
+    /// in the language on screen.
+    /// </summary>
+    internal static void TranslateDefaultLabels(UserSettings settings)
+    {
+        if (settings.StreamerLabelLanguage == AppText.Language.Code) return;
+        var saved = settings.StreamerViews.Where(view => view.Label.Length > 0).ToArray();
+        if (saved.Length > 0)
+        {
+            var last = AppText.In(AppLanguages.Find(settings.StreamerLabelLanguage)?.Code ?? AppLanguages.English.Code);
+            foreach (var view in saved)
+                if (view.Label == last.Get(DefaultLabelKey(view.Period), ("hours", view.LastHours))) view.Label = DefaultLabel(view.Period, view.LastHours);
+        }
+
+        settings.StreamerLabelLanguage = AppText.Language.Code;
+    }
 
     // From smallest to largest; their numbers are the order they were added in.
-    public IReadOnlyList<Option<int>> SizeOptions { get; } = [new(StreamerViewSettings.MiniSize, "Mini"),
-        new(StreamerViewSettings.OneLineSize, "One line"), new(0, "Small"), new(1, "Medium"), new(2, "Large")];
+    public IReadOnlyList<Option<int>> SizeOptions { get; } = [new(StreamerViewSettings.MiniSize, AppText.Get("settings.streamer.sizes.mini")),
+        new(StreamerViewSettings.OneLineSize, AppText.Get("settings.streamer.sizes.oneLine")), new(0, AppText.Get("settings.streamer.sizes.small")),
+        new(1, AppText.Get("settings.streamer.sizes.medium")), new(2, AppText.Get("settings.streamer.sizes.large"))];
 
     public Option<int> SelectedSize
     {
@@ -159,21 +187,30 @@ public sealed partial class StreamerSettingsViewModel : ViewModelBase
 
     // Mini and one line always show the same three numbers, so the section switches don't apply to them.
     public bool SectionsApply => View.SizeIndex is not (StreamerViewSettings.MiniSize or StreamerViewSettings.OneLineSize);
-    public IReadOnlyList<Option<int>> ChartModeOptions { get; } = [new(0, "Combat"), new(1, "Gathering"), new(2, "Fame")];
+    public IReadOnlyList<Option<int>> ChartModeOptions { get; } =
+        [new(0, AppText.Get("settings.streamer.layout.combat")), new(1, AppText.Get("settings.streamer.layout.gathering")),
+         new(2, AppText.Get("settings.streamer.layout.fame"))];
 
     public string SizeText => View.SizeIndex switch
     {
-        StreamerViewSettings.MiniSize => "Time, total silver and silver per hour only, in three lines.",
-        StreamerViewSettings.OneLineSize => "Time, total silver and silver per hour only, side by side.",
-        0 => "Main numbers only, without the chart.",
-        2 => "Adds breakdowns and the run's name.",
-        _ => "Numbers and chart."
+        StreamerViewSettings.MiniSize => AppText.Get("settings.streamer.sizeHints.mini"),
+        StreamerViewSettings.OneLineSize => AppText.Get("settings.streamer.sizeHints.oneLine"),
+        0 => AppText.Get("settings.streamer.sizeHints.small"),
+        2 => AppText.Get("settings.streamer.sizeHints.large"),
+        _ => AppText.Get("settings.streamer.sizeHints.medium")
     };
 
-    public string ChartText => View.SizeIndex is 1 or 2 ? "" : "Shows at Medium and Large sizes.";
+    public string ChartText => View.SizeIndex is 1 or 2 ? "" : AppText.Get("settings.streamer.layout.chartHint");
 
     public bool CanOpenWindow => windows is not null;
-    public string WindowButtonText => $"{(windows?.IsOpen(View) == true ? "Close" : "Open")} {(Tabs.Count > 1 ? $"view {View.Id}" : "streamer window")}";
+    public string WindowButtonText => (IsOpen: windows?.IsOpen(View) == true, HasSeveral: Tabs.Count > 1) switch
+    {
+        (true, true) => AppText.Get("settings.streamer.closeView", ("number", View.Id)),
+        (true, false) => AppText.Get("settings.streamer.closeWindow"),
+        (false, true) => AppText.Get("settings.streamer.openView", ("number", View.Id)),
+        (false, false) => AppText.Get("settings.streamer.openWindow")
+    };
+
     [RelayCommand] private void ToggleWindow() => windows?.Toggle(View);
 
     /// <summary>Starts the preview when the tab comes on screen and stops it when it leaves.</summary>

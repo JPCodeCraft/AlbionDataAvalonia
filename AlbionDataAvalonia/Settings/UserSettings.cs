@@ -276,6 +276,48 @@ public class UserSettings : INotifyPropertyChanged
         }
     }
 
+    // The language of the app's texts by its code; empty follows the computer. Shows after a restart.
+    private string language = "";
+    public string Language
+    {
+        get => language;
+        set
+        {
+            value ??= "";
+            if (language == value) return;
+            language = value;
+            OnPropertyChanged(nameof(Language));
+            Log.Information("Language set to {Language}", value.Length == 0 ? "the computer's" : value);
+        }
+    }
+
+    // The player has seen that the app follows the computer's language and where to change it.
+    private bool languageNoteSeen;
+    public bool LanguageNoteSeen
+    {
+        get => languageNoteSeen;
+        set
+        {
+            if (languageNoteSeen == value) return;
+            languageNoteSeen = value;
+            OnPropertyChanged(nameof(LanguageNoteSeen));
+        }
+    }
+
+    // The language the streamer views' own labels are saved in. Empty is English, from before there were others.
+    private string streamerLabelLanguage = "";
+    public string StreamerLabelLanguage
+    {
+        get => streamerLabelLanguage;
+        set
+        {
+            value ??= "";
+            if (streamerLabelLanguage == value) return;
+            streamerLabelLanguage = value;
+            OnPropertyChanged(nameof(StreamerLabelLanguage));
+        }
+    }
+
     // Decimals of short numbers such as silver, fame and damage: 11.3M with one, 11.25M with two, 11.254M with three.
     private int numberDecimals = 1;
     public int NumberDecimals

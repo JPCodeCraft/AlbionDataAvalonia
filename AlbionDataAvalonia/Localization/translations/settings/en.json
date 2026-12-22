@@ -1,0 +1,304 @@
+{
+  "general": {
+    "tab": "General",
+    "language": {
+      "caption": "LANGUAGE",
+      "sameComputer": "Same as this computer: {language}",
+      "restartHint": "Restart the client to see it in {language}.",
+      "restart": "Restart now"
+    },
+    "updates": {
+      "caption": "UPDATES",
+      "channel": "Update channel",
+      "stable": "Stable",
+      "beta": "Beta",
+      "stableHint": "Stable builds only.",
+      "betaHint": "Beta builds arrive first and can have bugs."
+    },
+    "startup": {
+      "caption": "STARTUP",
+      "whenStarts": "When the client starts",
+      "whenStartsHint": "The client keeps capturing in every mode.",
+      "showWindow": "Show window",
+      "minimize": "Minimize to taskbar",
+      "hideInTray": "Hide in tray",
+      "withWindows": "Start with Windows",
+      "withWindowsHint": "Open AFM Data Client when you sign in to Windows."
+    },
+    "window": {
+      "caption": "WINDOW BUTTONS",
+      "minimizeToTray": "Minimize hides to tray",
+      "minimizeToTrayHint": "The window leaves the taskbar. Open it again from the tray icon.",
+      "closeToTray": "Close hides to tray",
+      "closeToTrayHint": "The client keeps running. Quit from the tray icon menu."
+    }
+  },
+  "uploads": {
+    "tab": "Uploads & sharing",
+    "signedOut": "Signed out. Market data uploads to the Albion Online Data Project. Sign in to use private mode, sharing and AFM account features.",
+    "orders": {
+      "caption": "MARKET ORDERS",
+      "public": "Public",
+      "publicHint": "Buy and sell orders go to the Albion Online Data Project, where any site or sheet can use them.",
+      "private": "Private mode",
+      "privateHint": "Orders go to AFM only, for your flipper and website price tools. Market history, gold prices, bandit events and festivities stay public."
+    },
+    "sharing": {
+      "caption": "SHARING IN PRIVATE MODE",
+      "users": "Share with other AFM users",
+      "usersHint": "Other AFM users can use your orders in the flipper and price tools. They are not sent to AODP.",
+      "friends": "Share with friends",
+      "friendsHint": "Up to five people, once you’ve added each other. {count} / {max} friends",
+      "friendInput": "User ID, email or AFM username",
+      "friendInputName": "Friend to add",
+      "add": "Add",
+      "remove": "Remove from sharing",
+      "yourId": "Friends add you with your ID",
+      "copyId": "Copy your user ID",
+      "turnOffNote": "Turning sharing off stops new shared uploads. Summaries you already shared expire within two days.",
+      "status": {
+        "signIn": "Sign in to manage private sharing.",
+        "limit": "{max, plural, one {You can share with up to # friend.} other {You can share with up to # friends.}}",
+        "saving": "Saving sharing list…",
+        "saveFailed": "Could not save the friends list. Try again in a moment.",
+        "saved": "Sharing list updated.",
+        "loadFailed": "Failed to load private sharing settings.",
+        "loaded": "Private sharing settings loaded.",
+        "notAdded": "{count, plural, one {Unable to add {entries}. Check the user ID, email or AFM username. If the entry is ambiguous, use the email instead.} other {Unable to add {entries}. Check the user IDs, emails or AFM usernames. For ambiguous entries, use email instead.}}"
+      }
+    },
+    "account": {
+      "caption": "AFM ACCOUNT",
+      "specs": "Upload character specs",
+      "specsHint": "Your specs appear on the AFM website.",
+      "island": "Island tracker",
+      "islandHint": "Tracks island plots and farming collections for your AFM account. After turning it back on, leave and re-enter your island."
+    },
+    "speed": {
+      "caption": "UPLOAD SPEED",
+      "parallelUploads": "Parallel uploads",
+      "parallelUploadsHint": "More parallel uploads clear the queue faster and use more CPU for the proof-of-work each upload needs."
+    }
+  },
+  "trackers": {
+    "tab": "Trackers",
+    "activity": {
+      "caption": "ACTIVITY",
+      "record": "Record activity",
+      "recordHint": "Saves combat, gathering, fishing and loot into local sessions.",
+      "decimals": "Decimals in short numbers",
+      "decimalsHint": "Silver, fame, damage and item counts in Activity, such as {example}. Hundreds show one less: {hundredsExample}.",
+      "sessions": "How sessions work",
+      "sessionsText": "Combat, gathering, fishing, and loot are saved together in local sessions. A session starts when you leave a city, Rest, portal town or hideout for the open world, a dungeon or the Mists, or when you press Start session on the Activity page. Nothing you do in town starts one. Its time runs until you press End session, switch character or turn recording off, or until you stop moving for 30 minutes. Leaving the game or closing the app pauses it, and it continues if you're back within 30 minutes. Each dungeon, Mists visit or stretch of open world is a run inside it, from when you enter it. Records remain until you delete them in Settings › Data & backups.",
+      "partyText": "Party filters change what is shown. All observed loot pickups are recorded while recording is on."
+    },
+    "status": {
+      "kept": "Saved activity remains available until explicitly deleted.",
+      "enabled": "Recording enabled.",
+      "disabled": "Recording disabled. Saved history remains available.",
+      "suspended": "Recording suspended: database backlog. Accepted events are pending.",
+      "captureStopped": "Capture stopped.",
+      "waiting": "Waiting for character and map confirmation. Nearby loot can still be observed.",
+      "encounter": "Recording encounter and session activity.",
+      "session": "Recording session activity.",
+      "ready": "Ready. A session starts when you leave town or press Start session."
+    },
+    "awakened": {
+      "caption": "AWAKENED ITEMS",
+      "track": "Track awakened items",
+      "trackHint": "Detects and stores awakened items. Turning it off keeps existing records."
+    }
+  },
+  "streamer": {
+    "tab": "Streamer",
+    "intro": "Up to three compact windows with your numbers. Capture each one as a window source in your streaming app.",
+    "view": "Streamer view",
+    "viewTab": "View {number} · {period}",
+    "addView": "Add view",
+    "removeView": "Remove view {number}",
+    "counts": {
+      "caption": "WHAT IT COUNTS",
+      "period": "Period",
+      "hoursName": "Hours",
+      "hours": "hours",
+      "startNow": "Start now",
+      "startOver": "Start over",
+      "label": "Label",
+      "labelHint": "Shown with the numbers. Leave it empty for none.",
+      "party": "Party totals",
+      "partyHint": "Show the party's numbers instead of yours. At Small, Medium and Large sizes, you can also switch it in the window itself."
+    },
+    "periods": {
+      "currentRun": "Current run",
+      "thisRun": "This run",
+      "session": "Session",
+      "lastXHours": "Last X hours",
+      "lastHours": "{hours, plural, one {Last # hour} other {Last # hours}}",
+      "today": "Today",
+      "stream": "This stream"
+    },
+    "periodHints": {
+      "currentRun": "The run you're in, such as one dungeon or Mists visit.",
+      "session": "Your current session, as on the Activity page.",
+      "lastHours": "{hours, plural, one {Adds up your sessions from the last # hour.} other {Adds up your sessions from the last # hours.}}",
+      "today": "Adds up your sessions since midnight, your time.",
+      "streamSince": "Counting since {time}. Start over counts from now.",
+      "stream": "Counts from when you press Start now."
+    },
+    "layout": {
+      "caption": "LAYOUT",
+      "size": "Size",
+      "sizeName": "Streamer size",
+      "silver": "Silver totals",
+      "combat": "Combat",
+      "gathering": "Gathering",
+      "fame": "Fame",
+      "chart": "Chart",
+      "chartShows": "Chart shows",
+      "chartHint": "Shows at Medium and Large sizes.",
+      "green": "Green background",
+      "greenHint": "For chroma key in your streaming app."
+    },
+    "sizes": {
+      "mini": "Mini",
+      "oneLine": "One line",
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large"
+    },
+    "sizeHints": {
+      "mini": "Time, total silver and silver per hour only, in three lines.",
+      "oneLine": "Time, total silver and silver per hour only, side by side.",
+      "small": "Main numbers only, without the chart.",
+      "medium": "Numbers and chart.",
+      "large": "Adds breakdowns and the run's name."
+    },
+    "openWindow": "Open streamer window",
+    "closeWindow": "Close streamer window",
+    "openView": "Open view {number}",
+    "closeView": "Close view {number}",
+    "reopenHint": "Left open, it reopens when the client starts."
+  },
+  "data": {
+    "tab": "Data & backups",
+    "storage": {
+      "caption": "STORAGE",
+      "refresh": "Refresh",
+      "measuring": "Measuring…",
+      "failed": "Could not measure the database",
+      "database": "Database {size}",
+      "backups": "Backups {size}",
+      "backupsEstimated": "Backups {size} · sizes are estimates",
+      "other": "Other"
+    },
+    "types": {
+      "activity": "Activity",
+      "trades": "Trades",
+      "mails": "Mail records",
+      "awakenedItems": "Awakened items"
+    },
+    "typesInSentence": {
+      "activity": "activity",
+      "trades": "trades",
+      "mails": "mail records",
+      "awakenedItems": "awakened items"
+    },
+    "counts": {
+      "activity": "{sessions, plural, one {# session} other {# sessions}} · {events, plural, one {# event} other {# events}}",
+      "trades": "{count, plural, one {# trade} other {# trades}}",
+      "mails": "{count, plural, one {# mail} other {# mails}}",
+      "awakenedItems": "{count, plural, one {# item} other {# items}}"
+    },
+    "ages": {
+      "days30": "30 days",
+      "days90": "90 days",
+      "months6": "6 months",
+      "year1": "1 year",
+      "everything": "Everything"
+    },
+    "agesInSentence": {
+      "days30": "older than 30 days",
+      "days90": "older than 90 days",
+      "months6": "older than 6 months",
+      "year1": "older than 1 year"
+    },
+    "cleanup": {
+      "caption": "CLEAN UP",
+      "outsideParty": "Also loot picked up by others outside your party, at any age",
+      "olderThan": "Older than",
+      "olderThanName": "Remove records older than",
+      "compact": "Compact afterwards",
+      "compactTip": "Rewrites the database file so it gets smaller. Recording pauses briefly while it runs.",
+      "deleteButton": "Delete…",
+      "select": "Select what to remove.",
+      "checking": "Checking…",
+      "checkFailed": "Could not check stored data. Try again.",
+      "nothing": "Nothing to remove.",
+      "nothingOlder": "Nothing {age} to remove.",
+      "removesAll": "Removes all records from {types}.",
+      "removesOlder": "Removes records {age} from {types}.",
+      "frees": "Frees about {size}.",
+      "freesCompacted": "Frees about {size} once the database is compacted.",
+      "confirmTitle": "Delete stored data?",
+      "confirm": "Permanently delete {list} across all characters and servers? This cannot be undone.",
+      "confirmKeepsSession": "Permanently delete {list} across all characters and servers? The current activity session is kept. This cannot be undone.",
+      "confirmActivity": "{sessions, plural, one {# activity session} other {# activity sessions}} and {events, plural, one {# event} other {# events}}",
+      "confirmTrades": "{count, plural, one {# trade} other {# trades}}",
+      "confirmMails": "{count, plural, one {# mail record} other {# mail records}}",
+      "confirmAwakenedItems": "{count, plural, one {# awakened item} other {# awakened items}}",
+      "confirmAnd": "{list} and {last}",
+      "deleting": "Deleting…",
+      "deletingCompacting": "Deleting and compacting. This can take a minute…",
+      "deleted": "{count, plural, one {Deleted # record.} other {Deleted # records.}}",
+      "deletedCompacted": "{count, plural, one {Deleted # record and compacted the database.} other {Deleted # records and compacted the database.}}",
+      "failed": "Cleanup failed partway. Check what is left below, then try again."
+    },
+    "backups": {
+      "caption": "BACKUPS",
+      "automatic": "Automatic, every 24 hours",
+      "automaticHint": "Keeps the three newest plus points about 5, 10 and 15 days old. Backups include your history, not your sign-in, so sign in again after restoring.",
+      "restore": "How to restore a backup",
+      "restoreStep1": "1. Exit AFM from the system tray and confirm that it is no longer running.",
+      "restoreStep2": "2. Make a safety copy of the data folder below.",
+      "restoreStep3": "3. Extract the selected backup ZIP. It contains afmdataclient.db.",
+      "restoreStep4": "4. In the data folder, move aside afmdataclient.db and any afmdataclient.db-wal or afmdataclient.db-shm files.",
+      "restoreStep5": "5. Copy the extracted afmdataclient.db into the data folder.",
+      "restoreStep6": "6. Start AFM, verify the restored history, and sign in again."
+    },
+    "folder": {
+      "caption": "DATA FOLDER",
+      "history": "History database",
+      "open": "Open folder"
+    }
+  },
+  "about": {
+    "tab": "About",
+    "version": {
+      "caption": "VERSION",
+      "updatesWindows": "Updates download by themselves and install the next time the client starts. Update now installs one right away.",
+      "updatesOther": "You'll see a notice when an update is ready."
+    },
+    "links": {
+      "caption": "LINKS",
+      "discord": "AFM Discord"
+    },
+    "diagnostics": {
+      "caption": "DIAGNOSTICS",
+      "mode": "Diagnostics mode",
+      "modeHint": "Writes every packet the client uses to a separate file for bug reports. Files are deleted after 2 days. It turns off when the client restarts.",
+      "recording": "Recording packets"
+    },
+    "pow": {
+      "title": "Proof-of-work performance",
+      "summary": "Last {count} of {max} solves. Useful when reporting slow uploads.",
+      "latest": "Latest:",
+      "average": "Average:",
+      "median": "Median:",
+      "percentile95": "95th percentile:",
+      "min": "Min:",
+      "max": "Max:",
+      "stdDev": "Std dev:",
+      "samples": "Samples:"
+    }
+  }
+}

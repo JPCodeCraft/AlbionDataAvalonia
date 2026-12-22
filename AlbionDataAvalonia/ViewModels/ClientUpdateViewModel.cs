@@ -1,3 +1,4 @@
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Ui;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -21,7 +22,7 @@ public partial class ClientUpdateViewModel : ViewModelBase
     [NotifyPropertyChangedFor(nameof(InstallButtonText))]
     private bool isInstalling;
 
-    public string InstallButtonText => IsInstalling ? "Updating…" : "Update now";
+    public string InstallButtonText => IsInstalling ? AppText.Get("app.update.updating") : AppText.Get("app.update.updateNow");
 
     public ClientUpdateViewModel()
     {
@@ -41,7 +42,7 @@ public partial class ClientUpdateViewModel : ViewModelBase
         IsReady = ready is not null;
         ReadyMessage = ready is null
             ? string.Empty
-            : $"Version {ready.Version} installs the next time the client starts.";
+            : AppText.Get("app.update.readyMessage", ("version", ready.Version));
     }
 
     [RelayCommand]

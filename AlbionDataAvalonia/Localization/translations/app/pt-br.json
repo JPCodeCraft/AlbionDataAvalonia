@@ -1,0 +1,7 @@
+{
+  "update": {
+    "updateNow": "Atualizar agora",
+    "updating": "Atualizando…",
+    "readyMessage": "A versão {version} será instalada na próxima vez que o client abrir."
+  }
+}

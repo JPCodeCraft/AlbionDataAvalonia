@@ -1,5 +1,7 @@
-﻿using AlbionDataAvalonia.Auth.Models;
+﻿using AFMDataClient.Core.Localization;
+using AlbionDataAvalonia.Auth.Models;
 using AlbionDataAvalonia.Auth.Services;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Logging;
 using AlbionDataAvalonia.Network.Services;
 using AlbionDataAvalonia.Players;
@@ -367,12 +369,20 @@ public partial class MainViewModel : ViewModelBase
         if (e.PropertyName is not (nameof(UserSettings.UploadToAfmOnly)
             or nameof(UserSettings.ContributeToPublic)
             or nameof(UserSettings.ShareWithFriends)
-            or nameof(UserSettings.NumberDecimals)))
+            or nameof(UserSettings.NumberDecimals)
+            or nameof(UserSettings.Language)
+            or nameof(UserSettings.LanguageNoteSeen)))
         {
             return;
         }
 
         if (UiDispatch.Repost(() => OnUserSettingsPropertyChanged(sender, e))) return;
+
+        if (e.PropertyName is nameof(UserSettings.Language) or nameof(UserSettings.LanguageNoteSeen))
+        {
+            OnPropertyChanged(nameof(ShowsLanguageNote));
+            return;
+        }
 
         if (e.PropertyName == nameof(UserSettings.NumberDecimals))
         {
@@ -560,6 +570,21 @@ public partial class MainViewModel : ViewModelBase
     private void ShowLogs()
     {
         NavigateTo(MainPage.Logs);
+    }
+
+    // Once, on the first start in another language than English, because nobody chose it.
+    public bool ShowsLanguageNote => UserSettings is { Language: "", LanguageNoteSeen: false } && AppText.Language != AppLanguages.English;
+    public string LanguageNoteTitle => AppText.Get("shared.language.noteTitle", ("language", AppText.Language.NativeName));
+
+    [RelayCommand]
+    private void DismissLanguageNote() => _settingsManager.UserSettings.LanguageNoteSeen = true;
+
+    [RelayCommand]
+    private void ChangeLanguage()
+    {
+        DismissLanguageNote();
+        _settingsViewModel.SelectedTabIndex = SettingsViewModel.GeneralTabIndex;
+        NavigateTo(MainPage.Settings);
     }
 
     [RelayCommand]

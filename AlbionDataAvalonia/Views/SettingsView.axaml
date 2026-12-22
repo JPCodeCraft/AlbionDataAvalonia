@@ -5,6 +5,7 @@
              xmlns:vm="clr-namespace:AlbionDataAvalonia.ViewModels"
              xmlns:views="clr-namespace:AlbionDataAvalonia.Views"
              xmlns:controls="using:AlbionDataAvalonia.Views.Controls"
+             xmlns:l="using:AlbionDataAvalonia.Localization"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="AlbionDataAvalonia.Views.SettingsView"
              x:Name="SettingsRoot"
@@ -24,30 +25,41 @@
     </UserControl.Styles>
 
     <TabControl Margin="0,0,20,20" SelectedIndex="{Binding SelectedTabIndex}">
-        <TabItem Header="General">
+        <TabItem Header="{l:T settings.general.tab}">
             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel Classes="Page">
-                    <controls:SettingsGroup Header="UPDATES">
-                        <controls:SettingsRow Title="Update channel" Hint="{Binding UpdateChannelText}">
+                    <controls:SettingsGroup Header="{l:T settings.general.language.caption}">
+                        <controls:SettingsRow Title="{l:T shared.language.title}" Hint="{Binding LanguageText}">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Classes="UiAction" Content="{l:T settings.general.language.restart}" Command="{Binding RestartCommand}"
+                                        IsVisible="{Binding NeedsRestartForLanguage}" />
+                                <ComboBox ItemsSource="{Binding LanguageOptions}" SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}"
+                                          MaxWidth="300" AutomationProperties.Name="{l:T shared.language.title}" />
+                            </StackPanel>
+                        </controls:SettingsRow>
+                    </controls:SettingsGroup>
+
+                    <controls:SettingsGroup Header="{l:T settings.general.updates.caption}">
+                        <controls:SettingsRow Title="{l:T settings.general.updates.channel}" Hint="{Binding UpdateChannelText}">
                             <controls:SegmentedSelector ItemsSource="{Binding UpdateChannelOptions}"
                                                         SelectedIndex="{Binding UpdateChannelIndex}" />
                         </controls:SettingsRow>
                     </controls:SettingsGroup>
 
-                    <controls:SettingsGroup Header="STARTUP">
-                        <controls:SettingsRow Classes="Stacked" Title="When the client starts" Hint="The client keeps capturing in every mode.">
+                    <controls:SettingsGroup Header="{l:T settings.general.startup.caption}">
+                        <controls:SettingsRow Classes="Stacked" Title="{l:T settings.general.startup.whenStarts}" Hint="{l:T settings.general.startup.whenStartsHint}">
                             <controls:SegmentedSelector ItemsSource="{Binding StartupWindowModeOptions}" SelectedIndex="{Binding StartupWindowModeIndex}" />
                         </controls:SettingsRow>
-                        <controls:SettingsRow Title="Start with Windows" Hint="Open AFM Data Client when you sign in to Windows." IsVisible="{Binding IsWindows}">
+                        <controls:SettingsRow Title="{l:T settings.general.startup.withWindows}" Hint="{l:T settings.general.startup.withWindowsHint}" IsVisible="{Binding IsWindows}">
                             <ToggleSwitch IsChecked="{Binding UserSettings.StartWithWindows}" />
                         </controls:SettingsRow>
                     </controls:SettingsGroup>
 
-                    <controls:SettingsGroup Header="WINDOW BUTTONS">
-                        <controls:SettingsRow Title="Minimize hides to tray" Hint="The window leaves the taskbar. Open it again from the tray icon.">
+                    <controls:SettingsGroup Header="{l:T settings.general.window.caption}">
+                        <controls:SettingsRow Title="{l:T settings.general.window.minimizeToTray}" Hint="{l:T settings.general.window.minimizeToTrayHint}">
                             <ToggleSwitch IsChecked="{Binding UserSettings.MinimizeButtonMinimizesToTray}" />
                         </controls:SettingsRow>
-                        <controls:SettingsRow Title="Close hides to tray" Hint="The client keeps running. Quit from the tray icon menu.">
+                        <controls:SettingsRow Title="{l:T settings.general.window.closeToTray}" Hint="{l:T settings.general.window.closeToTrayHint}">
                             <ToggleSwitch IsChecked="{Binding CloseButtonHidesToTray}" />
                         </controls:SettingsRow>
                     </controls:SettingsGroup>
@@ -55,45 +67,45 @@
             </ScrollViewer>
         </TabItem>
 
-        <TabItem Header="Uploads &amp; sharing">
+        <TabItem Header="{l:T settings.uploads.tab}">
             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel Classes="Page">
                     <controls:InfoBanner IsVisible="{Binding !IsUserLoggedIn}"
-                                         Message="Signed out. Market data uploads to the Albion Online Data Project. Sign in to use private mode, sharing and AFM account features." />
+                                         Message="{l:T settings.uploads.signedOut}" />
 
-                    <controls:SettingsGroup Header="MARKET ORDERS">
+                    <controls:SettingsGroup Header="{l:T settings.uploads.orders.caption}">
                         <controls:SettingsRow>
                             <RadioButton Classes="Choice" GroupName="MarketOrders" IsChecked="{Binding IsPublicMode}">
                                 <StackPanel>
-                                    <TextBlock Classes="UiRowTitle" Text="Public" />
-                                    <TextBlock Classes="UiLabel" Margin="0,2,0,0" Text="Buy and sell orders go to the Albion Online Data Project, where any site or sheet can use them." />
+                                    <TextBlock Classes="UiRowTitle" Text="{l:T settings.uploads.orders.public}" />
+                                    <TextBlock Classes="UiLabel" Margin="0,2,0,0" Text="{l:T settings.uploads.orders.publicHint}" />
                                 </StackPanel>
                             </RadioButton>
                         </controls:SettingsRow>
                         <controls:SettingsRow>
                             <RadioButton Classes="Choice" GroupName="MarketOrders" IsChecked="{Binding IsPrivateMode}" IsEnabled="{Binding IsUserLoggedIn}">
                                 <StackPanel>
-                                    <TextBlock Classes="UiRowTitle" Text="Private mode" />
-                                    <TextBlock Classes="UiLabel" Margin="0,2,0,0" Text="Orders go to AFM only, for your flipper and website price tools. Market history, gold prices, bandit events and festivities stay public." />
+                                    <TextBlock Classes="UiRowTitle" Text="{l:T settings.uploads.orders.private}" />
+                                    <TextBlock Classes="UiLabel" Margin="0,2,0,0" Text="{l:T settings.uploads.orders.privateHint}" />
                                 </StackPanel>
                             </RadioButton>
                         </controls:SettingsRow>
                     </controls:SettingsGroup>
 
-                    <controls:SettingsGroup Header="SHARING IN PRIVATE MODE">
-                        <controls:SettingsRow Title="Share with other AFM users" IsEnabled="{Binding CanUsePrivateSharing}"
-                                              Hint="Other AFM users can use your orders in the flipper and price tools. They are not sent to AODP.">
+                    <controls:SettingsGroup Header="{l:T settings.uploads.sharing.caption}">
+                        <controls:SettingsRow Title="{l:T settings.uploads.sharing.users}" IsEnabled="{Binding CanUsePrivateSharing}"
+                                              Hint="{l:T settings.uploads.sharing.usersHint}">
                             <ToggleSwitch IsChecked="{Binding UserSettings.ContributeToPublic}" />
                         </controls:SettingsRow>
-                        <controls:SettingsRow Title="Share with friends" IsEnabled="{Binding CanUsePrivateSharing}"
-                                              Hint="{Binding Sharing.LimitText, StringFormat='Up to five people, once you’ve added each other. {0}'}">
+                        <controls:SettingsRow Title="{l:T settings.uploads.sharing.friends}" IsEnabled="{Binding CanUsePrivateSharing}"
+                                              Hint="{Binding Sharing.LimitText}">
                             <ToggleSwitch IsChecked="{Binding UserSettings.ShareWithFriends}" />
                         </controls:SettingsRow>
                         <controls:SettingsRow Classes="Inset" Padding="30,10,14,12" IsEnabled="{Binding Sharing.CanEdit}">
                             <StackPanel Spacing="8">
                                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                                    <TextBox Text="{Binding Sharing.FriendInput}" Watermark="User ID, email or AFM username" AutomationProperties.Name="Friend to add" />
-                                    <Button Grid.Column="1" Classes="UiAction" Content="Add"
+                                    <TextBox Text="{Binding Sharing.FriendInput}" Watermark="{l:T settings.uploads.sharing.friendInput}" AutomationProperties.Name="{l:T settings.uploads.sharing.friendInputName}" />
+                                    <Button Grid.Column="1" Classes="UiAction" Content="{l:T settings.uploads.sharing.add}"
                                             Command="{Binding Sharing.AddCommand}" IsEnabled="{Binding Sharing.CanAdd}" />
                                 </Grid>
                                 <ItemsControl ItemsSource="{Binding Sharing.Friends}">
@@ -109,8 +121,8 @@
                                                     <TextBlock Text="{Binding Value}" MaxWidth="280" />
                                                     <Button Classes="UiIcon UiGhost" Width="24" Height="24"
                                                             VerticalAlignment="Center"
-                                                            ToolTip.Tip="Remove from sharing"
-                                                            AutomationProperties.Name="Remove from sharing"
+                                                            ToolTip.Tip="{l:T settings.uploads.sharing.remove}"
+                                                            AutomationProperties.Name="{l:T settings.uploads.sharing.remove}"
                                                             Command="{Binding #SettingsRoot.((vm:SettingsViewModel)DataContext).Sharing.RemoveCommand}"
                                                             CommandParameter="{Binding}">
                                                         <PathIcon Width="10" Height="10"
@@ -122,9 +134,9 @@
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
                                 <WrapPanel>
-                                    <TextBlock Classes="UiLabel" Text="Friends add you with your ID" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                    <TextBlock Classes="UiLabel" Text="{l:T settings.uploads.sharing.yourId}" VerticalAlignment="Center" Margin="0,0,8,0" />
                                     <TextBlock Text="{Binding Sharing.RedactedUserId}" FontSize="{DynamicResource UiFontSizeSmall}" VerticalAlignment="Center" Margin="0,0,8,0" />
-                                    <Button Classes="UiAction" Content="Copy" Command="{Binding Sharing.CopyUserIdCommand}" AutomationProperties.Name="Copy your user ID" />
+                                    <Button Classes="UiAction" Content="{l:T shared.actions.copy}" Command="{Binding Sharing.CopyUserIdCommand}" AutomationProperties.Name="{l:T settings.uploads.sharing.copyId}" />
                                 </WrapPanel>
                                 <TextBlock Classes="UiLabel UiWarning"
                                            IsVisible="{Binding Sharing.HasUnresolvedEntries}"
@@ -135,24 +147,24 @@
                             </StackPanel>
                         </controls:SettingsRow>
                         <controls:SettingsRow>
-                            <TextBlock Classes="UiLabel" Text="Turning sharing off stops new shared uploads. Summaries you already shared expire within two days." />
+                            <TextBlock Classes="UiLabel" Text="{l:T settings.uploads.sharing.turnOffNote}" />
                         </controls:SettingsRow>
                     </controls:SettingsGroup>
 
-                    <controls:SettingsGroup Header="AFM ACCOUNT" IsEnabled="{Binding IsUserLoggedIn}">
-                        <controls:SettingsRow Title="Upload character specs" Hint="Your specs appear on the AFM website.">
+                    <controls:SettingsGroup Header="{l:T settings.uploads.account.caption}" IsEnabled="{Binding IsUserLoggedIn}">
+                        <controls:SettingsRow Title="{l:T settings.uploads.account.specs}" Hint="{l:T settings.uploads.account.specsHint}">
                             <ToggleSwitch IsChecked="{Binding UserSettings.UploadSpecsToAfm}" />
                         </controls:SettingsRow>
-                        <controls:SettingsRow Title="Island tracker" Hint="Tracks island plots and farming collections for your AFM account. After turning it back on, leave and re-enter your island.">
+                        <controls:SettingsRow Title="{l:T settings.uploads.account.island}" Hint="{l:T settings.uploads.account.islandHint}">
                             <ToggleSwitch IsChecked="{Binding UserSettings.AfmIslandTrackerEnabled}" />
                         </controls:SettingsRow>
                     </controls:SettingsGroup>
 
-                    <controls:SettingsGroup Header="UPLOAD SPEED">
+                    <controls:SettingsGroup Header="{l:T settings.uploads.speed.caption}">
                         <controls:SettingsRow>
                             <StackPanel Spacing="4">
                                 <Grid ColumnDefinitions="*,Auto">
-                                    <TextBlock Classes="UiRowTitle" Text="Parallel uploads" />
+                                    <TextBlock Classes="UiRowTitle" Text="{l:T settings.uploads.speed.parallelUploads}" />
                                     <TextBlock Grid.Column="1" FontWeight="SemiBold" Text="{Binding UserSettings.DesiredThreadCount, Mode=OneWay, StringFormat={}{0:N0}}" />
                                 </Grid>
                                 <Slider Minimum="1"
@@ -160,8 +172,8 @@
                                         Value="{Binding UserSettings.DesiredThreadCount}"
                                         TickFrequency="1"
                                         IsSnapToTickEnabled="True"
-                                        AutomationProperties.Name="Parallel uploads" />
-                                <TextBlock Classes="UiLabel" Text="More parallel uploads clear the queue faster and use more CPU for the proof-of-work each upload needs." />
+                                        AutomationProperties.Name="{l:T settings.uploads.speed.parallelUploads}" />
+                                <TextBlock Classes="UiLabel" Text="{l:T settings.uploads.speed.parallelUploadsHint}" />
                             </StackPanel>
                         </controls:SettingsRow>
                     </controls:SettingsGroup>
@@ -169,35 +181,35 @@
             </ScrollViewer>
         </TabItem>
 
-        <TabItem Header="Trackers">
+        <TabItem Header="{l:T settings.trackers.tab}">
             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel Classes="Page">
-                    <controls:SettingsGroup Header="ACTIVITY">
-                        <controls:SettingsRow Title="Record activity"
-                                              Hint="{Binding ActivityRecordingStatus, StringFormat='Saves combat, gathering, fishing and loot into local sessions.&#10;{0}'}">
+                    <controls:SettingsGroup Header="{l:T settings.trackers.activity.caption}">
+                        <controls:SettingsRow Title="{l:T settings.trackers.activity.record}"
+                                              Hint="{Binding ActivityRecordingText}">
                             <ToggleSwitch IsChecked="{Binding UserSettings.ActivityRecordingEnabled}" />
                         </controls:SettingsRow>
-                        <controls:SettingsRow Classes="Stacked" Title="Loot value" Hint="{Binding LootEmvText}">
+                        <controls:SettingsRow Classes="Stacked" Title="{l:T shared.lootValue.title}" Hint="{Binding LootEmvText}">
                             <controls:SegmentedSelector ItemsSource="{Binding LootEmvOptions}" SelectedIndex="{Binding UserSettings.LootEmvIndex}"
-                                                        AutomationProperties.Name="Loot value" />
+                                                        AutomationProperties.Name="{l:T shared.lootValue.title}" />
                         </controls:SettingsRow>
-                        <controls:SettingsRow Title="Decimals in short numbers" Hint="{Binding NumberDecimalsText}">
+                        <controls:SettingsRow Title="{l:T settings.trackers.activity.decimals}" Hint="{Binding NumberDecimalsText}">
                             <controls:SegmentedSelector ItemsSource="{Binding NumberDecimalOptions}" SelectedItem="{Binding SelectedNumberDecimals, Mode=TwoWay}"
-                                                        AutomationProperties.Name="Decimals in short numbers" />
+                                                        AutomationProperties.Name="{l:T settings.trackers.activity.decimals}" />
                         </controls:SettingsRow>
                         <controls:SettingsRow>
-                            <Expander Classes="Plain" Header="How sessions work" IsExpanded="False"
+                            <Expander Classes="Plain" Header="{l:T settings.trackers.activity.sessions}" IsExpanded="False"
                                       HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
                                 <StackPanel Spacing="8" Margin="4,8">
-                                    <TextBlock Classes="UiLabel" Text="Combat, gathering, fishing, and loot are saved together in local sessions. A session starts when you leave a city, Rest, portal town or hideout for the open world, a dungeon or the Mists, or when you press Start session on the Activity page. Nothing you do in town starts one. Its time runs until you press End session, switch character or turn recording off, or until you stop moving for 30 minutes. Leaving the game or closing the app pauses it, and it continues if you're back within 30 minutes. Each dungeon, Mists visit or stretch of open world is a run inside it, from when you enter it. Records remain until you delete them in Settings › Data &amp; backups." />
-                                    <TextBlock Classes="UiLabel" Text="Party filters change what is shown. All observed loot pickups are recorded while recording is on." />
+                                    <TextBlock Classes="UiLabel" Text="{l:T settings.trackers.activity.sessionsText}" />
+                                    <TextBlock Classes="UiLabel" Text="{l:T settings.trackers.activity.partyText}" />
                                 </StackPanel>
                             </Expander>
                         </controls:SettingsRow>
                     </controls:SettingsGroup>
 
-                    <controls:SettingsGroup Header="AWAKENED ITEMS">
-                        <controls:SettingsRow Title="Track awakened items" Hint="Detects and stores awakened items. Turning it off keeps existing records.">
+                    <controls:SettingsGroup Header="{l:T settings.trackers.awakened.caption}">
+                        <controls:SettingsRow Title="{l:T settings.trackers.awakened.track}" Hint="{l:T settings.trackers.awakened.trackHint}">
                             <ToggleSwitch IsChecked="{Binding TrackAwakenedItems}" />
                         </controls:SettingsRow>
                     </controls:SettingsGroup>
@@ -205,20 +217,20 @@
             </ScrollViewer>
         </TabItem>
 
-        <TabItem Header="Streamer">
+        <TabItem Header="{l:T settings.streamer.tab}">
             <views:StreamerSettingsView DataContext="{Binding Streamer}" />
         </TabItem>
 
-        <TabItem Header="Data &amp; backups">
+        <TabItem Header="{l:T settings.data.tab}">
             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel Classes="Page">
-                    <controls:SettingsGroup Header="STORAGE">
+                    <controls:SettingsGroup Header="{l:T settings.data.storage.caption}">
                         <controls:SettingsRow>
                             <StackPanel Spacing="8">
                                 <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
                                     <TextBlock Classes="UiRowTitle" Text="{Binding DatabaseSizeText}" VerticalAlignment="Center" />
                                     <TextBlock Grid.Column="1" Classes="UiLabel" Text="{Binding StorageNoteText}" VerticalAlignment="Center" />
-                                    <Button Grid.Column="2" Content="Refresh" Padding="10,3" FontSize="{DynamicResource UiFontSizeSmall}"
+                                    <Button Grid.Column="2" Content="{l:T settings.data.storage.refresh}" Padding="10,3" FontSize="{DynamicResource UiFontSizeSmall}"
                                             Command="{Binding RefreshStorageCommand}" IsEnabled="{Binding !IsMeasuringStorage}" />
                                 </Grid>
                                 <views:StorageBar Height="12" Segments="{Binding StorageSegments}" />
@@ -245,7 +257,7 @@
                     </controls:SettingsGroup>
 
                     <!-- The cleanup card lists one row per kind of data, then the age and the action under a darker inset. -->
-                    <controls:SettingsGroup Header="CLEAN UP" IsEnabled="{Binding !IsCleanupBusy}">
+                    <controls:SettingsGroup Header="{l:T settings.data.cleanup.caption}" IsEnabled="{Binding !IsCleanupBusy}">
                         <ItemsControl ItemsSource="{Binding CleanupRows}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="vm:DataCleanupRowViewModel">
@@ -266,14 +278,14 @@
                         </ItemsControl>
                         <Border Padding="44,8,14,8" BorderBrush="{DynamicResource UiDividerBrush}" BorderThickness="0,0,0,1" IsVisible="{Binding ShowPartyLootOption}">
                             <CheckBox IsChecked="{Binding RemoveOutsidePartyLoot}" FontSize="{DynamicResource UiFontSizeSmall}"
-                                      Content="Also loot picked up by others outside your party, at any age" />
+                                      Content="{l:T settings.data.cleanup.outsideParty}" />
                         </Border>
                         <Border Padding="14,10" Background="{DynamicResource UiInsetBrush}" BorderBrush="{DynamicResource UiDividerBrush}" BorderThickness="0,0,0,1">
                             <WrapPanel>
-                                <TextBlock Classes="UiLabel" Margin="0,0,12,0" VerticalAlignment="Center" Text="Older than" />
+                                <TextBlock Classes="UiLabel" Margin="0,0,12,0" VerticalAlignment="Center" Text="{l:T settings.data.cleanup.olderThan}" />
                                 <controls:SegmentedSelector ItemsSource="{Binding CleanupAgeOptions}"
                                                             SelectedIndex="{Binding SelectedCleanupAgeIndex}"
-                                                            AutomationProperties.Name="Remove records older than" />
+                                                            AutomationProperties.Name="{l:T settings.data.cleanup.olderThanName}" />
                             </WrapPanel>
                         </Border>
                         <Border Padding="14,10" Background="{DynamicResource UiInsetBrush}">
@@ -284,49 +296,49 @@
                                                IsVisible="{Binding CleanupStatusText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
                                 </StackPanel>
                                 <CheckBox Grid.Column="1" IsChecked="{Binding CompactAfterCleanup}" FontSize="{DynamicResource UiFontSizeSmall}" VerticalAlignment="Center"
-                                          Content="Compact afterwards"
-                                          ToolTip.Tip="Rewrites the database file so it gets smaller. Recording pauses briefly while it runs." />
-                                <Button Grid.Column="2" Classes="UiAction UiDanger" Content="Delete…" VerticalAlignment="Center"
+                                          Content="{l:T settings.data.cleanup.compact}"
+                                          ToolTip.Tip="{l:T settings.data.cleanup.compactTip}" />
+                                <Button Grid.Column="2" Classes="UiAction UiDanger" Content="{l:T settings.data.cleanup.deleteButton}" VerticalAlignment="Center"
                                         Command="{Binding DeleteDataCommand}" IsEnabled="{Binding CanDeleteData}" />
                             </Grid>
                         </Border>
                     </controls:SettingsGroup>
 
-                    <controls:SettingsGroup Header="BACKUPS">
+                    <controls:SettingsGroup Header="{l:T settings.data.backups.caption}">
                         <controls:SettingsRow>
                             <Grid ColumnDefinitions="*,Auto">
                                 <StackPanel>
-                                    <TextBlock Classes="UiRowTitle" Text="Automatic, every 24 hours" />
-                                    <TextBlock Classes="UiLabel" Margin="0,2,0,0" Text="Keeps the three newest plus points about 5, 10 and 15 days old. Backups include your history, not your sign-in, so sign in again after restoring." />
+                                    <TextBlock Classes="UiRowTitle" Text="{l:T settings.data.backups.automatic}" />
+                                    <TextBlock Classes="UiLabel" Margin="0,2,0,0" Text="{l:T settings.data.backups.automaticHint}" />
                                     <TextBlock Classes="UiMono UiMuted" Margin="0,4,0,0" Text="{Binding BackupFolderPath}" />
                                 </StackPanel>
-                                <Button Grid.Column="1" Classes="UiAction" Content="Open folder"
+                                <Button Grid.Column="1" Classes="UiAction" Content="{l:T settings.data.folder.open}"
                                         Command="{Binding OpenBackupFolderCommand}" VerticalAlignment="Center" Margin="12,0,0,0" />
                             </Grid>
                         </controls:SettingsRow>
                         <controls:SettingsRow>
-                            <Expander Classes="Plain" Header="How to restore a backup" IsExpanded="False"
+                            <Expander Classes="Plain" Header="{l:T settings.data.backups.restore}" IsExpanded="False"
                                       HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
                                 <StackPanel Spacing="6" Margin="4,8">
-                                    <TextBlock Classes="UiLabel" Text="1. Exit AFM from the system tray and confirm that it is no longer running." />
-                                    <TextBlock Classes="UiLabel" Text="2. Make a safety copy of the data folder below." />
-                                    <TextBlock Classes="UiLabel" Text="3. Extract the selected backup ZIP. It contains afmdataclient.db." />
-                                    <TextBlock Classes="UiLabel" Text="4. In the data folder, move aside afmdataclient.db and any afmdataclient.db-wal or afmdataclient.db-shm files." />
-                                    <TextBlock Classes="UiLabel" Text="5. Copy the extracted afmdataclient.db into the data folder." />
-                                    <TextBlock Classes="UiLabel" Text="6. Start AFM, verify the restored history, and sign in again." />
+                                    <TextBlock Classes="UiLabel" Text="{l:T settings.data.backups.restoreStep1}" />
+                                    <TextBlock Classes="UiLabel" Text="{l:T settings.data.backups.restoreStep2}" />
+                                    <TextBlock Classes="UiLabel" Text="{l:T settings.data.backups.restoreStep3}" />
+                                    <TextBlock Classes="UiLabel" Text="{l:T settings.data.backups.restoreStep4}" />
+                                    <TextBlock Classes="UiLabel" Text="{l:T settings.data.backups.restoreStep5}" />
+                                    <TextBlock Classes="UiLabel" Text="{l:T settings.data.backups.restoreStep6}" />
                                 </StackPanel>
                             </Expander>
                         </controls:SettingsRow>
                     </controls:SettingsGroup>
 
-                    <controls:SettingsGroup Header="DATA FOLDER">
+                    <controls:SettingsGroup Header="{l:T settings.data.folder.caption}">
                         <controls:SettingsRow>
                             <Grid ColumnDefinitions="*,Auto">
                                 <StackPanel>
-                                    <TextBlock Classes="UiRowTitle" Text="History database" />
+                                    <TextBlock Classes="UiRowTitle" Text="{l:T settings.data.folder.history}" />
                                     <TextBlock Classes="UiMono UiMuted" Margin="0,4,0,0" Text="{Binding DataFolderPath}" />
                                 </StackPanel>
-                                <Button Grid.Column="1" Classes="UiAction" Content="Open folder"
+                                <Button Grid.Column="1" Classes="UiAction" Content="{l:T settings.data.folder.open}"
                                         Command="{Binding OpenDataFolderCommand}" VerticalAlignment="Center" Margin="12,0,0,0" />
                             </Grid>
                         </controls:SettingsRow>
@@ -335,10 +347,10 @@
             </ScrollViewer>
         </TabItem>
 
-        <TabItem Header="About">
+        <TabItem Header="{l:T settings.about.tab}">
             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel Classes="Page">
-                    <controls:SettingsGroup Header="VERSION">
+                    <controls:SettingsGroup Header="{l:T settings.about.version.caption}">
                         <controls:SettingsRow Title="{Binding AppVersionText}" Hint="{Binding UpdatesText}">
                             <Button Classes="UiAction"
                                     IsVisible="{Binding Update.IsReady}"
@@ -348,76 +360,70 @@
                         </controls:SettingsRow>
                     </controls:SettingsGroup>
 
-                    <controls:SettingsGroup Header="LINKS">
+                    <controls:SettingsGroup Header="{l:T settings.about.links.caption}">
                         <controls:SettingsRow>
                             <WrapPanel>
                                 <Button Classes="UiAction" Content="Albion Free Market" Command="{Binding OpenAfmWebsiteCommand}" Margin="0,0,8,0" />
                                 <Button Classes="UiAction" Content="Albion Online Data Project" Command="{Binding OpenAodpWebsiteCommand}" Margin="0,0,8,0" />
-                                <Button Classes="UiAction" Content="AFM Discord" Command="{Binding OpenDiscordCommand}" />
+                                <Button Classes="UiAction" Content="{l:T settings.about.links.discord}" Command="{Binding OpenDiscordCommand}" />
                             </WrapPanel>
                         </controls:SettingsRow>
                     </controls:SettingsGroup>
 
-                    <controls:SettingsGroup Header="DIAGNOSTICS">
-                        <controls:SettingsRow Title="Diagnostics mode"
-                                              Hint="Writes every packet the client uses to a separate file for bug reports. Files are deleted after 2 days. It turns off when the client restarts.">
+                    <controls:SettingsGroup Header="{l:T settings.about.diagnostics.caption}">
+                        <controls:SettingsRow Title="{l:T settings.about.diagnostics.mode}"
+                                              Hint="{l:T settings.about.diagnostics.modeHint}">
                             <ToggleSwitch IsChecked="{Binding DiagnosticsEnabled}" />
                         </controls:SettingsRow>
                         <controls:SettingsRow IsVisible="{Binding DiagnosticsEnabled}">
                             <Grid ColumnDefinitions="*,Auto">
                                 <StackPanel>
-                                    <TextBlock Classes="UiRowTitle UiAccent" Text="Recording packets" />
+                                    <TextBlock Classes="UiRowTitle UiAccent" Text="{l:T settings.about.diagnostics.recording}" />
                                     <TextBlock Classes="UiMono UiMuted" Margin="0,4,0,0" Text="{Binding DiagnosticsFilePath}" />
                                 </StackPanel>
-                                <Button Grid.Column="1" Classes="UiAction" Content="Open folder"
+                                <Button Grid.Column="1" Classes="UiAction" Content="{l:T settings.data.folder.open}"
                                         Command="{Binding OpenLogsFolderCommand}" VerticalAlignment="Center" Margin="12,0,0,0" />
                             </Grid>
                         </controls:SettingsRow>
                         <controls:SettingsRow>
-                            <Expander Classes="Plain" Header="Proof-of-work performance" IsExpanded="False"
+                            <Expander Classes="Plain" Header="{l:T settings.about.pow.title}" IsExpanded="False"
                                       HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
                                 <StackPanel Spacing="8" Margin="4,8">
                                     <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
-                                        <TextBlock Classes="UiLabel" VerticalAlignment="Center">
-                                            <Run Text="Last " />
-                                            <Run Text="{Binding PowSolveSampleCount, Mode=OneWay, StringFormat={}{0:N0}}" />
-                                            <Run Text=" of " />
-                                            <Run Text="{Binding PowSolveWindowSize, Mode=OneWay, StringFormat={}{0:N0}}" />
-                                            <Run Text=" solves. Useful when reporting slow uploads." />
-                                        </TextBlock>
-                                        <Button Grid.Column="1" Classes="UiAction" Content="Clear" Command="{Binding ClearPowSolveStatsCommand}" />
+                                        <TextBlock Classes="UiLabel" VerticalAlignment="Center" Text="{Binding PowSolveSummaryText}" />
+                                        <Button Grid.Column="1" Classes="UiAction" Content="{l:T shared.actions.clear}" Command="{Binding ClearPowSolveStatsCommand}" />
                                     </Grid>
                                     <UniformGrid Columns="2" Rows="4">
                                         <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,0,6">
-                                            <TextBlock Text="Latest:" FontWeight="SemiBold" />
+                                            <TextBlock Text="{l:T settings.about.pow.latest}" FontWeight="SemiBold" />
                                             <TextBlock Text="{Binding PowSolveTimeLatest, Mode=OneWay, StringFormat={}{0:N0} ms}" />
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal" Spacing="6" Margin="16,0,0,6">
-                                            <TextBlock Text="Average:" FontWeight="SemiBold" />
+                                            <TextBlock Text="{l:T settings.about.pow.average}" FontWeight="SemiBold" />
                                             <TextBlock Text="{Binding PowSolveTimeAverage, Mode=OneWay, StringFormat={}{0:N1} ms}" />
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,0,6">
-                                            <TextBlock Text="Median:" FontWeight="SemiBold" />
+                                            <TextBlock Text="{l:T settings.about.pow.median}" FontWeight="SemiBold" />
                                             <TextBlock Text="{Binding PowSolveTimeMedian, Mode=OneWay, StringFormat={}{0:N0} ms}" />
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal" Spacing="6" Margin="16,0,0,6">
-                                            <TextBlock Text="95th percentile:" FontWeight="SemiBold" />
+                                            <TextBlock Text="{l:T settings.about.pow.percentile95}" FontWeight="SemiBold" />
                                             <TextBlock Text="{Binding PowSolveTimePercentile95, Mode=OneWay, StringFormat={}{0:N0} ms}" />
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal" Spacing="6">
-                                            <TextBlock Text="Min:" FontWeight="SemiBold" />
+                                            <TextBlock Text="{l:T settings.about.pow.min}" FontWeight="SemiBold" />
                                             <TextBlock Text="{Binding PowSolveTimeMin, Mode=OneWay, StringFormat={}{0:N0} ms}" />
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal" Spacing="6" Margin="16,0,0,0">
-                                            <TextBlock Text="Max:" FontWeight="SemiBold" />
+                                            <TextBlock Text="{l:T settings.about.pow.max}" FontWeight="SemiBold" />
                                             <TextBlock Text="{Binding PowSolveTimeMax, Mode=OneWay, StringFormat={}{0:N0} ms}" />
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal" Spacing="6">
-                                            <TextBlock Text="Std dev:" FontWeight="SemiBold" />
+                                            <TextBlock Text="{l:T settings.about.pow.stdDev}" FontWeight="SemiBold" />
                                             <TextBlock Text="{Binding PowSolveTimeStandardDeviation, Mode=OneWay, StringFormat={}{0:N1} ms}" />
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal" Spacing="6" Margin="16,0,0,0">
-                                            <TextBlock Text="Samples:" FontWeight="SemiBold" />
+                                            <TextBlock Text="{l:T settings.about.pow.samples}" FontWeight="SemiBold" />
                                             <TextBlock Text="{Binding PowSolveSampleCount, Mode=OneWay, StringFormat={}{0:N0}}" />
                                         </StackPanel>
                                     </UniformGrid>
