@@ -26,6 +26,7 @@
     "checking": "Verificando…",
     "notFound": "Não encontrada",
     "notFoundHint": "O client lê o tráfego do jogo pela libpcap. Instale-a pelo seu gerenciador de pacotes e verifique de novo:",
+    "eitherCommand": "{first}    ou    {second}",
     "notInstalled": "Não instalado",
     "notInstalledHint": "O client lê o tráfego do jogo pelo Npcap, um driver gratuito de captura de rede. Instale com as opções padrão e verifique de novo.",
     "allowed": "Permitida",

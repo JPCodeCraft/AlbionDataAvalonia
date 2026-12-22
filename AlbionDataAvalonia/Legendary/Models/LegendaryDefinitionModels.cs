@@ -3,8 +3,11 @@ using System.Collections.Generic;
 
 namespace AlbionDataAvalonia.Legendary.Models;
 
+/// <param name="UsName">The English name, for sale listings.</param>
+/// <param name="Name">The name in the language chosen for item names, for the screen.</param>
 public sealed record LegendaryTraitDefinition(
     string UsName,
+    string Name,
     LegendaryTraitEffectDefinition? Effect,
     string Rarity,
     string VariableConfig);

@@ -1,3 +1,4 @@
+using AFMDataClient.Core.Localization;
 using AlbionDataAvalonia.Activity;
 using AlbionDataAvalonia.Activity.Models;
 using AlbionDataAvalonia.Localization;
@@ -815,7 +816,7 @@ public partial class ActivityHistoryViewModel : ObservableObject, IDisposable
             ? string.IsNullOrWhiteSpace(fight.Source.LocationName) ? AppText.Get("activity.chat.fight", ("number", fight.Source.Number))
                 : AppText.Get("activity.chat.fightIn", ("number", fight.Source.Number), ("place", fight.Location))
             : SelectedSession?.Title ?? (IsCombined ? AppText.Get("activity.counts.sessions", ("count", selectedPlaySessions.Count)) : SelectedPlaySession.Title);
-        if (target is not null) title += $" · {target}";
+        if (target is not null) title += $" · {GameNames.Current.Mob(target)}";
         var totals = persistence.GetPlayersAsync(query);
         var seconds = persistence.GetCombatDurationSecondsAsync(query);
         await Task.WhenAll(totals, seconds);

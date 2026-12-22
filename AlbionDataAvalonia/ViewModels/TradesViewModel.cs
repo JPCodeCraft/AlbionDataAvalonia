@@ -404,9 +404,11 @@ public partial class TradesViewModel : ViewModelBase
     private bool MatchesFilterText(Trade trade)
     {
         var normalizedFilterText = (FilterText ?? string.Empty).Replace(" ", string.Empty);
-        return string.IsNullOrEmpty(normalizedFilterText)
-            || (trade.ItemName ?? string.Empty).Replace(" ", string.Empty)
-                .Contains(normalizedFilterText, StringComparison.OrdinalIgnoreCase);
+        if (string.IsNullOrEmpty(normalizedFilterText)) return true;
+        // The English name finds an item in every language.
+        var name = trade.ItemName ?? string.Empty;
+        return name.Replace(" ", string.Empty).Contains(normalizedFilterText, StringComparison.OrdinalIgnoreCase)
+            || GameNames.Current.Contains(GameNames.Current.Item(trade.ItemId, name).Replace(" ", string.Empty), normalizedFilterText);
     }
 
     private void FilterTrades()
@@ -721,7 +723,7 @@ public sealed class TradeRowViewModel : ObservableObject
         _ => UiText.Unknown
     };
     public string QualityLevelFormatted => UiText.Quality(Source.QualityLevel);
-    public string ItemName => Source.ItemName;
+    public string ItemName => GameNames.Current.Item(Source.ItemId, Source.ItemName);
     public AlbionLocation? Location => Source.Location;
     public int Amount => Source.Amount;
     public bool IsPartialOrder => Source.IsPartialOrder;

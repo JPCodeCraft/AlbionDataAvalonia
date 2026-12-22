@@ -1266,6 +1266,7 @@
   "setup.checks": "cfe0ea5493c4",
   "setup.driver.allowed": "77c7b4909d39",
   "setup.driver.checking": "820d6004b037",
+  "setup.driver.eitherCommand": "dd5035d75619",
   "setup.driver.installed": "7bb4405cdfc9",
   "setup.driver.libpcapFound": "730e6dab8780",
   "setup.driver.macBlocked": "41e57aff0b64",

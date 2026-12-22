@@ -1,3 +1,4 @@
+using AFMDataClient.Core.Localization;
 using AlbionDataAvalonia.Auth.Services;
 using AlbionDataAvalonia.Activity;
 using AlbionDataAvalonia.DB;
@@ -72,7 +73,9 @@ public partial class App : Application
         }
 
         // Before any XAML: the tray menu reads its texts here.
-        AppText.Use(SettingsManager.ReadSavedLanguage());
+        var (language, itemNamesLanguage) = SettingsManager.ReadSavedLanguages();
+        AppText.Use(language);
+        GameNames.Use(itemNamesLanguage, AppText.Language);
         AvaloniaXamlLoader.Load(this);
     }
 

@@ -317,7 +317,7 @@ public sealed partial class SetupStatusViewModel : ViewModelBase
             {
                 driverStep.Set(SetupStepState.Blocked, AppText.Phrase("setup.driver.notFound"),
                     AppText.Get("setup.driver.notFoundHint"),
-                    linuxDriverActions, "sudo apt install libpcap0.8    or    sudo dnf install libpcap");
+                    linuxDriverActions, AppText.Get("setup.driver.eitherCommand", ("first", "sudo apt install libpcap0.8"), ("second", "sudo dnf install libpcap")));
             }
             else
             {

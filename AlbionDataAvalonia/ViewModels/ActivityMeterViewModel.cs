@@ -1,3 +1,4 @@
+using AFMDataClient.Core.Localization;
 using AlbionDataAvalonia.Activity;
 using AlbionDataAvalonia.Activity.Models;
 using AlbionDataAvalonia.Localization;
@@ -28,7 +29,7 @@ public sealed record ActivityMeterPeriod(string Label, ActivityQuery Query);
 public static class ActivityMeterPresentation
 {
     public static readonly Option<string?> AllTargets = new(null, AppText.Get("meter.allTargets"));
-    public static Option<string?> TargetOption(string name) => new(name, name);
+    public static Option<string?> TargetOption(string name) => new(name, GameNames.Current.Mob(name));
 }
 
 /// <summary>One player on the meter, ranked by their rate (DPS, HPS or damage taken per second).</summary>
@@ -40,7 +41,7 @@ public sealed class ActivityMeterRow(int rank, ActivityMeterPlayer player, Activ
     public string Name { get; } = ActivityDisplay.ActorName(player.Name);
     public bool IsYou => player.Relationship == ActorRelationship.Self;
     public string? Weapon { get; } = weapon?.UniqueName;
-    public string? WeaponName { get; } = weapon?.Name;
+    public string? WeaponName { get; } = weapon is null ? null : GameNames.Current.Item(weapon.UniqueName, weapon.Name);
     public double Amount { get; } = amount;
     public double Share { get; } = total > 0 ? amount / total : 0;
     // Bars compare each player with the top one: the table by amount, the window by rate.
@@ -300,12 +301,12 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
         var partyRate = snapshot.PartySeconds > 0 ? total / snapshot.PartySeconds : 0;
         TotalsText = rows.Length == 0 ? "" : Totals(UiFormat.Compact(total), UiFormat.Whole(partyRate), AppText.Get("activity.counts.players", ("count", rows.Length)));
         YouText = you is null ? "" : AppText.Get("meter.youRank", ("rank", you.Rank), ("share", you.ShareText));
-        TitleText = target is null ? rangeLabel : $"{rangeLabel} · {target}";
+        TitleText = target is null ? rangeLabel : $"{rangeLabel} · {GameNames.Current.Mob(target)}";
         EmptyText = Range switch
         {
             ActivityMeterRange.Fight => AppText.Get("meter.empty.fight"),
             ActivityMeterRange.SinceReset when tracker?.Meter.ResetAtUtc is { } reset => AppText.Get("meter.empty.reset", ("time", UiFormat.LocalShortTime(reset))),
-            _ => target is null ? AppText.Get("meter.empty.none") : AppText.Get("meter.empty.target", ("target", target))
+            _ => target is null ? AppText.Get("meter.empty.none") : AppText.Get("meter.empty.target", ("target", GameNames.Current.Mob(target)))
         };
     }
 

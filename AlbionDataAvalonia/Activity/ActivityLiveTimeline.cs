@@ -169,7 +169,7 @@ internal static class ActivityLiveTimeline
             if (unknown) lines.Add(AppText.Get("chart.marker.silverUnknown", ("count", summary.UnknownSilverEvents)));
             context = WithPlayer(context, first.SourceName);
         }
-        else lines.Add($"{Actor(first.SourceName)} → {Actor(first.TargetName)}");
+        else lines.Add($"{Actor(first.SourceName, first.SourceKind)} → {Actor(first.TargetName, first.TargetKind)}");
         var time = UiFormat.LocalTime(first.CapturedAtUtc);
         if (events.Length > 1 && events[^1].CapturedAtUtc > first.CapturedAtUtc)
             time += " – " + UiFormat.LocalTime(events[^1].CapturedAtUtc);
@@ -286,7 +286,7 @@ internal static class ActivityLiveTimeline
             var first = group.First();
             var amounts = group.Select(x => (Event: x, Amount: contribution(x))).ToArray();
             return new ActivityTooltipEntry(ActivityTooltipIcon.Item, first.ItemUniqueName ?? "",
-                first.Quality is >= 1 and <= 5 ? first.Quality.Value : 1, DisplayName(first.ItemName, first.ItemUniqueName, AppText.Get("activity.names.unknownItem")),
+                first.Quality is >= 1 and <= 5 ? first.Quality.Value : 1, GameNames.Current.Item(first.ItemUniqueName, DisplayName(first.ItemName, first.ItemUniqueName, AppText.Get("activity.names.unknownItem"))),
                 amounts.Sum(x => kind switch
                 {
                     ActivityLiveTimelineMarkerKind.Loot => x.Amount.LootItems,
@@ -317,7 +317,7 @@ internal static class ActivityLiveTimeline
         Sorted(events.GroupBy(x => DisplayName(x.TargetName, x.MobUniqueName, AppText.Get("activity.names.unknownMob")))
             .Select(group => new ActivityTooltipEntry(ActivityTooltipIcon.Mob,
                 group.GroupBy(x => string.IsNullOrWhiteSpace(x.MobUniqueName) ? x.TargetName : x.MobUniqueName)
-                    .OrderByDescending(x => x.Count()).First().Key, 1, group.Key,
+                    .OrderByDescending(x => x.Count()).First().Key, 1, GameNames.Current.Mob(group.Key),
                 group.Sum(x => (long)contribution(x).MobKills))));
 
     private static ActivityTooltipEntry[] MergeEntries(IEnumerable<ActivityTooltipEntry> entries) => Sorted(entries
@@ -383,7 +383,9 @@ internal static class ActivityLiveTimeline
         return gaps;
     }
 
-    private static string Actor(string name) => string.IsNullOrWhiteSpace(name) || IsTechnicalName(name) || name == "Unknown" ? UiText.Unknown : name;
+    private static string Actor(string name, ActivityActorKind kind = ActivityActorKind.Player) =>
+        string.IsNullOrWhiteSpace(name) || IsTechnicalName(name) || name == "Unknown" ? UiText.Unknown
+            : kind == ActivityActorKind.Mob ? GameNames.Current.Mob(name) : name;
 
     private static string DisplayName(string name, string? uniqueName, string fallback) =>
         string.IsNullOrWhiteSpace(name) || IsTechnicalName(name) || string.Equals(name, uniqueName, StringComparison.Ordinal) ? fallback : name;

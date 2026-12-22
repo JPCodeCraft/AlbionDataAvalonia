@@ -29,19 +29,21 @@ public class SettingsManager
     /// <summary>
     /// The saved language alone. The tray menu is built before the settings load, which can wait for the network.
     /// </summary>
-    public static string ReadSavedLanguage()
+    public static (string App, string ItemNames) ReadSavedLanguages()
     {
         try
         {
             var path = Path.Combine(AppData.LocalPath, "UserSettings.json");
-            if (!File.Exists(path)) return "";
+            if (!File.Exists(path)) return ("", "");
             using var document = JsonDocument.Parse(File.ReadAllText(path));
-            return document.RootElement.TryGetProperty(nameof(UserSettings.Language), out var language) ? language.GetString() ?? "" : "";
+            return (Read(nameof(UserSettings.Language)), Read(nameof(UserSettings.ItemNamesLanguage)));
+
+            string Read(string name) => document.RootElement.TryGetProperty(name, out var language) ? language.GetString() ?? "" : "";
         }
         catch (Exception ex)
         {
             Log.Warning(ex, "Could not read the saved language; following the computer's.");
-            return "";
+            return ("", "");
         }
     }
 

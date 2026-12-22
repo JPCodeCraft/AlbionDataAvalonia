@@ -291,6 +291,21 @@ public class UserSettings : INotifyPropertyChanged
         }
     }
 
+    // The language of item, mob and spell names by its code; empty follows the app's. Shows after a restart.
+    private string itemNamesLanguage = "";
+    public string ItemNamesLanguage
+    {
+        get => itemNamesLanguage;
+        set
+        {
+            value ??= "";
+            if (itemNamesLanguage == value) return;
+            itemNamesLanguage = value;
+            OnPropertyChanged(nameof(ItemNamesLanguage));
+            Log.Information("Item names language set to {Language}", value.Length == 0 ? "the app's" : value);
+        }
+    }
+
     // The player has seen that the app follows the computer's language and where to change it.
     private bool languageNoteSeen;
     public bool LanguageNoteSeen

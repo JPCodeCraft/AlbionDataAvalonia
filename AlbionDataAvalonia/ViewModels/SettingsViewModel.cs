@@ -194,6 +194,24 @@ public partial class SettingsViewModel : ViewModelBase
         ? AppText.Get("settings.general.language.restartHint", ("language", AppLanguages.Resolve(UserSettings.Language).NativeName))
         : "";
 
+    /// <summary>The app's own language first, as an empty choice, for the names of items, mobs and spells.</summary>
+    public IReadOnlyList<Option<string>> ItemNamesLanguageOptions { get; } =
+        [new("", AppText.Get("shared.itemNames.sameAsApp")),
+         .. AppLanguages.All.Select(language => new Option<string>(language.Code, language.NativeName))];
+
+    public Option<string> SelectedItemNamesLanguage
+    {
+        get => UiOptions.Find(ItemNamesLanguageOptions, UserSettings.ItemNamesLanguage);
+        set { if (value is not null) UserSettings.ItemNamesLanguage = value.Value; }
+    }
+
+    // Names that follow the app change with its restart, so only a language of their own asks for one here.
+    private AppLanguage ChosenItemNamesLanguage => AppLanguages.Find(UserSettings.ItemNamesLanguage) ?? AppText.Language;
+    public bool NeedsRestartForItemNames => ChosenItemNamesLanguage != GameNames.Current.Language;
+    public string ItemNamesText => NeedsRestartForItemNames
+        ? AppText.Get("settings.general.language.restartHint", ("language", ChosenItemNamesLanguage.NativeName))
+        : AppText.Get("shared.itemNames.hint");
+
     [RelayCommand]
     private Task Restart() => App.RestartAsync();
 
@@ -394,6 +412,14 @@ public partial class SettingsViewModel : ViewModelBase
             OnPropertyChanged(nameof(SelectedLanguage));
             OnPropertyChanged(nameof(NeedsRestartForLanguage));
             OnPropertyChanged(nameof(LanguageText));
+            return;
+        }
+
+        if (e.PropertyName == nameof(UserSettings.ItemNamesLanguage))
+        {
+            OnPropertyChanged(nameof(SelectedItemNamesLanguage));
+            OnPropertyChanged(nameof(NeedsRestartForItemNames));
+            OnPropertyChanged(nameof(ItemNamesText));
             return;
         }
 

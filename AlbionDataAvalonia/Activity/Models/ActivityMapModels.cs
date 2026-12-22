@@ -1,3 +1,4 @@
+using AFMDataClient.Core.Localization;
 using AlbionDataAvalonia.Localization;
 using System;
 using System.Collections.Generic;
@@ -28,21 +29,23 @@ public sealed record ActivityMapMarker(ActivityMapMarkerKind Kind, string RawMap
         var confirmed = value.Evidence == ActivityEvidence.Confirmed;
         var source = Name(value.SourceName, AppText.Get("map.marker.member"));
         var target = Name(value.TargetName, AppText.Get("map.marker.member"));
-        var item = Name(value.ItemName, AppText.Get("map.marker.item"));
+        var item = GameNames.Current.Item(value.ItemUniqueName, Name(value.ItemName, AppText.Get("map.marker.item")));
+        var mob = GameNames.Current.Mob(value.TargetName);
+        var killer = value.SourceKind == ActivityActorKind.Mob ? GameNames.Current.Mob(value.SourceName) : value.SourceName;
         (ActivityMapMarkerKind Kind, string Title, string Detail, bool Own, string Subject)? marker = value.Kind switch
         {
             ActivityEventKind.MobKilled when value.ParticipatedSelf || value.ParticipatedParty =>
-                (ActivityMapMarkerKind.Kill, MobKillTitle(value.TargetName, value.ParticipatedSelf),
-                    "", value.ParticipatedSelf, Name(value.TargetName, AppText.Get("map.marker.unknownMob"))),
+                (ActivityMapMarkerKind.Kill, MobKillTitle(mob, value.ParticipatedSelf),
+                    "", value.ParticipatedSelf, Name(mob, AppText.Get("map.marker.unknownMob"))),
             ActivityEventKind.PlayerKilled when (self || party) && confirmed =>
                 (ActivityMapMarkerKind.Kill, PlayerKillTitle(value.TargetName, self ? null : source),
                     Guild(value.TargetGuild, value.TargetAlliance), self, Name(value.TargetName, AppText.Get("map.marker.unknownPlayer"))),
             ActivityEventKind.Death when (targetSelf || targetParty) && confirmed =>
-                (ActivityMapMarkerKind.Death, targetSelf ? AppText.Get("map.marker.youDied") : AppText.Get("map.marker.died", ("member", target)), By(value.SourceName), targetSelf, target),
+                (ActivityMapMarkerKind.Death, targetSelf ? AppText.Get("map.marker.youDied") : AppText.Get("map.marker.died", ("member", target)), By(killer), targetSelf, target),
             ActivityEventKind.Knockdown when (targetSelf || targetParty) && confirmed =>
-                (ActivityMapMarkerKind.Death, targetSelf ? AppText.Get("map.marker.knockedDown") : AppText.Get("map.marker.memberKnockedDown", ("member", target)), By(value.SourceName), targetSelf, target),
+                (ActivityMapMarkerKind.Death, targetSelf ? AppText.Get("map.marker.knockedDown") : AppText.Get("map.marker.memberKnockedDown", ("member", target)), By(killer), targetSelf, target),
             ActivityEventKind.Loot when (self || party) && confirmed =>
-                (ActivityMapMarkerKind.Loot, self ? AppText.Get("map.marker.looted") : AppText.Get("map.marker.memberLooted", ("member", source)), From(value.LootSourceName), self, item),
+                (ActivityMapMarkerKind.Loot, self ? AppText.Get("map.marker.looted") : AppText.Get("map.marker.memberLooted", ("member", source)), From(value.LootSourceKind == "Mob" ? GameNames.Current.Mob(value.LootSourceName) : value.LootSourceName), self, item),
             ActivityEventKind.Gathered when self || party =>
                 (ActivityMapMarkerKind.Gathering, self ? AppText.Get("map.marker.gathered") : AppText.Get("map.marker.memberGathered", ("member", source)), "", self, item),
             ActivityEventKind.FishingReward when self || party =>

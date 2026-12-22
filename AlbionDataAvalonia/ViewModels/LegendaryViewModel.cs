@@ -554,9 +554,10 @@ public sealed class LegendaryItemRowViewModel
             .ToList()
             ?? [];
         var itemNameFallback = string.IsNullOrWhiteSpace(source.ItemName) ? source.ItemUniqueName : source.ItemName;
-        ItemName = ItemNameFormatter.FormatUsName(
+        var englishName = ItemNameFormatter.FormatUsName(
             source.ItemUniqueName,
             definitions.FindItemUsName(source.ItemUniqueName, itemNameFallback));
+        ItemName = GameNames.Current.Item(source.ItemUniqueName, englishName);
         var awakenedItemPowerBonus = definitions.CalculateAwakenedItemPowerBonus(source.Traits);
         Traits = source.Traits
             .OrderBy(trait => trait.Position)
@@ -580,7 +581,10 @@ public sealed class LegendaryItemRowViewModel
             ItemName,
             Quality,
             source.AttunedToPlayerName,
-            string.Join(' ', Traits.Select(trait => trait.Name))
+            string.Join(' ', Traits.Select(trait => trait.Name)),
+            // The English names find an item in every language.
+            englishName,
+            string.Join(' ', source.Traits.Select(trait => definitions.FindTrait(trait.TraitId)?.UsName))
         }.Where(value => !string.IsNullOrWhiteSpace(value)));
     }
 
@@ -697,7 +701,7 @@ public sealed class LegendaryTraitRowViewModel
         LegendaryCalculatedValue calculatedValue)
     {
         Id = source.TraitId;
-        Name = string.IsNullOrWhiteSpace(definition?.UsName) ? source.TraitId : definition.UsName;
+        Name = string.IsNullOrWhiteSpace(definition?.Name) ? source.TraitId : definition.Name;
         Value = FormatDisplayValue(calculatedValue.FormattedText);
         RollPercentage = calculatedValue.RollPercentage;
         Rarity = definition?.Rarity.ToLowerInvariant() switch

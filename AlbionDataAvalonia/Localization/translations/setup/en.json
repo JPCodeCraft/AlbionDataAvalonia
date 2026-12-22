@@ -26,6 +26,7 @@
     "checking": "Checking…",
     "notFound": "Not found",
     "notFoundHint": "The client reads game traffic through libpcap. Install it with your package manager, then check again:",
+    "eitherCommand": "{first}    or    {second}",
     "notInstalled": "Not installed",
     "notInstalledHint": "The client reads game traffic through Npcap, a free network capture driver. Install it with the default options, then check again.",
     "allowed": "Allowed",

@@ -1,3 +1,4 @@
+using AFMDataClient.Core.Localization;
 using AlbionDataAvalonia.Activity;
 using AlbionDataAvalonia.Activity.Models;
 using AlbionDataAvalonia.Localization;
@@ -103,9 +104,10 @@ public sealed class ActivitySpellBreakdown
         if (side.Biggest > 0)
         {
             var spell = SpellName(side.BiggestSpell, catalog);
+            var other = side.BiggestOtherIsMob ? GameNames.Current.Mob(side.BiggestOther) : side.BiggestOther;
             var detailText = string.IsNullOrWhiteSpace(side.BiggestOther) || side.BiggestOther == "Unknown" ? spell
-                : metric == ActivityMeterMetric.DamageTaken ? AppText.Get("meter.spells.from", ("spell", spell), ("source", side.BiggestOther))
-                : AppText.Get("meter.spells.on", ("spell", spell), ("target", side.BiggestOther));
+                : metric == ActivityMeterMetric.DamageTaken ? AppText.Get("meter.spells.from", ("spell", spell), ("source", other))
+                : AppText.Get("meter.spells.on", ("spell", spell), ("target", other));
             stats.Add(new(words.Hit, UiFormat.Compact(side.Biggest), detailText, AppText.Get("meter.spells.hitTip")));
             stats.Add(new(words.Best5, $"{UiFormat.Whole(side.Peak5)} {words.Rate}", null, words.Best5Tip));
             stats.Add(new(words.Best10, $"{UiFormat.Whole(side.Peak10)} {words.Rate}", null, words.Best10Tip));

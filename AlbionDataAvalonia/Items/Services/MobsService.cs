@@ -1,3 +1,4 @@
+using AFMDataClient.Core.Localization;
 using AlbionDataAvalonia.ReferenceData;
 using Serilog;
 using System;
@@ -32,6 +33,7 @@ namespace AlbionDataAvalonia.Items.Services
                     if (!string.IsNullOrWhiteSpace(mob.En) && !string.IsNullOrWhiteSpace(mob.UniqueName)) names.TryAdd(mob.En, mob.UniqueName);
                 uniqueNamesByName = names;
                 mobsById = loaded;
+                await GameNames.Current.LoadMobsAsync();
 
                 Log.Information("Mobs service initialized with {MobCount} mob mappings.", mobsById.Count);
             }

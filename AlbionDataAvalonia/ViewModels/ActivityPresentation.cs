@@ -323,7 +323,7 @@ public sealed class ActivityLootRow(ActivityEvent source)
     public string LootSourceAlliance => source.TargetAlliance;
     public string Relationship => ActivityDisplay.Relationship(source.SourceRelationship);
     public string ItemUniqueName => source.ItemUniqueName ?? "";
-    public string ItemName => ActivityDisplay.ItemName(source.ItemName);
+    public string ItemName => ActivityDisplay.ItemName(source.ItemName, source.ItemUniqueName);
     public int ImageQuality => source.Quality ?? 1;
     public string Quality => UiText.Quality(source.Quality);
     // The table sorts by these; rows without a quantity or an EMV sort below every number.
@@ -368,7 +368,7 @@ public sealed class ActivityLootRow(ActivityEvent source)
 public sealed class ActivityLootTotalRow(ActivityLootTotal source)
 {
     public string ItemUniqueName => source.UniqueName ?? "";
-    public string ItemName => ActivityDisplay.ItemName(source.Name);
+    public string ItemName => ActivityDisplay.ItemName(source.Name, source.UniqueName);
     public int ImageQuality => source.Quality ?? 1;
     public string Quality => UiText.Quality(source.Quality);
     // What's left of what was picked up: a bin beside the amount marks trashed ones, and its hover says how many.
@@ -444,7 +444,7 @@ public sealed class ActivityEventRow(ActivityEvent source)
         or ActivityEventKind.LegacyGatheringAggregate or ActivityEventKind.Trashed ? source.ItemUniqueName ?? "" : "";
     public bool HasItem => ItemUniqueName.Length > 0;
     public int ImageQuality => source.Quality is >= 1 and <= 5 ? source.Quality.Value : 1;
-    public ActivityTip? ItemTip => HasItem ? new(ActivityDisplay.ItemName(source.ItemName), UiText.Quality(source.Quality), ItemUniqueName, ImageQuality) : null;
+    public ActivityTip? ItemTip => HasItem ? new(ActivityDisplay.ItemName(source.ItemName, source.ItemUniqueName), UiText.Quality(source.Quality), ItemUniqueName, ImageQuality) : null;
     public string Location => AppText.Texts.Place(source.LocationName);
     public string Description => source.Kind switch
     {
@@ -452,7 +452,7 @@ public sealed class ActivityEventRow(ActivityEvent source)
         ActivityEventKind.Fame => UiFormat.Compact(ActivityProjection.Contribution(source, ActivityScope.AllObserved).Fame),
         ActivityEventKind.Damage or ActivityEventKind.Healing => UiFormat.Compact(source.Amount),
         ActivityEventKind.Silver => source.HasKnownNetSilver ? AppText.Get("activity.event.silverAmount", ("amount", UiFormat.Whole(source.SilverRaw / 10000d))) : AppText.Get("activity.event.amountUnknown"),
-        ActivityEventKind.Loot or ActivityEventKind.Gathered or ActivityEventKind.FishingReward or ActivityEventKind.LegacyGatheringAggregate or ActivityEventKind.Trashed => source.Quantity > 0 ? $"{UiFormat.Compact(source.Quantity)} × {ActivityDisplay.ItemName(source.ItemName)}" : AppText.Get("activity.event.quantityUnknown", ("item", ActivityDisplay.ItemName(source.ItemName))),
+        ActivityEventKind.Loot or ActivityEventKind.Gathered or ActivityEventKind.FishingReward or ActivityEventKind.LegacyGatheringAggregate or ActivityEventKind.Trashed => source.Quantity > 0 ? $"{UiFormat.Compact(source.Quantity)} × {ActivityDisplay.ItemName(source.ItemName, source.ItemUniqueName)}" : AppText.Get("activity.event.quantityUnknown", ("item", ActivityDisplay.ItemName(source.ItemName, source.ItemUniqueName))),
         ActivityEventKind.PartyJoined or ActivityEventKind.PartyLeft => ActivityPartyDetails.Parse(source.DetailsJson) is { PartySize: > 0 } party
             ? party.PartySize == 1 ? AppText.Get("activity.event.nowSolo") : AppText.Get("activity.event.partySize", ("count", party.PartySize)) : "",
         _ => ""
@@ -536,10 +536,12 @@ internal static class ActivityDisplay
         tags.HasFlag(ActivityTags.Pve) ? AppText.Get("activity.tags.pve") : null,
         tags.HasFlag(ActivityTags.Pvp) ? AppText.Get("activity.tags.pvp") : null
     }.Where(value => value is not null));
-    public static string ItemName(string? value) => string.IsNullOrWhiteSpace(value) || value == "Unset" || value.StartsWith('@') || value.Contains('_') ? AppText.Get("activity.names.unknownItem") : value;
+    /// <summary>The name to show for an item saved under its English name, in the language chosen for item names.</summary>
+    public static string ItemName(string? value, string? uniqueName) => string.IsNullOrWhiteSpace(value) || value == "Unset" || value.StartsWith('@') || value.Contains('_')
+        ? AppText.Get("activity.names.unknownItem") : GameNames.Current.Item(uniqueName, value);
     public static string ActorName(string? value, ActivityActorKind kind = ActivityActorKind.Unknown)
         => kind == ActivityActorKind.Mob ? MobName(value) : string.IsNullOrWhiteSpace(value) || value == "Unknown" || Guid.TryParse(value, out _) ? UiText.Unknown : value;
-    public static string MobName(string? value) => IsKnownMob(value) ? value : AppText.Get("activity.names.unknownMob");
+    public static string MobName(string? value) => IsKnownMob(value) ? GameNames.Current.Mob(value) : AppText.Get("activity.names.unknownMob");
     /// <summary>Whether a saved name is a mob's name, rather than an empty, internal or numbered one.</summary>
     public static bool IsKnownMob([NotNullWhen(true)] string? value) => !(string.IsNullOrWhiteSpace(value) || value == "Unknown"
         || value.StartsWith('@') || value.Contains('_')
@@ -551,7 +553,7 @@ internal static class ActivityDisplay
             || name?.Contains("CHEST", StringComparison.OrdinalIgnoreCase) == true
             || name?.Contains("TREASURE", StringComparison.OrdinalIgnoreCase) == true) return AppText.Get("activity.names.chest");
         if (string.Equals(kind, "Mob", StringComparison.OrdinalIgnoreCase) || name?.StartsWith("@MOB", StringComparison.OrdinalIgnoreCase) == true)
-            return string.IsNullOrWhiteSpace(name) || name.StartsWith('@') || name.Contains('_') ? AppText.Get("activity.names.mob") : name;
+            return string.IsNullOrWhiteSpace(name) || name.StartsWith('@') || name.Contains('_') ? AppText.Get("activity.names.mob") : GameNames.Current.Mob(name);
         if (string.IsNullOrWhiteSpace(name) || string.Equals(name, "Unknown", StringComparison.OrdinalIgnoreCase))
             return string.Equals(kind, "Player", StringComparison.OrdinalIgnoreCase) ? AppText.Get("activity.names.player") : UiText.Unknown;
         return name.StartsWith('@') || Guid.TryParse(name, out _) ? UiText.Unknown : name;
@@ -563,7 +565,7 @@ internal static class ActivityDisplay
 public sealed class ActivityResourceRow(ActivityResourceTotal source)
 {
     public string ItemUniqueName => source.UniqueName ?? "";
-    public string ItemName => ActivityDisplay.ItemName(source.Name);
+    public string ItemName => ActivityDisplay.ItemName(source.Name, source.UniqueName);
     public int ImageQuality => source.Quality ?? 1;
     // What's left of what was gathered: a bin beside the amount marks trashed ones, and the hover says how many.
     public string QuantityText => UiFormat.Compact(source.Quantity - source.TrashedQuantity);

@@ -28,7 +28,7 @@
     "finished": "Terminado",
     "playing": "Reproduzindo",
     "paused": "Pausado",
-    "missing": "Falta parte da atividade"
+    "missing": "Faltam dados"
   },
   "partial": "Pode faltar parte da atividade.",
   "truncated": "Alguns eventos ficam ocultos quando o gráfico está cheio.",
