@@ -850,6 +850,13 @@ public sealed partial class ActivityTrackerService : IDisposable
     {
         var picker = actors.Resolve(value.ObjectId);
         if (!Tracked(picker) || value.GrossRaw is null) return;
+        // An opened silver bag comes as silver taken from yourself. The bag was loot at its full value when it was
+        // picked up, and one from before the session isn't its earnings, so its silver counts nowhere.
+        if (value.TargetEntityId == value.ObjectId)
+        {
+            Log.Debug("Activity: {Silver} silver from an opened silver bag is not counted", value.YieldPreTax);
+            return;
+        }
         EnsureSession(at);
         TouchRelevant(at);
         // Omitted taxes mean no tax for every tracked picker, as for the local player.
