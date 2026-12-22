@@ -225,7 +225,7 @@ public partial class LegendaryViewModel : ViewModelBase
         {
             var result = await saleService.CreateSellOrderAsync(selectedItem.Source, priceSilver, inGameName);
             SaleStatus = result.RetryAfterSeconds is { } retry
-                ? result.Message + " " + AppText.Get("awakened.result.discordRetry", ("time", $"{TimeSpan.FromSeconds(retry):g}"))
+                ? AppText.Texts.Sentences(result.Message, AppText.Get("awakened.result.discordRetry", ("time", $"{TimeSpan.FromSeconds(retry):g}")))
                 : result.Message;
             if (result.Listing is not null)
             {

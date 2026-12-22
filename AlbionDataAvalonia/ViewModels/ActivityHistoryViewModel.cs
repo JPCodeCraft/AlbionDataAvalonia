@@ -207,9 +207,10 @@ public partial class ActivityHistoryViewModel : ObservableObject, IDisposable
             PartyDetailsText = partyMembers.Count == 0 ? ""
                 : (combined is null ? AppText.Get("activity.party.inSession", ("count", partyMembers.Count)) : AppText.Get("activity.party.inSessions", ("count", partyMembers.Count))) + "\n" + ActivityPartyText.Members(partyMembers),
             IsImported = imported,
-            ImportedTooltipText = imported
-                ? AppText.Get("activity.history.importedTip") + (LegacyImportInfo?.HasMismatch == true ? " " + AppText.Get("activity.history.importedMismatch",
-                    ("items", UiFormat.Whole(LegacyImportInfo.OriginalTotalAmount)), ("value", UiFormat.Whole(LegacyImportInfo.OriginalTotalValue))) : "") : "",
+            ImportedTooltipText = !imported ? ""
+                : LegacyImportInfo?.HasMismatch != true ? AppText.Get("activity.history.importedTip")
+                : AppText.Texts.Sentences(AppText.Get("activity.history.importedTip"), AppText.Get("activity.history.importedMismatch",
+                    ("items", UiFormat.Whole(LegacyImportInfo.OriginalTotalAmount)), ("value", UiFormat.Whole(LegacyImportInfo.OriginalTotalValue)))),
             HasRun = SelectedSession is not null,
             HasMultipleRuns = Sessions.Count > 1,
             HasEncounterOrMap = SelectedEncounter is not null || map is not null,

@@ -1,3 +1,4 @@
+using AFMDataClient.Core.Localization;
 using AlbionDataAvalonia.Activity;
 using AlbionDataAvalonia.Activity.Models;
 using AlbionDataAvalonia.Localization;
@@ -127,8 +128,8 @@ public partial class ActivityLootExport : ObservableObject, IDisposable
             }, linked.Token);
             linked.Token.ThrowIfCancellationRequested();
             Percent = 100;
-            StatusText = AppText.Get("activity.export.done", ("count", records.Count - omitted))
-                + (omitted > 0 ? " " + AppText.Get("activity.export.skipped", ("count", omitted)) : "");
+            var done = AppText.Get("activity.export.done", ("count", records.Count - omitted));
+            StatusText = omitted > 0 ? AppText.Texts.Sentences(done, AppText.Get("activity.export.skipped", ("count", omitted))) : done;
         }
         catch (OperationCanceledException)
         {

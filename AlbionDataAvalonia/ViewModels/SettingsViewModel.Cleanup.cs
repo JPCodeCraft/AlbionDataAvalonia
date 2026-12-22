@@ -210,7 +210,7 @@ public partial class SettingsViewModel
         }
 
         var size = UiFormat.Bytes(freed);
-        CleanupPreviewText = removes + " " + (CompactAfterCleanup
+        CleanupPreviewText = AppText.Texts.Sentences(removes, CompactAfterCleanup
             ? AppText.Get("settings.data.cleanup.frees", ("size", size))
             : AppText.Get("settings.data.cleanup.freesCompacted", ("size", size)));
     }

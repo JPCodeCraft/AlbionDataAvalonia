@@ -519,7 +519,7 @@ public sealed partial class SetupStatusViewModel : ViewModelBase
         var advice = AppText.Get("setup.routers.running", ("count", trafficRouters.Count), ("names", JoinNames(trafficRouters)));
         // The README's ExitLag fix, for players who want to keep it on.
         return trafficRouters.Contains("ExitLag")
-            ? $"{advice} {AppText.Get("setup.routers.exitLag")}"
+            ? AppText.Texts.Sentences(advice, AppText.Get("setup.routers.exitLag"))
             : advice;
     }
 

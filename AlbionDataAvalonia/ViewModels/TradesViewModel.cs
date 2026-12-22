@@ -601,7 +601,7 @@ public partial class TradesViewModel : ViewModelBase
             var skippedCount = selectedTrades.Count - editableTrades.Count;
             if (skippedCount > 0)
             {
-                status += " " + AppText.Get("trades.quality.skipped", ("count", skippedCount));
+                status = AppText.Texts.Sentences(status, AppText.Get("trades.quality.skipped", ("count", skippedCount)));
             }
 
             SetPortfolioImportStatus(status);
