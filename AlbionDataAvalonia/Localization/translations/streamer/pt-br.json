@@ -22,7 +22,7 @@
   "run": "Run {time}",
   "session": "Sessão {time}",
   "combat": "Combate {time}",
-  "unitSilver": "de prata",
+  "unitSilver": "prata",
   "unitPerHour": "/ hora",
   "gatheringRate": "{items} itens / hora · {value} de EMV / hora",
   "gatheringRateNoEmv": "{items} itens / hora · EMV / hora indisponível",

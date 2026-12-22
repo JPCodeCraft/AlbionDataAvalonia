@@ -1,3 +1,4 @@
+using AFMDataClient.Core.Localization;
 using AlbionDataAvalonia.Activity;
 using AlbionDataAvalonia.Activity.Models;
 using AlbionDataAvalonia.Localization;
@@ -74,15 +75,26 @@ public sealed partial class ActivityStreamerViewModel : ViewModelBase, IDisposab
     // One line is as wide as its label and its columns, which have the same room for numbers; not a number means automatic.
     public double WindowWidth => View.SizeIndex switch
     {
-        StreamerViewSettings.MiniSize => 96 + 8 * ExtraDigits,
+        StreamerViewSettings.MiniSize => 96 + 8 * ExtraDigits + Math.Max(SilverUnitRoom, RateUnitRoom),
         StreamerViewSettings.OneLineSize => double.NaN,
-        0 => 250 + 22 * ExtraDigits,
+        0 => 250 + 22 * ExtraDigits + SmallHeaderRoom,
         1 => 330,
         _ => 380 + 24 * ExtraDigits
     };
-    public double OneLineSilverWidth => 84 + 8 * ExtraDigits;
-    public double OneLineRateWidth => 74 + 8 * ExtraDigits;
+    public double OneLineSilverWidth => 84 + 8 * ExtraDigits + SilverUnitRoom;
+    public double OneLineRateWidth => 74 + 8 * ExtraDigits + RateUnitRoom;
     private int ExtraDigits => settings.NumberDecimals - 1;
+    // The widths above fit the English texts; a longer one in another language adds what it needs.
+    private static double SilverUnitRoom => ExtraWidth(11, texts => texts.Get("streamer.unitSilver"));
+    private static double RateUnitRoom => ExtraWidth(11, texts => texts.Get("streamer.unitPerHour"));
+    // Small has the session time and the Personal/Party switch on one line.
+    private static double SmallHeaderRoom => ExtraWidth(12, texts =>
+        texts.Get("streamer.session", ("time", texts.Duration(TimeSpan.FromSeconds(28 * 60 + 48)))) + texts.Get("streamer.personal") + texts.Get("streamer.party"));
+    private static double ExtraWidth(double fontSize, Func<TextCatalog, string> text)
+    {
+        double Width(TextCatalog texts) => ChartDrawing.Text(text(texts), fontSize, ActivityPalette.Silver).Width;
+        return Math.Max(0, Math.Ceiling(Width(AppText.Texts) - Width(AppText.English)));
+    }
     public string SilverPerHourShortText => PerHourShort(Summary.Rates.SilverPerHour + Summary.Rates.LootValuePerHour + Summary.Rates.ResourceValuePerHour);
     // Small's fame is the total, as on the Activity page, so it shows with either section it comes from.
     public bool ShowFame => View.ShowCombat || View.ShowGathering;
