@@ -1,0 +1,15 @@
+{
+  "diagnosticsOn": "O modo de diagnóstico está ligado",
+  "diagnosticsText": "Os pacotes vão para {file} e são excluídos depois de 2 dias.",
+  "turnOff": "Desligar",
+  "search": "Buscar nos logs",
+  "rows": "Linhas",
+  "show": "Mostrar",
+  "showTip": "Filtra só esta lista. O arquivo de log sempre guarda de Debug para cima.",
+  "andUp": "{level} e acima",
+  "time": "Horário",
+  "level": "Nível",
+  "message": "Mensagem",
+  "none": "Nenhuma entrada de log para mostrar.",
+  "noneHint": "Tente outra busca ou mostre mais níveis."
+}

@@ -1,0 +1,51 @@
+{
+  "detecting": "Detectando…",
+  "server": "SERVIDOR",
+  "character": "PERSONAGEM",
+  "location": "LOCAL",
+  "live": "Ao vivo",
+  "premium": {
+    "yes": "Premium",
+    "no": "Sem Premium",
+    "unknown": "Premium desconhecido"
+  },
+  "encrypted": {
+    "title": "Os pedidos do mercado estão criptografados agora",
+    "text": "O client não consegue ler os pedidos de compra e de venda, então não pode enviá-los. O resto continua sendo registrado.",
+    "link": "Novidades no Discord do AFM"
+  },
+  "unrecognized": {
+    "title": "Zona não reconhecida",
+    "text": "Os envios do mercado ficam pausados até você chegar a uma cidade ou outra zona conhecida."
+  },
+  "uploads": {
+    "public": "PÚBLICO · AODP",
+    "private": "PRIVADO · AFM",
+    "sinceStart": "envios desde o início",
+    "failed": "Falhas: {count}",
+    "privateMode": "modo privado ligado",
+    "signIn": "Entre para enviar specs, dados das ilhas e pedidos privados.",
+    "details": "Detalhes dos envios",
+    "offers": "Pedidos de venda",
+    "requests": "Pedidos de compra",
+    "gold": "Históricos do ouro",
+    "monthly": "Históricos mensais",
+    "weekly": "Históricos semanais",
+    "daily": "Históricos diários",
+    "bandit": "Eventos de bandidos",
+    "festivities": "Festividades",
+    "specs": "Specs",
+    "multipliers": "Multiplicadores globais",
+    "emv": "Valores estimados de mercado",
+    "islands": "Envios de ilhas",
+    "islandsHint": "Envios bem-sucedidos de dados de ilhas, lotes e colheitas desde que o client foi aberto."
+  },
+  "copyDiagnostics": "Copiar diagnóstico",
+  "copied": "Copiado",
+  "copyFailed": "Não foi possível copiar",
+  "copyDiagnosticsHint": "Copia um relatório da preparação, dos adaptadores, dos envios e dos avisos recentes para colar no Discord do AFM. Seu personagem, guilda, e-mail, endereço IP e caminhos de arquivos ficam de fora.",
+  "copying": "Copiando…",
+  "uploading": "Enviando {running} · {waiting} na fila",
+  "idle": "Nenhum envio em andamento",
+  "startLater": "Os envios começam assim que você for detectado"
+}

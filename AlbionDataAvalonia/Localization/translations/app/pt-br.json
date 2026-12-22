@@ -1,10 +1,112 @@
 {
   "pages": {
-    "settings": "Configurações"
+    "settings": "Configurações",
+    "main": "Início",
+    "activity": "Atividade",
+    "awakened": "Despertados",
+    "trades": "Negociações",
+    "logs": "Logs"
   },
   "update": {
+    "ready": "Atualização pronta",
+    "hint": "Fecha o client, instala a atualização e abre o client de novo.",
+    "availableTitle": "Atualização disponível",
+    "availableHeading": "Atualização {channel} disponível",
+    "availableText": "A versão {version} está disponível. Esta plataforma não tem atualização automática, então baixe e instale a nova versão manualmente.",
+    "openReleases": "Abrir as versões",
+    "restartTitle": "É preciso reiniciar",
+    "failedHeading": "A atualização para a versão {version} falhou",
+    "failedText": "O registro parou durante a preparação da atualização. O app vai fechar. Abra o AFM de novo para voltar a registrar e tente atualizar outra vez.",
+    "closeApp": "Fechar o app",
     "updateNow": "Atualizar agora",
     "updating": "Atualizando…",
     "readyMessage": "A versão {version} será instalada na próxima vez que o client abrir."
+  },
+  "window": {
+    "starting": "Abrindo o Albion Data Client…",
+    "version": "Versão {version}"
+  },
+  "tray": {
+    "show": "Mostrar janela",
+    "exit": "Sair"
+  },
+  "diagnostics": {
+    "on": "Diagnóstico ligado",
+    "hint": "Gravando cada pacote que o client usa em um arquivo de diagnóstico. Desligue em Configurações › Sobre ou na aba Logs."
+  },
+  "macPermissions": {
+    "install": "Instalar permissões",
+    "update": "Atualizar permissões",
+    "installing": "Instalando...",
+    "hint": "Executa a preparação da captura de pacotes do macOS que vem com o app, com o pedido de administrador da Apple."
+  },
+  "account": {
+    "signedOut": "Você não entrou",
+    "signedOutHint": "Os envios públicos para o AODP funcionam mesmo assim.",
+    "signIn": "Entrar",
+    "signInHint": "Entre com o Google para mandar pedidos do mercado em privado para o AFM, enviar specs e acompanhar a sua ilha.",
+    "signOut": "Sair",
+    "openBrowser": "Abrir o navegador de novo",
+    "copyLink": "Copiar link de entrada",
+    "preparing": "Preparando a entrada com o Google...",
+    "waiting": "Esperando você entrar com o Google no navegador...",
+    "notOpened": "O AFM não conseguiu abrir o navegador. Copie o link de entrada e abra em um navegador neste computador.",
+    "linkCopied": "Link de entrada copiado. Abra em um navegador neste computador.",
+    "linkNotCopied": "Não foi possível copiar o link de entrada. Use Abrir o navegador de novo.",
+    "linkNotReady": "O link de entrada ainda não está pronto.",
+    "canceling": "Cancelando a entrada...",
+    "canceled": "Entrada cancelada.",
+    "timedOut": "O tempo para entrar acabou. Tente de novo.",
+    "failed": "Não foi possível entrar. Verifique a sua conexão e tente de novo.",
+    "denied": "A entrada com o Google foi cancelada ou negada.",
+    "noPort": "O AFM não conseguiu reservar uma porta local para a entrada. Feche outras janelas do AFM e tente de novo."
+  },
+  "orders": {
+    "title": "PEDIDOS DO MERCADO",
+    "private": "Modo privado",
+    "privateHint": "Envia os pedidos de compra e de venda para o AFM, para o seu flipper e as ferramentas de preço do site, em vez do AODP. O compartilhamento segue as opções abaixo. Histórico do mercado, preços do ouro, eventos de bandidos e festividades continuam públicos. É preciso entrar na conta.",
+    "share": "Compartilhar com outros usuários do AFM",
+    "shareHint": "Deixa outros usuários do AFM usarem os seus pedidos no flipper e nas ferramentas de preço do site. Esses pedidos não vão para o AODP. Ao desligar, novos envios deixam de ser compartilhados. Os resumos de preço já compartilhados mantêm a validade, de até dois dias.",
+    "friends": "Compartilhar com amigos",
+    "friendsHint": "Compartilhe pedidos do mercado com até cinco pessoas em Configurações › Envios e compartilhamento, só quando os dois se adicionaram. Elas podem usá-los no flipper e nas ferramentas de preço do site. Ao desligar, novos envios deixam de ser compartilhados. Os resumos de preço já compartilhados mantêm a validade, de até dois dias.",
+    "more": "Mais opções de envio ›"
+  },
+  "words": {
+    "any": "Qualquer",
+    "all": "Todos",
+    "unknown": "Desconhecido",
+    "unavailable": "Indisponível",
+    "notRecorded": "Não registrado"
+  },
+  "ago": {
+    "now": "agora mesmo",
+    "minutes": "há {minutes} min",
+    "hours": "há {hours}h {minutes}m",
+    "days": "há {days}d {hours}h"
+  },
+  "rates": {
+    "perHour": "{amount} / hora",
+    "perHourShort": "{amount} / h",
+    "dps": "{amount} DPS",
+    "hps": "{amount} HPS"
+  },
+  "csv": {
+    "title": "Exportar para CSV",
+    "text": "Escolha o separador do CSV e o símbolo decimal desta exportação.",
+    "detected": "Detectado pela região {region}: separador ''{separator}'', decimal ''{decimal}''.",
+    "separator": "Separador",
+    "decimal": "Símbolo decimal",
+    "noSeparator": "Digite um separador.",
+    "noDecimal": "Digite um símbolo decimal.",
+    "same": "Use um separador e um símbolo decimal diferentes.",
+    "files": "Arquivos CSV",
+    "preview": "Prévia: {example}",
+    "previewEmpty": "Prévia: preencha os dois campos para ver um exemplo.",
+    "space": "espaço"
+  },
+  "actions": {
+    "close": "Fechar",
+    "continue": "Continuar",
+    "save": "Salvar"
   }
 }

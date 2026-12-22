@@ -1,0 +1,93 @@
+{
+  "title": "MEDIDOR DE DANO",
+  "windowTitle": "Medidor de dano do AFM",
+  "metricName": "O que o medidor mostra",
+  "rangeName": "Desde quando o medidor conta",
+  "rangeTip": "Esta luta termina após 7 segundos sem combate. Desde que zerou conta a partir de Zerar medidor, para lutas longas com pausas.",
+  "metric": {
+    "damage": "Dano",
+    "healing": "Cura",
+    "damageTaken": "Dano recebido"
+  },
+  "range": {
+    "fight": "Esta luta",
+    "sinceReset": "Desde que zerou"
+  },
+  "allTargets": "Todos os alvos",
+  "target": "Alvo",
+  "targetTip": "Conta só os golpes em um mob, e os dele, como um chefe mundial",
+  "fightTime": "Tempo de luta",
+  "fightTimeTip": "O tempo de luta do grupo: golpes, curas e golpes recebidos de todos, sem as pausas de mais de 7 segundos",
+  "reset": "Zerar medidor",
+  "resetShort": "Zerar",
+  "resetTip": "Começa uma nova contagem agora, aqui e na janela do medidor. Nada é excluído.",
+  "resetWindowTip": "Começa uma nova contagem agora. Nada é excluído.",
+  "copyTip": "Copia o top 5 mostrado aqui em uma linha para o chat do jogo",
+  "popOutTip": "Abre o medidor em uma janela própria",
+  "player": "Jogador",
+  "you": "Você",
+  "share": "Parte",
+  "dps": "DPS",
+  "hps": "HPS",
+  "takenPerSecond": "Recebido por segundo",
+  "takenRate": "recebido/s",
+  "overheal": "Cura excedente",
+  "large": "Grande",
+  "compact": "Compacto",
+  "sizeTip": "Grande mostra todos e as opções; compacto mostra o top 5 e você",
+  "spellsTip": "Mostrar ou ocultar as habilidades deste jogador",
+  "footnote": "Clique em um jogador para ver as habilidades dele. O tempo de luta conta os golpes, as curas e os golpes recebidos de cada jogador. Pausas de mais de 7 segundos não contam.",
+  "totals": {
+    "damage": "Grupo: {amount} de dano · {rate} DPS · {players}",
+    "healing": "Grupo: {amount} de cura · {rate} HPS · {players}",
+    "damageTaken": "Grupo: {amount} de dano recebido · {rate} recebido/s · {players}"
+  },
+  "youRank": "Você: nº {rank} · {share}",
+  "empty": {
+    "fight": "Nenhuma luta ainda. O medidor começa quando você ou o seu grupo acertam ou levam um golpe.",
+    "reset": "Nada desde que zerou às {time}.",
+    "none": "Nenhum combate registrado ainda.",
+    "target": "Nenhum golpe em {target} ainda."
+  },
+  "spells": {
+    "damage": {
+      "title": "{player} · dano por habilidade",
+      "empty": "Nenhum dano de {player} registrado aqui.",
+      "hit": "Maior golpe",
+      "best5": "Melhores 5 s",
+      "best10": "Melhores 10 s",
+      "best5Tip": "O maior dano em 5 segundos seguidos, por segundo",
+      "best10Tip": "O maior dano em 10 segundos seguidos, por segundo"
+    },
+    "healing": {
+      "title": "{player} · cura por habilidade",
+      "empty": "Nenhuma cura de {player} registrada aqui.",
+      "hit": "Maior cura",
+      "best5": "Melhores 5 s",
+      "best10": "Melhores 10 s",
+      "best5Tip": "A maior cura em 5 segundos seguidos, por segundo",
+      "best10Tip": "A maior cura em 10 segundos seguidos, por segundo"
+    },
+    "damageTaken": {
+      "title": "{player} · dano recebido por habilidade",
+      "empty": "Nenhum dano recebido por {player} registrado aqui.",
+      "hit": "Maior golpe recebido",
+      "best5": "Piores 5 s",
+      "best10": "Piores 10 s",
+      "best5Tip": "O maior dano recebido em 5 segundos seguidos, por segundo",
+      "best10Tip": "O maior dano recebido em 10 segundos seguidos, por segundo"
+    },
+    "hitTip": "O maior golpe único",
+    "on": "{spell} em {target}",
+    "from": "{spell} de {source}",
+    "others": "{count, plural, one {# outra habilidade} many {# de outras habilidades} other {# outras habilidades}}",
+    "other": "Outras habilidades",
+    "unknown": "Habilidade {number}",
+    "autoAttack": "Ataque automático",
+    "ofHealing": "{percent} da cura",
+    "overhealTip": "Cura em um alvo que já não tinha vida para recuperar. Conta a partir desta versão; sessões mais antigas mostram 0.",
+    "average": "média {amount}",
+    "max": "máx. {amount}",
+    "hide": "Ocultar"
+  }
+}
