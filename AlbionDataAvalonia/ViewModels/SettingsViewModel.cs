@@ -230,8 +230,8 @@ public partial class SettingsViewModel : ViewModelBase
         set { if (value is not null) UserSettings.NumberDecimals = value.Value; }
     }
 
-    public string NumberDecimalsText => "For silver, fame, damage and item counts in Activity and its windows, " +
-        $"such as {UiFormat.Compact(845_670)}, {UiFormat.Compact(11_254_300)} and {UiFormat.Compact(1_234_500_000)}.";
+    public string NumberDecimalsText => $"Silver, fame, damage and item counts in Activity, such as {UiFormat.Compact(11_254_300)}. " +
+        $"Hundreds show one less: {UiFormat.Compact(845_670)}.";
 
     // Mini is stored as 3 (it came last) but listed first, from smallest to largest.
     public IReadOnlyList<Option<int>> StreamerSizeOptions { get; } = [new(3, "Mini"), new(0, "Small"), new(1, "Medium"), new(2, "Large")];
