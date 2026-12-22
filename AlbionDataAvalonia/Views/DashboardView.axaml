@@ -112,7 +112,7 @@
 
 			<!-- Once, when the app opens in the computer's language and nobody chose it. -->
 			<controls:InfoBanner Kind="Info" IsVisible="{Binding ShowsLanguageNote}"
-								 Title="{Binding LanguageNoteTitle}" Message="{l:T shared.language.noteText}">
+								 Title="{Binding LanguageNoteTitle}" Message="{Binding LanguageNoteText}">
 				<StackPanel Orientation="Horizontal" Spacing="6">
 					<Button Classes="UiAction" Content="{l:T shared.language.change}" Command="{Binding ChangeLanguageCommand}" />
 					<Button Classes="UiAction UiGhost" Content="{l:T shared.actions.ok}" Command="{Binding DismissLanguageNoteCommand}" />

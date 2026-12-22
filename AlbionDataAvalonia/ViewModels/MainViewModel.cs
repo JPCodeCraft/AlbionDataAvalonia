@@ -575,6 +575,7 @@ public partial class MainViewModel : ViewModelBase
     // Once, on the first start in another language than English, because nobody chose it.
     public bool ShowsLanguageNote => UserSettings is { Language: "", LanguageNoteSeen: false } && AppText.Language != AppLanguages.English;
     public string LanguageNoteTitle => AppText.Get("shared.language.noteTitle", ("language", AppText.Language.NativeName));
+    public string LanguageNoteText => AppText.Get("shared.language.noteText", ("settings", AppText.Get("app.pages.settings")));
 
     [RelayCommand]
     private void DismissLanguageNote() => _settingsManager.UserSettings.LanguageNoteSeen = true;

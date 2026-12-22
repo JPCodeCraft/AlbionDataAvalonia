@@ -1,4 +1,7 @@
 {
+  "pages": {
+    "settings": "Configurações"
+  },
   "update": {
     "updateNow": "Atualizar agora",
     "updating": "Atualizando…",
