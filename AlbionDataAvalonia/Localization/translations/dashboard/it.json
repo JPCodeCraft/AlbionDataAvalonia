@@ -3,7 +3,6 @@
   "server": "SERVER",
   "character": "PERSONAGGIO",
   "location": "LUOGO",
-  "live": "Dal vivo",
   "premium": {
     "yes": "Premium",
     "no": "Senza Premium",

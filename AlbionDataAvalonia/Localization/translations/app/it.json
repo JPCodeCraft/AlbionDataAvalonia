@@ -41,6 +41,7 @@
     "hint": "Avvia la configurazione inclusa per la cattura dei pacchetti su macOS, con la richiesta di amministratore di Apple."
   },
   "account": {
+    "signedIn": "Accesso eseguito",
     "signedOut": "Accesso non eseguito",
     "signedOutHint": "Gli invii pubblici ad AODP funzionano lo stesso.",
     "signIn": "Accedi",
@@ -63,6 +64,7 @@
   },
   "orders": {
     "title": "ORDINI DI MERCATO",
+    "public": "Invii pubblici",
     "private": "Modalità privata",
     "privateHint": "Invia gli ordini di acquisto e di vendita ad AFM, per il tuo flipper e gli strumenti di prezzo del sito, invece che ad AODP. La condivisione segue le opzioni qui sotto. Cronologia di mercato, prezzi dell’oro, Assalti dei Banditi e festività restano pubblici. Richiede l’accesso.",
     "share": "Condividi con altri utenti AFM",

@@ -41,6 +41,7 @@
     "hint": "Startet die mitgelieferte macOS-Einrichtung für die Paketerfassung über Apples Administratorabfrage."
   },
   "account": {
+    "signedIn": "Angemeldet",
     "signedOut": "Abgemeldet",
     "signedOutHint": "Öffentliche Uploads zu AODP laufen trotzdem.",
     "signIn": "Anmelden",
@@ -63,6 +64,7 @@
   },
   "orders": {
     "title": "MARKTORDERS",
+    "public": "Öffentliche Uploads",
     "private": "Privater Modus",
     "privateHint": "Sendet Kauf- und Verkaufsorders an AFM statt an AODP, für deinen Flipper und die Preistools der Website. Geteilt wird nach den Optionen unten. Marktverlauf, Goldpreise, Banditen-Events und Tagesboni bleiben öffentlich. Dafür musst du angemeldet sein.",
     "share": "Mit AFM-Nutzern teilen",

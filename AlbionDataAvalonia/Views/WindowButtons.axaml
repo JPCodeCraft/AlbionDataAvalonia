@@ -1,0 +1,25 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:AlbionDataAvalonia.Localization"
+             xmlns:controls="using:AlbionDataAvalonia.Views.Controls"
+             x:Class="AlbionDataAvalonia.Views.WindowButtons">
+    <!-- Minimize, maximize and close. Their roles make Windows treat them as its own, so snapping from the maximize
+         button works. macOS keeps its own buttons on the left. -->
+    <StackPanel Orientation="Horizontal">
+        <Button Classes="UiCaption" WindowDecorationProperties.ElementRole="MinimizeButton" Click="Minimize_Click" AutomationProperties.Name="Minimize">
+            <Path Data="M0,5.5 H10" Classes="UiCaptionMark" />
+        </Button>
+        <Button Classes="UiCaption" WindowDecorationProperties.ElementRole="MaximizeButton" Click="Maximize_Click" AutomationProperties.Name="Maximize">
+            <Panel>
+                <Path Data="M1.5,0.5 H8.5 A1,1 0 0 1 9.5,1.5 V8.5 A1,1 0 0 1 8.5,9.5 H1.5 A1,1 0 0 1 0.5,8.5 V1.5 A1,1 0 0 1 1.5,0.5 Z" Classes="UiCaptionMark"
+                      IsVisible="{Binding $parent[Window].WindowState, Converter={x:Static ObjectConverters.NotEqual}, ConverterParameter={x:Static WindowState.Maximized}}" />
+                <!-- Two windows: back to the size it had. -->
+                <Path Data="M1.5,2.5 H6.5 A1,1 0 0 1 7.5,3.5 V8.5 A1,1 0 0 1 6.5,9.5 H1.5 A1,1 0 0 1 0.5,8.5 V3.5 A1,1 0 0 1 1.5,2.5 Z M2.5,0.5 H8 A1.5,1.5 0 0 1 9.5,2 V7.5" Classes="UiCaptionMark"
+                      IsVisible="{Binding $parent[Window].WindowState, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static WindowState.Maximized}}" />
+            </Panel>
+        </Button>
+        <Button Classes="UiCaption Close" WindowDecorationProperties.ElementRole="CloseButton" Click="Close_Click" AutomationProperties.Name="Close">
+            <Path Data="M0.5,0.5 L9.5,9.5 M9.5,0.5 L0.5,9.5" Classes="UiCaptionMark" />
+        </Button>
+    </StackPanel>
+</UserControl>

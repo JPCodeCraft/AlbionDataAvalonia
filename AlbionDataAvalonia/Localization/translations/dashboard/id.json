@@ -3,7 +3,6 @@
   "server": "SERVER",
   "character": "KARAKTER",
   "location": "LOKASI",
-  "live": "Live",
   "premium": {
     "yes": "Premium",
     "no": "Tanpa Premium",

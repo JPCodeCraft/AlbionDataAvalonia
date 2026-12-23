@@ -37,6 +37,9 @@
     "everyoneTip": "O loot pego por cada jogador perto de você, até por quem é de fora do seu grupo"
   },
   "windows": {
+    "meter": "Medidor",
+    "streamer": "Streamer",
+    "map": "Mapa",
     "openMeter": "Abrir janela do medidor",
     "closeMeter": "Fechar janela do medidor",
     "meterTip": "O medidor de dano em uma janela própria",
@@ -353,6 +356,7 @@
     "combineMac": "⌘+clique para somar",
     "combine": "Ctrl+clique para somar",
     "choose": "Escolha uma sessão para ver a atividade dela.",
+    "none": "Nenhuma sessão gravada ainda.",
     "select": "Selecione uma sessão",
     "active": "Em andamento",
     "started": "Início: {time}",

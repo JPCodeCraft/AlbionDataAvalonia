@@ -76,6 +76,7 @@ public partial class App : Application
         AppText.Use(language);
         GameNames.Use(itemNamesLanguage, AppText.Language);
         AvaloniaXamlLoader.Load(this);
+        UiFonts.Load(this);
     }
 
     public override async void OnFrameworkInitializationCompleted()
@@ -115,6 +116,7 @@ public partial class App : Application
         LazyItemImage.Configure(services.GetRequiredService<ItemImageService>());
         LazySpellImage.Configure(services.GetRequiredService<ItemImageService>());
         LazyMobImage.Configure(services.GetRequiredService<MobImageService>());
+        WindowsTitleBar.Register();
 
         //LOGGING
         SetupLogging(services.GetRequiredService<ListSink>());

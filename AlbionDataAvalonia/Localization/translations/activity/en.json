@@ -37,6 +37,9 @@
     "everyoneTip": "Loot picked up by every player near you, including players outside your party"
   },
   "windows": {
+    "meter": "Meter",
+    "streamer": "Streamer",
+    "map": "Map",
     "openMeter": "Open meter window",
     "closeMeter": "Close meter window",
     "meterTip": "The damage meter in its own window",
@@ -353,6 +356,7 @@
     "combineMac": "⌘-click to combine",
     "combine": "Ctrl+click to combine",
     "choose": "Choose a session to view its activity.",
+    "none": "No sessions recorded yet.",
     "select": "Select a session",
     "active": "Active",
     "started": "Started {time}",

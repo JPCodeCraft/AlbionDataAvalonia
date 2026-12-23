@@ -10,6 +10,7 @@ public partial class ActivityViewModel
 
     public bool CanOpenStreamerWindow => streamerWindow is not null;
     public string StreamerWindowButtonText => streamerWindow?.ButtonText ?? "";
+    public bool IsStreamerWindowOpen => streamerWindow?.OpenCount > 0;
 
     private void AttachStreamerWindow(ActivityStreamerWindowService? service)
     {
@@ -18,7 +19,11 @@ public partial class ActivityViewModel
         service.Changed += OnStreamerWindowsChanged;
     }
 
-    private void OnStreamerWindowsChanged(object? sender, EventArgs args) => OnPropertyChanged(nameof(StreamerWindowButtonText));
+    private void OnStreamerWindowsChanged(object? sender, EventArgs args)
+    {
+        OnPropertyChanged(nameof(StreamerWindowButtonText));
+        OnPropertyChanged(nameof(IsStreamerWindowOpen));
+    }
 
     [RelayCommand] private void ToggleStreamerWindow() => streamerWindow?.ToggleAll();
 

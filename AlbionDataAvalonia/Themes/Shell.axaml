@@ -1,0 +1,106 @@
+<!-- The main window's frame: rail, title bar, status, account and the window buttons. -->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:AlbionDataAvalonia.Views.Controls">
+
+    <!-- Every window uses the app's font, with figures of equal width so numbers line up and don't jump as they change. -->
+    <Style Selector="Window, FlyoutPresenter, MenuFlyoutPresenter, ToolTip">
+        <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}" />
+        <Setter Property="FontFeatures" Value="tnum" />
+    </Style>
+
+    <Style Selector="controls|LineIcon.Muted">
+        <Setter Property="Foreground" Value="{DynamicResource UiTextTertiaryBrush}" />
+    </Style>
+
+    <!-- Transparent, not empty, so the whole bar drags the window. -->
+    <Style Selector="Border.UiTitleBar">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="Border.UiRail">
+        <Setter Property="Background" Value="{DynamicResource UiRailBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource UiDividerBrush}" />
+        <Setter Property="BorderThickness" Value="0,0,1,0" />
+    </Style>
+
+    <!-- Minimize, maximize and close, at the size Windows draws them. -->
+    <Style Selector="Button.UiCaption">
+        <Setter Property="Width" Value="46" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Path.UiCaptionMark">
+        <Setter Property="Width" Value="10" />
+        <Setter Property="Height" Value="10" />
+        <Setter Property="Stroke" Value="{DynamicResource UiTextBrush}" />
+        <Setter Property="StrokeThickness" Value="1" />
+    </Style>
+    <Style Selector="Button.UiCaption:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource UiHoverBrush}" />
+    </Style>
+    <Style Selector="Button.UiCaption.Close:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource UiCloseHoverBrush}" />
+    </Style>
+
+    <!-- The status line in the title bar and the round account button in the rail: no fill until the pointer is over them. -->
+    <Style Selector="Button.UiStatus, Button.UiAccount">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="{DynamicResource UiRadiusPill}" />
+    </Style>
+    <Style Selector="Button.UiStatus">
+        <Setter Property="Padding" Value="10,5" />
+    </Style>
+    <Style Selector="Button.UiAccount">
+        <Setter Property="Padding" Value="3" />
+    </Style>
+    <Style Selector="Button.UiStatus:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.UiAccount:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource UiHoverBrush}" />
+    </Style>
+    <Style Selector="Button.UiStatus:pressed /template/ ContentPresenter#PART_ContentPresenter, Button.UiAccount:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource UiActiveBrush}" />
+    </Style>
+    <Style Selector="Button.UiStatus TextBlock">
+        <Setter Property="FontSize" Value="{DynamicResource UiFontSizeSmall}" />
+        <Setter Property="Foreground" Value="{DynamicResource UiTextSecondaryBrush}" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.UiStatus TextBlock#StatusTitle">
+        <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <Style Selector="Border.UiAvatar">
+        <Setter Property="Width" Value="32" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="CornerRadius" Value="{DynamicResource UiRadiusPill}" />
+        <Setter Property="Background" Value="{DynamicResource UiActiveBrush}" />
+    </Style>
+    <Style Selector="Border.UiAvatar.SignedIn">
+        <Setter Property="Background" Value="{DynamicResource UiAccentTintBrush}" />
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource UiAccentTextBrush}" />
+    </Style>
+    <Style Selector="Border.UiAvatar TextBlock">
+        <Setter Property="FontSize" Value="{DynamicResource UiFontSizeSmall}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.UiAvatarMark">
+        <Setter Property="Width" Value="16" />
+        <Setter Property="Height" Value="16" />
+        <Setter Property="Margin" Value="0,0,-3,-3" />
+        <Setter Property="HorizontalAlignment" Value="Right" />
+        <Setter Property="VerticalAlignment" Value="Bottom" />
+        <Setter Property="CornerRadius" Value="{DynamicResource UiRadiusPill}" />
+        <Setter Property="Background" Value="{DynamicResource UiAccentBrush}" />
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource UiOnAccentBrush}" />
+    </Style>
+</Styles>

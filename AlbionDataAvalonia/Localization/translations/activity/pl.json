@@ -37,6 +37,9 @@
     "everyoneTip": "Łupy podniesione przez wszystkich graczy w pobliżu, także spoza drużyny"
   },
   "windows": {
+    "meter": "Licznik",
+    "streamer": "Streamer",
+    "map": "Mapa",
     "openMeter": "Otwórz okno licznika",
     "closeMeter": "Zamknij okno licznika",
     "meterTip": "Licznik obrażeń w osobnym oknie",
@@ -353,6 +356,7 @@
     "combineMac": "⌘+klik, żeby połączyć",
     "combine": "Ctrl+klik, żeby połączyć",
     "choose": "Wybierz sesję, żeby zobaczyć jej aktywność.",
+    "none": "Nie ma jeszcze zapisanych sesji.",
     "select": "Wybierz sesję",
     "active": "Aktywna",
     "started": "Początek: {time}",

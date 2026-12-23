@@ -3,7 +3,6 @@
   "server": "SERVER",
   "character": "CHARACTER",
   "location": "LOCATION",
-  "live": "Live",
   "premium": {
     "yes": "Premium",
     "no": "No Premium",

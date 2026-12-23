@@ -10,7 +10,7 @@
              x:Class="AlbionDataAvalonia.Views.TradesView"
              x:DataType="vm:TradesViewModel"
              Classes="AppPage">
-    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto">
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Margin="0,0,12,0">
         <WrapPanel Margin="0,8,0,0">
             <controls:FilterField Label="{l:T trades.filters.search}">
                 <TextBox Text="{Binding FilterText}" Name="FilterBox" Width="230" PlaceholderText="{l:T trades.filters.searchHint}" />
@@ -43,7 +43,7 @@
             <TextBlock Classes="UiLabel" Text="{Binding PortfolioImportStatus}" IsVisible="{Binding HasPortfolioImportStatus}" />
             <TextBlock Classes="UiError" Text="{Binding PortfolioPostLimitHelperText}" IsVisible="{Binding IsSelectedPortfolioPostLimitExceeded}" />
         </StackPanel>
-        <DataGrid Grid.Row="3" Margin="0" ItemsSource="{Binding Trades}"
+        <DataGrid Grid.Row="3" Classes="Compact" ItemsSource="{Binding Trades}"
                   Name="TradesGrid"
                   SelectionMode="Extended"
                   SelectionChanged="TradesGrid_SelectionChanged">

@@ -41,6 +41,7 @@
     "hint": "透過 Apple 的管理員提示，執行內附的 macOS 封包擷取設定。"
   },
   "account": {
+    "signedIn": "已登入",
     "signedOut": "未登入",
     "signedOutHint": "仍可公開上傳到 AODP。",
     "signIn": "登入",
@@ -63,6 +64,7 @@
   },
   "orders": {
     "title": "市場訂單",
+    "public": "公開上傳",
     "private": "私密模式",
     "privateHint": "把購入和出售訂單傳送到 AFM 而不是 AODP，供你的轉賣工具和網站價格工具使用。是否分享取決於下方選項。市場歷史、金幣價格、強盜襲擊和節慶仍會公開。需要登入。",
     "share": "與其他 AFM 使用者分享",

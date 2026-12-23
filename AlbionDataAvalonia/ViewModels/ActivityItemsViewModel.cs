@@ -23,7 +23,7 @@ public partial class ActivityItemsViewModel : ObservableObject, IDisposable
     private long itemReadVersion;
     private ActivityQuery? displayedGlobalLootQuery;
 
-    [ObservableProperty] private Option<ActivityScope> selectedLootScope = new(ActivityScope.Personal, AppText.Get("activity.scope.personal"));
+    [ObservableProperty] private Option<ActivityScope> selectedLootScope = null!;
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ShowGlobalLootPanel), nameof(ShowGlobalLootList), nameof(GlobalLootTotalsText))]
     private Option<ActivityItemSources> selectedItemSource = new(ActivityItemSources.All, AppText.Get("activity.items.all"));
@@ -44,6 +44,7 @@ public partial class ActivityItemsViewModel : ObservableObject, IDisposable
     internal ActivityItemsViewModel(ActivityViewModel page)
     {
         this.page = page;
+        selectedLootScope = Filters.LootScopeFor(Filters.SelectedScope);
         Time.Changed += OnTimeChanged;
     }
 
@@ -93,7 +94,7 @@ public partial class ActivityItemsViewModel : ObservableObject, IDisposable
     internal void OnScopeChanged(Option<ActivityScope> scope)
     {
         ++globalLootVersion;
-        if (SelectedLootScope.Value != ActivityScope.AllObserved) SelectedLootScope = scope;
+        if (SelectedLootScope.Value != ActivityScope.AllObserved) SelectedLootScope = Filters.LootScopeFor(scope);
     }
 
     internal void OnNumberDecimalsChanged()

@@ -15,7 +15,7 @@ public sealed class CsvExportDialog : AppDialog<CsvExportOptions>
     private readonly TextBlock preview;
     private readonly TextBlock error;
 
-    public CsvExportDialog() : base(AppText.Get("app.csv.title"), 420)
+    public CsvExportDialog() : base(AppText.Get("app.csv.title"), 480)
     {
         var defaults = CsvExportOptions.FromCurrentCulture();
         AddHeading(AppText.Get("app.csv.title"));

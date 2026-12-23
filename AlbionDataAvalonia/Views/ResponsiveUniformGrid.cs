@@ -35,9 +35,13 @@ public class ResponsiveUniformGrid : UniformGrid
         var visible = 0;
         foreach (var child in Children) if (child.IsVisible) visible++;
         var maximum = Math.Clamp(visible, 1, MaximumColumns);
-        Columns = double.IsFinite(availableSize.Width)
-            ? (int)Math.Clamp(Math.Floor(availableSize.Width / MinimumItemWidth), 1, maximum)
+        var columns = double.IsFinite(availableSize.Width)
+            ? (int)Math.Clamp(Math.Floor((availableSize.Width + ColumnSpacing) / (MinimumItemWidth + ColumnSpacing)), 1, maximum)
             : maximum;
+        // Four cards that don't fit in one row look better as two and two than as three and one.
+        if (columns > 2 && visible % columns == 1) columns--;
+        // Set once: a second change during the same measure would measure the panel again without end.
+        Columns = columns;
         return base.MeasureOverride(availableSize);
     }
 }

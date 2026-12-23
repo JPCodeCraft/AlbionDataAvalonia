@@ -14,7 +14,7 @@
 			 x:DataType="vm:LogsViewModel">
 
 
-	<Grid RowDefinitions="Auto,Auto,*">
+	<Grid RowDefinitions="Auto,Auto,*" Margin="0,0,12,0">
 		<controls:InfoBanner Grid.Row="0" Margin="0,8,0,0" IsVisible="{Binding IsDiagnosticsEnabled}"
 							 Title="{l:T appLogs.diagnosticsOn}"
 							 Message="{Binding DiagnosticsText}">
@@ -51,7 +51,7 @@
 					<DataGridTemplateColumn.CellTemplate>
 						<DataTemplate x:DataType="logging:LogEventWrapper">
 							<TextBlock Text="{Binding RenderedMessage}" FontSize="{DynamicResource UiFontSizeSmall}" TextWrapping="Wrap" VerticalAlignment="Center"
-									   Margin="0,7" MaxLines="2" TextTrimming="CharacterEllipsis"
+									   Margin="12,7" MaxLines="2" TextTrimming="CharacterEllipsis"
 									   Classes="log-message"
 									   Classes.link="{Binding HasPublicUploadLink}"
 									   PointerReleased="LogMessage_PointerReleased">

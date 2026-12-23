@@ -41,6 +41,7 @@
     "hint": "Runs the bundled macOS packet capture setup through Apple's administrator prompt."
   },
   "account": {
+    "signedIn": "Signed in",
     "signedOut": "Signed out",
     "signedOutHint": "Public uploads to AODP still work.",
     "signIn": "Sign in",
@@ -63,6 +64,7 @@
   },
   "orders": {
     "title": "MARKET ORDERS",
+    "public": "Public uploads",
     "private": "Private mode",
     "privateHint": "Send buy and sell orders to AFM for your flipper and website price tools instead of AODP. Sharing follows the options below. Market history, gold prices, bandit events and festivities remain public. Requires sign-in.",
     "share": "Share with other AFM users",

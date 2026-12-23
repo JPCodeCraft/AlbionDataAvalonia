@@ -41,6 +41,7 @@
     "hint": "Menjalankan penyiapan capture paket bawaan untuk macOS lewat permintaan administrator Apple."
   },
   "account": {
+    "signedIn": "Sudah masuk",
     "signedOut": "Belum masuk",
     "signedOutHint": "Unggahan publik ke AODP tetap jalan.",
     "signIn": "Masuk",
@@ -63,6 +64,7 @@
   },
   "orders": {
     "title": "PESANAN PASAR",
+    "public": "Unggahan publik",
     "private": "Mode privat",
     "privateHint": "Kirim pesanan beli dan jual ke AFM untuk flipper dan tool harga milikmu di situs web, bukan ke AODP. Berbagi mengikuti opsi di bawah. Riwayat pasar, harga emas, event bandit, dan perayaan tetap publik. Kamu harus masuk dulu.",
     "share": "Bagikan ke pengguna AFM lain",

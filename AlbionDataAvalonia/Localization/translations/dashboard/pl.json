@@ -3,7 +3,6 @@
   "server": "SERWER",
   "character": "POSTAĆ",
   "location": "LOKACJA",
-  "live": "Na żywo",
   "premium": {
     "yes": "Premium",
     "no": "Bez Premium",

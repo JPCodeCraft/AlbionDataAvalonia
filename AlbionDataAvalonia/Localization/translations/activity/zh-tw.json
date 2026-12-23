@@ -37,6 +37,9 @@
     "everyoneTip": "你附近所有玩家拾取的戰利品，包括隊伍外的玩家"
   },
   "windows": {
+    "meter": "傷害統計",
+    "streamer": "實況",
+    "map": "地圖",
     "openMeter": "開啟傷害統計視窗",
     "closeMeter": "關閉傷害統計視窗",
     "meterTip": "在獨立視窗中顯示傷害統計",
@@ -353,6 +356,7 @@
     "combineMac": "⌘+點選可合併",
     "combine": "Ctrl+點選可合併",
     "choose": "選擇一個場次來檢視活動。",
+    "none": "還沒有記錄任何場次。",
     "select": "選擇場次",
     "active": "進行中",
     "started": "{time} 開始",

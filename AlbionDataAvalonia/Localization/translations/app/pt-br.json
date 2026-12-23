@@ -41,6 +41,7 @@
     "hint": "Executa a preparação da captura de pacotes do macOS que vem com o app, com o pedido de administrador da Apple."
   },
   "account": {
+    "signedIn": "Você entrou",
     "signedOut": "Você não entrou",
     "signedOutHint": "Os envios públicos para o AODP funcionam mesmo assim.",
     "signIn": "Entrar",
@@ -63,6 +64,7 @@
   },
   "orders": {
     "title": "PEDIDOS DO MERCADO",
+    "public": "Envios públicos",
     "private": "Modo privado",
     "privateHint": "Envia os pedidos de compra e de venda para o AFM, para o seu flipper e as ferramentas de preço do site, em vez do AODP. O compartilhamento segue as opções abaixo. Histórico do mercado, preços do ouro, eventos de bandidos e festividades continuam públicos. É preciso entrar na conta.",
     "share": "Compartilhar com outros usuários do AFM",

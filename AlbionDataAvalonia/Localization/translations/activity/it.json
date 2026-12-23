@@ -37,6 +37,9 @@
     "everyoneTip": "Il bottino preso da ogni giocatore vicino a te, anche fuori dal tuo gruppo"
   },
   "windows": {
+    "meter": "Meter",
+    "streamer": "Streamer",
+    "map": "Mappa",
     "openMeter": "Apri finestra del meter",
     "closeMeter": "Chiudi finestra del meter",
     "meterTip": "Il damage meter in una finestra a parte",
@@ -353,6 +356,7 @@
     "combineMac": "⌘-clic per combinare",
     "combine": "Ctrl+clic per combinare",
     "choose": "Scegli una sessione per vederne l’attività.",
+    "none": "Nessuna sessione registrata finora.",
     "select": "Seleziona una sessione",
     "active": "Attiva",
     "started": "Inizio: {time}",

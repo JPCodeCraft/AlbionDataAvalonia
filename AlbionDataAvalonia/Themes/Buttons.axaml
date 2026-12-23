@@ -7,8 +7,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Style Selector="Button.UiAction">
-        <Setter Property="MinHeight" Value="36" />
-        <Setter Property="Padding" Value="12,6" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Padding" Value="12,5" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
@@ -24,8 +24,8 @@
 
     <!-- Primary: the one main action of a view or dialog. -->
     <Style Selector="Button.UiPrimary">
-        <Setter Property="Background" Value="{DynamicResource UiAccentBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource UiAccentBrush}" />
+        <Setter Property="Background" Value="{DynamicResource UiPrimaryBrush}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="Foreground" Value="{DynamicResource UiOnAccentBrush}" />
         <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
@@ -112,30 +112,10 @@
         <Setter Property="Opacity" Value="{DynamicResource UiDisabledOpacity}" />
     </Style>
 
-    <!-- Sidebar navigation. -->
-    <Style Selector="Button.UiNav">
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="BorderBrush" Value="Transparent" />
-        <Setter Property="Padding" Value="10" />
-        <Setter Property="Margin" Value="10" />
-        <Setter Property="HorizontalAlignment" Value="Stretch" />
-    </Style>
-    <Style Selector="Button.UiNav:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-        <Setter Property="Background" Value="{DynamicResource UiHoverBrush}" />
-        <Setter Property="BorderBrush" Value="Transparent" />
-    </Style>
-    <Style Selector="Button.UiNav:pressed /template/ ContentPresenter#PART_ContentPresenter">
-        <Setter Property="Background" Value="{DynamicResource UiActiveBrush}" />
-    </Style>
-    <Style Selector="Button.UiNav.Active /template/ ContentPresenter#PART_ContentPresenter">
-        <Setter Property="Background" Value="{DynamicResource UiActiveBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource UiBorderSubtleBrush}" />
-    </Style>
-
     <!-- A chip that opens something, such as a run. Accent marks the live one. -->
     <Style Selector="Button.UiChipButton">
-        <Setter Property="Background" Value="{DynamicResource UiSurfaceBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource UiBorderBrush}" />
+        <Setter Property="Background" Value="{DynamicResource UiTrackBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource UiTrackBorderBrush}" />
         <Setter Property="CornerRadius" Value="{DynamicResource UiRadiusOverlay}" />
         <Setter Property="Padding" Value="10,4" />
     </Style>
@@ -161,5 +141,24 @@
     </Style>
     <Style Selector="Button.UiCardButton:pressed /template/ ContentPresenter#PART_ContentPresenter">
         <Setter Property="Background" Value="{DynamicResource UiActiveBrush}" />
+    </Style>
+
+    <!-- A toolbar button that opens or closes a window: an icon and a word, marked while the window is open. -->
+    <Style Selector="Button.UiTool">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource UiTextSecondaryBrush}" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Padding" Value="10,0" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.UiTool:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource UiHoverBrush}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}" />
+    </Style>
+    <Style Selector="Button.UiTool.Open /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource UiAccentTintBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource UiAccentTextBrush}" />
     </Style>
 </Styles>

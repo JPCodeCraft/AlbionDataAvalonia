@@ -3,7 +3,6 @@
   "server": "서버",
   "character": "캐릭터",
   "location": "위치",
-  "live": "실시간",
   "premium": {
     "yes": "프리미엄",
     "no": "프리미엄 없음",

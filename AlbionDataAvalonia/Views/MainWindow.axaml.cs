@@ -3,6 +3,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Threading;
+using System;
 using System.ComponentModel;
 
 namespace AlbionDataAvalonia.Views;
@@ -18,6 +19,8 @@ public partial class MainWindow : Window
         _settingsManager = settingsManager;
 
         InitializeComponent();
+        // The title bar is part of the page. macOS keeps its own window buttons; elsewhere WindowButtons draws them.
+        if (!OperatingSystem.IsMacOS()) WindowDecorations = WindowDecorations.BorderOnly;
         WindowPlacementTracker.Attach(this, settingsManager.UserSettings.MainWindowPlacement, restoreSize: true,
             placement => settingsManager.UserSettings.MainWindowPlacement = placement);
         Closing += OnClosing;

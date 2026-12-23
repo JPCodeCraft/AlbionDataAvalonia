@@ -110,7 +110,16 @@ public partial class MainViewModel : ViewModelBase
     {
         _settingsManager.UserSettings.UploadToAfmOnly = value;
         _playerState.UploadToAfmOnly = value;
+        OnPropertyChanged(nameof(AccountTooltip));
     }
+
+    /// <summary>What the account button is for: signing in, or where the signed-in user's market orders go.</summary>
+    public string AccountTooltip => UserLoggedIn
+        ? AppText.Get("app.account.signedIn") + UiText.Separator + AppText.Get(UploadToAfmOnly ? "app.orders.private" : "app.orders.public")
+        : AppText.Get("app.account.signInHint");
+
+    /// <summary>The account's initials without dots; the name itself stays off a window players stream.</summary>
+    public string AccountInitials => FirebaseUser?.Initials.Replace(".", "") is { Length: > 0 } initials ? initials[..Math.Min(2, initials.Length)] : "?";
 
     [ObservableProperty]
     private bool contributeToPublic = false;
@@ -136,7 +145,7 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty]
     private bool showEncrypted = false;
 
-    /// <summary>The view model of the page on screen; MainView picks its view by type.</summary>
+    /// <summary>The view model of the page on screen; PageArea picks its view by type.</summary>
     [ObservableProperty]
     private ViewModelBase? currentPage;
 
@@ -206,8 +215,10 @@ public partial class MainViewModel : ViewModelBase
     }
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(AccountInitials))]
     private FirebaseAuthResponse? firebaseUser = null;
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(AccountTooltip))]
     private bool userLoggedIn = false;
 
     [ObservableProperty]
@@ -229,24 +240,17 @@ public partial class MainViewModel : ViewModelBase
         OnPropertyChanged(nameof(HasLoginAuthorizationUrl));
     }
 
-    public bool IsMacOSCapturePermissionSetupOutdated =>
+    /// <summary>Capture works, but with an older permission setup. A missing permission is a setup step on the Main tab instead.</summary>
+    public bool ShowMacOSCapturePermissionUpdate =>
         RuntimeInformation.IsOSPlatform(OSPlatform.OSX)
-        && _networkListener?.IsMacOSCapturePermissionSetupOutdated == true;
-    public bool ShowMacOSCapturePermissionSetup =>
-        RuntimeInformation.IsOSPlatform(OSPlatform.OSX)
-        && (_networkListener?.IsMacOSCapturePermissionSetupRequired == true
-            || IsMacOSCapturePermissionSetupOutdated);
+        && _networkListener is { IsMacOSCapturePermissionSetupOutdated: true, IsMacOSCapturePermissionSetupRequired: false };
     public string MacOSCapturePermissionButtonText =>
-        IsInstallingMacOSCapturePermissions
-            ? AppText.Get("app.macPermissions.installing")
-            : IsMacOSCapturePermissionSetupOutdated
-                ? AppText.Get("app.macPermissions.update")
-                : AppText.Get("app.macPermissions.install");
+        AppText.Get(IsInstallingMacOSCapturePermissions ? "app.macPermissions.installing" : "app.macPermissions.update");
 
     private CancellationTokenSource? loginCancellationTokenSource;
     private bool loginCanceledByUser;
 
-    /// <summary>The Update now notice in the sidebar and the tray menu.</summary>
+    /// <summary>The Update now notice above the page and in the tray menu.</summary>
     public ClientUpdateViewModel Update { get; }
 
     public MainViewModel()
@@ -370,7 +374,7 @@ public partial class MainViewModel : ViewModelBase
         }
     }
 
-    // Settings > Uploads & sharing edits the same saved values as the sidebar quick settings, and Settings > Trackers
+    // Settings > Uploads & sharing edits the same saved values as the account menu, and Settings > Trackers
     // the decimals of the Activity page's short numbers.
     private void OnUserSettingsPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
@@ -523,7 +527,7 @@ public partial class MainViewModel : ViewModelBase
     {
         if (UiDispatch.Repost(() => NetworkListener_MacOSCapturePermissionSetupRequiredChanged(sender, e))) return;
 
-        OnPropertyChanged(nameof(ShowMacOSCapturePermissionSetup));
+        OnPropertyChanged(nameof(ShowMacOSCapturePermissionUpdate));
         Setup.Update();
     }
 
@@ -672,9 +676,7 @@ public partial class MainViewModel : ViewModelBase
         finally
         {
             IsInstallingMacOSCapturePermissions = false;
-            OnPropertyChanged(nameof(IsMacOSCapturePermissionSetupOutdated));
-            OnPropertyChanged(nameof(ShowMacOSCapturePermissionSetup));
-            OnPropertyChanged(nameof(MacOSCapturePermissionButtonText));
+            OnPropertyChanged(nameof(ShowMacOSCapturePermissionUpdate));
             Setup.Update();
         }
     }

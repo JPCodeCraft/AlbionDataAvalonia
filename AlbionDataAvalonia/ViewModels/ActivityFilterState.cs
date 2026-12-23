@@ -43,6 +43,9 @@ public partial class ActivityFilterState : ObservableObject
 
     public ActivityScope Scope => SelectedScope.Value;
 
+    /// <summary>The loot scope for the page's scope. The lists give the same scopes different tips, so their options differ.</summary>
+    internal Option<ActivityScope> LootScopeFor(Option<ActivityScope> scope) => UiOptions.Find(LootScopeOptions, scope.Value);
+
     public ActivityCategories VisibleCategories => ShowAllActivities ? ActivityCategories.All :
         (ShowGathering ? ActivityCategories.Gathering | ActivityCategories.Fishing : ActivityCategories.None)
         | (ShowPve ? ActivityCategories.Pve : ActivityCategories.None)

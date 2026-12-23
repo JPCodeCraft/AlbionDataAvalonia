@@ -111,9 +111,9 @@ public sealed class ActivityLiveTimelineView : UserControl
     };
     private readonly Slider replaySeek = new() { Name = "ActivityReplaySeek", Minimum = 0, Maximum = 1, IsEnabled = false, MinWidth = 120 };
     private readonly TextBlock replayPosition = new() { Classes = { "UiLabel" }, VerticalAlignment = VerticalAlignment.Center, MinWidth = 105, TextAlignment = TextAlignment.Right };
-    private readonly Grid replaySeekRow = new() { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 10 };
-    private readonly StackPanel replayControls = new() { Spacing = 5, IsVisible = false };
-    private readonly Grid heading = new() { ColumnDefinitions = new ColumnDefinitions("*,Auto") };
+    private readonly Grid replaySeekRow = new() { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 10, IsVisible = false };
+    private readonly WrapPanel replayActions = new() { IsVisible = false };
+    private readonly ActionRow heading = new() { Spacing = 0 };
     private readonly Border frame = new() { Classes = { "UiCard" } };
     private ActivityLiveTimelineSnapshot? latest;
     private ActivityLiveTimelineSnapshot? replayFrame;
@@ -181,7 +181,6 @@ public sealed class ActivityLiveTimelineView : UserControl
         replaySeek.AddHandler(PointerReleasedEvent, (_, _) => FinishSeeking(), RoutingStrategies.Bubble, handledEventsToo: true);
         replaySeek.PointerCaptureLost += (_, _) => FinishSeeking();
         replaySeek.KeyUp += (_, _) => RequestReplayWindow(true);
-        var replayActions = new WrapPanel { Orientation = Orientation.Horizontal };
         replayActions.Children.Add(playReplay);
         replayActions.Children.Add(overviewReplay);
         replayActions.Children.Add(restartReplay);
@@ -189,26 +188,25 @@ public sealed class ActivityLiveTimelineView : UserControl
         replaySeekRow.Children.Add(replaySeek);
         replaySeekRow.Children.Add(replayPosition);
         Grid.SetColumn(replayPosition, 1);
-        replayControls.Children.Add(replayActions);
-        replayControls.Children.Add(replaySeekRow);
         var headingContent = new WrapPanel { Orientation = Orientation.Horizontal };
         headingContent.Children.Add(new StackPanel
         {
             Spacing = 3,
             Margin = new Thickness(0, 0, 24, 8),
-            Width = 160,
+            Width = 190,
             Children = { titleText, stateText }
         });
         var actions = new WrapPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
         mode.Margin = new Thickness(0, 0, 8, 8);
         direction.Margin = new Thickness(0, 0, 12, 8);
         window.Margin = new Thickness(12, 0, 0, 8);
+        replayActions.Margin = new Thickness(0, 0, 0, 8);
         actions.Children.Add(mode);
         actions.Children.Add(direction);
         headingContent.Children.Add(actions);
         heading.Children.Add(headingContent);
-        heading.Children.Add(window);
-        Grid.SetColumn(window, 1);
+        // How much time shows, or the replay, on the right. They move under the heading when there is no room.
+        heading.Children.Add(new WrapPanel { ItemsAlignment = WrapPanelItemsAlignment.End, Children = { replayActions, window } });
 
         // The tooltip shares the chart's host rather than its clipped drawing surface. Keeping
         // the entire overlay out of hit testing lets pointer movement continue through it.
@@ -216,7 +214,7 @@ public sealed class ActivityLiveTimelineView : UserControl
         UiPalette.Bind(tooltipPanel, Border.BorderBrushProperty, "UiBorderStrongBrush");
         tooltipLayer.Children.Add(tooltipPanel);
         var chartHost = new Grid { ClipToBounds = false, Children = { canvas, tooltipLayer } };
-        frame.Child = new StackPanel { Spacing = 6, Children = { heading, replayControls, legends, chartHost } };
+        frame.Child = new StackPanel { Spacing = 6, Children = { heading, replaySeekRow, legends, chartHost } };
         Content = frame;
         canvas.InspectionChanged += ShowTooltip;
         canvas.EncounterSelected += id => { if (OpenEncounterCommand?.CanExecute(id) == true) OpenEncounterCommand.Execute(id); };
@@ -564,13 +562,13 @@ public sealed class ActivityLiveTimelineView : UserControl
         canvas.IsReplay = replayMode;
         canvas.InvalidateVisual();
         window.IsVisible = IsRolling && ShowWindowSelector || replayMode && ShowReplayControls;
-        replayControls.IsVisible = ShowReplayControls && !IsRolling;
+        replayActions.IsVisible = ShowReplayControls && !IsRolling;
         playReplay.IsEnabled = CanReplay;
         overviewReplay.IsVisible = replayMode;
         overviewReplay.IsEnabled = replayMode;
         restartReplay.IsVisible = replayMode;
         restartReplay.IsEnabled = replayMode && CanReplay;
-        replaySeekRow.IsVisible = replayMode;
+        replaySeekRow.IsVisible = replayMode && replayActions.IsVisible;
         replaySpeedSelector.IsEnabled = CanReplay;
         replaySeek.IsEnabled = replayMode && CanReplay;
         var cursor = replayMode ? ReplayCursorUtc() : latest?.WindowStartUtc ?? default;

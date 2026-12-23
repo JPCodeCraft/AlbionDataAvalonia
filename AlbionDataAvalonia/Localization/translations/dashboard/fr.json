@@ -3,7 +3,6 @@
   "server": "SERVEUR",
   "character": "PERSONNAGE",
   "location": "LIEU",
-  "live": "En direct",
   "premium": {
     "yes": "Premium",
     "no": "Sans Premium",

@@ -41,6 +41,7 @@
     "hint": "Lance la configuration de capture de paquets macOS fournie, via la demande administrateur d’Apple."
   },
   "account": {
+    "signedIn": "Connecté",
     "signedOut": "Déconnecté",
     "signedOutHint": "Les envois publics vers l’AODP fonctionnent toujours.",
     "signIn": "Se connecter",
@@ -63,6 +64,7 @@
   },
   "orders": {
     "title": "ORDRES DU MARCHÉ",
+    "public": "Envois publics",
     "private": "Mode privé",
     "privateHint": "Envoie vos ordres d’achat et de vente à AFM, pour votre flipper et les outils de prix du site, au lieu de l’AODP. Le partage suit les options ci-dessous. L’historique du marché, les prix de l’or, les événements de bandits et les festivités restent publics. Connexion requise.",
     "share": "Partager avec les autres utilisateurs d’AFM",

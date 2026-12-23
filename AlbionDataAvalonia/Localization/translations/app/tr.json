@@ -41,6 +41,7 @@
     "hint": "Uygulamayla gelen macOS paket yakalama kurulumunu Apple'ın yönetici penceresiyle çalıştırır."
   },
   "account": {
+    "signedIn": "Giriş yapıldı",
     "signedOut": "Giriş yapılmadı",
     "signedOutHint": "AODP'ye herkese açık yüklemeler yine çalışır.",
     "signIn": "Giriş yap",
@@ -63,6 +64,7 @@
   },
   "orders": {
     "title": "PAZAR EMİRLERİ",
+    "public": "Herkese açık yüklemeler",
     "private": "Gizli mod",
     "privateHint": "Alım ve satım emirlerini AODP yerine, flipper'ında ve sitedeki fiyat araçlarında kullanman için AFM'ye gönderir. Paylaşım aşağıdaki seçeneklere bağlıdır. Pazar geçmişi, altın fiyatları, haydut saldırıları ve şenlikler herkese açık kalır. Giriş yapmak gerekir.",
     "share": "Diğer AFM kullanıcılarıyla paylaş",

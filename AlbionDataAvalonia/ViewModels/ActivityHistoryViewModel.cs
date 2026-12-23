@@ -91,7 +91,7 @@ public partial class ActivityHistoryViewModel : ObservableObject, IDisposable
     [ObservableProperty] private ActivityDetailHeader detail = ActivityDetailHeader.Empty;
     [ObservableProperty] private ActivitySummaryPresentation detailSummary = ActivitySummaryPresentation.Empty;
     // Whose loot and gathering the Loot and Gathering tabs show.
-    [ObservableProperty] private Option<ActivityScope> selectedSessionLootScope = new(ActivityScope.Personal, AppText.Get("activity.scope.personal"));
+    [ObservableProperty] private Option<ActivityScope> selectedSessionLootScope = null!;
     [ObservableProperty] private ObservableCollection<ActivitySessionRow> sessions = new();
     [ObservableProperty] private ObservableCollection<ActivityEncounterRow> encounters = new();
     // The Players, Mobs, grouped Loot and Party tables reload on every refresh while a session records. Each keeps
@@ -138,6 +138,7 @@ public partial class ActivityHistoryViewModel : ObservableObject, IDisposable
     internal ActivityHistoryViewModel(ActivityViewModel page)
     {
         this.page = page;
+        selectedSessionLootScope = Filters.LootScopeFor(Filters.SelectedScope);
         ChatCopy = new ActivityChatCopy(page.Clipboard);
         page.Export.PropertyChanged += OnExportChanged;
         if (page.Tracker is { } tracker) tracker.Spells.Loaded += OnSpellsLoaded;
@@ -283,7 +284,7 @@ public partial class ActivityHistoryViewModel : ObservableObject, IDisposable
         ++historyChangeVersion; ++detailChangeVersion;
         ++sessionListVersion; ++detailVersion;
         ResetEventPages();
-        if (SelectedSessionLootScope.Value != ActivityScope.AllObserved) SelectedSessionLootScope = scope;
+        if (SelectedSessionLootScope.Value != ActivityScope.AllObserved) SelectedSessionLootScope = Filters.LootScopeFor(scope);
         UpdateDetail();
     }
 

@@ -41,6 +41,7 @@
     "hint": "通过 Apple 的管理员提示，运行自带的 macOS 抓包设置。"
   },
   "account": {
+    "signedIn": "已登录",
     "signedOut": "未登录",
     "signedOutHint": "仍可公开上传到 AODP。",
     "signIn": "登录",
@@ -63,6 +64,7 @@
   },
   "orders": {
     "title": "市场订单",
+    "public": "公开上传",
     "private": "私密模式",
     "privateHint": "购入和出售订单不发送到 AODP，而是发送到 AFM，供你的倒卖工具和网站价格工具使用。是否共享由下方选项决定。市场历史、金币价格、山贼突袭和每日加成仍然公开。需要登录。",
     "share": "与其他 AFM 用户共享",

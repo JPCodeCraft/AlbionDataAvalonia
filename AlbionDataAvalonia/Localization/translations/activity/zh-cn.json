@@ -37,6 +37,9 @@
     "everyoneTip": "你附近所有玩家拾取的战利品，包括队伍外的玩家"
   },
   "windows": {
+    "meter": "统计",
+    "streamer": "主播",
+    "map": "地图",
     "openMeter": "打开统计窗口",
     "closeMeter": "关闭统计窗口",
     "meterTip": "在独立窗口中显示伤害统计",
@@ -353,6 +356,7 @@
     "combineMac": "⌘+点击可合并",
     "combine": "Ctrl+点击可合并",
     "choose": "选择一个场次查看其活动。",
+    "none": "还没有记录任何场次。",
     "select": "选择场次",
     "active": "进行中",
     "started": "{time} 开始",

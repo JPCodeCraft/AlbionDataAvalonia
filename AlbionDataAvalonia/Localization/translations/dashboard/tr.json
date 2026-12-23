@@ -3,7 +3,6 @@
   "server": "SUNUCU",
   "character": "KARAKTER",
   "location": "KONUM",
-  "live": "Canlı",
   "premium": {
     "yes": "Premium",
     "no": "Premium yok",

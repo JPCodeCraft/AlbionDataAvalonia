@@ -134,7 +134,7 @@
             <StackPanel HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="12" Spacing="6">
                 <Button Classes="UiIcon MapTool" Content="+" Click="ZoomIn_Click" ToolTip.Tip="{l:T map.zoomIn}" AutomationProperties.Name="{l:T map.zoomIn}" />
                 <Button Classes="UiIcon MapTool" Content="−" Click="ZoomOut_Click" ToolTip.Tip="{l:T map.zoomOut}" AutomationProperties.Name="{l:T map.zoomOut}" />
-                <Button Classes="UiIcon MapTool" Content="⤢" FontSize="{DynamicResource UiFontSizeCompact}" Click="Fit_Click" ToolTip.Tip="{l:T map.fit}" AutomationProperties.Name="{l:T map.fit}" />
+                <Button Classes="UiIcon MapTool" Content="⤢" FontSize="{DynamicResource UiFontSizeBody}" Click="Fit_Click" ToolTip.Tip="{l:T map.fit}" AutomationProperties.Name="{l:T map.fit}" />
             </StackPanel>
         </Grid>
 

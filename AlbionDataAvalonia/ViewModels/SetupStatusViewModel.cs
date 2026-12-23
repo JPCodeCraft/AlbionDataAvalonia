@@ -40,7 +40,7 @@ public enum SetupSummarySeverity
 
 /// <summary>
 /// Walks through what the client needs before it can upload: the capture driver, adapters, game traffic, server,
-/// character and location. The Main tab shows the steps and the sidebar a summary. Everything is recomputed once a
+/// character and location. The Main tab shows the steps and the title bar a summary. Everything is recomputed once a
 /// second from live state.
 /// </summary>
 public sealed partial class SetupStatusViewModel : ViewModelBase

@@ -41,6 +41,7 @@
     "hint": "Ejecuta la configuración de captura de paquetes para macOS incluida en la app, con la solicitud de administrador de Apple."
   },
   "account": {
+    "signedIn": "Sesión iniciada",
     "signedOut": "Sin sesión iniciada",
     "signedOutHint": "Las subidas públicas a AODP siguen funcionando.",
     "signIn": "Iniciar sesión",
@@ -63,6 +64,7 @@
   },
   "orders": {
     "title": "ÓRDENES DE MERCADO",
+    "public": "Subidas públicas",
     "private": "Modo privado",
     "privateHint": "Envía las órdenes de compra y venta a AFM, para tu flipper y las herramientas de precios del sitio, en lugar de a AODP. Con quién se comparten depende de las opciones de abajo. El historial del mercado, los precios del oro, los eventos de bandidos y las festividades siguen siendo públicos. Hay que iniciar sesión.",
     "share": "Compartir con otros usuarios de AFM",

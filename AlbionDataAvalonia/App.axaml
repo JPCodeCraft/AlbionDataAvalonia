@@ -3,6 +3,7 @@
              xmlns:l="using:AlbionDataAvalonia.Localization"
 			 xmlns:vm="clr-namespace:AlbionDataAvalonia.ViewModels"
              x:Class="AlbionDataAvalonia.App"
+             Name="AFM Data Client"
              RequestedThemeVariant="Dark">
 	<!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
 
@@ -10,6 +11,7 @@
 		<ResourceDictionary>
 			<ResourceDictionary.MergedDictionaries>
 				<ResourceInclude Source="avares://AlbionDataAvalonia/Themes/Tokens.axaml" />
+				<ResourceInclude Source="avares://AlbionDataAvalonia/Themes/Icons.axaml" />
 				<ResourceInclude Source="avares://AlbionDataAvalonia/Themes/ControlThemes.axaml" />
 			</ResourceDictionary.MergedDictionaries>
 		</ResourceDictionary>
@@ -20,14 +22,15 @@
 		<FluentTheme>
 			<FluentTheme.Palettes>
 				<ColorPaletteResources x:Key="Light" Accent="#ffff5722" AltHigh="White" AltLow="White" AltMedium="White" AltMediumHigh="White" AltMediumLow="White" BaseHigh="Black" BaseLow="#ffd7ccc8" BaseMedium="#ffa1847c" BaseMediumHigh="#ff7d5449" BaseMediumLow="#ff8f6c62" ChromeAltLow="#ff7d5449" ChromeBlackHigh="Black" ChromeBlackLow="#ffd7ccc8" ChromeBlackMedium="#ff7d5449" ChromeBlackMediumLow="#ffa1847c" ChromeDisabledHigh="#ffd7ccc8" ChromeDisabledLow="#ffa1847c" ChromeGray="#ff8f6c62" ChromeHigh="#ffd7ccc8" ChromeLow="#fffde9e4" ChromeMedium="#fff5e3de" ChromeMediumLow="#fffde9e4" ChromeWhite="White" ListLow="#fff5e3de" ListMedium="#ffd7ccc8" RegionColor="#ffefebe9" />
-				<!-- Neutral grays at the lightness of the tokens in Themes/Tokens.axaml; orange comes only from the accent. -->
-				<ColorPaletteResources x:Key="Dark" Accent="#fff57c00" AltHigh="Black" AltLow="Black" AltMedium="Black" AltMediumHigh="Black" AltMediumLow="Black" BaseHigh="White" BaseLow="#ff505050" BaseMedium="#ffa5a5a5" BaseMediumHigh="#ffbcbcbc" BaseMediumLow="#ff767676" ChromeAltLow="#ffbcbcbc" ChromeBlackHigh="Black" ChromeBlackLow="#ffbcbcbc" ChromeBlackMedium="Black" ChromeBlackMediumLow="Black" ChromeDisabledHigh="#ff505050" ChromeDisabledLow="#ffa5a5a5" ChromeGray="#ff8d8d8d" ChromeHigh="#ff8d8d8d" ChromeLow="#ff1c1c1c" ChromeMedium="#ff2a2a2a" ChromeMediumLow="#ff3a3a3a" ChromeWhite="White" ListLow="#ff474747" ListMedium="#ff555555" RegionColor="#ff303030" />
+				<!-- Slate at the lightness of the tokens in Themes/Tokens.axaml; gold comes only from the accent. -->
+				<ColorPaletteResources x:Key="Dark" Accent="#fff59a1b" AltHigh="Black" AltLow="Black" AltMedium="Black" AltMediumHigh="Black" AltMediumLow="Black" BaseHigh="White" BaseLow="#ff3a4756" BaseMedium="#ff93a0ad" BaseMediumHigh="#ffb4c0cc" BaseMediumLow="#ff6b7886" ChromeAltLow="#ffb4c0cc" ChromeBlackHigh="Black" ChromeBlackLow="#ffb4c0cc" ChromeBlackMedium="Black" ChromeBlackMediumLow="Black" ChromeDisabledHigh="#ff3a4756" ChromeDisabledLow="#ff93a0ad" ChromeGray="#ff93a0ad" ChromeHigh="#ff93a0ad" ChromeLow="#ff151a21" ChromeMedium="#ff202833" ChromeMediumLow="#ff2b3643" ChromeWhite="White" ListLow="#ff2a3542" ListMedium="#ff3a4756" RegionColor="#ff151a21" />
 			</FluentTheme.Palettes>
 		</FluentTheme>
 		<StyleInclude Source="avares://AlbionDataAvalonia/Themes/Typography.axaml" />
 		<StyleInclude Source="avares://AlbionDataAvalonia/Themes/Buttons.axaml" />
 		<StyleInclude Source="avares://AlbionDataAvalonia/Themes/Surfaces.axaml" />
 		<StyleInclude Source="avares://AlbionDataAvalonia/Themes/Controls.axaml" />
+		<StyleInclude Source="avares://AlbionDataAvalonia/Themes/Shell.axaml" />
 	</Application.Styles>	
 
 	<TrayIcon.Icons>

@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 namespace AlbionDataAvalonia.ViewModels;
 
 /// <summary>
-/// The Update now notice in the sidebar, the tray menu and Settings › About. Updates download in the background and
+/// The Update now notice above the page, in the tray menu and in Settings › About. Updates download in the background and
 /// never install while the client runs: the player clicks Update now, or the update installs on the next start.
 /// </summary>
 public partial class ClientUpdateViewModel : ViewModelBase

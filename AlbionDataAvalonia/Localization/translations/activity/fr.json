@@ -37,6 +37,9 @@
     "everyoneTip": "Le loot ramassé par tous les joueurs proches de vous, même hors de votre groupe"
   },
   "windows": {
+    "meter": "Compteur",
+    "streamer": "Streamer",
+    "map": "Carte",
     "openMeter": "Ouvrir la fenêtre du compteur",
     "closeMeter": "Fermer la fenêtre du compteur",
     "meterTip": "Le compteur de dégâts dans sa propre fenêtre",
@@ -353,6 +356,7 @@
     "combineMac": "⌘+clic pour cumuler",
     "combine": "Ctrl+clic pour cumuler",
     "choose": "Choisissez une session pour voir son activité.",
+    "none": "Aucune session enregistrée pour l’instant.",
     "select": "Sélectionnez une session",
     "active": "En cours",
     "started": "Début : {time}",

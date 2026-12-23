@@ -37,6 +37,9 @@
     "everyoneTip": "파티 밖 플레이어를 포함해 주변의 모든 플레이어가 획득한 전리품"
   },
   "windows": {
+    "meter": "미터기",
+    "streamer": "스트리머",
+    "map": "지도",
     "openMeter": "미터기 창 열기",
     "closeMeter": "미터기 창 닫기",
     "meterTip": "대미지 미터기를 별도 창으로 봅니다",
@@ -353,6 +356,7 @@
     "combineMac": "⌘+클릭으로 합산",
     "combine": "Ctrl+클릭으로 합산",
     "choose": "활동을 볼 세션을 고르세요.",
+    "none": "아직 기록된 세션이 없습니다.",
     "select": "세션 선택",
     "active": "진행 중",
     "started": "{time} 시작",

@@ -37,6 +37,9 @@
     "everyoneTip": "Loot yang diambil semua pemain di dekatmu, termasuk pemain di luar party-mu"
   },
   "windows": {
+    "meter": "Meter",
+    "streamer": "Streamer",
+    "map": "Peta",
     "openMeter": "Buka jendela meter",
     "closeMeter": "Tutup jendela meter",
     "meterTip": "Damage meter di jendelanya sendiri",
@@ -353,6 +356,7 @@
     "combineMac": "⌘-klik untuk menggabungkan",
     "combine": "Ctrl+klik untuk menggabungkan",
     "choose": "Pilih sesi untuk melihat aktivitasnya.",
+    "none": "Belum ada sesi yang terekam.",
     "select": "Pilih sesi",
     "active": "Aktif",
     "started": "Dimulai {time}",

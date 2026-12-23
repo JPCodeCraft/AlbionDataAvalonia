@@ -37,6 +37,9 @@
     "everyoneTip": "Loot von allen Spielern in deiner Nähe, auch außerhalb deiner Gruppe"
   },
   "windows": {
+    "meter": "Meter",
+    "streamer": "Streamer",
+    "map": "Karte",
     "openMeter": "Meter öffnen",
     "closeMeter": "Meter schließen",
     "meterTip": "Das Schadensmeter in einem eigenen Fenster",
@@ -353,6 +356,7 @@
     "combineMac": "⌘-Klick zum Kombinieren",
     "combine": "Strg+Klick zum Kombinieren",
     "choose": "Wähle eine Session, um ihre Aktivität zu sehen.",
+    "none": "Noch keine Sessions aufgezeichnet.",
     "select": "Session auswählen",
     "active": "Aktiv",
     "started": "Gestartet {time}",

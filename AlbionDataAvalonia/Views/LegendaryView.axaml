@@ -13,7 +13,7 @@
              x:DataType="vm:LegendaryViewModel"
              Classes="AppPage">
 
-    <Grid RowDefinitions="Auto,Auto,*" ColumnDefinitions="*">
+    <Grid RowDefinitions="Auto,Auto,*" ColumnDefinitions="*" Margin="0,0,12,0">
         <WrapPanel Margin="0,8,0,0" VerticalAlignment="Top">
             <controls:FilterField Label="{l:T awakened.filters.search}">
                 <TextBox Text="{Binding FilterText}" Width="230" />
@@ -27,7 +27,7 @@
                           IsEnabled="{Binding CanFilterAttunedToMe}"
                           ToolTip.Tip="{Binding AttunedToMeHint}"
                           ToolTip.ShowOnDisabled="True"
-                          MinHeight="36"
+                          MinHeight="32"
                           VerticalContentAlignment="Center"
                           Padding="8,0,0,0" />
             </controls:FilterField>

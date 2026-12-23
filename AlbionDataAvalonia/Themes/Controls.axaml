@@ -7,7 +7,10 @@
     <Style Selector=".AppPage ComboBox, .AppPage TextBox, .AppPage DatePicker, .AppPage CalendarDatePicker, .AppPage TimePicker">
         <Setter Property="Background" Value="{DynamicResource UiInputBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource UiBorderBrush}" />
-        <Setter Property="MinHeight" Value="36" />
+        <Setter Property="MinHeight" Value="32" />
+    </Style>
+    <Style Selector=".AppPage ComboBox /template/ ContentControl#ContentPresenter TextBlock">
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
     </Style>
     <!-- Time pickers count hours the way the user's own times do. -->
     <Style Selector=".AppPage TimePicker">
@@ -59,32 +62,24 @@
         <Setter Property="Background" Value="{DynamicResource UiInputBrush}" />
     </Style>
     <Style Selector=".AppPage Expander">
-        <Setter Property="Background" Value="{DynamicResource UiSurfaceBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource UiBorderBrush}" />
+        <Setter Property="Background" Value="{DynamicResource UiCardBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource UiCardBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="{DynamicResource UiRadiusOverlay}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource UiRadiusCard}" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="MinHeight" Value="40" />
     </Style>
     <Style Selector=".AppPage Expander /template/ ToggleButton">
-        <Setter Property="Background" Value="{DynamicResource UiSurfaceBrush}" />
+        <Setter Property="Background" Value="{DynamicResource UiCardBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource UiCardBorderBrush}" />
         <Setter Property="MinHeight" Value="40" />
     </Style>
     <!-- An expander inside a card row, without its own fill. -->
     <Style Selector=".AppPage Expander.Plain">
         <Setter Property="Background" Value="Transparent" />
     </Style>
-    <!-- An expander on the window with no border; its header reads as a line of text. -->
-    <Style Selector=".AppPage Expander.Bare">
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="Padding" Value="6,2,6,8" />
-        <Setter Property="MinHeight" Value="0" />
-    </Style>
-    <Style Selector=".AppPage Expander.Bare /template/ ToggleButton">
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="MinHeight" Value="30" />
-        <Setter Property="Padding" Value="16,0,16,0" />
+    <Style Selector=".AppPage TabControl">
+        <Setter Property="Padding" Value="0,8,0,0" />
     </Style>
     <!-- A tab under the pointer shows a faint bar where the accent bar goes, so the headers read as choices. -->
     <Style Selector=".AppPage TabItem:pointerover:not(:selected):not(:disabled) /template/ Border#PART_SelectedPipe">
@@ -92,24 +87,47 @@
         <Setter Property="Background" Value="{DynamicResource UiBorderStrongBrush}" />
     </Style>
     <Style Selector=".AppPage DataGrid">
-        <Setter Property="Background" Value="{DynamicResource UiSurfaceBrush}" />
-        <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="GridLinesVisibility" Value="None" />
+        <Setter Property="Background" Value="{DynamicResource UiCardBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource UiCardBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{DynamicResource UiRadiusCard}" />
+        <Setter Property="ClipToBounds" Value="True" />
+        <Setter Property="GridLinesVisibility" Value="Horizontal" />
+        <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource UiGridLineBrush}" />
         <Setter Property="RowHeight" Value="32" />
         <Setter Property="ColumnHeaderHeight" Value="32" />
         <Setter Property="AutoGenerateColumns" Value="False" />
         <Setter Property="IsReadOnly" Value="True" />
     </Style>
+    <!-- The rows stop above the horizontal scrollbar instead of running under it, where the bar would cover the last one. -->
+    <Style Selector=".AppPage DataGrid /template/ DataGridRowsPresenter#PART_RowsPresenter">
+        <Setter Property="Grid.RowSpan" Value="1" />
+        <Setter Property="ClipToBounds" Value="True" />
+    </Style>
+    <!-- Icons and names start where the column's header and text cells start. -->
+    <Style Selector=".AppPage DataGridCell controls|ItemCell, .AppPage DataGridCell controls|MobCell">
+        <Setter Property="Margin" Value="12,0" />
+    </Style>
     <!-- The DataGrid theme sizes its cells on its own (15), not on the control font size, so give them the body size. -->
     <Style Selector=".AppPage DataGridCell">
         <Setter Property="FontSize" Value="{DynamicResource UiFontSizeBody}" />
+    </Style>
+    <Style Selector=".AppPage DataGridCell TextBlock">
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
     </Style>
     <!-- Tables of items: smaller text, so their rows can be shorter. -->
     <Style Selector=".AppPage DataGrid.Compact DataGridCell">
         <Setter Property="FontSize" Value="{DynamicResource UiFontSizeSmall}" />
     </Style>
+    <!-- Column names are quiet labels over a line, not a filled bar, and no lines run between them. -->
+    <Style Selector=".AppPage DataGridColumnHeader">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource UiTextTertiaryBrush}" />
+        <Setter Property="FontSize" Value="{DynamicResource UiFontSizeSmall}" />
+        <Setter Property="SeparatorBrush" Value="Transparent" />
+    </Style>
     <Style Selector=".AppPage DataGridColumnHeader /template/ Grid#PART_ColumnHeaderRoot">
-        <Setter Property="Background" Value="{DynamicResource UiInputBrush}" />
+        <Setter Property="Background" Value="{DynamicResource UiGridHeaderBrush}" />
     </Style>
     <Style Selector=".AppPage ScrollBar">
         <Setter Property="Background" Value="Transparent" />
@@ -118,11 +136,24 @@
     <Style Selector="controls|ScrollRail:not(:pointerover) ScrollBar">
         <Setter Property="Opacity" Value="0" />
     </Style>
+    <!-- A splitter is a gap to drag; its line shows under the pointer. -->
     <Style Selector=".AppPage GridSplitter">
-        <Setter Property="Background" Value="{DynamicResource UiBorderBrush}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="MinWidth" Value="0" />
+    </Style>
+    <Style Selector=".AppPage GridSplitter:pointerover">
+        <Setter Property="Background" Value="{DynamicResource UiBorderStrongBrush}" />
+    </Style>
+    <!-- A table inside a card or panel that already has an edge. -->
+    <Style Selector=".AppPage Expander DataGrid, .AppPage Border.UiCard DataGrid">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="0" />
     </Style>
     <!-- Switches sit at the end of a row with no On/Off text. -->
     <Style Selector=".AppPage ToggleSwitch">
+        <!-- The theme keeps 12 pixels for that text, which would hold the switch off the edge of its row. -->
+        <Setter Property="Margin" Value="0,0,-12,0" />
         <Setter Property="OnContent" Value="" />
         <Setter Property="OffContent" Value="" />
         <Setter Property="MinWidth" Value="0" />
@@ -135,8 +166,8 @@
         <Setter Property="Padding" Value="0" />
     </Style>
     <Style Selector="ListBox.UiChipList ListBoxItem">
-        <Setter Property="Background" Value="{DynamicResource UiSurfaceBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource UiBorderBrush}" />
+        <Setter Property="Background" Value="{DynamicResource UiTrackBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource UiTrackBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="{DynamicResource UiRadiusOverlay}" />
         <Setter Property="Padding" Value="10,4" />

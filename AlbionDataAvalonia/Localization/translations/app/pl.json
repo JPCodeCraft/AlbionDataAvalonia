@@ -41,6 +41,7 @@
     "hint": "Uruchamia dołączoną konfigurację odczytu pakietów na macOS przez okno administratora Apple."
   },
   "account": {
+    "signedIn": "Zalogowano",
     "signedOut": "Nie zalogowano",
     "signedOutHint": "Publiczne wysyłanie do AODP nadal działa.",
     "signIn": "Zaloguj się",
@@ -63,6 +64,7 @@
   },
   "orders": {
     "title": "ZLECENIA RYNKOWE",
+    "public": "Publiczne wysyłanie",
     "private": "Tryb prywatny",
     "privateHint": "Wysyła zlecenia kupna i sprzedaży do AFM, do twojego flippera i narzędzi cenowych na stronie, zamiast do AODP. O udostępnianiu decydują opcje poniżej. Historia rynku, ceny złota, Ataki Bandytów i dzienne premie zostają publiczne. Wymaga zalogowania.",
     "share": "Udostępniaj innym użytkownikom AFM",

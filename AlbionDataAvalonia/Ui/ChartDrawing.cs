@@ -43,7 +43,7 @@ public static class ChartDrawing
         texts ??= new();
         if (texts.TryGetValue((value, size, color, weight), out var cached)) return cached;
         if (texts.Count >= MaximumTexts) texts.Clear();
-        var text = new TextLayout(value, new Typeface(FontFamily.Default, FontStyle.Normal, weight), size, UiPalette.Brush(color));
+        var text = new TextLayout(value, new Typeface(UiFonts.Family, FontStyle.Normal, weight), size, UiPalette.Brush(color));
         texts[(value, size, color, weight)] = text;
         return text;
     }

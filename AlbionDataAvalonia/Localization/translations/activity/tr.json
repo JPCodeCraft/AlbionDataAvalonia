@@ -37,6 +37,9 @@
     "everyoneTip": "Grubunda olmayanlar dahil, yakınındaki tüm oyuncuların aldığı loot"
   },
   "windows": {
+    "meter": "Ölçer",
+    "streamer": "Yayıncı",
+    "map": "Harita",
     "openMeter": "Ölçer penceresini aç",
     "closeMeter": "Ölçer penceresini kapat",
     "meterTip": "Kendi penceresinde hasar ölçer",
@@ -353,6 +356,7 @@
     "combineMac": "Birleştirmek için ⌘+tık",
     "combine": "Birleştirmek için Ctrl+tık",
     "choose": "Aktivitesini görmek için bir oturum seç.",
+    "none": "Henüz kaydedilmiş oturum yok.",
     "select": "Bir oturum seç",
     "active": "Aktif",
     "started": "Başlangıç: {time}",
