@@ -1,0 +1,126 @@
+{
+  "window": {
+    "starting": "Albion Data Client startet…",
+    "version": "App-Version {version}"
+  },
+  "pages": {
+    "main": "Start",
+    "activity": "Aktivität",
+    "awakened": "Erweckt",
+    "trades": "Trades",
+    "settings": "Einstellungen",
+    "logs": "Logs"
+  },
+  "tray": {
+    "show": "Fenster anzeigen",
+    "exit": "Beenden"
+  },
+  "update": {
+    "ready": "Update bereit",
+    "updateNow": "Jetzt updaten",
+    "updating": "Update läuft…",
+    "readyMessage": "Version {version} wird beim nächsten Start des Clients installiert.",
+    "hint": "Schließt den Client, installiert das Update und öffnet ihn wieder.",
+    "availableTitle": "Update verfügbar",
+    "availableHeading": "Update verfügbar ({channel})",
+    "availableText": "Version {version} ist da. Auf diesem System gibt es keine automatischen Updates, lade die neue Version also selbst herunter und installiere sie.",
+    "openReleases": "Downloads öffnen",
+    "restartTitle": "Neustart nötig",
+    "failedHeading": "Update auf Version {version} fehlgeschlagen",
+    "failedText": "Beim Vorbereiten des Updates wurde die Aufzeichnung gestoppt. Die App wird geschlossen. Öffne AFM wieder, um weiter aufzuzeichnen und das Update noch einmal zu versuchen.",
+    "closeApp": "App schließen"
+  },
+  "diagnostics": {
+    "on": "Diagnose an",
+    "hint": "Jedes Paket, das der Client nutzt, wird in eine Diagnosedatei geschrieben. Ausschalten kannst du das unter Einstellungen › Info oder im Tab Logs."
+  },
+  "macPermissions": {
+    "install": "Rechte einrichten",
+    "update": "Rechte erneuern",
+    "installing": "Wird eingerichtet...",
+    "hint": "Startet die mitgelieferte macOS-Einrichtung für die Paketerfassung über Apples Administratorabfrage."
+  },
+  "account": {
+    "signedIn": "Angemeldet",
+    "signedOut": "Abgemeldet",
+    "signedOutHint": "Öffentliche Uploads zu AODP laufen trotzdem.",
+    "signIn": "Anmelden",
+    "signInHint": "Melde dich mit Google an, um Marktorders privat an AFM zu senden, Specs hochzuladen und deine Insel zu verfolgen.",
+    "signInWithGoogle": "Mit Google anmelden",
+    "notNow": "Nicht jetzt",
+    "cardTitle": "Melde dich an und hol mehr aus AFM heraus",
+    "cardText": "Kostenlos mit deinem Google-Konto.",
+    "benefits": {
+      "loot": "Lootwerte",
+      "lootText": "Preise von AFM für Loot, den das Spiel noch nicht bewertet hat.",
+      "orders": "Private Marktorders",
+      "ordersText": "Deine Orders im Flipper und in den Preistools, ohne dass sie öffentlich sind.",
+      "specs": "Deine Specs und deine Insel",
+      "specsText": "Deine Specs erscheinen auf der AFM-Website und deine Inselparzellen werden erfasst."
+    },
+    "signOut": "Abmelden",
+    "openBrowser": "Browser erneut öffnen",
+    "copyLink": "Anmeldelink kopieren",
+    "preparing": "Google-Anmeldung wird vorbereitet...",
+    "waiting": "Warte auf die Google-Anmeldung in deinem Browser...",
+    "notOpened": "AFM konnte deinen Browser nicht öffnen. Kopiere den Anmeldelink und öffne ihn in einem Browser auf diesem Computer.",
+    "linkCopied": "Anmeldelink kopiert. Öffne ihn in einem Browser auf diesem Computer.",
+    "linkNotCopied": "Der Anmeldelink konnte nicht kopiert werden. Nutze stattdessen Browser erneut öffnen.",
+    "linkNotReady": "Der Anmeldelink ist noch nicht bereit.",
+    "canceling": "Anmeldung wird abgebrochen...",
+    "canceled": "Anmeldung abgebrochen.",
+    "timedOut": "Die Anmeldung hat zu lange gedauert. Versuch es noch einmal.",
+    "failed": "Anmeldung fehlgeschlagen. Prüfe deine Verbindung und versuch es noch einmal.",
+    "denied": "Die Google-Anmeldung wurde abgebrochen oder abgelehnt.",
+    "noPort": "AFM konnte keinen lokalen Port für die Anmeldung reservieren. Schließe andere AFM-Fenster und versuch es noch einmal."
+  },
+  "orders": {
+    "title": "MARKTORDERS",
+    "public": "Öffentliche Uploads",
+    "private": "Privater Modus",
+    "privateHint": "Sendet Kauf- und Verkaufsorders an AFM statt an AODP, für deinen Flipper und die Preistools der Website. Geteilt wird nach den Optionen unten. Marktverlauf, Goldpreise, Banditen-Events und Tagesboni bleiben öffentlich. Dafür musst du angemeldet sein.",
+    "share": "Mit AFM-Nutzern teilen",
+    "shareHint": "Andere AFM-Nutzer können deine Marktorders im Flipper und in den Preistools der Website nutzen. Diese Orders gehen nicht an AODP. Schaltest du das Teilen aus, wird nichts Neues mehr geteilt. Schon geteilte Preisübersichten laufen wie vorgesehen ab, nach höchstens zwei Tagen.",
+    "friends": "Mit Freunden teilen",
+    "friendsHint": "Teile Marktorders mit bis zu fünf Leuten unter Einstellungen › Uploads & Teilen, sobald ihr euch gegenseitig hinzugefügt habt. Sie können sie im Flipper und in den Preistools der Website nutzen. Schaltest du das Teilen aus, wird nichts Neues mehr geteilt. Schon geteilte Preisübersichten laufen wie vorgesehen ab, nach höchstens zwei Tagen.",
+    "more": "Mehr zu Uploads ›"
+  },
+  "words": {
+    "any": "Beliebig",
+    "all": "Alle",
+    "unknown": "Unbekannt",
+    "unavailable": "Nicht verfügbar",
+    "notRecorded": "Nicht erfasst"
+  },
+  "ago": {
+    "now": "gerade eben",
+    "minutes": "vor {minutes} Min.",
+    "hours": "vor {hours}h {minutes}m",
+    "days": "vor {days}d {hours}h"
+  },
+  "rates": {
+    "perHour": "{amount} / Stunde",
+    "perHourShort": "{amount} / h",
+    "dps": "{amount} DPS",
+    "hps": "{amount} HPS"
+  },
+  "csv": {
+    "title": "Als CSV exportieren",
+    "text": "Wähle Trennzeichen und Dezimalzeichen für diesen CSV-Export.",
+    "detected": "Erkannt über {region}: Trennzeichen „{separator}“, Dezimalzeichen „{decimal}“.",
+    "separator": "Trennzeichen",
+    "decimal": "Dezimalzeichen",
+    "noSeparator": "Gib ein Trennzeichen ein.",
+    "noDecimal": "Gib ein Dezimalzeichen ein.",
+    "same": "Trennzeichen und Dezimalzeichen müssen verschieden sein.",
+    "files": "CSV-Dateien",
+    "preview": "Vorschau: {example}",
+    "previewEmpty": "Vorschau: Gib beide Werte ein, um ein Beispiel zu sehen.",
+    "space": "Leerzeichen"
+  },
+  "actions": {
+    "close": "Schließen",
+    "continue": "Weiter",
+    "save": "Speichern"
+  }
+}

@@ -1,6 +1,7 @@
 using Albion.Network;
 using AlbionDataAvalonia.Activity.Models;
 using AlbionDataAvalonia.Items.Services;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Locations;
 using AlbionDataAvalonia.Network.Events;
 using AlbionDataAvalonia.Network.Requests;
@@ -131,13 +132,13 @@ public sealed partial class ActivityTrackerService : IDisposable
         {
             lock (sync)
             {
-                if (storageSuspended) return "Recording suspended: database backlog. Accepted events are pending.";
-                if (!enabled) return "Recording disabled. Saved history remains available.";
-                if (captureSuspended) return "Capture stopped.";
-                if (awaitingContext) return "Waiting for character and map confirmation. Nearby loot can still be observed.";
-                return encounter is not null ? "Recording encounter and session activity."
-                    : session is not null || playSession is not null ? "Recording session activity."
-                    : "Ready. A session starts when you leave town or press Start session.";
+                if (storageSuspended) return AppText.Get("settings.trackers.status.suspended");
+                if (!enabled) return AppText.Get("settings.trackers.status.disabled");
+                if (captureSuspended) return AppText.Get("settings.trackers.status.captureStopped");
+                if (awaitingContext) return AppText.Get("settings.trackers.status.waiting");
+                return encounter is not null ? AppText.Get("settings.trackers.status.encounter")
+                    : session is not null || playSession is not null ? AppText.Get("settings.trackers.status.session")
+                    : AppText.Get("settings.trackers.status.ready");
             }
         }
     }
@@ -849,6 +850,13 @@ public sealed partial class ActivityTrackerService : IDisposable
     {
         var picker = actors.Resolve(value.ObjectId);
         if (!Tracked(picker) || value.GrossRaw is null) return;
+        // An opened silver bag comes as silver taken from yourself. The bag was loot at its full value when it was
+        // picked up, and one from before the session isn't its earnings, so its silver counts nowhere.
+        if (value.TargetEntityId == value.ObjectId)
+        {
+            Log.Debug("Activity: {Silver} silver from an opened silver bag is not counted", value.YieldPreTax);
+            return;
+        }
         EnsureSession(at);
         TouchRelevant(at);
         // Omitted taxes mean no tax for every tracked picker, as for the local player.
@@ -1426,10 +1434,12 @@ public sealed partial class ActivityTrackerService : IDisposable
         SaveHeaders();
     }
 
-    private void SessionDeleted(Guid id)
+    private void SessionDeleted(DeletedRun run)
     {
+        var id = run.Id;
         lock (sync)
         {
+            TakeOffDeletedRun(run);
             loot.ForgetSession(id);
             deferredSessions.Remove(id);
             foreach (var key in deferredEncounters.Where(x => x.Value.SessionId == id).Select(x => x.Key).ToArray()) deferredEncounters.Remove(key);
@@ -1440,7 +1450,7 @@ public sealed partial class ActivityTrackerService : IDisposable
             gathering.Reset();
             fameCollector.Reset();
             pathPoints.Clear(); pathSessionId = null; lastPathPoint = null;
-            session = null; encounter = null; timedOutEncounter = null; headersDirty = false;
+            session = null; encounter = null; timedOutEncounter = null; headersDirty = playSessionDirty;
             mapEnteredAt = DateTime.UtcNow;
             mobParticipation.Clear(); lastHealth.Clear(); pendingTerminals.Clear();
         }

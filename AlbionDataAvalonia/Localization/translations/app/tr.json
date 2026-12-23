@@ -1,0 +1,126 @@
+{
+  "window": {
+    "starting": "Albion Data Client başlatılıyor…",
+    "version": "Uygulama sürümü {version}"
+  },
+  "pages": {
+    "main": "Ana Sayfa",
+    "activity": "Aktivite",
+    "awakened": "Uyandırılmış",
+    "trades": "Takaslar",
+    "settings": "Ayarlar",
+    "logs": "Günlükler"
+  },
+  "tray": {
+    "show": "Pencereyi Göster",
+    "exit": "Çıkış"
+  },
+  "update": {
+    "ready": "Güncelleme hazır",
+    "updateNow": "Şimdi güncelle",
+    "updating": "Güncelleniyor…",
+    "readyMessage": "{version} sürümü, client bir daha başladığında kurulur.",
+    "hint": "Client'ı kapatır, güncellemeyi kurar ve client'ı yeniden açar.",
+    "availableTitle": "Güncelleme var",
+    "availableHeading": "Yeni güncelleme: {channel}",
+    "availableText": "{version} sürümü çıktı. Bu platformda otomatik güncelleme desteklenmiyor, bu yüzden yeni sürümü elle indirip kur.",
+    "openReleases": "Sürümleri aç",
+    "restartTitle": "Yeniden başlatma gerekli",
+    "failedHeading": "{version} sürümüne güncelleme başarısız",
+    "failedText": "Güncelleme hazırlanırken kayıt durdu. Uygulama kapanacak. Kayda devam etmek ve güncellemeyi tekrar denemek için AFM'yi yeniden aç.",
+    "closeApp": "Uygulamayı kapat"
+  },
+  "diagnostics": {
+    "on": "Tanılama açık",
+    "hint": "Client'ın kullandığı her paket bir tanılama dosyasına yazılıyor. Ayarlar › Hakkında bölümünden veya Günlükler sekmesinden kapat."
+  },
+  "macPermissions": {
+    "install": "İzinleri kur",
+    "update": "İzinleri güncelle",
+    "installing": "Kuruluyor...",
+    "hint": "Uygulamayla gelen macOS paket yakalama kurulumunu Apple'ın yönetici penceresiyle çalıştırır."
+  },
+  "account": {
+    "signedIn": "Giriş yapıldı",
+    "signedOut": "Giriş yapılmadı",
+    "signedOutHint": "AODP'ye herkese açık yüklemeler yine çalışır.",
+    "signIn": "Giriş yap",
+    "signInHint": "Pazar emirlerini AFM'ye gizli göndermek, uzmanlıklarını yüklemek ve adanı takip etmek için Google ile giriş yap.",
+    "signInWithGoogle": "Google ile giriş yap",
+    "notNow": "Şimdi değil",
+    "cardTitle": "AFM'den daha fazlasını almak için giriş yap",
+    "cardText": "Google hesabınla ücretsiz.",
+    "benefits": {
+      "loot": "Loot değeri",
+      "lootText": "Oyunun henüz değer biçmediği loot için AFM fiyatları.",
+      "orders": "Gizli pazar emirleri",
+      "ordersText": "Emirlerin herkese açılmadan flipper'da ve fiyat araçlarında.",
+      "specs": "Uzmanlıkların ve adan",
+      "specsText": "Uzmanlıkların AFM sitesinde görünür, ada arsaların takip edilir."
+    },
+    "signOut": "Çıkış yap",
+    "openBrowser": "Tarayıcıyı tekrar aç",
+    "copyLink": "Giriş bağlantısını kopyala",
+    "preparing": "Google girişi hazırlanıyor...",
+    "waiting": "Tarayıcında Google girişi bekleniyor...",
+    "notOpened": "AFM tarayıcını açamadı. Giriş bağlantısını kopyala ve bu bilgisayardaki bir tarayıcıda aç.",
+    "linkCopied": "Giriş bağlantısı kopyalandı. Bu bilgisayardaki bir tarayıcıda aç.",
+    "linkNotCopied": "Giriş bağlantısı kopyalanamadı. Bunun yerine Tarayıcıyı tekrar aç'ı kullan.",
+    "linkNotReady": "Giriş bağlantısı henüz hazır değil.",
+    "canceling": "Giriş iptal ediliyor...",
+    "canceled": "Giriş iptal edildi.",
+    "timedOut": "Giriş zaman aşımına uğradı. Tekrar dene.",
+    "failed": "Giriş başarısız. Bağlantını kontrol edip tekrar dene.",
+    "denied": "Google girişi iptal edildi veya reddedildi.",
+    "noPort": "AFM, giriş için yerel bir bağlantı noktası ayıramadı. Açık olan diğer AFM pencerelerini kapatıp tekrar dene."
+  },
+  "orders": {
+    "title": "PAZAR EMİRLERİ",
+    "public": "Herkese açık yüklemeler",
+    "private": "Gizli mod",
+    "privateHint": "Alım ve satım emirlerini AODP yerine, flipper'ında ve sitedeki fiyat araçlarında kullanman için AFM'ye gönderir. Paylaşım aşağıdaki seçeneklere bağlıdır. Pazar geçmişi, altın fiyatları, haydut saldırıları ve şenlikler herkese açık kalır. Giriş yapmak gerekir.",
+    "share": "Diğer AFM kullanıcılarıyla paylaş",
+    "shareHint": "Diğer AFM kullanıcıları pazar emirlerini flipper'da ve sitedeki fiyat araçlarında kullanabilir. Bu emirler AODP'ye gönderilmez. Paylaşımı kapatınca yeni paylaşımlı yüklemeler durur. Daha önce paylaşılan fiyat özetleri kendi süreleri dolana kadar kalır, en fazla iki gün.",
+    "friends": "Arkadaşlarla paylaş",
+    "friendsHint": "Ayarlar › Yükleme ve paylaşım bölümünde pazar emirlerini en fazla beş kişiyle paylaş; ikinizin de birbirini eklemiş olması gerekir. Emirleri flipper'da ve sitedeki fiyat araçlarında kullanabilirler. Paylaşımı kapatınca yeni paylaşımlı yüklemeler durur. Daha önce paylaşılan fiyat özetleri kendi süreleri dolana kadar kalır, en fazla iki gün.",
+    "more": "Diğer yükleme ayarları ›"
+  },
+  "words": {
+    "any": "Tümü",
+    "all": "Tümü",
+    "unknown": "Bilinmiyor",
+    "unavailable": "Yok",
+    "notRecorded": "Kaydedilmedi"
+  },
+  "ago": {
+    "now": "az önce",
+    "minutes": "{minutes} dk önce",
+    "hours": "{hours}sa {minutes}dk önce",
+    "days": "{days}g {hours}sa önce"
+  },
+  "rates": {
+    "perHour": "{amount} / saat",
+    "perHourShort": "{amount} / sa",
+    "dps": "{amount} DPS",
+    "hps": "{amount} HPS"
+  },
+  "csv": {
+    "title": "CSV olarak dışa aktar",
+    "text": "Bu dışa aktarma için CSV ayırıcısını ve ondalık işaretini seç.",
+    "detected": "Bölgeye göre algılandı ({region}): ayırıcı ''{separator}'', ondalık ''{decimal}''.",
+    "separator": "Ayırıcı",
+    "decimal": "Ondalık işareti",
+    "noSeparator": "Bir ayırıcı gir.",
+    "noDecimal": "Bir ondalık işareti gir.",
+    "same": "Ayırıcı ile ondalık işareti farklı olmalı.",
+    "files": "CSV dosyaları",
+    "preview": "Önizleme: {example}",
+    "previewEmpty": "Önizleme: örnek görmek için iki değeri de gir.",
+    "space": "boşluk"
+  },
+  "actions": {
+    "close": "Kapat",
+    "continue": "Devam et",
+    "save": "Kaydet"
+  }
+}

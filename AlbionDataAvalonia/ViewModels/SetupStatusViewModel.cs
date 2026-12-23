@@ -1,3 +1,5 @@
+using AFMDataClient.Core.Localization;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Locations;
 using AlbionDataAvalonia.Locations.Models;
 using AlbionDataAvalonia.Network.Models;
@@ -38,7 +40,7 @@ public enum SetupSummarySeverity
 
 /// <summary>
 /// Walks through what the client needs before it can upload: the capture driver, adapters, game traffic, server,
-/// character and location. The Main tab shows the steps and the sidebar a summary. Everything is recomputed once a
+/// character and location. The Main tab shows the steps and the title bar a summary. Everything is recomputed once a
 /// second from live state.
 /// </summary>
 public sealed partial class SetupStatusViewModel : ViewModelBase
@@ -72,9 +74,9 @@ public sealed partial class SetupStatusViewModel : ViewModelBase
     {
         this.networkListener = networkListener;
         this.playerState = playerState;
-        windowsDriverActions = [new("Download Npcap", installDriver, true), new("Check again", CheckCaptureAgainCommand)];
-        linuxDriverActions = [new("Check again", CheckCaptureAgainCommand, true)];
-        macPermissionActions = [new("Install permissions", installMacPermissions, true)];
+        windowsDriverActions = [new(AppText.Get("setup.actions.downloadNpcap"), installDriver, true), new(AppText.Get("setup.actions.checkAgain"), CheckCaptureAgainCommand)];
+        linuxDriverActions = [new(AppText.Get("setup.actions.checkAgain"), CheckCaptureAgainCommand, true)];
+        macPermissionActions = [new(AppText.Get("app.macPermissions.install"), installMacPermissions, true)];
 
         _ = CheckCaptureDriverAsync();
         setupTimer = new DispatcherTimer(TimeSpan.FromSeconds(1), DispatcherPriority.Background, (_, _) => Update());
@@ -97,15 +99,15 @@ public sealed partial class SetupStatusViewModel : ViewModelBase
 
     private readonly SetupStepViewModel driverStep = new(OperatingSystemName switch
     {
-        "macOS" => "Capture permission",
-        "Linux" => "Capture library",
-        _ => "Capture driver"
+        "macOS" => AppText.Phrase("setup.steps.macPermission"),
+        "Linux" => AppText.Phrase("setup.steps.library"),
+        _ => AppText.Phrase("setup.steps.driver")
     });
-    private readonly SetupStepViewModel adaptersStep = new("Network adapters");
-    private readonly SetupStepViewModel trafficStep = new("Game traffic");
-    private readonly SetupStepViewModel serverStep = new("Server");
-    private readonly SetupStepViewModel characterStep = new("Character");
-    private readonly SetupStepViewModel locationStep = new("Location");
+    private readonly SetupStepViewModel adaptersStep = new(AppText.Phrase("setup.steps.adapters"));
+    private readonly SetupStepViewModel trafficStep = new(AppText.Phrase("setup.steps.traffic"));
+    private readonly SetupStepViewModel serverStep = new(AppText.Phrase("setup.steps.server"));
+    private readonly SetupStepViewModel characterStep = new(AppText.Phrase("setup.steps.character"));
+    private readonly SetupStepViewModel locationStep = new(AppText.Phrase("setup.steps.location"));
 
     private DispatcherTimer? setupTimer;
     private bool? captureDriverReady;
@@ -130,7 +132,7 @@ public sealed partial class SetupStatusViewModel : ViewModelBase
     public IReadOnlyList<SetupStepViewModel> SetupSteps => setupSteps ??= [driverStep, adaptersStep, trafficStep, serverStep, characterStep, locationStep];
 
     [ObservableProperty] private bool showReadyView;
-    [ObservableProperty] private string heroTitle = "Checking capture setup…";
+    [ObservableProperty] private string heroTitle = AppText.Get("setup.hero.checking");
     [ObservableProperty] private string heroText = "";
     [ObservableProperty] private string heroMeta = "";
 
@@ -140,8 +142,8 @@ public sealed partial class SetupStatusViewModel : ViewModelBase
 
     [ObservableProperty] private bool showTroubleshooting;
     [ObservableProperty] private bool isTroubleshootingOpen;
-    [ObservableProperty] private string statusTitle = "Checking setup…";
-    [ObservableProperty] private string statusSubtitle = "Step 1 of 6";
+    [ObservableProperty] private string statusTitle = AppText.Get("setup.summary.checking");
+    [ObservableProperty] private string statusSubtitle = AppText.Get("setup.step", ("number", 1), ("total", 6));
     [ObservableProperty] private string statusTooltip = "";
 
     [ObservableProperty]
@@ -163,7 +165,7 @@ public sealed partial class SetupStatusViewModel : ViewModelBase
     public bool StatusIsBlocked => StatusSeverity is SetupSummarySeverity.Blocked;
     public bool StatusIsIdle => StatusSeverity is SetupSummarySeverity.Idle;
 
-    public string TroubleshootingTitle => $"Not working? Troubleshooting for {OperatingSystemName}";
+    public string TroubleshootingTitle => AppText.Get("setup.help.title", ("system", OperatingSystemName));
     public IReadOnlyList<TroubleshootingStep> TroubleshootingSteps { get; } = CreateTroubleshootingSteps();
 
     private static string OperatingSystemName =>
@@ -178,26 +180,28 @@ public sealed partial class SetupStatusViewModel : ViewModelBase
     {
         "Linux" =>
         [
-            new("1.", "Pause VPNs and ping boosters,", "then change zones."),
-            new("2.", "Re-grant capture rights", "if you moved or replaced the app. The installer does this for you, or run:", LinuxCaptureCommand),
-            new("3.", "Restart the client.", "Right-click the tray icon, choose Exit, and open AFM Data Client again."),
-            new("4.", "Still stuck?", "Use Copy diagnostics below and paste it in the AFM Discord.")
+            HelpStep(1, AppText.Get("setup.help.vpn.title"), AppText.Get("setup.help.vpn.text")),
+            HelpStep(2, AppText.Get("setup.help.linuxRights.title"), AppText.Get("setup.help.linuxRights.text"), LinuxCaptureCommand),
+            HelpStep(3, AppText.Get("setup.help.restart.title"), AppText.Get("setup.help.restart.text")),
+            HelpStep(4, AppText.Get("setup.help.stuck.title"), AppText.Get("setup.help.stuck.text"))
         ],
         "macOS" =>
         [
-            new("1.", "Update capture permissions", "if the sidebar offers it, then restart the client."),
-            new("2.", "Still denied?", "Log out of macOS and back in, or restart the Mac."),
-            new("3.", "Pause VPNs and ping boosters,", "then change zones."),
-            new("4.", "Still stuck?", "Use Copy diagnostics below and paste it in the AFM Discord.")
+            HelpStep(1, AppText.Get("setup.help.macPermissions.title"), AppText.Get("setup.help.macPermissions.text")),
+            HelpStep(2, AppText.Get("setup.help.macDenied.title"), AppText.Get("setup.help.macDenied.text")),
+            HelpStep(3, AppText.Get("setup.help.vpn.title"), AppText.Get("setup.help.vpn.text")),
+            HelpStep(4, AppText.Get("setup.help.stuck.title"), AppText.Get("setup.help.stuck.text"))
         ],
         _ =>
         [
-            new("1.", "Pause ping boosters and VPNs", "(ExitLag, WTFast, NoPing and similar). They can route game traffic where the client can’t see it. Then change zones."),
-            new("2.", "Restart the client.", "Right-click the tray icon, choose Exit, and open AFM Data Client again."),
-            new("3.", "Reinstall Npcap", "from npcap.com. If WinPcap shows up under Installed apps, uninstall it first."),
-            new("4.", "Still stuck?", "Use Copy diagnostics below and paste it in the AFM Discord.")
+            HelpStep(1, AppText.Get("setup.help.windowsVpn.title"), AppText.Get("setup.help.windowsVpn.text")),
+            HelpStep(2, AppText.Get("setup.help.restart.title"), AppText.Get("setup.help.restart.text")),
+            HelpStep(3, AppText.Get("setup.help.npcap.title"), AppText.Get("setup.help.npcap.text")),
+            HelpStep(4, AppText.Get("setup.help.stuck.title"), AppText.Get("setup.help.stuck.text"))
         ]
     };
+
+    private static TroubleshootingStep HelpStep(int number, string title, string text, string? code = null) => new($"{number}.", title, text, code);
 
     [RelayCommand]
     private Task CheckCaptureAgain() => CheckCaptureDriverAsync();
@@ -299,75 +303,79 @@ public sealed partial class SetupStatusViewModel : ViewModelBase
         var driverReady = captureDriverReady == true && !macBlocked;
         if (macBlocked)
         {
-            driverStep.Set(SetupStepState.Blocked, "Blocked by macOS",
-                "macOS needs a one-time permission before the client can read network packets. You’ll see an administrator prompt, then the client restarts.",
+            driverStep.Set(SetupStepState.Blocked, AppText.Phrase("setup.driver.macBlocked"),
+                AppText.Get("setup.driver.macBlockedHint"),
                 macPermissionActions);
         }
         else if (captureDriverReady is null)
         {
-            driverStep.Set(SetupStepState.Active, "Checking…");
+            driverStep.Set(SetupStepState.Active, AppText.Phrase("setup.driver.checking"));
         }
         else if (captureDriverReady == false)
         {
             if (OperatingSystemName == "Linux")
             {
-                driverStep.Set(SetupStepState.Blocked, "Not found",
-                    "The client reads game traffic through libpcap. Install it with your package manager, then check again:",
-                    linuxDriverActions, "sudo apt install libpcap0.8    or    sudo dnf install libpcap");
+                driverStep.Set(SetupStepState.Blocked, AppText.Phrase("setup.driver.notFound"),
+                    AppText.Get("setup.driver.notFoundHint"),
+                    linuxDriverActions, AppText.Get("setup.driver.eitherCommand", ("first", "sudo apt install libpcap0.8"), ("second", "sudo dnf install libpcap")));
             }
             else
             {
-                driverStep.Set(SetupStepState.Blocked, "Not installed",
-                    "The client reads game traffic through Npcap, a free network capture driver. Install it with the default options, then check again.",
+                driverStep.Set(SetupStepState.Blocked, AppText.Phrase("setup.driver.notInstalled"),
+                    AppText.Get("setup.driver.notInstalledHint"),
                     windowsDriverActions);
             }
         }
         else
         {
-            driverStep.Set(SetupStepState.Done, OperatingSystemName switch { "macOS" => "Allowed", "Linux" => "libpcap found", _ => "Installed" });
+            driverStep.Set(SetupStepState.Done, OperatingSystemName switch
+            {
+                "macOS" => AppText.Phrase("setup.driver.allowed"),
+                "Linux" => AppText.Phrase("setup.driver.libpcapFound"),
+                _ => AppText.Phrase("setup.driver.installed")
+            });
         }
 
         // 2. Network adapters.
         var adaptersReady = false;
         if (!driverReady)
         {
-            adaptersStep.Set(SetupStepState.Pending, "Starts after capture works");
+            adaptersStep.Set(SetupStepState.Pending, AppText.Phrase("setup.adapters.later"));
         }
         else if (!captureStatus.IsStarted)
         {
-            adaptersStep.Set(SetupStepState.Active, "Starting…");
+            adaptersStep.Set(SetupStepState.Active, AppText.Phrase("setup.starting"));
         }
         else if (captureStatus.SelectedDeviceName is { } selected)
         {
             adaptersReady = true;
-            adaptersStep.Set(SetupStepState.Done, $"Using {selected}");
+            adaptersStep.Set(SetupStepState.Done, AppText.Phrase("setup.adapters.using", ("name", selected)));
         }
         else if (captureStatus.ListeningDeviceCount > 0)
         {
             adaptersReady = true;
-            adaptersStep.Set(SetupStepState.Done,
-                $"Listening on {UiFormat.Count(captureStatus.ListeningDeviceCount, "adapter")}");
+            adaptersStep.Set(SetupStepState.Done, AppText.Phrase("setup.adapters.listening", ("count", captureStatus.ListeningDeviceCount)));
         }
         else if (captureStatus.AvailableDeviceCount == 0)
         {
-            adaptersStep.Set(SetupStepState.Warning, "None found",
-                "No network adapter is available. Check that this computer is online. The client keeps looking.");
+            adaptersStep.Set(SetupStepState.Warning, AppText.Phrase("setup.adapters.none"),
+                AppText.Get("setup.adapters.noneHint"));
         }
         else
         {
             switch (OperatingSystemName)
             {
                 case "Linux":
-                    adaptersStep.Set(SetupStepState.Blocked, "Can’t open",
-                        "The client needs permission to capture. Run this once, then restart the client:", newCode: LinuxCaptureCommand);
+                    adaptersStep.Set(SetupStepState.Blocked, AppText.Phrase("setup.adapters.blocked"),
+                        AppText.Get("setup.adapters.blockedLinuxHint"), newCode: LinuxCaptureCommand);
                     break;
                 case "macOS":
-                    adaptersStep.Set(SetupStepState.Blocked, "Can’t open",
-                        "macOS blocked capture. Install permissions from the sidebar, then restart the client.");
+                    adaptersStep.Set(SetupStepState.Blocked, AppText.Phrase("setup.adapters.blocked"),
+                        AppText.Get("setup.adapters.blockedMacHint"));
                     break;
                 default:
-                    adaptersStep.Set(SetupStepState.Blocked, "Can’t open",
-                        "Npcap is installed but couldn’t open any adapter. Reinstall Npcap with the default options, then restart the client.");
+                    adaptersStep.Set(SetupStepState.Blocked, AppText.Phrase("setup.adapters.blocked"),
+                        AppText.Get("setup.adapters.blockedWindowsHint"));
                     break;
             }
         }
@@ -376,99 +384,99 @@ public sealed partial class SetupStatusViewModel : ViewModelBase
         var stuck = !inGame && adaptersReady && gameProcessRunning && quietFor >= HelpDelay;
         var waitingLong = !inGame && !everReceived && quietFor >= HelpDelay;
         var routerAdvice = DescribeTrafficRouters();
-        var routerStep = trafficRouters.Count > 0 ? $"Pause {TrafficRouterDetector.JoinNames(trafficRouters)}, then change zones." : null;
+        var routerNames = trafficRouters.Count > 0 ? JoinNames(trafficRouters) : null;
         if (!adaptersReady && !inGame)
         {
             trafficStep.Set(SetupStepState.Pending, UiText.None);
         }
         else if (inGame)
         {
-            trafficStep.Set(SetupStepState.Done, "Receiving");
+            trafficStep.Set(SetupStepState.Done, AppText.Phrase("setup.traffic.receiving"));
         }
         else if (stuck)
         {
-            trafficStep.Set(SetupStepState.Warning, $"Nothing for {UiFormat.Clock(quietFor)}",
-                $"Albion Online is running, but no game traffic reached the client. {routerStep ?? "Try the steps below."}");
+            trafficStep.Set(SetupStepState.Warning, AppText.Phrase("setup.traffic.nothingFor", ("time", UiFormat.Clock(quietFor))),
+                routerNames is null ? AppText.Get("setup.traffic.stuckSteps") : AppText.Get("setup.traffic.stuckRouter", ("names", routerNames)));
         }
         else if (everReceived)
         {
-            trafficStep.Set(SetupStepState.Active, $"Last packet {UiFormat.Clock(now - lastPacket)} ago",
-                "Log in again and the client picks up where it left off.");
+            trafficStep.Set(SetupStepState.Active, AppText.Phrase("setup.traffic.lastPacket", ("time", UiFormat.Clock(now - lastPacket))),
+                AppText.Get("setup.traffic.loginAgain"));
         }
         else if (waitingLong)
         {
-            trafficStep.Set(SetupStepState.Warning, $"Nothing for {UiFormat.Clock(quietFor)}",
-                $"Still waiting. {routerStep ?? "If the game is already open, try the steps below."}");
+            trafficStep.Set(SetupStepState.Warning, AppText.Phrase("setup.traffic.nothingFor", ("time", UiFormat.Clock(quietFor))),
+                routerNames is null ? AppText.Get("setup.traffic.waitingSteps") : AppText.Get("setup.traffic.waitingRouter", ("names", routerNames)));
         }
         else
         {
-            trafficStep.Set(SetupStepState.Active, "Waiting for the game…", "Start Albion Online and log in to a character.");
+            trafficStep.Set(SetupStepState.Active, AppText.Phrase("setup.traffic.waiting"), AppText.Get("setup.traffic.waitingHint"));
         }
 
         // 4. Server.
         if (server is not null)
         {
-            serverStep.Set(inGame ? SetupStepState.Done : SetupStepState.Stale, server.Name);
+            serverStep.Set(inGame ? SetupStepState.Done : SetupStepState.Stale, new Phrase(AppText.Texts.Server(server.Name), server.Name));
         }
         else if (!inGame)
         {
-            serverStep.Set(SetupStepState.Pending, adaptersReady ? "From the first game packet" : UiText.None);
+            serverStep.Set(SetupStepState.Pending, adaptersReady ? AppText.Phrase("setup.server.later") : UiText.None);
         }
         else if (loggingIn)
         {
-            serverStep.Set(SetupStepState.Active, "Reading…");
+            serverStep.Set(SetupStepState.Active, AppText.Phrase("setup.reading"));
         }
         else
         {
-            serverStep.Set(SetupStepState.Warning, "Unknown server",
-                "Game traffic arrives from a server the client doesn’t know. Use Copy diagnostics below and paste it in the AFM Discord.");
+            serverStep.Set(SetupStepState.Warning, AppText.Phrase("setup.server.unknown"),
+                AppText.Get("setup.server.unknownHint"));
         }
 
         // 5. Character.
         var serverReady = server is not null;
         if (hasCharacter)
         {
-            characterStep.Set(inGame ? SetupStepState.Done : SetupStepState.Stale, inGame ? character : $"{character} (last session)");
+            characterStep.Set(inGame ? SetupStepState.Done : SetupStepState.Stale, inGame ? character : AppText.Phrase("setup.lastSession", ("name", character)));
         }
         else if (!inGame || !serverReady)
         {
-            characterStep.Set(SetupStepState.Pending, adaptersReady ? "When you enter a zone" : UiText.None);
+            characterStep.Set(SetupStepState.Pending, adaptersReady ? AppText.Phrase("setup.onZone") : UiText.None);
         }
         else if (loggingIn)
         {
-            characterStep.Set(SetupStepState.Active, "Reading…");
+            characterStep.Set(SetupStepState.Active, AppText.Phrase("setup.reading"));
         }
         else
         {
-            characterStep.Set(SetupStepState.Active, "Not read yet",
-                "Change zones once: take any zone exit or portal. The client opened after you logged in, so it missed this.");
+            characterStep.Set(SetupStepState.Active, AppText.Phrase("setup.notReadYet"),
+                AppText.Get("setup.character.hint"));
         }
 
         // 6. Location.
         if (!locationUnset && !locationUnknown)
         {
             locationStep.Set(inGame ? SetupStepState.Done : SetupStepState.Stale,
-                inGame ? location.FriendlyName : $"{location.FriendlyName} (last session)");
+                inGame ? location.FriendlyName : AppText.Phrase("setup.lastSession", ("name", location.FriendlyName)));
         }
         else if (!inGame || !serverReady)
         {
-            locationStep.Set(SetupStepState.Pending, adaptersReady ? "When you enter a zone" : UiText.None);
+            locationStep.Set(SetupStepState.Pending, adaptersReady ? AppText.Phrase("setup.onZone") : UiText.None);
         }
         else if (locationUnknown)
         {
-            locationStep.Set(SetupStepState.Warning, "Unrecognized zone", "Market uploads pause here. Move to a city or another known zone.");
+            locationStep.Set(SetupStepState.Warning, AppText.Phrase("setup.location.unknown"), AppText.Get("setup.location.unknownHint"));
         }
         else if (loggingIn)
         {
-            locationStep.Set(SetupStepState.Active, "Reading…");
+            locationStep.Set(SetupStepState.Active, AppText.Phrase("setup.reading"));
         }
         else if (!hasCharacter)
         {
-            locationStep.Set(SetupStepState.Active, "Updates with the same zone change");
+            locationStep.Set(SetupStepState.Active, AppText.Phrase("setup.location.sameChange"));
         }
         else
         {
-            locationStep.Set(SetupStepState.Active, "Not read yet", "Change zones once: take any zone exit or portal so the client can read where you are.");
+            locationStep.Set(SetupStepState.Active, AppText.Phrase("setup.notReadYet"), AppText.Get("setup.location.hint"));
         }
 
         setupStage = (macBlocked || captureDriverReady == false) ? SetupStage.DriverBlocked
@@ -494,7 +502,7 @@ public sealed partial class SetupStatusViewModel : ViewModelBase
         }
 
         AllChecksPassed = passed == SetupSteps.Count;
-        ChecksPassedText = $"{passed} of {SetupSteps.Count} checks passed";
+        ChecksPassedText = AppText.Get("setup.checks", ("passed", passed), ("total", SetupSteps.Count));
         IsLocationUnrecognized = inGame && locationUnknown;
         ShowReadyView = setupStage == SetupStage.Ready;
 
@@ -508,77 +516,79 @@ public sealed partial class SetupStatusViewModel : ViewModelBase
     private string? DescribeTrafficRouters()
     {
         if (trafficRouters.Count == 0) return null;
-        var one = trafficRouters.Count == 1;
-        var advice = $"{TrafficRouterDetector.JoinNames(trafficRouters)} {(one ? "is" : "are")} running and may be sending the game’s traffic " +
-            $"where the client can’t see it. Pause {(one ? "it" : "them")}, then change zones.";
+        var advice = AppText.Get("setup.routers.running", ("count", trafficRouters.Count), ("names", JoinNames(trafficRouters)));
         // The README's ExitLag fix, for players who want to keep it on.
         return trafficRouters.Contains("ExitLag")
-            ? advice + " In ExitLag you can instead set Tools › Packets redirection method to Legacy - NDIS."
+            ? AppText.Texts.Sentences(advice, AppText.Get("setup.routers.exitLag"))
             : advice;
     }
 
+    private static string JoinNames(IReadOnlyList<string> names) => names.Count == 1
+        ? names[0]
+        : AppText.Get("setup.routers.list", ("first", AppText.Texts.List(names.Take(names.Count - 1))), ("last", names[^1]));
+
     private void UpdateHero(TimeSpan quietFor, TimeSpan sinceLastPacket, string character, AlbionLocation location, string? routerAdvice)
     {
-        var listening = $"Listening for {UiFormat.Clock(quietFor)}";
+        var listening = AppText.Get("setup.hero.listening", ("time", UiFormat.Clock(quietFor)));
         (HeroKind, HeroTitle, HeroText, HeroMeta) = setupStage switch
         {
             SetupStage.DriverBlocked => (SetupHeroKind.Blocked, OperatingSystemName switch
             {
-                "macOS" => "Allow packet capture on this Mac",
-                "Linux" => "Install libpcap to start capturing",
-                _ => "Install Npcap to start capturing"
-            }, "That’s the only setup step. Everything after it is detected by itself.", ""),
-            SetupStage.CheckingDriver => (SetupHeroKind.Waiting, "Checking capture setup…", "This takes a moment.", ""),
-            SetupStage.StartingCapture => (SetupHeroKind.Waiting, "Starting capture…", "Opening your network adapters. This takes a few seconds.", ""),
-            SetupStage.NoAdapters => (SetupHeroKind.Warning, "No network adapter found",
-                "The client keeps looking and starts capturing as soon as one is available.", ""),
-            SetupStage.AdaptersBlocked => (SetupHeroKind.Blocked, "The client can’t open your network adapters",
-                "Fix the step below, then restart the client.", ""),
-            SetupStage.Stuck => (SetupHeroKind.Warning, "The game is running, but no traffic is reaching the client",
-                routerAdvice ?? "Something between the game and your network card is usually the cause.", listening),
-            SetupStage.Closed => (SetupHeroKind.Idle, "Albion Online closed",
+                "macOS" => AppText.Get("setup.hero.macDriver"),
+                "Linux" => AppText.Get("setup.hero.linuxDriver"),
+                _ => AppText.Get("setup.hero.windowsDriver")
+            }, AppText.Get("setup.hero.driverText"), ""),
+            SetupStage.CheckingDriver => (SetupHeroKind.Waiting, AppText.Get("setup.hero.checking"), AppText.Get("setup.hero.checkingText"), ""),
+            SetupStage.StartingCapture => (SetupHeroKind.Waiting, AppText.Get("setup.hero.starting"), AppText.Get("setup.hero.startingText"), ""),
+            SetupStage.NoAdapters => (SetupHeroKind.Warning, AppText.Get("setup.hero.noAdapter"),
+                AppText.Get("setup.hero.noAdapterText"), ""),
+            SetupStage.AdaptersBlocked => (SetupHeroKind.Blocked, AppText.Get("setup.hero.adaptersBlocked"),
+                AppText.Get("setup.hero.adaptersBlockedText"), ""),
+            SetupStage.Stuck => (SetupHeroKind.Warning, AppText.Get("setup.hero.stuck"),
+                routerAdvice ?? AppText.Get("setup.hero.stuckText"), listening),
+            SetupStage.Closed => (SetupHeroKind.Idle, AppText.Get("setup.hero.closed"),
                 !string.IsNullOrWhiteSpace(character) && location != AlbionLocations.Unset && location != AlbionLocations.Unknown
-                    ? $"{character} was last seen in {location.FriendlyName}. Log in again and the client picks up where it left off."
-                    : "Log in again and the client picks up where it left off.",
-                $"Last packet {UiFormat.Clock(sinceLastPacket)} ago"),
-            SetupStage.Waiting when quietFor >= HelpDelay => (SetupHeroKind.Waiting, "Still waiting for game traffic",
-                routerAdvice ?? "If the game is already open, something may be hiding its traffic. The steps below usually fix it.", listening),
-            SetupStage.Waiting => (SetupHeroKind.Waiting, "Waiting for Albion Online",
-                "Start the game and log in. This page updates by itself, so you can leave the client in the tray.",
-                $"{listening}  ·  Help opens after 1 minute"),
-            SetupStage.LoggingIn => (SetupHeroKind.Waiting, "Logging in…", "Game traffic found. Reading your character and location.", ""),
-            SetupStage.UnknownServer => (SetupHeroKind.Warning, "Game traffic found, but the server is unknown",
-                "Use Copy diagnostics below and paste it in the AFM Discord so the server can be added.", ""),
-            SetupStage.ChangeZones => (SetupHeroKind.Zone, "One more step: change zones",
-                "The client started after you logged in. Walk through any zone exit or portal so it can read who and where you are.", ""),
+                    ? AppText.Get("setup.hero.closedText", ("character", character), ("location", location.FriendlyName))
+                    : AppText.Get("setup.traffic.loginAgain"),
+                AppText.Get("setup.traffic.lastPacket", ("time", UiFormat.Clock(sinceLastPacket)))),
+            SetupStage.Waiting when quietFor >= HelpDelay => (SetupHeroKind.Waiting, AppText.Get("setup.hero.stillWaiting"),
+                routerAdvice ?? AppText.Get("setup.hero.stillWaitingText"), listening),
+            SetupStage.Waiting => (SetupHeroKind.Waiting, AppText.Get("setup.hero.waiting"),
+                AppText.Get("setup.hero.waitingText"),
+                $"{listening}  ·  {AppText.Get("setup.hero.helpSoon")}"),
+            SetupStage.LoggingIn => (SetupHeroKind.Waiting, AppText.Get("setup.hero.loggingIn"), AppText.Get("setup.hero.loggingInText"), ""),
+            SetupStage.UnknownServer => (SetupHeroKind.Warning, AppText.Get("setup.hero.unknownServer"),
+                AppText.Get("setup.hero.unknownServerText"), ""),
+            SetupStage.ChangeZones => (SetupHeroKind.Zone, AppText.Get("setup.hero.changeZones"),
+                AppText.Get("setup.hero.changeZonesText"), ""),
             _ => (SetupHeroKind.Idle, "", "", "")
         };
     }
 
     private void UpdateStatusSummary(int firstOpen, TimeSpan quietFor)
     {
-        var step = $"Step {Math.Min(firstOpen + 1, SetupSteps.Count)} of {SetupSteps.Count}";
+        var step = AppText.Get("setup.step", ("number", Math.Min(firstOpen + 1, SetupSteps.Count)), ("total", SetupSteps.Count));
         (StatusSeverity, StatusTitle, StatusSubtitle) = setupStage switch
         {
-            SetupStage.DriverBlocked => (SetupSummarySeverity.Blocked, "Capture not set up", step),
-            SetupStage.CheckingDriver => (SetupSummarySeverity.Waiting, "Checking setup…", step),
-            SetupStage.StartingCapture => (SetupSummarySeverity.Waiting, "Starting capture…", step),
-            SetupStage.NoAdapters => (SetupSummarySeverity.Warning, "No network adapter", step),
-            SetupStage.AdaptersBlocked => (SetupSummarySeverity.Blocked, "Can’t open adapters", step),
-            SetupStage.Waiting => (quietFor >= HelpDelay ? SetupSummarySeverity.Warning : SetupSummarySeverity.Waiting, "Waiting for the game", step),
-            SetupStage.Stuck => (SetupSummarySeverity.Warning, "No game traffic", step),
-            SetupStage.Closed => (SetupSummarySeverity.Idle, "Game closed", "Waiting for you to log in"),
-            SetupStage.LoggingIn => (SetupSummarySeverity.Waiting, "Logging in…", step),
-            SetupStage.UnknownServer => (SetupSummarySeverity.Warning, "Unknown server", step),
-            SetupStage.ChangeZones => (SetupSummarySeverity.Warning, "Change zones once", step),
-            _ when OrdersEncrypted => (SetupSummarySeverity.Warning, "Orders encrypted", "Other tracking continues"),
-            _ when IsLocationUnrecognized => (SetupSummarySeverity.Warning, "Unrecognized zone", ChecksPassedText),
-            _ => (SetupSummarySeverity.Ok, "All set", ChecksPassedText)
+            SetupStage.DriverBlocked => (SetupSummarySeverity.Blocked, AppText.Get("setup.summary.notSetUp"), step),
+            SetupStage.CheckingDriver => (SetupSummarySeverity.Waiting, AppText.Get("setup.summary.checking"), step),
+            SetupStage.StartingCapture => (SetupSummarySeverity.Waiting, AppText.Get("setup.summary.starting"), step),
+            SetupStage.NoAdapters => (SetupSummarySeverity.Warning, AppText.Get("setup.summary.noAdapter"), step),
+            SetupStage.AdaptersBlocked => (SetupSummarySeverity.Blocked, AppText.Get("setup.summary.adaptersBlocked"), step),
+            SetupStage.Waiting => (quietFor >= HelpDelay ? SetupSummarySeverity.Warning : SetupSummarySeverity.Waiting, AppText.Get("setup.summary.waiting"), step),
+            SetupStage.Stuck => (SetupSummarySeverity.Warning, AppText.Get("setup.summary.noTraffic"), step),
+            SetupStage.Closed => (SetupSummarySeverity.Idle, AppText.Get("setup.summary.closed"), AppText.Get("setup.summary.closedText")),
+            SetupStage.LoggingIn => (SetupSummarySeverity.Waiting, AppText.Get("setup.summary.loggingIn"), step),
+            SetupStage.UnknownServer => (SetupSummarySeverity.Warning, AppText.Get("setup.server.unknown"), step),
+            SetupStage.ChangeZones => (SetupSummarySeverity.Warning, AppText.Get("setup.summary.changeZones"), step),
+            _ when OrdersEncrypted => (SetupSummarySeverity.Warning, AppText.Get("setup.summary.encrypted"), AppText.Get("setup.summary.encryptedText")),
+            _ when IsLocationUnrecognized => (SetupSummarySeverity.Warning, AppText.Get("setup.location.unknown"), ChecksPassedText),
+            _ => (SetupSummarySeverity.Ok, AppText.Get("setup.summary.ready"), ChecksPassedText)
         };
 
         var open = firstOpen < SetupSteps.Count ? SetupSteps[firstOpen] : null;
         StatusTooltip = setupStage == SetupStage.Ready
-            ? OrdersEncrypted ? "Market orders are encrypted right now, so they can’t be uploaded." : "Everything the client needs is detected."
+            ? OrdersEncrypted ? AppText.Get("setup.summary.encryptedHint") : AppText.Get("setup.summary.readyHint")
             : open is { HasHint: true } ? open.Hint : HeroText;
     }
 
@@ -601,15 +611,15 @@ public sealed partial class SetupStatusViewModel : ViewModelBase
         }
     }
 
-    /// <summary>The checks and game state for Copy diagnostics, without the character's name.</summary>
+    /// <summary>The checks and game state for Copy diagnostics, in English and without the character's name.</summary>
     public void AppendDiagnostics(StringBuilder text, string indent)
     {
         foreach (var step in SetupSteps)
         {
-            var value = step.State == SetupStepState.Pending ? "not detected" : step.Value;
+            var value = step.State == SetupStepState.Pending ? "not detected" : step.EnglishValue;
             // Diagnostics get pasted in public channels, so leave the character name out.
             if (step == characterStep && step.IsChecked) value = step.IsStale ? "detected (last session)" : "detected";
-            text.AppendLine($"{indent}{step.Label}: {value}");
+            text.AppendLine($"{indent}{step.EnglishLabel}: {value}");
         }
 
         text.AppendLine($"{indent}Game process: {(playerState.IsInGame ? "sending traffic" : gameProcessRunning ? "running" : "not detected")}");

@@ -5,34 +5,33 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- Accent: fills and selection use the Fluent accent; orange text and values use the lighter tone. -->
-    <Color x:Key="UiAccentColor">#F57C00</Color>
-    <Color x:Key="UiAccentHoverColor">#FB8C00</Color>
-    <Color x:Key="UiAccentPressedColor">#EF6C00</Color>
-    <Color x:Key="UiAccentTextColor">#FFA726</Color>
-    <Color x:Key="UiOnAccentColor">#1D1208</Color>
-    <SolidColorBrush x:Key="UiAccentBrush" Color="{StaticResource UiAccentColor}" />
-    <SolidColorBrush x:Key="UiAccentHoverBrush" Color="{StaticResource UiAccentHoverColor}" />
-    <SolidColorBrush x:Key="UiAccentPressedBrush" Color="{StaticResource UiAccentPressedColor}" />
-    <SolidColorBrush x:Key="UiAccentTextBrush" Color="{StaticResource UiAccentTextColor}" />
-    <SolidColorBrush x:Key="UiOnAccentBrush" Color="{StaticResource UiOnAccentColor}" />
-    <SolidColorBrush x:Key="UiAccentTintSubtleBrush" Color="#1AFFA726" />
-    <SolidColorBrush x:Key="UiAccentTintBrush" Color="#33FFA726" />
-    <SolidColorBrush x:Key="UiAccentEdgeBrush" Color="#66FFA726" />
+    <!-- Accent: fills and selection use the Fluent accent; gold text and values use the lighter tone. -->
+    <Color x:Key="UiAccentColor">#F59A1B</Color>
+    <Color x:Key="UiAccentHoverColor">#FFAE33</Color>
+    <Color x:Key="UiAccentPressedColor">#E08A10</Color>
+    <Color x:Key="UiAccentTextColor">#FFB94A</Color>
+    <Color x:Key="UiOnAccentColor">#1C1203</Color>
+    <SolidColorBrush x:Key="UiAccentBrush" Color="{DynamicResource UiAccentColor}" />
+    <SolidColorBrush x:Key="UiAccentHoverBrush" Color="{DynamicResource UiAccentHoverColor}" />
+    <SolidColorBrush x:Key="UiAccentPressedBrush" Color="{DynamicResource UiAccentPressedColor}" />
+    <SolidColorBrush x:Key="UiAccentTextBrush" Color="{DynamicResource UiAccentTextColor}" />
+    <SolidColorBrush x:Key="UiOnAccentBrush" Color="{DynamicResource UiOnAccentColor}" />
+    <SolidColorBrush x:Key="UiAccentTintSubtleBrush" Color="#14FFB94A" />
+    <SolidColorBrush x:Key="UiAccentTintBrush" Color="#26FFB94A" />
+    <SolidColorBrush x:Key="UiAccentEdgeBrush" Color="#59FFB94A" />
 
-    <!-- Selection: a chosen segment, list row or chip. Neutral, so the accent outline or bar marks the choice. -->
-    <Color x:Key="UiSelectedColor">#525252</Color>
-    <Color x:Key="UiSelectedHoverColor">#5C5C5C</Color>
-    <SolidColorBrush x:Key="UiSelectedBrush" Color="{StaticResource UiSelectedColor}" />
-    <SolidColorBrush x:Key="UiSelectedHoverBrush" Color="{StaticResource UiSelectedHoverColor}" />
+    <!-- Selection: a chosen list row or table row. Slate, so the accent outline or bar marks the choice. -->
+    <Color x:Key="UiSelectedColor">#2A3542</Color>
+    <Color x:Key="UiSelectedHoverColor">#32404F</Color>
+    <SolidColorBrush x:Key="UiSelectedBrush" Color="{DynamicResource UiSelectedColor}" />
 
     <!-- State. Warning shares the accent hue, so warnings also carry an icon or a label. -->
     <Color x:Key="UiSuccessColor">#4CAF50</Color>
-    <Color x:Key="UiWarningColor">#FFA726</Color>
+    <Color x:Key="UiWarningColor">#FFB94A</Color>
     <Color x:Key="UiDangerColor">#FF7043</Color>
-    <SolidColorBrush x:Key="UiSuccessBrush" Color="{StaticResource UiSuccessColor}" />
-    <SolidColorBrush x:Key="UiWarningBrush" Color="{StaticResource UiWarningColor}" />
-    <SolidColorBrush x:Key="UiDangerBrush" Color="{StaticResource UiDangerColor}" />
+    <SolidColorBrush x:Key="UiSuccessBrush" Color="{DynamicResource UiSuccessColor}" />
+    <SolidColorBrush x:Key="UiWarningBrush" Color="{DynamicResource UiWarningColor}" />
+    <SolidColorBrush x:Key="UiDangerBrush" Color="{DynamicResource UiDangerColor}" />
     <SolidColorBrush x:Key="UiDangerTintBrush" Color="#26FF7043" />
     <!-- Rows of trashed items in loot tables: a fainter danger tint. -->
     <Color x:Key="UiTrashedRowColor">#1CFF7043</Color>
@@ -44,55 +43,83 @@
     <SolidColorBrush x:Key="UiSuccessFadedBrush" Color="#734CAF50" />
     <SolidColorBrush x:Key="UiPendingBrush" Color="#26FFFFFF" />
     <!-- The character's Premium badge. -->
-    <SolidColorBrush x:Key="UiPremiumBrush" Color="#4DFFA726" />
-    <SolidColorBrush x:Key="UiPremiumTextBrush" Color="#FFD180" />
+    <SolidColorBrush x:Key="UiPremiumBrush" Color="#40FFB94A" />
+    <SolidColorBrush x:Key="UiPremiumTextBrush" Color="#FFD591" />
 
     <!-- Surfaces, from the window down to inputs, plus overlays drawn on top of content. -->
-    <Color x:Key="UiWindowColor">#303030</Color>
-    <Color x:Key="UiSurfaceColor">#383838</Color>
-    <Color x:Key="UiSurfacePressedColor">#343434</Color>
-    <Color x:Key="UiSurfaceSunkenColor">#262626</Color>
-    <Color x:Key="UiInputColor">#424242</Color>
-    <Color x:Key="UiInputHoverColor">#505050</Color>
+    <Color x:Key="UiWindowColor">#151A21</Color>
+    <Color x:Key="UiSurfaceColor">#1D242D</Color>
+    <Color x:Key="UiSurfacePressedColor">#19202A</Color>
+    <Color x:Key="UiSurfaceSunkenColor">#11161C</Color>
+    <Color x:Key="UiInputColor">#232C37</Color>
+    <Color x:Key="UiInputHoverColor">#2B3643</Color>
     <!-- The window colour with no alpha, for fades that end on the window. -->
-    <Color x:Key="UiWindowClearColor">#00303030</Color>
-    <SolidColorBrush x:Key="UiWindowBrush" Color="{StaticResource UiWindowColor}" />
-    <SolidColorBrush x:Key="UiSurfaceBrush" Color="{StaticResource UiSurfaceColor}" />
-    <SolidColorBrush x:Key="UiSurfacePressedBrush" Color="{StaticResource UiSurfacePressedColor}" />
-    <SolidColorBrush x:Key="UiSurfaceSunkenBrush" Color="{StaticResource UiSurfaceSunkenColor}" />
-    <SolidColorBrush x:Key="UiSurfaceSubtleBrush" Color="#0DFFFFFF" />
-    <SolidColorBrush x:Key="UiInputBrush" Color="{StaticResource UiInputColor}" />
-    <SolidColorBrush x:Key="UiInputHoverBrush" Color="{StaticResource UiInputHoverColor}" />
+    <Color x:Key="UiWindowClearColor">#00151A21</Color>
+    <SolidColorBrush x:Key="UiWindowBrush" Color="{DynamicResource UiWindowColor}" />
+    <SolidColorBrush x:Key="UiSurfaceBrush" Color="{DynamicResource UiSurfaceColor}" />
+    <SolidColorBrush x:Key="UiSurfaceSunkenBrush" Color="{DynamicResource UiSurfaceSunkenColor}" />
+    <SolidColorBrush x:Key="UiSurfaceSubtleBrush" Color="#0DBFD8F2" />
+    <SolidColorBrush x:Key="UiInputBrush" Color="{DynamicResource UiInputColor}" />
     <SolidColorBrush x:Key="UiOverlayBrush" Color="#B0000000" />
-    <SolidColorBrush x:Key="UiWindowTranslucentBrush" Color="#E6303030" />
-    <SolidColorBrush x:Key="UiScrimBrush" Color="#F2303030" />
+    <SolidColorBrush x:Key="UiWindowTranslucentBrush" Color="#E6151A21" />
+    <SolidColorBrush x:Key="UiScrimBrush" Color="#F2151A21" />
     <SolidColorBrush x:Key="UiCodeBrush" Color="#33000000" />
     <SolidColorBrush x:Key="UiInsetBrush" Color="#14000000" />
-    <SolidColorBrush x:Key="UiHoverBrush" Color="#14FFFFFF" />
-    <SolidColorBrush x:Key="UiActiveBrush" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="UiNeutralFillBrush" Color="#1AFFFFFF" />
+    <SolidColorBrush x:Key="UiHoverBrush" Color="#12BFD8F2" />
+    <SolidColorBrush x:Key="UiActiveBrush" Color="#21BFD8F2" />
+    <SolidColorBrush x:Key="UiNeutralFillBrush" Color="#1ABFD8F2" />
+
+    <!-- The window frame: what is painted behind everything, and the rail with the pages. -->
+    <LinearGradientBrush x:Key="UiBackdropBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#1A212A" />
+        <GradientStop Offset="0.4" Color="#151A21" />
+        <GradientStop Offset="1" Color="#12171D" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="UiRailBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#12171D" />
+        <GradientStop Offset="1" Color="#0D1116" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="UiNavActiveBrush" Color="#1FFFB94A" />
+    <SolidColorBrush x:Key="UiNavActiveTextBrush" Color="#FFCB75" />
+    <SolidColorBrush x:Key="UiCloseHoverBrush" Color="#C42B1C" />
+
+    <!-- Cards, menus and the track that holds a row of segments. -->
+    <SolidColorBrush x:Key="UiCardBrush" Color="#1D242D" />
+    <SolidColorBrush x:Key="UiCardBorderBrush" Color="#2C3743" />
+    <Color x:Key="UiPopupColor">#202833</Color>
+    <SolidColorBrush x:Key="UiTrackBrush" Color="#11161C" />
+    <SolidColorBrush x:Key="UiTrackBorderBrush" Color="#2C3743" />
+    <SolidColorBrush x:Key="UiSegmentBrush" Color="#29FFB94A" />
+    <SolidColorBrush x:Key="UiSegmentBorderBrush" Color="#4DFFB94A" />
+    <SolidColorBrush x:Key="UiSegmentTextBrush" Color="#FFCB75" />
+    <LinearGradientBrush x:Key="UiPrimaryBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#FFC152" />
+        <GradientStop Offset="1" Color="#F08A0C" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="UiGridHeaderBrush" Color="#19202A" />
+    <SolidColorBrush x:Key="UiGridLineBrush" Color="#0FBFD8F2" />
 
     <!-- Lines. -->
-    <Color x:Key="UiBorderColor">#555555</Color>
-    <Color x:Key="UiBorderStrongColor">#626262</Color>
-    <Color x:Key="UiBorderDisabledColor">#444444</Color>
-    <SolidColorBrush x:Key="UiBorderBrush" Color="{StaticResource UiBorderColor}" />
-    <SolidColorBrush x:Key="UiBorderStrongBrush" Color="{StaticResource UiBorderStrongColor}" />
-    <SolidColorBrush x:Key="UiBorderDisabledBrush" Color="{StaticResource UiBorderDisabledColor}" />
-    <SolidColorBrush x:Key="UiBorderSubtleBrush" Color="#29FFFFFF" />
-    <SolidColorBrush x:Key="UiDividerBrush" Color="#1AFFFFFF" />
+    <Color x:Key="UiBorderColor">#34414F</Color>
+    <Color x:Key="UiBorderStrongColor">#4A5A6B</Color>
+    <Color x:Key="UiBorderDisabledColor">#28323D</Color>
+    <SolidColorBrush x:Key="UiBorderBrush" Color="{DynamicResource UiBorderColor}" />
+    <SolidColorBrush x:Key="UiBorderStrongBrush" Color="{DynamicResource UiBorderStrongColor}" />
+    <SolidColorBrush x:Key="UiBorderDisabledBrush" Color="{DynamicResource UiBorderDisabledColor}" />
+    <SolidColorBrush x:Key="UiBorderSubtleBrush" Color="#2C3743" />
+    <SolidColorBrush x:Key="UiDividerBrush" Color="#26303B" />
     <SolidColorBrush x:Key="UiFocusBrush" Color="#FFD5A6" />
     <SolidColorBrush x:Key="UiMarkerOutlineBrush" Color="#111111" />
 
     <!-- Text. Use these brushes for muted text instead of Opacity, which also dims icons and links. -->
-    <Color x:Key="UiTextColor">#FFFFFF</Color>
-    <Color x:Key="UiTextSecondaryColor">#BFFFFFFF</Color>
-    <Color x:Key="UiTextTertiaryColor">#8CFFFFFF</Color>
-    <Color x:Key="UiTextDisabledColor">#66FFFFFF</Color>
-    <SolidColorBrush x:Key="UiTextBrush" Color="{StaticResource UiTextColor}" />
-    <SolidColorBrush x:Key="UiTextSecondaryBrush" Color="{StaticResource UiTextSecondaryColor}" />
-    <SolidColorBrush x:Key="UiTextTertiaryBrush" Color="{StaticResource UiTextTertiaryColor}" />
-    <SolidColorBrush x:Key="UiTextDisabledBrush" Color="{StaticResource UiTextDisabledColor}" />
+    <Color x:Key="UiTextColor">#EFF3F7</Color>
+    <Color x:Key="UiTextSecondaryColor">#B4C0CC</Color>
+    <Color x:Key="UiTextTertiaryColor">#8996A4</Color>
+    <Color x:Key="UiTextDisabledColor">#5F6C7A</Color>
+    <SolidColorBrush x:Key="UiTextBrush" Color="{DynamicResource UiTextColor}" />
+    <SolidColorBrush x:Key="UiTextSecondaryBrush" Color="{DynamicResource UiTextSecondaryColor}" />
+    <SolidColorBrush x:Key="UiTextTertiaryBrush" Color="{DynamicResource UiTextTertiaryColor}" />
+    <SolidColorBrush x:Key="UiTextDisabledBrush" Color="{DynamicResource UiTextDisabledColor}" />
 
     <!-- Gains and losses in lists, such as activity tags and party joins and departures. -->
     <SolidColorBrush x:Key="UiPositiveTextBrush" Color="#A0D477" />
@@ -110,30 +137,30 @@
     <Color x:Key="UiActivityDeathColor">#F47D7D</Color>
     <Color x:Key="UiActivityPartyColor">#8FA8F5</Color>
     <Color x:Key="UiActivityMixedColor">#B499CB</Color>
-    <Color x:Key="UiActivityUnknownColor">#C5C5C5</Color>
+    <Color x:Key="UiActivityUnknownColor">#B4C0CC</Color>
     <Color x:Key="UiActivityPvpColor">#CE8585</Color>
     <!-- A run's path shades from start to end through the middle color; a straight blue-to-orange blend goes gray halfway. -->
     <Color x:Key="UiMapPathStartColor">#4FC3F7</Color>
     <Color x:Key="UiMapPathMiddleColor">#DA70D6</Color>
-    <Color x:Key="UiMapPathEndColor">#FFA726</Color>
+    <Color x:Key="UiMapPathEndColor">#FFB94A</Color>
     <Color x:Key="UiMapExitColor">#4A90E2</Color>
-    <SolidColorBrush x:Key="UiActivityDamageBrush" Color="{StaticResource UiActivityDamageColor}" />
-    <SolidColorBrush x:Key="UiActivityHealingBrush" Color="{StaticResource UiActivityHealingColor}" />
-    <SolidColorBrush x:Key="UiActivityKillBrush" Color="{StaticResource UiActivityKillColor}" />
-    <SolidColorBrush x:Key="UiActivityLootBrush" Color="{StaticResource UiActivityLootColor}" />
-    <SolidColorBrush x:Key="UiActivityGatheringBrush" Color="{StaticResource UiActivityGatheringColor}" />
-    <SolidColorBrush x:Key="UiActivityDeathBrush" Color="{StaticResource UiActivityDeathColor}" />
-    <SolidColorBrush x:Key="UiMapExitBrush" Color="{StaticResource UiMapExitColor}" />
+    <SolidColorBrush x:Key="UiActivityDamageBrush" Color="{DynamicResource UiActivityDamageColor}" />
+    <SolidColorBrush x:Key="UiActivityHealingBrush" Color="{DynamicResource UiActivityHealingColor}" />
+    <SolidColorBrush x:Key="UiActivityKillBrush" Color="{DynamicResource UiActivityKillColor}" />
+    <SolidColorBrush x:Key="UiActivityLootBrush" Color="{DynamicResource UiActivityLootColor}" />
+    <SolidColorBrush x:Key="UiActivityGatheringBrush" Color="{DynamicResource UiActivityGatheringColor}" />
+    <SolidColorBrush x:Key="UiActivityDeathBrush" Color="{DynamicResource UiActivityDeathColor}" />
+    <SolidColorBrush x:Key="UiMapExitBrush" Color="{DynamicResource UiMapExitColor}" />
 
     <!-- Canvases: the live timeline and the map draw their own chrome with these. -->
-    <Color x:Key="UiCanvasTextColor">#EFEFEF</Color>
-    <Color x:Key="UiCanvasMutedColor">#C5C5C5</Color>
-    <Color x:Key="UiCanvasPillColor">#3D3D3D</Color>
-    <Color x:Key="UiCanvasGridColor">#505050</Color>
-    <Color x:Key="UiCanvasCursorColor">#969696</Color>
-    <Color x:Key="UiCanvasGapColor">#494949</Color>
-    <Color x:Key="UiTooltipColor">#F0252525</Color>
-    <Color x:Key="UiMapBackgroundColor">#1C1E1E</Color>
+    <Color x:Key="UiCanvasTextColor">#EFF3F7</Color>
+    <Color x:Key="UiCanvasMutedColor">#B4C0CC</Color>
+    <Color x:Key="UiCanvasPillColor">#2A3542</Color>
+    <Color x:Key="UiCanvasGridColor">#2B3643</Color>
+    <Color x:Key="UiCanvasCursorColor">#93A0AD</Color>
+    <Color x:Key="UiCanvasGapColor">#242E39</Color>
+    <Color x:Key="UiTooltipColor">#F2141A21</Color>
+    <Color x:Key="UiMapBackgroundColor">#10151B</Color>
     <Color x:Key="UiMapGridColor">#22FFFFFF</Color>
     <Color x:Key="UiMapZoneColor">#14FFFFFF</Color>
     <Color x:Key="UiMapMarkerOutlineColor">#CC111111</Color>
@@ -142,7 +169,7 @@
     <Color x:Key="UiMapPartyRingColor">#D0FFFFFF</Color>
     <Color x:Key="UiMapCountColor">#E6202020</Color>
     <Color x:Key="UiMapCountEdgeColor">#80FFFFFF</Color>
-    <SolidColorBrush x:Key="UiTooltipBrush" Color="{StaticResource UiTooltipColor}" />
+    <SolidColorBrush x:Key="UiTooltipBrush" Color="{DynamicResource UiTooltipColor}" />
 
     <!-- Zone danger levels, for the exits drawn on the map. -->
     <Color x:Key="UiZoneBlueColor">#4A90E2</Color>
@@ -152,7 +179,7 @@
     <Color x:Key="UiZoneOtherColor">#B0B0B0</Color>
 
     <!-- Stored data kinds in Settings › Data &amp; backups. -->
-    <Color x:Key="UiStorageActivityColor">#FFA726</Color>
+    <Color x:Key="UiStorageActivityColor">#FFB94A</Color>
     <Color x:Key="UiStorageTradesColor">#64B5F6</Color>
     <Color x:Key="UiStorageMailsColor">#BA68C8</Color>
     <Color x:Key="UiStorageAwakenedColor">#81C784</Color>
@@ -167,127 +194,140 @@
     <SolidColorBrush x:Key="UiTraitRollBrush" Color="#79B83A" />
 
     <!-- Badges. -->
-    <SolidColorBrush x:Key="UiBadgeNeutralBrush" Color="#4B4B4B" />
+    <SolidColorBrush x:Key="UiBadgeNeutralBrush" Color="#34414F" />
     <SolidColorBrush x:Key="UiBadgeSuccessBrush" Color="#356B3D" />
     <SolidColorBrush x:Key="UiBadgeWarningBrush" Color="#7A6230" />
     <SolidColorBrush x:Key="UiBadgeDangerBrush" Color="#70413D" />
 
     <!-- Type scale. Body is also Fluent's ControlContentThemeFontSize below, so plain text and controls match. -->
-    <x:Double x:Key="UiFontSizeCaption">11</x:Double>
-    <x:Double x:Key="UiFontSizeSmall">12</x:Double>
-    <x:Double x:Key="UiFontSizeCompact">13</x:Double>
-    <x:Double x:Key="UiFontSizeBody">13</x:Double>
-    <x:Double x:Key="UiFontSizeSection">15</x:Double>
-    <x:Double x:Key="UiFontSizeTitle">16</x:Double>
-    <x:Double x:Key="UiFontSizeHeading">18</x:Double>
-    <x:Double x:Key="UiFontSizeValueLarge">20</x:Double>
+    <x:Double x:Key="UiFontSizeCaption">12</x:Double>
+    <x:Double x:Key="UiFontSizeSmall">13</x:Double>
+    <x:Double x:Key="UiFontSizeBody">14</x:Double>
+    <x:Double x:Key="UiFontSizeSection">16</x:Double>
+    <x:Double x:Key="UiFontSizeTitle">18</x:Double>
+    <x:Double x:Key="UiFontSizeHeading">20</x:Double>
+    <x:Double x:Key="UiFontSizeValueLarge">24</x:Double>
+    <!-- UiFontFamily, the window font, depends on the language: Ui/UiFonts.cs sets it. -->
     <FontFamily x:Key="UiMonoFontFamily">Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace</FontFamily>
 
     <!-- Shape and spacing. -->
-    <CornerRadius x:Key="UiRadiusControl">4</CornerRadius>
-    <CornerRadius x:Key="UiRadiusOverlay">6</CornerRadius>
-    <CornerRadius x:Key="UiRadiusCard">8</CornerRadius>
+    <CornerRadius x:Key="UiRadiusControl">3</CornerRadius>
+    <CornerRadius x:Key="UiRadiusOverlay">4</CornerRadius>
+    <CornerRadius x:Key="UiRadiusCard">4</CornerRadius>
     <CornerRadius x:Key="UiRadiusPill">999</CornerRadius>
+    <!-- A segment sits inside its track, so its corners are tighter by the gap between them. -->
+    <CornerRadius x:Key="UiRadiusTrack">4</CornerRadius>
+    <CornerRadius x:Key="UiRadiusSegment">3</CornerRadius>
     <Thickness x:Key="UiCardPadding">12</Thickness>
     <Thickness x:Key="UiRowPadding">14,11</Thickness>
     <Thickness x:Key="UiBannerPadding">12,10</Thickness>
     <x:Double x:Key="UiDisabledOpacity">0.5</x:Double>
 
     <!-- Fluent overrides: text in every control is body size (keep equal to UiFontSizeBody). -->
-    <x:Double x:Key="ControlContentThemeFontSize">13</x:Double>
+    <x:Double x:Key="ControlContentThemeFontSize">14</x:Double>
     <!-- Fluent overrides: a plain Button is the secondary button. -->
     <Thickness x:Key="ButtonBorderThemeThickness">1</Thickness>
-    <SolidColorBrush x:Key="ButtonBackground" Color="{StaticResource UiSurfaceColor}" />
-    <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{StaticResource UiInputColor}" />
-    <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="{StaticResource UiSurfacePressedColor}" />
-    <SolidColorBrush x:Key="ButtonBackgroundDisabled" Color="{StaticResource UiSurfaceColor}" />
-    <SolidColorBrush x:Key="ButtonBorderBrush" Color="{StaticResource UiBorderColor}" />
-    <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="{StaticResource UiBorderStrongColor}" />
-    <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="{StaticResource UiBorderColor}" />
-    <SolidColorBrush x:Key="ButtonBorderBrushDisabled" Color="{StaticResource UiBorderDisabledColor}" />
-    <SolidColorBrush x:Key="ButtonForeground" Color="{StaticResource UiTextColor}" />
-    <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="{StaticResource UiTextColor}" />
-    <SolidColorBrush x:Key="ButtonForegroundPressed" Color="{StaticResource UiTextColor}" />
-    <SolidColorBrush x:Key="ButtonForegroundDisabled" Color="{StaticResource UiTextDisabledColor}" />
+    <SolidColorBrush x:Key="ButtonBackground" Color="{DynamicResource UiSurfaceColor}" />
+    <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{DynamicResource UiInputColor}" />
+    <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="{DynamicResource UiSurfacePressedColor}" />
+    <SolidColorBrush x:Key="ButtonBackgroundDisabled" Color="{DynamicResource UiSurfaceColor}" />
+    <SolidColorBrush x:Key="ButtonBorderBrush" Color="{DynamicResource UiBorderColor}" />
+    <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="{DynamicResource UiBorderStrongColor}" />
+    <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="{DynamicResource UiBorderColor}" />
+    <SolidColorBrush x:Key="ButtonBorderBrushDisabled" Color="{DynamicResource UiBorderDisabledColor}" />
+    <SolidColorBrush x:Key="ButtonForeground" Color="{DynamicResource UiTextColor}" />
+    <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="{DynamicResource UiTextColor}" />
+    <SolidColorBrush x:Key="ButtonForegroundPressed" Color="{DynamicResource UiTextColor}" />
+    <SolidColorBrush x:Key="ButtonForegroundDisabled" Color="{DynamicResource UiTextDisabledColor}" />
+
+    <!-- Fluent overrides: menus, flyouts, drop-downs and tooltips share one surface, and controls share the corners. -->
+    <SolidColorBrush x:Key="FlyoutPresenterBackground" Color="{DynamicResource UiPopupColor}" />
+    <SolidColorBrush x:Key="FlyoutBorderThemeBrush" Color="{DynamicResource UiBorderColor}" />
+    <SolidColorBrush x:Key="MenuFlyoutPresenterBackground" Color="{DynamicResource UiPopupColor}" />
+    <SolidColorBrush x:Key="MenuFlyoutPresenterBorderBrush" Color="{DynamicResource UiBorderColor}" />
+    <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="{DynamicResource UiPopupColor}" />
+    <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="{DynamicResource UiBorderColor}" />
+    <StaticResource x:Key="ControlCornerRadius" ResourceKey="UiRadiusControl" />
+    <StaticResource x:Key="OverlayCornerRadius" ResourceKey="UiRadiusOverlay" />
 
     <!-- Fluent overrides: inputs and expanders. -->
-    <SolidColorBrush x:Key="TextControlBackground" Color="{StaticResource UiInputColor}" />
-    <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="{StaticResource UiInputColor}" />
-    <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="{StaticResource UiInputColor}" />
-    <SolidColorBrush x:Key="TextControlBackgroundDisabled" Color="{StaticResource UiSurfaceColor}" />
+    <SolidColorBrush x:Key="TextControlBackground" Color="{DynamicResource UiInputColor}" />
+    <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="{DynamicResource UiInputColor}" />
+    <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="{DynamicResource UiInputColor}" />
+    <SolidColorBrush x:Key="TextControlBackgroundDisabled" Color="{DynamicResource UiSurfaceColor}" />
     <!-- Selects and date pickers paint their own box on hover and press; without these it turns near-black. -->
-    <SolidColorBrush x:Key="ComboBoxBackground" Color="{StaticResource UiInputColor}" />
-    <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="{StaticResource UiInputHoverColor}" />
-    <SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="{StaticResource UiInputHoverColor}" />
-    <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="{StaticResource UiBorderStrongColor}" />
-    <SolidColorBrush x:Key="ComboBoxBorderBrushPressed" Color="{StaticResource UiBorderStrongColor}" />
-    <SolidColorBrush x:Key="DatePickerButtonBackgroundPointerOver" Color="{StaticResource UiInputHoverColor}" />
-    <SolidColorBrush x:Key="DatePickerButtonBackgroundPressed" Color="{StaticResource UiInputHoverColor}" />
-    <SolidColorBrush x:Key="DatePickerButtonBorderBrushPointerOver" Color="{StaticResource UiBorderStrongColor}" />
-    <SolidColorBrush x:Key="DatePickerButtonBorderBrushPressed" Color="{StaticResource UiBorderStrongColor}" />
-    <SolidColorBrush x:Key="CalendarDatePickerBackgroundPointerOver" Color="{StaticResource UiInputHoverColor}" />
-    <SolidColorBrush x:Key="CalendarDatePickerBackgroundPressed" Color="{StaticResource UiInputHoverColor}" />
-    <SolidColorBrush x:Key="CalendarDatePickerBorderBrushPointerOver" Color="{StaticResource UiBorderStrongColor}" />
-    <SolidColorBrush x:Key="CalendarDatePickerBorderBrushPressed" Color="{StaticResource UiBorderStrongColor}" />
-    <SolidColorBrush x:Key="TimePickerButtonBackgroundPointerOver" Color="{StaticResource UiInputHoverColor}" />
-    <SolidColorBrush x:Key="TimePickerButtonBackgroundPressed" Color="{StaticResource UiInputHoverColor}" />
-    <SolidColorBrush x:Key="TimePickerButtonBorderBrushPointerOver" Color="{StaticResource UiBorderStrongColor}" />
-    <SolidColorBrush x:Key="TimePickerButtonBorderBrushPressed" Color="{StaticResource UiBorderStrongColor}" />
+    <SolidColorBrush x:Key="ComboBoxBackground" Color="{DynamicResource UiInputColor}" />
+    <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="{DynamicResource UiInputHoverColor}" />
+    <SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="{DynamicResource UiInputHoverColor}" />
+    <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="{DynamicResource UiBorderStrongColor}" />
+    <SolidColorBrush x:Key="ComboBoxBorderBrushPressed" Color="{DynamicResource UiBorderStrongColor}" />
+    <SolidColorBrush x:Key="DatePickerButtonBackgroundPointerOver" Color="{DynamicResource UiInputHoverColor}" />
+    <SolidColorBrush x:Key="DatePickerButtonBackgroundPressed" Color="{DynamicResource UiInputHoverColor}" />
+    <SolidColorBrush x:Key="DatePickerButtonBorderBrushPointerOver" Color="{DynamicResource UiBorderStrongColor}" />
+    <SolidColorBrush x:Key="DatePickerButtonBorderBrushPressed" Color="{DynamicResource UiBorderStrongColor}" />
+    <SolidColorBrush x:Key="CalendarDatePickerBackgroundPointerOver" Color="{DynamicResource UiInputHoverColor}" />
+    <SolidColorBrush x:Key="CalendarDatePickerBackgroundPressed" Color="{DynamicResource UiInputHoverColor}" />
+    <SolidColorBrush x:Key="CalendarDatePickerBorderBrushPointerOver" Color="{DynamicResource UiBorderStrongColor}" />
+    <SolidColorBrush x:Key="CalendarDatePickerBorderBrushPressed" Color="{DynamicResource UiBorderStrongColor}" />
+    <SolidColorBrush x:Key="TimePickerButtonBackgroundPointerOver" Color="{DynamicResource UiInputHoverColor}" />
+    <SolidColorBrush x:Key="TimePickerButtonBackgroundPressed" Color="{DynamicResource UiInputHoverColor}" />
+    <SolidColorBrush x:Key="TimePickerButtonBorderBrushPointerOver" Color="{DynamicResource UiBorderStrongColor}" />
+    <SolidColorBrush x:Key="TimePickerButtonBorderBrushPressed" Color="{DynamicResource UiBorderStrongColor}" />
     <!-- Fluent's time picker is 242 wide whatever it shows; hours and minutes need far less. -->
     <x:Double x:Key="TimePickerThemeMinWidth">96</x:Double>
     <!-- The calendar a date picker opens sits on the same surface as other drop-downs, in body text, with other months'
          days dimmed and today's accent fill carrying the same dark text as accent buttons. -->
-    <SolidColorBrush x:Key="CalendarViewBackground" Color="{StaticResource UiSurfaceColor}" />
-    <SolidColorBrush x:Key="CalendarViewBorderBrush" Color="{StaticResource UiBorderColor}" />
+    <SolidColorBrush x:Key="CalendarViewBackground" Color="{DynamicResource UiSurfaceColor}" />
+    <SolidColorBrush x:Key="CalendarViewBorderBrush" Color="{DynamicResource UiBorderColor}" />
     <SolidColorBrush x:Key="CalendarViewOutOfScopeBackground" Color="Transparent" />
-    <SolidColorBrush x:Key="CalendarViewOutOfScopeForeground" Color="{StaticResource UiTextTertiaryColor}" />
-    <SolidColorBrush x:Key="CalendarViewTodayForeground" Color="{StaticResource UiOnAccentColor}" />
+    <SolidColorBrush x:Key="CalendarViewOutOfScopeForeground" Color="{DynamicResource UiTextTertiaryColor}" />
+    <SolidColorBrush x:Key="CalendarViewTodayForeground" Color="{DynamicResource UiOnAccentColor}" />
     <StaticResource x:Key="CalendarFontSize" ResourceKey="UiFontSizeBody" />
-    <SolidColorBrush x:Key="ExpanderHeaderBackground" Color="{StaticResource UiSurfaceColor}" />
-    <SolidColorBrush x:Key="ExpanderHeaderBackgroundPointerOver" Color="{StaticResource UiInputColor}" />
-    <SolidColorBrush x:Key="ExpanderHeaderBackgroundPressed" Color="{StaticResource UiSurfacePressedColor}" />
-    <SolidColorBrush x:Key="ExpanderHeaderBackgroundDisabled" Color="{StaticResource UiSurfaceColor}" />
-    <SolidColorBrush x:Key="ExpanderHeaderBorderBrush" Color="{StaticResource UiBorderColor}" />
-    <SolidColorBrush x:Key="ExpanderHeaderBorderBrushPointerOver" Color="{StaticResource UiBorderColor}" />
-    <SolidColorBrush x:Key="ExpanderHeaderBorderBrushPressed" Color="{StaticResource UiBorderColor}" />
-    <SolidColorBrush x:Key="ExpanderHeaderBorderBrushDisabled" Color="{StaticResource UiBorderColor}" />
-    <SolidColorBrush x:Key="ToggleSwitchFillOnDisabled" Color="#59F57C00" />
+    <SolidColorBrush x:Key="ExpanderHeaderBackground" Color="{DynamicResource UiSurfaceColor}" />
+    <SolidColorBrush x:Key="ExpanderHeaderBackgroundPointerOver" Color="{DynamicResource UiInputColor}" />
+    <SolidColorBrush x:Key="ExpanderHeaderBackgroundPressed" Color="{DynamicResource UiSurfacePressedColor}" />
+    <SolidColorBrush x:Key="ExpanderHeaderBackgroundDisabled" Color="{DynamicResource UiSurfaceColor}" />
+    <SolidColorBrush x:Key="ExpanderHeaderBorderBrush" Color="{DynamicResource UiBorderColor}" />
+    <SolidColorBrush x:Key="ExpanderHeaderBorderBrushPointerOver" Color="{DynamicResource UiBorderColor}" />
+    <SolidColorBrush x:Key="ExpanderHeaderBorderBrushPressed" Color="{DynamicResource UiBorderColor}" />
+    <SolidColorBrush x:Key="ExpanderHeaderBorderBrushDisabled" Color="{DynamicResource UiBorderColor}" />
+    <SolidColorBrush x:Key="ToggleSwitchFillOnDisabled" Color="#59F59A1B" />
     <SolidColorBrush x:Key="ToggleSwitchKnobFillOnDisabled" Color="#99FFFFFF" />
 
     <!-- Fluent overrides: grid rows select with the selection color, not a solid accent fill. -->
-    <SolidColorBrush x:Key="DataGridRowSelectedBackgroundBrush" Color="{StaticResource UiSelectedColor}" />
-    <SolidColorBrush x:Key="DataGridRowSelectedHoveredBackgroundBrush" Color="{StaticResource UiSelectedHoverColor}" />
-    <SolidColorBrush x:Key="DataGridRowSelectedUnfocusedBackgroundBrush" Color="{StaticResource UiSelectedColor}" />
-    <SolidColorBrush x:Key="DataGridRowSelectedHoveredUnfocusedBackgroundBrush" Color="{StaticResource UiSelectedHoverColor}" />
+    <SolidColorBrush x:Key="DataGridRowSelectedBackgroundBrush" Color="{DynamicResource UiSelectedColor}" />
+    <SolidColorBrush x:Key="DataGridRowSelectedHoveredBackgroundBrush" Color="{DynamicResource UiSelectedHoverColor}" />
+    <SolidColorBrush x:Key="DataGridRowSelectedUnfocusedBackgroundBrush" Color="{DynamicResource UiSelectedColor}" />
+    <SolidColorBrush x:Key="DataGridRowSelectedHoveredUnfocusedBackgroundBrush" Color="{DynamicResource UiSelectedHoverColor}" />
     <x:Double x:Key="DataGridRowSelectedBackgroundOpacity">1</x:Double>
     <x:Double x:Key="DataGridRowSelectedHoveredBackgroundOpacity">1</x:Double>
     <x:Double x:Key="DataGridRowSelectedUnfocusedBackgroundOpacity">1</x:Double>
     <x:Double x:Key="DataGridRowSelectedHoveredUnfocusedBackgroundOpacity">1</x:Double>
-    <SolidColorBrush x:Key="DataGridCellFocusVisualPrimaryBrush" Color="{StaticResource UiAccentTextColor}" />
+    <SolidColorBrush x:Key="DataGridCellFocusVisualPrimaryBrush" Color="{DynamicResource UiAccentTextColor}" />
     <SolidColorBrush x:Key="DataGridCellFocusVisualSecondaryBrush" Color="Transparent" />
 
     <!-- Fluent overrides: list and combo box items select in gray instead of a dimmed accent fill. -->
-    <SolidColorBrush x:Key="SystemControlHighlightListAccentLowBrush" Color="{StaticResource UiSelectedColor}" />
-    <SolidColorBrush x:Key="SystemControlHighlightListAccentMediumBrush" Color="{StaticResource UiSelectedHoverColor}" />
-    <SolidColorBrush x:Key="SystemControlHighlightListAccentHighBrush" Color="{StaticResource UiSelectedHoverColor}" />
-    <SolidColorBrush x:Key="ComboBoxItemBackgroundSelected" Color="{StaticResource UiSelectedColor}" />
-    <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPointerOver" Color="{StaticResource UiSelectedHoverColor}" />
-    <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPressed" Color="{StaticResource UiSelectedHoverColor}" />
+    <SolidColorBrush x:Key="SystemControlHighlightListAccentLowBrush" Color="{DynamicResource UiSelectedColor}" />
+    <SolidColorBrush x:Key="SystemControlHighlightListAccentMediumBrush" Color="{DynamicResource UiSelectedHoverColor}" />
+    <SolidColorBrush x:Key="SystemControlHighlightListAccentHighBrush" Color="{DynamicResource UiSelectedHoverColor}" />
+    <SolidColorBrush x:Key="ComboBoxItemBackgroundSelected" Color="{DynamicResource UiSelectedColor}" />
+    <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPointerOver" Color="{DynamicResource UiSelectedHoverColor}" />
+    <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPressed" Color="{DynamicResource UiSelectedHoverColor}" />
 
     <!-- Fluent overrides: tab headers for every TabControl, at section size and medium weight so a page's tabs stand
          out from its text. Selected tabs keep the weight, so the headers don't shift; the accent bar and white text
          mark the choice, and the others stay readable instead of fading into the page. -->
-    <x:Double x:Key="TabItemHeaderFontSize">15</x:Double>
+    <x:Double x:Key="TabItemHeaderFontSize">16</x:Double>
     <x:Double x:Key="TabItemMinHeight">40</x:Double>
     <Thickness x:Key="TabItemHeaderMargin">2,0,20,0</Thickness>
     <FontWeight x:Key="TabItemHeaderThemeFontWeight">Medium</FontWeight>
     <x:Double x:Key="TabItemPipeThickness">3</x:Double>
-    <SolidColorBrush x:Key="TabItemHeaderForegroundUnselected" Color="{StaticResource UiTextSecondaryColor}" />
-    <SolidColorBrush x:Key="TabItemHeaderForegroundUnselectedPointerOver" Color="{StaticResource UiTextColor}" />
-    <SolidColorBrush x:Key="TabItemHeaderForegroundUnselectedPressed" Color="{StaticResource UiTextColor}" />
+    <SolidColorBrush x:Key="TabItemHeaderForegroundUnselected" Color="{DynamicResource UiTextSecondaryColor}" />
+    <SolidColorBrush x:Key="TabItemHeaderForegroundUnselectedPointerOver" Color="{DynamicResource UiTextColor}" />
+    <SolidColorBrush x:Key="TabItemHeaderForegroundUnselectedPressed" Color="{DynamicResource UiTextColor}" />
     <!-- Fluent dims the selected tab under the pointer below the others; it stays white. -->
-    <SolidColorBrush x:Key="TabItemHeaderForegroundSelected" Color="{StaticResource UiTextColor}" />
-    <SolidColorBrush x:Key="TabItemHeaderForegroundSelectedPointerOver" Color="{StaticResource UiTextColor}" />
-    <SolidColorBrush x:Key="TabItemHeaderForegroundSelectedPressed" Color="{StaticResource UiTextColor}" />
-    <SolidColorBrush x:Key="TabItemHeaderSelectedPipeFill" Color="{StaticResource UiAccentColor}" />
+    <SolidColorBrush x:Key="TabItemHeaderForegroundSelected" Color="{DynamicResource UiTextColor}" />
+    <SolidColorBrush x:Key="TabItemHeaderForegroundSelectedPointerOver" Color="{DynamicResource UiTextColor}" />
+    <SolidColorBrush x:Key="TabItemHeaderForegroundSelectedPressed" Color="{DynamicResource UiTextColor}" />
+    <SolidColorBrush x:Key="TabItemHeaderSelectedPipeFill" Color="{DynamicResource UiAccentColor}" />
 </ResourceDictionary>

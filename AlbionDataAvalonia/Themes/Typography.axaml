@@ -14,7 +14,7 @@
         <Setter Property="Foreground" Value="{DynamicResource UiTextSecondaryBrush}" />
         <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
-    <!-- Fine print in tight spaces such as the sidebar. -->
+    <!-- Fine print in tight spaces such as the account menu. -->
     <Style Selector="TextBlock.UiFine">
         <Setter Property="FontSize" Value="{DynamicResource UiFontSizeCaption}" />
         <Setter Property="Foreground" Value="{DynamicResource UiTextSecondaryBrush}" />

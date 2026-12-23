@@ -1,3 +1,4 @@
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Views.Dialogs;
 using Avalonia.Controls;
 using System.Threading.Tasks;
@@ -7,12 +8,12 @@ namespace AlbionDataAvalonia.Ui.Services;
 /// <summary>Opens dialogs over the active window, so view models can ask questions without knowing about windows.</summary>
 public interface IDialogService
 {
-    Task<bool> ConfirmAsync(string title, string message, string action, bool destructive = true, string? heading = null, string cancel = "Cancel");
+    Task<bool> ConfirmAsync(string title, string message, string action, bool destructive = true, string? heading = null, string? cancel = null);
 
-    /// <summary>"Delete 3 trades?" for a count of items, with a danger button.</summary>
-    Task<bool> ConfirmDeleteAsync(string singular, string plural, int count);
+    /// <summary>Asks before deleting, with a danger button. The heading names how many: "Delete 3 trades?".</summary>
+    Task<bool> ConfirmDeleteAsync(string title, string heading, string message);
 
-    Task AlertAsync(string title, string message, string button = "OK", string? heading = null);
+    Task AlertAsync(string title, string message, string? button = null, string? heading = null);
 
     Task<TResult?> ShowAsync<TResult>(AppDialog<TResult> dialog);
 
@@ -22,16 +23,13 @@ public interface IDialogService
 
 public sealed class DialogService : IDialogService
 {
-    public Task<bool> ConfirmAsync(string title, string message, string action, bool destructive = true, string? heading = null, string cancel = "Cancel") =>
+    public Task<bool> ConfirmAsync(string title, string message, string action, bool destructive = true, string? heading = null, string? cancel = null) =>
         ShowAsync(new ConfirmDialog(title, heading ?? title, message, action, destructive, cancel));
 
-    public Task<bool> ConfirmDeleteAsync(string singular, string plural, int count) => ConfirmAsync(
-        $"Delete {UiFormat.Noun(count, singular, plural)}?",
-        $"This will delete {UiFormat.Count(count, singular, plural)} and cannot be recovered from the app.",
-        "Delete",
-        heading: $"Delete {UiFormat.Count(count, singular, plural)}?");
+    public Task<bool> ConfirmDeleteAsync(string title, string heading, string message) =>
+        ConfirmAsync(title, message, AppText.Get("shared.actions.delete"), heading: heading);
 
-    public Task AlertAsync(string title, string message, string button = "OK", string? heading = null) =>
+    public Task AlertAsync(string title, string message, string? button = null, string? heading = null) =>
         ShowAsync(new AlertDialog(title, heading ?? title, message, button));
 
     public Task<TResult?> ShowAsync<TResult>(AppDialog<TResult> dialog) => dialog.ShowAsync(UiWindows.Active);

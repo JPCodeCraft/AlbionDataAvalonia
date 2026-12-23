@@ -1,5 +1,6 @@
 using AlbionDataAvalonia.Activity;
 using AlbionDataAvalonia.Activity.Models;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Ui;
 using CommunityToolkit.Mvvm.ComponentModel;
 using System;
@@ -20,13 +21,13 @@ public partial class ActivityCurrentViewModel
     private DateTime currentPeriodToUtc;
 
     public IReadOnlyList<Option<ActivityPeriodMode>> PeriodOptions { get; } =
-        [new(ActivityPeriodMode.PlaySession, "Session"),
-         new(ActivityPeriodMode.CurrentRun, "Current run"),
-         new(ActivityPeriodMode.LastHours, "Last X hours")];
+        [new(ActivityPeriodMode.PlaySession, AppText.Get("activity.period.session")),
+         new(ActivityPeriodMode.CurrentRun, AppText.Get("activity.period.currentRun")),
+         new(ActivityPeriodMode.LastHours, AppText.Get("activity.period.lastX"))];
 
-    [ObservableProperty] private Option<ActivityPeriodMode> selectedPeriod = new(ActivityPeriodMode.PlaySession, "Session");
+    [ObservableProperty] private Option<ActivityPeriodMode> selectedPeriod = new(ActivityPeriodMode.PlaySession, AppText.Get("activity.period.session"));
     [ObservableProperty] private decimal lastHours = 1;
-    [ObservableProperty] private string currentPeriodDescription = "Waiting for activity";
+    [ObservableProperty] private string currentPeriodDescription = AppText.Get("activity.period.waiting");
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasCurrentPeriodWarning))]
     private string currentPeriodWarning = "";
@@ -141,27 +142,27 @@ public partial class ActivityCurrentViewModel
             var seconds = ActivityPlaySessionProjection.Seconds(currentPeriodFromUtc, end, playSession.AwaySeconds);
             var combat = ActivityPeriodProjection.GetRates(snapshot, currentPeriodFromUtc, end).CombatDurationSeconds;
             CurrentSummary = new(snapshot.Summary, ActivityProjection.GetRates(snapshot.Summary, seconds, combat), true);
-            CurrentTimeLabel = "Session";
+            CurrentTimeLabel = AppText.Get("activity.period.session");
             CurrentTimeValue = UiFormat.Duration(seconds);
-            CurrentPeriodDescription = $"Started {UiFormat.LocalDateTime(playSession.StartedAtUtc)} · ends with End session or after 30 minutes without moving";
+            CurrentPeriodDescription = AppText.Get("activity.period.started", ("time", UiFormat.LocalDateTime(playSession.StartedAtUtc)));
             CurrentPeriodWarning = "";
-            if (snapshot.IsPartial) CurrentPeriodDescription += " · incomplete recording";
+            if (snapshot.IsPartial) CurrentPeriodDescription += UiText.Separator + AppText.Get("activity.current.partial");
             return;
         }
         // Sliding-range totals and rates share the saved cutoff until their next refresh.
         var presentationEndUtc = key.Mode == ActivityPeriodMode.LastHours ? currentPeriodToUtc : nowUtc;
         var rates = ActivityPeriodProjection.GetRates(snapshot, currentPeriodFromUtc, presentationEndUtc);
         CurrentSummary = new(snapshot.Summary, rates, true);
-        CurrentTimeLabel = "Tracked";
+        CurrentTimeLabel = AppText.Get("activity.period.tracked");
         CurrentTimeValue = UiFormat.Duration(rates.DurationSeconds);
         var fromUtc = currentPeriodFromUtc;
         CurrentPeriodDescription = currentSession is not null
-            ? $"Since {UiFormat.LocalDateTime(fromUtc)}"
-            : $"{key.CharacterName} · {ActivityDisplay.Server(key.Server)} · Since {UiFormat.LocalDateTime(fromUtc)}";
+            ? AppText.Get("activity.period.since", ("time", UiFormat.LocalDateTime(fromUtc)))
+            : $"{key.CharacterName} · {ActivityDisplay.Server(key.Server)} · " + AppText.Get("activity.period.since", ("time", UiFormat.LocalDateTime(fromUtc)));
         CurrentPeriodWarning = snapshot.HasExcludedImports
-            ? "Imported gathering totals are excluded from this time range." : "";
+            ? AppText.Get("activity.period.importsExcluded") : "";
         if (snapshot.IsPartial)
-            CurrentPeriodDescription += " · incomplete recording";
+            CurrentPeriodDescription += UiText.Separator + AppText.Get("activity.current.partial");
     }
 
     private void ClearCurrentPeriod()
@@ -176,12 +177,12 @@ public partial class ActivityCurrentViewModel
         if (CurrentResources.Count > 0) CurrentResources = new();
         CurrentTimeLabel = SelectedPeriod.Value switch
         {
-            ActivityPeriodMode.PlaySession => "Session",
-            ActivityPeriodMode.CurrentRun => "Run",
-            _ => "Tracked"
+            ActivityPeriodMode.PlaySession => AppText.Get("activity.period.session"),
+            ActivityPeriodMode.CurrentRun => AppText.Get("activity.period.run"),
+            _ => AppText.Get("activity.period.tracked")
         };
         CurrentTimeValue = "0:00";
-        CurrentPeriodDescription = SelectedPeriod.Value == ActivityPeriodMode.LastHours ? "Waiting for your character" : "Waiting for activity";
+        CurrentPeriodDescription = SelectedPeriod.Value == ActivityPeriodMode.LastHours ? AppText.Get("activity.period.waitingCharacter") : AppText.Get("activity.period.waiting");
         CurrentPeriodWarning = "";
     }
 

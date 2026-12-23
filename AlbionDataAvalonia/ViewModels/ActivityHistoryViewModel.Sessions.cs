@@ -1,5 +1,6 @@
 using AlbionDataAvalonia.Activity;
 using AlbionDataAvalonia.Activity.Models;
+using AlbionDataAvalonia.Localization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System;
@@ -31,9 +32,13 @@ public partial class ActivityHistoryViewModel
     [NotifyPropertyChangedFor(nameof(HasSelectedPlaySession))]
     private ActivityPlaySessionRow? selectedPlaySession;
     [ObservableProperty] private bool hasMoreSessions;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(NothingSelectedText))]
+    private bool hasNoSessions;
 
     public bool HasSelectedPlaySession => SelectedPlaySession is not null;
-    public string CombineHintText => OperatingSystem.IsMacOS() ? "⌘-click to combine" : "Ctrl+click to combine";
+    public string NothingSelectedText => AppText.Get(HasNoSessions ? "activity.history.none" : "activity.history.choose");
+    public string CombineHintText => OperatingSystem.IsMacOS() ? AppText.Get("activity.history.combineMac") : AppText.Get("activity.history.combine");
 
     private bool IsCombined => combinedIds is not null;
     private IReadOnlyList<ActivityPlaySessionRow> SelectedRows => IsCombined ? selectedPlaySessions
@@ -75,10 +80,11 @@ public partial class ActivityHistoryViewModel
             if (selected is not null && kept is null) { PlaySessions.Insert(0, selected); kept = selected; }
             SelectedPlaySession = kept;
             // Rows name their character and server only when they aren't the ones most sessions were played on.
-            var usual = PlaySessions.CountBy(row => (row.Source.CharacterName, row.Source.Server)).MaxBy(owner => owner.Value).Key;
+            var usual = PlaySessions.CountBy(row => (row.Source.CharacterName, row.Source.Server)).OrderByDescending(owner => owner.Value).FirstOrDefault().Key;
             foreach (var row in PlaySessions) row.ShowsOwner = (row.Source.CharacterName, row.Source.Server) != usual;
             sessionPage = pageIndex;
             HasMoreSessions = result.HasMore;
+            HasNoSessions = PlaySessions.Count == 0;
             UpdateDetail();
             if (!append) historyReadVersion = dataVersion;
         }

@@ -1,5 +1,6 @@
 using AlbionDataAvalonia.Activity;
 using AlbionDataAvalonia.Activity.Models;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Network.Services;
 using AlbionDataAvalonia.Party;
 using AlbionDataAvalonia.Ui.Services;
@@ -28,11 +29,11 @@ public enum ActivityDetailTab { Charts, Loot, Gathering, Mobs, Players, Maps, En
 /// </summary>
 public partial class ActivityViewModel : ViewModelBase, IDisposable
 {
-    private const string RecordingStatus = "Recording";
-    private const string WaitingStatus = "Waiting for character";
-    private const string PausedStatus = "Recording paused";
-    private const string LoadError = "Could not load activity. Try reopening this tab.";
-    private const string SaveError = "Activity could not be saved. Recording will resume when storage is available.";
+    private static string RecordingStatus => AppText.Get("activity.status.recording");
+    private static string WaitingStatus => AppText.Get("activity.status.waiting");
+    private static string PausedStatus => AppText.Get("activity.status.paused");
+    private static string LoadError => AppText.Get("activity.errors.load");
+    private static string SaveError => AppText.Get("activity.errors.save");
     private readonly DispatcherTimer refreshTimer;
     private volatile bool isActive;
     private volatile bool isDisposed;
@@ -119,11 +120,11 @@ public partial class ActivityViewModel : ViewModelBase, IDisposable
 
     public bool HasError => !string.IsNullOrWhiteSpace(ErrorText);
     public bool ShowActivityScope => SelectedTab is ActivityTab.Current or ActivityTab.History;
-    public string RecordingButtonText => IsRecordingEnabled ? "Disable recording" : "Enable recording";
+    public string RecordingButtonText => IsRecordingEnabled ? AppText.Get("activity.session.disableRecording") : AppText.Get("activity.session.enableRecording");
     public bool IsStatusRecording => StatusText == RecordingStatus;
     public bool IsStatusWaiting => StatusText == WaitingStatus;
     public bool HasLegacyImportWarning => Persistence?.LastLegacyImportResult?.Errors.Count > 0;
-    public string LegacyImportWarningText => "Some gathering history could not be imported. Your original records are safe.";
+    public string LegacyImportWarningText => AppText.Get("activity.errors.imported");
 
     internal bool IsShowing(ActivityTab tab) => !isDisposed && isActive && SelectedTab == tab;
 
@@ -205,7 +206,7 @@ public partial class ActivityViewModel : ViewModelBase, IDisposable
         CanStartSession = Tracker.CanStartSession;
         var status = Persistence.Status;
         StatusText = status.IsSuspended ? PausedStatus
-            : !IsRecordingEnabled ? "Recording off" : Tracker.IsAwaitingContext ? WaitingStatus
+            : !IsRecordingEnabled ? AppText.Get("activity.status.off") : Tracker.IsAwaitingContext ? WaitingStatus
             : Tracker.IsCaptureSuspended ? PausedStatus : RecordingStatus;
         if (status.Error is { Length: > 0 }) ErrorText = SaveError;
         if (statusSessionId != Tracker.CurrentSessionId)
@@ -246,7 +247,7 @@ public partial class ActivityViewModel : ViewModelBase, IDisposable
             await action();
             // Chart and replay reads handle their own failures and recovery. A successful
             // surrounding refresh must not immediately dismiss their warning.
-            if (Persistence?.Status.Error is not { Length: > 0 } && ErrorText is LoadError or SaveError)
+            if (Persistence?.Status.Error is not { Length: > 0 } && ErrorText == LoadError || ErrorText == SaveError)
                 ErrorText = "";
         }
         catch (OperationCanceledException) { /* Superseded view requests are expected. */ }
@@ -264,6 +265,15 @@ public partial class ActivityViewModel : ViewModelBase, IDisposable
         Current.OnScopeChanged();
         History.OnScopeChanged(Filters.SelectedScope);
         Items.OnScopeChanged(Filters.SelectedScope);
+        if (isActive) _ = RunSafelyAsync(RefreshVisibleAsync);
+    }
+
+    /// <summary>Shows short numbers with the decimals now set in <see cref="Ui.UiFormat.CompactDecimals"/>.</summary>
+    internal void OnNumberDecimalsChanged()
+    {
+        Current.OnNumberDecimalsChanged();
+        History.OnNumberDecimalsChanged();
+        Items.OnNumberDecimalsChanged();
         if (isActive) _ = RunSafelyAsync(RefreshVisibleAsync);
     }
 
@@ -302,7 +312,7 @@ public partial class ActivityViewModel : ViewModelBase, IDisposable
     {
         if (Dialogs is null || !Current.HasCurrentPlaySession) return;
         var id = Tracker?.CurrentPlaySessionId;
-        if (await Dialogs.ConfirmAsync("End this session?", "It ends now and stays in History. A new one starts on your next map or activity outside town, or when you press Start session.", "End session", destructive: false)
+        if (await Dialogs.ConfirmAsync(AppText.Get("activity.session.endTitle"), AppText.Get("activity.session.endText"), AppText.Get("activity.session.endConfirm"), destructive: false)
             && Tracker?.CurrentPlaySessionId == id)
             EndCurrentSession(id);
     }

@@ -1,0 +1,107 @@
+{
+  "filters": {
+    "search": "Cari di item yang dimuat",
+    "searchHint": "Nama item",
+    "count": "Transaksi yang dimuat",
+    "server": "Server",
+    "type": "Jenis transaksi",
+    "operation": "Operasi",
+    "location": "Lokasi"
+  },
+  "actions": {
+    "refresh": "Segarkan",
+    "export": "Ekspor CSV…",
+    "setQuality": "Atur kualitas…",
+    "addToPortfolio": "Tambah ke Portofolio…",
+    "delete": "Hapus yang dipilih…"
+  },
+  "table": {
+    "server": "Server",
+    "player": "Pemain",
+    "premium": "Premium",
+    "received": "Diterima",
+    "type": "Jenis",
+    "operation": "Operasi",
+    "quality": "Kualitas",
+    "portfolio": "Portofolio",
+    "item": "Item",
+    "location": "Lokasi",
+    "amount": "Jumlah",
+    "unitSilver": "Perak satuan",
+    "totalSilver": "Total perak"
+  },
+  "type": {
+    "instant": "Instan",
+    "order": "Pesanan"
+  },
+  "operation": {
+    "buy": "Beli",
+    "sell": "Jual",
+    "bought": "Dibeli",
+    "sold": "Terjual"
+  },
+  "yes": "Ya",
+  "no": "Tidak",
+  "ofOrder": "dari {amount}",
+  "ofOrderTip": "Jumlah yang terisi dari seluruh pesanan",
+  "none": "Tidak ada transaksi untuk ditampilkan.",
+  "noneHint": "Transaksi pasar yang kamu lakukan selama client berjalan muncul di sini. Kalau ada yang kurang, cek filter di atas.",
+  "footer": {
+    "selected": "Dipilih:",
+    "items": "item",
+    "silver": "perak",
+    "average": "Rata-rata:",
+    "copyItems": "Salin jumlah item yang dipilih",
+    "copySilver": "Salin jumlah perak yang dipilih",
+    "copyAverage": "Salin rata-rata perak"
+  },
+  "exporting": "Mengekspor CSV…",
+  "exportTitle": "Ekspor transaksi ke CSV",
+  "exportFailed": "Ekspor gagal. File mungkin tidak lengkap.",
+  "loadFailed": "Transaksi tidak bisa dimuat. Daftarmu saat ini tidak berubah. Pilih Segarkan untuk mencoba lagi.",
+  "delete": {
+    "title": "Hapus {count, plural, other {transaksi}}?",
+    "heading": "Hapus {count, plural, other {# transaksi}}?",
+    "text": "Ini akan menghapus {count, plural, other {# transaksi}} dan tidak bisa dipulihkan dari aplikasi.",
+    "running": "Menghapus transaksi yang dipilih...",
+    "done": "Hapus: {count, plural, other {# transaksi}} dihapus."
+  },
+  "quality": {
+    "title": "Atur kualitas transaksi",
+    "text": "Pilih kualitas yang disimpan untuk {count, plural, other {# transaksi yang dipilih}}.",
+    "name": "Kualitas transaksi",
+    "invalid": "Kualitas gagal diperbarui. Pilih kualitas antara Tidak diketahui dan Mahakarya.",
+    "running": "Memperbarui kualitas transaksi yang dipilih...",
+    "failed": "Kualitas gagal diperbarui. Cek log untuk detailnya.",
+    "done": "Kualitas: {count, plural, other {# transaksi}} diubah ke {quality}.",
+    "skipped": "{count, plural, other {# transaksi yang sudah diunggah}} dilewati."
+  },
+  "portfolio": {
+    "signInTitle": "Perlu masuk",
+    "signIn": "Masuk ke AFM dulu sebelum menambahkan transaksi ke Portofolio.",
+    "error": "Portofolio: {error}",
+    "adding": "Menambahkan transaksi yang dipilih ke Portofolio…",
+    "failed": "Gagal mengunggah ke Portofolio. Cek log untuk detailnya.",
+    "againTitle": "Unggah {count, plural, other {transaksi}} lagi?",
+    "againText": "{count} dari {selected, plural, other {# transaksi yang dipilih}} {count, plural, other {sudah}} ditandai terunggah ke Portofolio. Kalau dilanjutkan, {count, plural, other {transaksi itu akan ditambahkan lagi sebagai transaksi Portofolio baru}}.",
+    "againConfirm": "Unggah lagi",
+    "confirmTitle": "Konfirmasi unggahan Portofolio",
+    "confirmText": "Unggah {count, plural, other {# transaksi yang dipilih}} ke Portofolio?",
+    "premium": "Premium aktif untuk {count, plural, other {# penjualan yang dipilih}}",
+    "premiumMixed": "Penjualan yang dipilih punya status Premium berbeda. Mencentang atau menghapus centang ini mengubah semua penjualan yang dipilih; biarkan campuran untuk mempertahankan status masing-masing.",
+    "premiumNote": "Ubah ini hanya kalau status Premium yang tercatat salah. Perubahannya disimpan ke catatan penjualan yang dipilih.",
+    "premiumPurchases": "Status Premium hanya berlaku untuk penjualan; semua transaksi yang dipilih adalah pembelian.",
+    "upload": "Unggah",
+    "qualityTitle": "Pilih kualitas Portofolio",
+    "qualityText": "Kualitas beberapa transaksi yang dipilih tidak diketahui. Pilih kualitas Portofolio untuk setiap kelompok item.",
+    "qualityGroup": "{server} · {count, plural, other {# transaksi}}",
+    "qualityFor": "Kualitas untuk {item}",
+    "loadFailed": "Gagal memuat posisi portofolio.",
+    "imported": "{count} diimpor",
+    "reuploaded": "{count} diunggah ulang",
+    "skipped": "{count} dilewati",
+    "failedCount": "{count} gagal",
+    "result": "Portofolio: {parts}",
+    "resultNote": "Portofolio: {parts}. {note}"
+  }
+}

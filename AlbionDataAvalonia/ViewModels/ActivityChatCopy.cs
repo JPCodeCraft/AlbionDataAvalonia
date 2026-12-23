@@ -1,4 +1,5 @@
 using AlbionDataAvalonia.Activity.Models;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Ui;
 using AlbionDataAvalonia.Ui.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -20,7 +21,7 @@ public enum ActivityChatMetric { Damage, Healing }
 public sealed partial class ActivityChatCopy : ObservableObject
 {
     public const int MaximumPlayers = 5;
-    private const string ReadyLabel = "Copy for chat";
+    private static string ReadyLabel => AppText.Get("activity.chat.copy");
     private readonly IClipboardService? clipboard;
     private int version;
 
@@ -38,12 +39,12 @@ public sealed partial class ActivityChatCopy : ObservableObject
         string result;
         try
         {
-            result = await read() is { Length: > 0 } text ? await clipboard.SetTextAsync(text) ? "Copied" : "Couldn't copy" : "Nothing to copy";
+            result = await read() is { Length: > 0 } text ? await clipboard.SetTextAsync(text) ? AppText.Get("activity.chat.copied") : AppText.Get("activity.chat.failed") : AppText.Get("activity.chat.nothing");
         }
         catch (Exception error)
         {
             Log.Warning(error, "Could not build the chat text.");
-            result = "Couldn't copy";
+            result = AppText.Get("activity.chat.failed");
         }
         Label = result;
         await Task.Delay(TimeSpan.FromSeconds(2));
@@ -65,7 +66,7 @@ public sealed partial class ActivityChatCopy : ObservableObject
             .Select(x => (x.Name, x.Amount, Rate: x.Seconds > 0 ? x.Amount / x.Seconds : 0))
             .OrderByDescending(x => x.Rate).ThenByDescending(x => x.Amount)
             .ToArray();
-        return Line(metric == ActivityChatMetric.Damage ? "Damage" : "Healing", metric == ActivityChatMetric.Damage ? "DPS" : "HPS",
+        return Line(metric == ActivityChatMetric.Damage ? AppText.Get("activity.chat.damage") : AppText.Get("activity.chat.healing"), metric == ActivityChatMetric.Damage ? AppText.Get("meter.dps") : AppText.Get("meter.hps"),
             title, combatSeconds, players);
     }
 
@@ -75,7 +76,7 @@ public sealed partial class ActivityChatCopy : ObservableObject
     {
         if (players.Count == 0) return null;
         var total = players.Sum(x => x.Amount);
-        var head = $"{heading} · {(string.IsNullOrWhiteSpace(title) ? "Activity" : title.Trim())}" +
+        var head = $"{heading} · {(string.IsNullOrWhiteSpace(title) ? AppText.Get("activity.chat.activity") : title.Trim())}" +
             (seconds > 0 ? $" ({UiFormat.Duration(seconds)})" : "");
         var ranked = players.Take(MaximumPlayers).Select((x, index) =>
             $"{index + 1}. {x.Name} {UiFormat.Compact(x.Amount)} {Math.Round(x.Amount / total * 100):0}%" +

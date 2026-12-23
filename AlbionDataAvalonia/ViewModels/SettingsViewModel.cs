@@ -3,12 +3,15 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
+using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
+using AFMDataClient.Core.Localization;
 using AlbionDataAvalonia.Activity;
 using AlbionDataAvalonia.Auth.Models;
 using AlbionDataAvalonia.Auth.Services;
 using AlbionDataAvalonia.DB;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Logging;
 using AlbionDataAvalonia.Network.Models;
 using AlbionDataAvalonia.Network.Services;
@@ -25,6 +28,7 @@ namespace AlbionDataAvalonia.ViewModels;
 
 public partial class SettingsViewModel : ViewModelBase
 {
+    public const int GeneralTabIndex = 0;
     public const int UploadsTabIndex = 1;
     public const int StreamerTabIndex = 3;
 
@@ -33,7 +37,6 @@ public partial class SettingsViewModel : ViewModelBase
     private readonly ActivityTrackerService? activityTracker;
     private readonly AuthService? authService;
     private readonly DatabaseBackupService? databaseBackupService;
-    private readonly ActivityStreamerWindowService? streamerWindow;
     private readonly PacketDiagnostics? packetDiagnostics;
     private readonly IDialogService? dialogs;
 
@@ -42,10 +45,6 @@ public partial class SettingsViewModel : ViewModelBase
 
     [ObservableProperty]
     private int selectedTabIndex;
-
-    // A live copy of the streamer window, read only while the Streamer tab is on screen.
-    [ObservableProperty]
-    private ActivityStreamerViewModel? streamerPreview;
 
     [ObservableProperty]
     private double powSolveTimeAverage;
@@ -66,13 +65,16 @@ public partial class SettingsViewModel : ViewModelBase
     private double powSolveTimeLatest;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PowSolveSummaryText))]
     private int powSolveSampleCount;
 
     [ObservableProperty]
     private double powSolveTimeStandardDeviation;
 
     [ObservableProperty]
-    private string activityRecordingStatus = "Saved activity remains available until explicitly deleted.";
+    [NotifyPropertyChangedFor(nameof(ActivityRecordingText))]
+    private string activityRecordingStatus = AppText.Get("settings.trackers.status.kept");
+
     [ObservableProperty]
     private string currentFirebaseUserId = string.Empty;
 
@@ -83,31 +85,14 @@ public partial class SettingsViewModel : ViewModelBase
     private DateTimeOffset lastPowSolveStatsRefresh = DateTimeOffset.MinValue;
     private IDisposable? pendingPowSolveStatsRefreshRegistration;
 
-    public bool CanOpenStreamerWindow => streamerWindow is not null;
-    public string StreamerWindowButtonText => streamerWindow?.ButtonText ?? "";
-
-    [RelayCommand] private void ToggleStreamerWindow() => streamerWindow?.Toggle();
-
     partial void OnSelectedTabIndexChanged(int value)
     {
-        UpdateStreamerPreview(value == StreamerTabIndex);
+        Streamer.SetVisible(value == StreamerTabIndex);
         if (value == DataTabIndex) _ = RefreshStorageAsync();
     }
 
-    public void UpdateStreamerPreview(bool visible)
-    {
-        if (visible && StreamerPreview is null && streamerWindow is not null)
-        {
-            var preview = streamerWindow.CreateViewModel();
-            StreamerPreview = preview;
-            preview.Start();
-        }
-        else if (!visible && StreamerPreview is { } preview)
-        {
-            StreamerPreview = null;
-            preview.Dispose();
-        }
-    }
+    /// <summary>The Streamer tab.</summary>
+    public StreamerSettingsViewModel Streamer { get; }
 
     /// <summary>The Update now button in Settings › About.</summary>
     public ClientUpdateViewModel Update { get; }
@@ -115,6 +100,7 @@ public partial class SettingsViewModel : ViewModelBase
     public SettingsViewModel()
     {
         UserSettings = new UserSettings();
+        Streamer = new StreamerSettingsViewModel(UserSettings, null);
         Update = new ClientUpdateViewModel();
     }
 
@@ -139,7 +125,7 @@ public partial class SettingsViewModel : ViewModelBase
         this.authService = authService;
         Sharing = new PrivateSharingViewModel(afmUploader, clipboard);
         this.databaseBackupService = databaseBackupService;
-        this.streamerWindow = streamerWindow;
+        Streamer = new StreamerSettingsViewModel(settingsManager.UserSettings, streamerWindow);
         this.dataCleanup = dataCleanup;
         this.packetDiagnostics = packetDiagnostics;
         this.dialogs = dialogs;
@@ -150,8 +136,6 @@ public partial class SettingsViewModel : ViewModelBase
                 OnPropertyChanged(nameof(DiagnosticsFilePath));
             });
         InitializeCleanup();
-        if (streamerWindow is not null)
-            streamerWindow.IsOpenChanged += (_, _) => OnPropertyChanged(nameof(StreamerWindowButtonText));
 
         UserSettings = _settingsManager.UserSettings;
         UserSettings.PropertyChanged += OnUserSettingsPropertyChanged;
@@ -167,7 +151,9 @@ public partial class SettingsViewModel : ViewModelBase
         ApplyFirebaseUser(this.authService.CurrentFirebaseUser);
     }
 
-    public int PowSolveWindowSize => _playerState?.PowSolveWindowSize ?? 0;
+    public string PowSolveSummaryText => AppText.Get("settings.about.pow.summary",
+        ("count", PowSolveSampleCount), ("max", _playerState?.PowSolveWindowSize ?? 0));
+    public string ActivityRecordingText => $"{AppText.Get("settings.trackers.activity.recordHint")}\n{ActivityRecordingStatus}";
     public bool IsWindows => RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
     public string BackupFolderPath => AppData.BackupDirectoryPath;
     public string DataFolderPath => AppData.DataDirectoryPath;
@@ -191,7 +177,47 @@ public partial class SettingsViewModel : ViewModelBase
         databaseBackupService?.OpenBackupFolder();
     }
 
-    public IReadOnlyList<Option<int>> StartupWindowModeOptions { get; } = [new(0, "Show window"), new(1, "Minimize to taskbar"), new(2, "Hide in tray")];
+    /// <summary>The computer's language first, as an empty choice, then every language by its own name.</summary>
+    public IReadOnlyList<Option<string>> LanguageOptions { get; } =
+        [new("", AppText.Get("settings.general.language.sameComputer", ("language", AppLanguages.ForCulture(CultureInfo.CurrentUICulture).NativeName))),
+         .. AppLanguages.All.Select(language => new Option<string>(language.Code, language.NativeName))];
+
+    public Option<string> SelectedLanguage
+    {
+        get => UiOptions.Find(LanguageOptions, UserSettings.Language);
+        set { if (value is not null) UserSettings.Language = value.Value; }
+    }
+
+    // Screens read their texts once, so another language shows after a restart.
+    public bool NeedsRestartForLanguage => AppLanguages.Resolve(UserSettings.Language) != AppText.Language;
+    public string LanguageText => NeedsRestartForLanguage
+        ? AppText.Get("settings.general.language.restartHint", ("language", AppLanguages.Resolve(UserSettings.Language).NativeName))
+        : "";
+
+    /// <summary>The app's own language first, as an empty choice, for the names of items, mobs and spells.</summary>
+    public IReadOnlyList<Option<string>> ItemNamesLanguageOptions { get; } =
+        [new("", AppText.Get("shared.itemNames.sameAsApp")),
+         .. AppLanguages.All.Select(language => new Option<string>(language.Code, language.NativeName))];
+
+    public Option<string> SelectedItemNamesLanguage
+    {
+        get => UiOptions.Find(ItemNamesLanguageOptions, UserSettings.ItemNamesLanguage);
+        set { if (value is not null) UserSettings.ItemNamesLanguage = value.Value; }
+    }
+
+    // Names that follow the app change with its restart, so only a language of their own asks for one here.
+    private AppLanguage ChosenItemNamesLanguage => AppLanguages.Find(UserSettings.ItemNamesLanguage) ?? AppText.Language;
+    public bool NeedsRestartForItemNames => ChosenItemNamesLanguage != GameNames.Current.Language;
+    public string ItemNamesText => NeedsRestartForItemNames
+        ? AppText.Get("settings.general.language.restartHint", ("language", ChosenItemNamesLanguage.NativeName))
+        : AppText.Get("shared.itemNames.hint");
+
+    [RelayCommand]
+    private Task Restart() => App.RestartAsync();
+
+    public IReadOnlyList<Option<int>> StartupWindowModeOptions { get; } =
+        [new(0, AppText.Get("settings.general.startup.showWindow")), new(1, AppText.Get("settings.general.startup.minimize")),
+         new(2, AppText.Get("settings.general.startup.hideInTray"))];
 
     public int StartupWindowModeIndex
     {
@@ -199,7 +225,8 @@ public partial class SettingsViewModel : ViewModelBase
         set => UserSettings.StartupWindowMode = (StartupWindowMode)Math.Clamp(value, 0, StartupWindowModeOptions.Count - 1);
     }
 
-    public IReadOnlyList<Option<int>> UpdateChannelOptions { get; } = [new(0, "Stable"), new(1, "Beta")];
+    public IReadOnlyList<Option<int>> UpdateChannelOptions { get; } =
+        [new(0, AppText.Get("settings.general.updates.stable")), new(1, AppText.Get("settings.general.updates.beta"))];
 
     public int UpdateChannelIndex
     {
@@ -208,31 +235,29 @@ public partial class SettingsViewModel : ViewModelBase
     }
 
     public string UpdateChannelText => UserSettings.JoinBetaProgram
-        ? "Beta builds arrive first and can have bugs."
-        : "Stable builds only.";
+        ? AppText.Get("settings.general.updates.betaHint")
+        : AppText.Get("settings.general.updates.stableHint");
 
     public string AppVersionText => $"AFM Data Client {ClientUpdater.GetVersion() ?? UiText.Unknown}";
     public string UpdatesText => IsWindows
-        ? "Updates download by themselves and install the next time the client starts. Update now installs one right away."
-        : "You'll see a notice when an update is ready.";
+        ? AppText.Get("settings.about.version.updatesWindows")
+        : AppText.Get("settings.about.version.updatesOther");
 
-    public IReadOnlyList<Option<int>> LootEmvOptions { get; } = [new(0, "Black Market EMV"), new(1, "Royal EMV")];
-    public string LootEmvText => (UserSettings.LootEmvIndex == 1
-            ? "Loot uses the Royal EMV, the value in-game chests show. Items without one use the Black Market EMV."
-            : "Loot uses the Black Market EMV when the item has one, otherwise the Royal EMV.")
-        + "\nSwitching also updates loot picked up since this update, totals included. Older loot keeps its value.";
+    public IReadOnlyList<Option<int>> LootEmvOptions { get; } =
+        [new(0, AppText.Get("shared.lootValue.blackMarket")), new(1, AppText.Get("shared.lootValue.royal"))];
+    public string LootEmvText => (UserSettings.LootEmvIndex == 1 ? AppText.Get("shared.lootValue.royalHint") : AppText.Get("shared.lootValue.blackMarketHint"))
+        + "\n" + AppText.Get("shared.lootValue.switchHint");
 
-    public IReadOnlyList<Option<int>> StreamerSizeOptions { get; } = [new(0, "Small"), new(1, "Medium"), new(2, "Large")];
-    public IReadOnlyList<Option<int>> StreamerChartModeOptions { get; } = [new(0, "Combat"), new(1, "Gathering"), new(2, "Fame")];
+    public IReadOnlyList<Option<int>> NumberDecimalOptions { get; } = [new(1, "1"), new(2, "2"), new(3, "3")];
 
-    public string StreamerSizeText => UserSettings.StreamerSizeIndex switch
+    public Option<int> SelectedNumberDecimals
     {
-        0 => "Main numbers only, without the chart.",
-        2 => "Adds breakdowns and the session name.",
-        _ => "Numbers and chart."
-    };
+        get => UiOptions.Find(NumberDecimalOptions, UserSettings.NumberDecimals);
+        set { if (value is not null) UserSettings.NumberDecimals = value.Value; }
+    }
 
-    public string StreamerChartText => UserSettings.StreamerSizeIndex == 0 ? "Hidden at Small size." : "";
+    public string NumberDecimalsText => AppText.Get("settings.trackers.activity.decimalsHint",
+        ("example", UiFormat.Compact(11_254_300)), ("hundredsExample", UiFormat.Compact(845_670)));
 
     public bool TrackAwakenedItems
     {
@@ -382,11 +407,27 @@ public partial class SettingsViewModel : ViewModelBase
             return;
         }
 
-        if (e.PropertyName == nameof(UserSettings.LootEmvIndex)) OnPropertyChanged(nameof(LootEmvText));
-        if (e.PropertyName == nameof(UserSettings.StreamerSizeIndex))
+        if (e.PropertyName == nameof(UserSettings.Language))
         {
-            OnPropertyChanged(nameof(StreamerSizeText));
-            OnPropertyChanged(nameof(StreamerChartText));
+            OnPropertyChanged(nameof(SelectedLanguage));
+            OnPropertyChanged(nameof(NeedsRestartForLanguage));
+            OnPropertyChanged(nameof(LanguageText));
+            return;
+        }
+
+        if (e.PropertyName == nameof(UserSettings.ItemNamesLanguage))
+        {
+            OnPropertyChanged(nameof(SelectedItemNamesLanguage));
+            OnPropertyChanged(nameof(NeedsRestartForItemNames));
+            OnPropertyChanged(nameof(ItemNamesText));
+            return;
+        }
+
+        if (e.PropertyName == nameof(UserSettings.LootEmvIndex)) OnPropertyChanged(nameof(LootEmvText));
+        if (e.PropertyName == nameof(UserSettings.NumberDecimals))
+        {
+            OnPropertyChanged(nameof(SelectedNumberDecimals));
+            OnPropertyChanged(nameof(NumberDecimalsText));
             return;
         }
 
@@ -441,6 +482,6 @@ public partial class SettingsViewModel : ViewModelBase
     {
         if (UiDispatch.Repost(UpdateActivityRecordingStatus)) return;
         ActivityRecordingStatus = activityTracker?.StatusText ??
-            (UserSettings.ActivityRecordingEnabled ? "Recording enabled." : "Recording disabled. Saved history remains available.");
+            (UserSettings.ActivityRecordingEnabled ? AppText.Get("settings.trackers.status.enabled") : AppText.Get("settings.trackers.status.disabled"));
     }
 }

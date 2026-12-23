@@ -174,10 +174,10 @@ public sealed class ActivityDamageMeter
                 var source = Player(Players, value.SourceActorId!, value.SourceName, value.SourceRelationship);
                 if (!damage)
                 {
-                    source.Healed.Add(second, value.Amount, spell, value.TargetName);
+                    source.Healed.Add(second, value.Amount, spell, value.TargetName, value.TargetKind);
                     source.Healed.Overheal += Math.Min(overheal, value.Amount);
                 }
-                else if (!selfDamage) source.Dealt.Add(second, value.Amount, spell, value.TargetName);
+                else if (!selfDamage) source.Dealt.Add(second, value.Amount, spell, value.TargetName, value.TargetKind);
                 source.Clock.Add(second);
                 Clock.Add(second);
                 if (damage && !selfDamage && value.TargetKind == ActivityActorKind.Mob && value.TargetName.Length > 0)
@@ -185,7 +185,7 @@ public sealed class ActivityDamageMeter
                     var target = Target(value.TargetName);
                     target.Damage += value.Amount;
                     var onTarget = Player(target.Players, value.SourceActorId!, value.SourceName, value.SourceRelationship);
-                    onTarget.Dealt.Add(second, value.Amount, spell, value.TargetName);
+                    onTarget.Dealt.Add(second, value.Amount, spell, value.TargetName, value.TargetKind);
                     onTarget.Clock.Add(second);
                     target.Clock.Add(second);
                 }
@@ -193,14 +193,14 @@ public sealed class ActivityDamageMeter
             if (damage && IsMember(value.TargetActorId, value.TargetKind, value.TargetRelationship))
             {
                 var hit = Player(Players, value.TargetActorId!, value.TargetName, value.TargetRelationship);
-                hit.Taken.Add(second, value.Amount, spell, value.SourceName);
+                hit.Taken.Add(second, value.Amount, spell, value.SourceName, value.SourceKind);
                 hit.Clock.Add(second);
                 Clock.Add(second);
                 if (value.SourceKind == ActivityActorKind.Mob && value.SourceName.Length > 0)
                 {
                     var target = Target(value.SourceName);
                     var fromTarget = Player(target.Players, value.TargetActorId!, value.TargetName, value.TargetRelationship);
-                    fromTarget.Taken.Add(second, value.Amount, spell, value.SourceName);
+                    fromTarget.Taken.Add(second, value.Amount, spell, value.SourceName, value.SourceKind);
                     fromTarget.Clock.Add(second);
                     target.Clock.Add(second);
                 }
@@ -250,14 +250,15 @@ public sealed class ActivityDamageMeter
         private double biggest;
         private int biggestSpell;
         private string biggestOther = "";
+        private bool biggestOtherIsMob;
         public double Amount;
         public double Overheal;
 
-        public void Add(long second, double amount, int spell, string other)
+        public void Add(long second, double amount, int spell, string other, ActivityActorKind otherKind)
         {
             Amount += amount;
             peak.Add(second, amount);
-            if (amount > biggest) (biggest, biggestSpell, biggestOther) = (amount, spell, other);
+            if (amount > biggest) (biggest, biggestSpell, biggestOther, biggestOtherIsMob) = (amount, spell, other, otherKind == ActivityActorKind.Mob);
             if (!spells.TryGetValue(spell, out var tally))
             {
                 if (spells.Count >= MaximumSpells) spell = ActivitySpellTotal.OtherSpells;
@@ -270,7 +271,7 @@ public sealed class ActivityDamageMeter
 
         public ActivityCombatDetail Detail() => new(
             spells.Select(x => new ActivitySpellTotal(x.Key, x.Value.Amount, x.Value.Hits, x.Value.Biggest)).ToArray(),
-            biggest, biggestSpell, biggestOther, peak.Peak5, peak.Peak10, Overheal);
+            biggest, biggestSpell, biggestOther, peak.Peak5, peak.Peak10, Overheal, biggestOtherIsMob);
     }
 
     private sealed class SpellTally

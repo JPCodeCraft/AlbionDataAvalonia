@@ -54,15 +54,7 @@ namespace AlbionDataAvalonia.Views
                 return;
             }
 
-            if (sender is not DataGrid dataGrid)
-            {
-                return;
-            }
-
-            var messageColumn = dataGrid.Columns.FirstOrDefault(column =>
-                string.Equals(column.Header?.ToString(), "Message", StringComparison.Ordinal));
-
-            if (messageColumn is null)
+            if ((sender as DataGrid)?.Columns.FirstOrDefault(column => column.Tag is "Message") is not { } messageColumn)
             {
                 return;
             }

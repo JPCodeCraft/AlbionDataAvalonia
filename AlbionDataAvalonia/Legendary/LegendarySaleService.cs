@@ -1,6 +1,7 @@
 using AlbionDataAvalonia.Auth.Services;
 using AlbionDataAvalonia.Items;
 using AlbionDataAvalonia.Legendary.Models;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Settings;
 using Serilog;
 using System;
@@ -75,7 +76,7 @@ public sealed class LegendarySaleService : IDisposable
     {
         if (!await EnsureValidAuthAsync(cancellationToken))
         {
-            return LegendarySaleOperationResult.Failed("Sign in to AFM before listing an awakened item.");
+            return LegendarySaleOperationResult.Failed(AppText.Get("awakened.result.signInToList"));
         }
         if (item.SoulId is not { } soulId
             || soulId == Guid.Empty
@@ -83,7 +84,7 @@ public sealed class LegendarySaleService : IDisposable
             || item.PvPFameGained is null
             || item.AttunementSpent is null)
         {
-            return LegendarySaleOperationResult.Failed("This item is missing awakened soul metadata.");
+            return LegendarySaleOperationResult.Failed(AppText.Get("awakened.result.noSoul"));
         }
 
         var legendaryRating = definitions.CalculateLegendaryRating(
@@ -91,7 +92,7 @@ public sealed class LegendarySaleService : IDisposable
             item.Traits.Select(trait => trait.Value));
         if (legendaryRating is null)
         {
-            return LegendarySaleOperationResult.Failed("This item's Legendary Rating could not be calculated.");
+            return LegendarySaleOperationResult.Failed(AppText.Get("awakened.result.noRating"));
         }
 
         var requestId = Guid.NewGuid().ToString();
@@ -146,14 +147,14 @@ public sealed class LegendarySaleService : IDisposable
             {
                 return LegendarySaleOperationResult.Failed(
                     response.StatusCode == HttpStatusCode.Unauthorized
-                        ? "Sign in to AFM before listing an awakened item."
+                        ? AppText.Get("awakened.result.signInToList")
                         : await ReadErrorAsync(response, cancellationToken));
             }
 
             var listing = await response.Content.ReadFromJsonAsync<LegendarySaleListing>(JsonOptions, cancellationToken);
             if (listing is null)
             {
-                return LegendarySaleOperationResult.Failed("The backend returned an empty sale listing response.");
+                return LegendarySaleOperationResult.Failed(AppText.Get("awakened.result.emptyResponse"));
             }
             var sellOrder = listing.SellOrders.FirstOrDefault(order => order.RequestId == requestId);
             return LegendarySaleOperationResult.Succeeded(listing, sellOrder);
@@ -161,7 +162,7 @@ public sealed class LegendarySaleService : IDisposable
         catch (Exception ex)
         {
             Log.Warning(ex, "Failed to list legendary soul {SoulId} for sale", item.SoulId);
-            return LegendarySaleOperationResult.Failed("Failed to contact the AFM awakened sale service.");
+            return LegendarySaleOperationResult.Failed(AppText.Get("awakened.result.noContact"));
         }
     }
 
@@ -190,7 +191,7 @@ public sealed class LegendarySaleService : IDisposable
     {
         if (!await EnsureValidAuthAsync(cancellationToken))
         {
-            return LegendarySaleOperationResult.Failed("Sign in to AFM before updating an awakened listing.");
+            return LegendarySaleOperationResult.Failed(AppText.Get("awakened.result.signInToUpdate"));
         }
 
         try
@@ -202,19 +203,19 @@ public sealed class LegendarySaleService : IDisposable
             {
                 return LegendarySaleOperationResult.Failed(
                     response.StatusCode == HttpStatusCode.Unauthorized
-                        ? "Sign in to AFM before updating an awakened listing."
+                        ? AppText.Get("awakened.result.signInToUpdate")
                         : await ReadErrorAsync(response, cancellationToken));
             }
 
             var listing = await response.Content.ReadFromJsonAsync<LegendarySaleListing>(JsonOptions, cancellationToken);
             return listing is null
-                ? LegendarySaleOperationResult.Failed("The backend returned an empty sale listing response.")
+                ? LegendarySaleOperationResult.Failed(AppText.Get("awakened.result.emptyResponse"))
                 : LegendarySaleOperationResult.Updated(listing);
         }
         catch (Exception ex)
         {
             Log.Warning(ex, "Failed to update legendary soul {SoulId} sale state", soulId);
-            return LegendarySaleOperationResult.Failed("Failed to contact the AFM awakened sale service.");
+            return LegendarySaleOperationResult.Failed(AppText.Get("awakened.result.noContact"));
         }
     }
 
@@ -294,7 +295,7 @@ public sealed class LegendarySaleService : IDisposable
         catch
         {
         }
-        return $"Awakened sale request failed ({(int)response.StatusCode}).";
+        return AppText.Get("awakened.result.requestFailed", ("status", ((int)response.StatusCode).ToString(CultureInfo.InvariantCulture)));
     }
 
     private sealed record LegendarySaleRequest(
@@ -369,13 +370,13 @@ public sealed record LegendarySaleOperationResult(
     {
         var message = sellOrder?.Discord.Status switch
         {
-            "posted" => "Awakened item listed on AFM and posted to Discord.",
-            "not_linked" => "Awakened item listed on AFM but not posted to Discord. Make sure Discord is linked on your AFM account and that you have joined the AFM Discord server.",
-            "not_member" => "Awakened item listed on AFM but not posted to Discord. Make sure the Discord account linked to AFM has joined the AFM Discord server.",
-            "rate_limited" => "Awakened item listed on AFM. The Discord announcement was rate-limited.",
-            "failed" => "Awakened item listed on AFM, but the Discord announcement failed.",
-            "pending" => "Awakened item listed on AFM. The Discord announcement is pending.",
-            _ => "Awakened item listed on AFM. Discord delivery is currently unavailable."
+            "posted" => AppText.Get("awakened.result.posted"),
+            "not_linked" => AppText.Get("awakened.result.notLinked"),
+            "not_member" => AppText.Get("awakened.result.notMember"),
+            "rate_limited" => AppText.Get("awakened.result.rateLimited"),
+            "failed" => AppText.Get("awakened.result.discordFailed"),
+            "pending" => AppText.Get("awakened.result.discordPending"),
+            _ => AppText.Get("awakened.result.discordUnavailable")
         };
         return new(
             true,
@@ -390,10 +391,10 @@ public sealed record LegendarySaleOperationResult(
         new(
             true,
             listing.Sold
-                ? "Awakened item marked as sold."
+                ? AppText.Get("awakened.result.markedSold")
                 : listing.Canceled
-                    ? "Awakened sale listing canceled."
-                    : "Awakened item marked as available.",
+                    ? AppText.Get("awakened.result.listingCanceled")
+                    : AppText.Get("awakened.result.markedAvailable"),
             listing,
             null,
             null,

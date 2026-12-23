@@ -1,0 +1,107 @@
+{
+  "filters": {
+    "search": "Buscar en los objetos cargados",
+    "searchHint": "Nombre del objeto",
+    "count": "Operaciones a cargar",
+    "server": "Servidor",
+    "type": "Tipo de operación",
+    "operation": "Compra/venta",
+    "location": "Ubicación"
+  },
+  "actions": {
+    "refresh": "Actualizar",
+    "export": "Exportar CSV…",
+    "setQuality": "Fijar calidad…",
+    "addToPortfolio": "Añadir al Portfolio…",
+    "delete": "Eliminar seleccionadas…"
+  },
+  "table": {
+    "server": "Servidor",
+    "player": "Jugador",
+    "premium": "Premium",
+    "received": "Recibida",
+    "type": "Tipo",
+    "operation": "Compra/venta",
+    "quality": "Calidad",
+    "portfolio": "Portfolio",
+    "item": "Objeto",
+    "location": "Ubicación",
+    "amount": "Cantidad",
+    "unitSilver": "Plata por unidad",
+    "totalSilver": "Plata total"
+  },
+  "type": {
+    "instant": "Instantánea",
+    "order": "Orden"
+  },
+  "operation": {
+    "buy": "Compra",
+    "sell": "Venta",
+    "bought": "Compra",
+    "sold": "Venta"
+  },
+  "yes": "Sí",
+  "no": "No",
+  "ofOrder": "de {amount}",
+  "ofOrderTip": "Cantidad completada de toda la orden",
+  "none": "No hay operaciones que mostrar.",
+  "noneHint": "Las operaciones que haces en el mercado con el cliente abierto aparecen aquí. Si esperabas ver alguna, revisa los filtros de arriba.",
+  "footer": {
+    "selected": "Seleccionado:",
+    "items": "objetos",
+    "silver": "de plata",
+    "average": "Media:",
+    "copyItems": "Copiar objetos seleccionados",
+    "copySilver": "Copiar plata seleccionada",
+    "copyAverage": "Copiar plata media"
+  },
+  "exporting": "Exportando CSV…",
+  "exportTitle": "Exportar operaciones a CSV",
+  "exportFailed": "La exportación falló. El archivo puede estar incompleto.",
+  "loadFailed": "No se pudieron cargar las operaciones. Tu lista actual no ha cambiado. Pulsa Actualizar para intentarlo de nuevo.",
+  "delete": {
+    "title": "¿Eliminar {count, plural, one {la operación} many {las operaciones} other {las operaciones}}?",
+    "heading": "¿Eliminar {count, plural, one {# operación} many {# operaciones} other {# operaciones}}?",
+    "text": "{count, plural, one {Se eliminará # operación y no se podrá recuperar desde la app.} many {Se eliminarán # operaciones y no se podrán recuperar desde la app.} other {Se eliminarán # operaciones y no se podrán recuperar desde la app.}}",
+    "running": "Eliminando las operaciones seleccionadas...",
+    "done": "{count, plural, one {# operación eliminada.} many {# operaciones eliminadas.} other {# operaciones eliminadas.}}"
+  },
+  "quality": {
+    "title": "Fijar la calidad de la operación",
+    "text": "Elige la calidad que se guardará en {count, plural, one {# operación seleccionada} many {# operaciones seleccionadas} other {# operaciones seleccionadas}}.",
+    "name": "Calidad de la operación",
+    "invalid": "No se pudo cambiar la calidad. Elige una calidad entre Desconocida y Obra maestra.",
+    "running": "Cambiando la calidad de las operaciones seleccionadas...",
+    "failed": "No se pudo cambiar la calidad. Mira los detalles en los logs.",
+    "done": "Calidad: {count, plural, one {# operación cambiada a {quality}.} many {# operaciones cambiadas a {quality}.} other {# operaciones cambiadas a {quality}.}}",
+    "skipped": "{count, plural, one {Se omitió # operación ya subida.} many {Se omitieron # operaciones ya subidas.} other {Se omitieron # operaciones ya subidas.}}"
+  },
+  "portfolio": {
+    "signInTitle": "Hay que iniciar sesión",
+    "signIn": "Inicia sesión en AFM antes de añadir operaciones al Portfolio.",
+    "error": "Portfolio: {error}",
+    "adding": "Añadiendo las operaciones seleccionadas al Portfolio…",
+    "failed": "La subida al Portfolio falló. Mira los detalles en los logs.",
+    "againTitle": "¿Volver a subir {count, plural, one {la operación} many {las operaciones} other {las operaciones}}?",
+    "againText": "Has seleccionado {selected, plural, one {# operación} many {# operaciones} other {# operaciones}} y {count, plural, one {# ya está marcada como subida al Portfolio. Si continúas, se añadirá otra vez como una nueva transacción del Portfolio.} many {# ya están marcadas como subidas al Portfolio. Si continúas, se añadirán otra vez como nuevas transacciones del Portfolio.} other {# ya están marcadas como subidas al Portfolio. Si continúas, se añadirán otra vez como nuevas transacciones del Portfolio.}}",
+    "againConfirm": "Volver a subir",
+    "confirmTitle": "Confirmar subida al Portfolio",
+    "confirmText": "¿Subir {count, plural, one {# operación seleccionada} many {# operaciones seleccionadas} other {# operaciones seleccionadas}} al Portfolio?",
+    "premium": "Premium activo en {count, plural, one {# venta seleccionada} many {# ventas seleccionadas} other {# ventas seleccionadas}}",
+    "premiumMixed": "Las ventas seleccionadas tienen estados de Premium distintos. Marcar o desmarcar esta casilla los cambia todos; déjala a medias para conservar el estado de cada venta.",
+    "premiumNote": "Cámbialo solo si el estado de Premium registrado era incorrecto. El cambio se guarda en las ventas seleccionadas.",
+    "premiumPurchases": "El estado de Premium solo se aplica a las ventas; todas las operaciones seleccionadas son compras.",
+    "upload": "Subir",
+    "qualityTitle": "Elegir calidad en el Portfolio",
+    "qualityText": "Algunas operaciones seleccionadas tienen calidad desconocida. Elige la calidad que usará el Portfolio para cada grupo de objetos.",
+    "qualityGroup": "{server} · {count, plural, one {# operación} many {# operaciones} other {# operaciones}}",
+    "qualityFor": "Calidad de {item}",
+    "loadFailed": "No se pudieron cargar las posiciones del Portfolio.",
+    "imported": "importadas: {count}",
+    "reuploaded": "subidas de nuevo: {count}",
+    "skipped": "omitidas: {count}",
+    "failedCount": "fallidas: {count}",
+    "result": "Portfolio: {parts}",
+    "resultNote": "Portfolio: {parts}. {note}"
+  }
+}

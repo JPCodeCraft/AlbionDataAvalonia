@@ -1,5 +1,7 @@
-﻿using AlbionDataAvalonia.Auth.Models;
+﻿using AFMDataClient.Core.Localization;
+using AlbionDataAvalonia.Auth.Models;
 using AlbionDataAvalonia.Auth.Services;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Logging;
 using AlbionDataAvalonia.Network.Services;
 using AlbionDataAvalonia.Players;
@@ -54,13 +56,16 @@ public partial class MainViewModel : ViewModelBase
     private readonly DiagnosticsReport? _diagnosticsReport;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(AppVersionText))]
     private string appVersion;
+
+    public string AppVersionText => AppText.Get("app.window.version", ("version", AppVersion));
 
     [ObservableProperty]
     private string locationName;
 
     [ObservableProperty]
-    private string playerName = "Detecting…";
+    private string playerName = AppText.Get("dashboard.detecting");
 
     [ObservableProperty]
     private string playerAffiliationText = string.Empty;
@@ -77,9 +82,9 @@ public partial class MainViewModel : ViewModelBase
 
     public string PremiumStatusText => HasPremium switch
     {
-        true => "Premium",
-        false => "No Premium",
-        null => "Premium Unknown"
+        true => AppText.Get("dashboard.premium.yes"),
+        false => AppText.Get("dashboard.premium.no"),
+        null => AppText.Get("dashboard.premium.unknown")
     };
 
     public bool IsPremium => HasPremium == true;
@@ -105,7 +110,16 @@ public partial class MainViewModel : ViewModelBase
     {
         _settingsManager.UserSettings.UploadToAfmOnly = value;
         _playerState.UploadToAfmOnly = value;
+        OnPropertyChanged(nameof(AccountTooltip));
     }
+
+    /// <summary>What the account button is for: signing in, or where the signed-in user's market orders go.</summary>
+    public string AccountTooltip => UserLoggedIn
+        ? AppText.Get("app.account.signedIn") + UiText.Separator + AppText.Get(UploadToAfmOnly ? "app.orders.private" : "app.orders.public")
+        : AppText.Get("app.account.signInHint");
+
+    /// <summary>The account's initials without dots; the name itself stays off a window players stream.</summary>
+    public string AccountInitials => FirebaseUser?.Initials.Replace(".", "") is { Length: > 0 } initials ? initials[..Math.Min(2, initials.Length)] : "?";
 
     [ObservableProperty]
     private bool contributeToPublic = false;
@@ -131,7 +145,7 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty]
     private bool showEncrypted = false;
 
-    /// <summary>The view model of the page on screen; MainView picks its view by type.</summary>
+    /// <summary>The view model of the page on screen; PageArea picks its view by type.</summary>
     [ObservableProperty]
     private ViewModelBase? currentPage;
 
@@ -145,7 +159,7 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty]
     private int publicUploadSuccessCount;
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasPublicUploadFailures))]
+    [NotifyPropertyChangedFor(nameof(HasPublicUploadFailures), nameof(PublicUploadFailedText))]
     private int publicUploadFailedCount;
     [ObservableProperty]
     private int publicUploadedMarketOffersCount;
@@ -167,7 +181,7 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty]
     private int privateUploadSuccessCount;
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasPrivateUploadFailures))]
+    [NotifyPropertyChangedFor(nameof(HasPrivateUploadFailures), nameof(PrivateUploadFailedText))]
     private int privateUploadFailedCount;
     [ObservableProperty]
     private int privateUploadedMarketOffersCount;
@@ -187,6 +201,11 @@ public partial class MainViewModel : ViewModelBase
     public bool HasPublicUploadFailures => PublicUploadFailedCount > 0;
     public bool HasPrivateUploadFailures => PrivateUploadFailedCount > 0;
 
+    // These follow "uploads since start" on the same line.
+    public string PublicUploadFailedText => UiText.Separator + AppText.Get("dashboard.uploads.failed", ("count", PublicUploadFailedCount));
+    public string PrivateUploadFailedText => UiText.Separator + AppText.Get("dashboard.uploads.failed", ("count", PrivateUploadFailedCount));
+    public string PrivateModeText => UiText.Separator + AppText.Get("dashboard.uploads.privateMode");
+
     [ObservableProperty]
     private bool isInstallingMacOSCapturePermissions = false;
 
@@ -196,8 +215,10 @@ public partial class MainViewModel : ViewModelBase
     }
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(AccountInitials))]
     private FirebaseAuthResponse? firebaseUser = null;
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(AccountTooltip), nameof(ShowsSignInCard))]
     private bool userLoggedIn = false;
 
     [ObservableProperty]
@@ -219,24 +240,17 @@ public partial class MainViewModel : ViewModelBase
         OnPropertyChanged(nameof(HasLoginAuthorizationUrl));
     }
 
-    public bool IsMacOSCapturePermissionSetupOutdated =>
+    /// <summary>Capture works, but with an older permission setup. A missing permission is a setup step on the Main tab instead.</summary>
+    public bool ShowMacOSCapturePermissionUpdate =>
         RuntimeInformation.IsOSPlatform(OSPlatform.OSX)
-        && _networkListener?.IsMacOSCapturePermissionSetupOutdated == true;
-    public bool ShowMacOSCapturePermissionSetup =>
-        RuntimeInformation.IsOSPlatform(OSPlatform.OSX)
-        && (_networkListener?.IsMacOSCapturePermissionSetupRequired == true
-            || IsMacOSCapturePermissionSetupOutdated);
+        && _networkListener is { IsMacOSCapturePermissionSetupOutdated: true, IsMacOSCapturePermissionSetupRequired: false };
     public string MacOSCapturePermissionButtonText =>
-        IsInstallingMacOSCapturePermissions
-            ? "Installing..."
-            : IsMacOSCapturePermissionSetupOutdated
-                ? "Update permissions"
-                : "Install permissions";
+        AppText.Get(IsInstallingMacOSCapturePermissions ? "app.macPermissions.installing" : "app.macPermissions.update");
 
     private CancellationTokenSource? loginCancellationTokenSource;
     private bool loginCanceledByUser;
 
-    /// <summary>The Update now notice in the sidebar and the tray menu.</summary>
+    /// <summary>The Update now notice above the page and in the tray menu.</summary>
     public ClientUpdateViewModel Update { get; }
 
     public MainViewModel()
@@ -265,6 +279,7 @@ public partial class MainViewModel : ViewModelBase
         Setup.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(SetupStatusViewModel.IsReady)) UpdateUploadStatus();
+            else if (e.PropertyName == nameof(SetupStatusViewModel.HeroIsBlocked)) OnPropertyChanged(nameof(ShowsSignInCard));
         };
         UploadToAfmOnly = _settingsManager.UserSettings.UploadToAfmOnly;
         ContributeToPublic = _settingsManager.UserSettings.ContributeToPublic;
@@ -272,9 +287,9 @@ public partial class MainViewModel : ViewModelBase
         _settingsManager.UserSettings.PropertyChanged += OnUserSettingsPropertyChanged;
 
         LocationName = _playerState.Location.FriendlyName;
-        PlayerName = string.IsNullOrWhiteSpace(_playerState.PlayerName) ? "Detecting…" : _playerState.PlayerName;
+        PlayerName = string.IsNullOrWhiteSpace(_playerState.PlayerName) ? AppText.Get("dashboard.detecting") : _playerState.PlayerName;
         HasPremium = _playerState.HasPremium;
-        AlbionServerName = _playerState.AlbionServer?.Name ?? "Detecting…";
+        AlbionServerName = _playerState.AlbionServer is { } server ? AppText.Texts.Server(server.Name) : AppText.Get("dashboard.detecting");
         RefreshPlayerAffiliation();
 
         UploadQueueSize = _uploader.uploadQueueCount;
@@ -360,17 +375,40 @@ public partial class MainViewModel : ViewModelBase
         }
     }
 
-    // Settings > Uploads & sharing edits the same saved values as the sidebar quick settings.
+    // Settings > Uploads & sharing edits the same saved values as the account menu, and Settings > Trackers
+    // the decimals of the Activity page's short numbers.
     private void OnUserSettingsPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName is not (nameof(UserSettings.UploadToAfmOnly)
             or nameof(UserSettings.ContributeToPublic)
-            or nameof(UserSettings.ShareWithFriends)))
+            or nameof(UserSettings.ShareWithFriends)
+            or nameof(UserSettings.NumberDecimals)
+            or nameof(UserSettings.Language)
+            or nameof(UserSettings.LanguageNoteSeen)
+            or nameof(UserSettings.SignInCardHidden)))
         {
             return;
         }
 
         if (UiDispatch.Repost(() => OnUserSettingsPropertyChanged(sender, e))) return;
+
+        if (e.PropertyName is nameof(UserSettings.Language) or nameof(UserSettings.LanguageNoteSeen))
+        {
+            OnPropertyChanged(nameof(ShowsLanguageNote));
+            return;
+        }
+
+        if (e.PropertyName == nameof(UserSettings.SignInCardHidden))
+        {
+            OnPropertyChanged(nameof(ShowsSignInCard));
+            return;
+        }
+
+        if (e.PropertyName == nameof(UserSettings.NumberDecimals))
+        {
+            _activityViewModel.OnNumberDecimalsChanged();
+            return;
+        }
 
         UploadToAfmOnly = _settingsManager.UserSettings.UploadToAfmOnly;
         ContributeToPublic = _settingsManager.UserSettings.ContributeToPublic;
@@ -390,6 +428,7 @@ public partial class MainViewModel : ViewModelBase
 
         FirebaseUser = user;
         UserLoggedIn = user is not null;
+        if (UserLoggedIn) UserSettings.SignInCardHidden = false;
     }
 
     // Upload results arrive on uploader threads.
@@ -430,9 +469,9 @@ public partial class MainViewModel : ViewModelBase
 
         // Snapshots raised on capture threads are posted, so a late one can be older than the current state.
         LocationName = _playerState.Location.FriendlyName;
-        PlayerName = string.IsNullOrWhiteSpace(_playerState.PlayerName) ? "Detecting…" : _playerState.PlayerName;
+        PlayerName = string.IsNullOrWhiteSpace(_playerState.PlayerName) ? AppText.Get("dashboard.detecting") : _playerState.PlayerName;
         HasPremium = _playerState.HasPremium;
-        AlbionServerName = _playerState.AlbionServer?.Name ?? "Detecting…";
+        AlbionServerName = _playerState.AlbionServer is { } server ? AppText.Texts.Server(server.Name) : AppText.Get("dashboard.detecting");
         RefreshPlayerAffiliation();
         // Queued player snapshots must not overwrite newer saved preferences.
         UploadToAfmOnly = _settingsManager.UserSettings.UploadToAfmOnly;
@@ -497,7 +536,7 @@ public partial class MainViewModel : ViewModelBase
     {
         if (UiDispatch.Repost(() => NetworkListener_MacOSCapturePermissionSetupRequiredChanged(sender, e))) return;
 
-        OnPropertyChanged(nameof(ShowMacOSCapturePermissionSetup));
+        OnPropertyChanged(nameof(ShowMacOSCapturePermissionUpdate));
         Setup.Update();
     }
 
@@ -552,6 +591,28 @@ public partial class MainViewModel : ViewModelBase
     private void ShowLogs()
     {
         NavigateTo(MainPage.Logs);
+    }
+
+    // Once, on the first start in another language than English, because nobody chose it.
+    public bool ShowsLanguageNote => UserSettings is { Language: "", LanguageNoteSeen: false } && AppText.Language != AppLanguages.English;
+    public string LanguageNoteTitle => AppText.Get("shared.language.noteTitle", ("language", AppText.Language.NativeName));
+    public string LanguageNoteText => AppText.Get("shared.language.noteText", ("settings", AppText.Get("app.pages.settings")));
+
+    /// <summary>The Main tab's card on what signing in gives. A setup step that blocks the client comes first.</summary>
+    public bool ShowsSignInCard => !UserLoggedIn && !Setup.HeroIsBlocked && UserSettings is { SignInCardHidden: false };
+
+    [RelayCommand]
+    private void HideSignInCard() => UserSettings.SignInCardHidden = true;
+
+    [RelayCommand]
+    private void DismissLanguageNote() => _settingsManager.UserSettings.LanguageNoteSeen = true;
+
+    [RelayCommand]
+    private void ChangeLanguage()
+    {
+        DismissLanguageNote();
+        _settingsViewModel.SelectedTabIndex = SettingsViewModel.GeneralTabIndex;
+        NavigateTo(MainPage.Settings);
     }
 
     [RelayCommand]
@@ -630,9 +691,7 @@ public partial class MainViewModel : ViewModelBase
         finally
         {
             IsInstallingMacOSCapturePermissions = false;
-            OnPropertyChanged(nameof(IsMacOSCapturePermissionSetupOutdated));
-            OnPropertyChanged(nameof(ShowMacOSCapturePermissionSetup));
-            OnPropertyChanged(nameof(MacOSCapturePermissionButtonText));
+            OnPropertyChanged(nameof(ShowMacOSCapturePermissionUpdate));
             Setup.Update();
         }
     }
@@ -716,7 +775,7 @@ public partial class MainViewModel : ViewModelBase
         loginCancellationTokenSource = cancellationTokenSource;
         loginCanceledByUser = false;
         IsLoginPending = true;
-        UpdateLoginStatus("Preparing Google sign-in...");
+        UpdateLoginStatus(AppText.Get("app.account.preparing"));
 
         try
         {
@@ -730,22 +789,22 @@ public partial class MainViewModel : ViewModelBase
             UpdateLoginStatus(ex.Kind switch
             {
                 AuthServiceErrorKind.LoopbackUnavailable =>
-                    "AFM could not reserve a local sign-in port. Close other AFM instances and try again.",
+                    AppText.Get("app.account.noPort"),
                 AuthServiceErrorKind.AuthorizationDenied =>
-                    "Google sign-in was canceled or denied.",
-                _ => "Sign-in failed. Check your connection and try again."
+                    AppText.Get("app.account.denied"),
+                _ => AppText.Get("app.account.failed")
             });
         }
         catch (OperationCanceledException) when (cancellationTokenSource.IsCancellationRequested)
         {
             UpdateLoginStatus(loginCanceledByUser
-                ? "Sign-in canceled."
-                : "Sign-in timed out. Try again.");
+                ? AppText.Get("app.account.canceled")
+                : AppText.Get("app.account.timedOut"));
         }
         catch (Exception ex)
         {
             Log.Error(ex, "An unexpected error occurred during login");
-            UpdateLoginStatus("Sign-in failed. Check your connection and try again.");
+            UpdateLoginStatus(AppText.Get("app.account.failed"));
         }
         finally
         {
@@ -765,13 +824,13 @@ public partial class MainViewModel : ViewModelBase
     {
         if (!Uri.TryCreate(LoginAuthorizationUrl, UriKind.Absolute, out var uri))
         {
-            UpdateLoginStatus("The sign-in link is not ready yet.");
+            UpdateLoginStatus(AppText.Get("app.account.linkNotReady"));
             return;
         }
 
         UpdateLoginStatus(SystemLauncher.TryOpenUrl(uri)
-            ? "Waiting for Google sign-in in your browser..."
-            : "AFM could not open your browser. Copy the sign-in link and open it in a browser on this computer.");
+            ? AppText.Get("app.account.waiting")
+            : AppText.Get("app.account.notOpened"));
     }
 
     [RelayCommand]
@@ -779,8 +838,8 @@ public partial class MainViewModel : ViewModelBase
     {
         if (string.IsNullOrWhiteSpace(LoginAuthorizationUrl)) return;
         UpdateLoginStatus(_clipboard is not null && await _clipboard.SetTextAsync(LoginAuthorizationUrl)
-            ? "Sign-in link copied. Open it in a browser on this computer."
-            : "Could not copy the sign-in link. Use Open browser again instead.");
+            ? AppText.Get("app.account.linkCopied")
+            : AppText.Get("app.account.linkNotCopied"));
     }
 
     [RelayCommand]
@@ -792,7 +851,7 @@ public partial class MainViewModel : ViewModelBase
         }
 
         loginCanceledByUser = true;
-        UpdateLoginStatus("Canceling sign-in...");
+        UpdateLoginStatus(AppText.Get("app.account.canceling"));
         loginCancellationTokenSource.Cancel();
     }
 
@@ -830,7 +889,7 @@ public partial class MainViewModel : ViewModelBase
 
         LoginAuthorizationUrl = authorizationUri.AbsoluteUri;
         UpdateLoginStatus(SystemLauncher.TryOpenUrl(authorizationUri)
-            ? "Waiting for Google sign-in in your browser..."
-            : "AFM could not open your browser. Copy the sign-in link and open it in a browser on this computer.");
+            ? AppText.Get("app.account.waiting")
+            : AppText.Get("app.account.notOpened"));
     }
 }

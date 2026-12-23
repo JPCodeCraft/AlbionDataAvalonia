@@ -1,0 +1,93 @@
+{
+  "title": "대미지 미터기",
+  "windowTitle": "AFM 대미지 미터기",
+  "metricName": "미터기에 표시할 항목",
+  "rangeName": "미터기 집계 시작점",
+  "rangeTip": "이번 전투는 7초 동안 전투가 없으면 끝납니다. 초기화 이후는 미터기 초기화를 누른 때부터 집계하므로, 중간에 쉬는 긴 전투에 좋습니다.",
+  "metric": {
+    "damage": "대미지",
+    "healing": "치유",
+    "damageTaken": "받은 대미지"
+  },
+  "range": {
+    "fight": "이번 전투",
+    "sinceReset": "초기화 이후"
+  },
+  "allTargets": "모든 대상",
+  "target": "대상",
+  "targetTip": "월드 보스처럼 몬스터 하나와 주고받은 타격만 집계합니다",
+  "fightTime": "전투 시간",
+  "fightTimeTip": "파티의 전투 시간: 모두의 타격, 치유, 피격을 합친 시간이며 7초를 넘는 공백은 뺍니다",
+  "reset": "미터기 초기화",
+  "resetShort": "초기화",
+  "resetTip": "여기와 미터기 창에서 지금부터 새로 집계합니다. 삭제되는 것은 없습니다.",
+  "resetWindowTip": "지금부터 새로 집계합니다. 삭제되는 것은 없습니다.",
+  "copyTip": "여기 표시된 상위 5명을 게임 채팅용 한 줄로 복사합니다",
+  "popOutTip": "미터기를 별도 창으로 엽니다",
+  "player": "플레이어",
+  "you": "나",
+  "share": "비율",
+  "dps": "DPS",
+  "hps": "HPS",
+  "takenPerSecond": "초당 받은 대미지",
+  "takenRate": "받음/초",
+  "overheal": "오버힐",
+  "large": "크게",
+  "compact": "간단히",
+  "sizeTip": "크게는 모든 플레이어와 선택 항목을, 간단히는 상위 5명과 나만 보여 줍니다",
+  "spellsTip": "이 플레이어의 스킬 표시/숨기기",
+  "footnote": "플레이어를 클릭하면 스킬을 볼 수 있습니다. 전투 시간은 플레이어마다 자신의 타격, 치유, 피격으로 계산합니다. 7초를 넘는 공백은 세지 않습니다.",
+  "totals": {
+    "damage": "파티 대미지 {amount} · {rate} DPS · {players}",
+    "healing": "파티 치유 {amount} · {rate} HPS · {players}",
+    "damageTaken": "파티가 받은 대미지 {amount} · 초당 {rate} · {players}"
+  },
+  "youRank": "나: #{rank} · {share}",
+  "empty": {
+    "fight": "아직 전투가 없습니다. 나나 파티원이 때리거나 맞으면 미터기가 채워집니다.",
+    "reset": "{time} 초기화 이후 기록이 없습니다.",
+    "none": "아직 기록된 전투가 없습니다.",
+    "target": "아직 타격이 없습니다: {target}"
+  },
+  "spells": {
+    "damage": {
+      "title": "{player} · 스킬별 대미지",
+      "empty": "{player}: 기록된 대미지가 없습니다.",
+      "hit": "최대 타격",
+      "best5": "최고 5초",
+      "best10": "최고 10초",
+      "best5Tip": "대미지가 가장 높았던 5초간의 초당 수치",
+      "best10Tip": "대미지가 가장 높았던 10초간의 초당 수치"
+    },
+    "healing": {
+      "title": "{player} · 스킬별 치유",
+      "empty": "{player}: 기록된 치유가 없습니다.",
+      "hit": "최대 치유",
+      "best5": "최고 5초",
+      "best10": "최고 10초",
+      "best5Tip": "치유량이 가장 높았던 5초간의 초당 수치",
+      "best10Tip": "치유량이 가장 높았던 10초간의 초당 수치"
+    },
+    "damageTaken": {
+      "title": "{player} · 스킬별 받은 대미지",
+      "empty": "{player}: 기록된 받은 대미지가 없습니다.",
+      "hit": "최대 피격",
+      "best5": "최악 5초",
+      "best10": "최악 10초",
+      "best5Tip": "받은 대미지가 가장 높았던 5초간의 초당 수치",
+      "best10Tip": "받은 대미지가 가장 높았던 10초간의 초당 수치"
+    },
+    "hitTip": "한 번에 들어간 가장 큰 수치",
+    "on": "{spell} (대상: {target})",
+    "from": "{spell} (시전: {source})",
+    "others": "{count, plural, other {다른 스킬 #개}}",
+    "other": "다른 스킬",
+    "unknown": "스킬 {number}",
+    "autoAttack": "자동 공격",
+    "ofHealing": "치유의 {percent}",
+    "overhealTip": "체력이 가득 찬 대상에게 들어가 넘친 치유량입니다. 이 버전부터 집계하므로 이전 세션은 0으로 표시됩니다.",
+    "average": "평균 {amount}",
+    "max": "최대 {amount}",
+    "hide": "숨기기"
+  }
+}

@@ -1,5 +1,7 @@
+using AFMDataClient.Core.Localization;
 using AlbionDataAvalonia.Activity;
 using AlbionDataAvalonia.Activity.Models;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Locations;
 using AlbionDataAvalonia.Ui;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -19,7 +21,7 @@ public sealed class ActivityMapRow(ActivityMap source, DateTime? durationEndUtc 
     private DateTime? durationEndUtc = durationEndUtc;
     public ActivityMap Source { get; private set; } = source;
     public string RawMapId => Source.RawMapId;
-    public string Name => Source.Name;
+    public string Name => AppText.Texts.Place(Source.Name);
     public string DetailsText => FormatDetails(Source.Metadata);
     public bool HasDetails => DetailsText.Length > 0;
     public string StartedText => UiFormat.LocalDateTime(Source.StartedAtUtc);
@@ -43,17 +45,45 @@ public sealed class ActivityMapRow(ActivityMap source, DateTime? durationEndUtc 
         var parts = new List<string>();
         if (metadata.Tier is > 0)
             parts.Add(metadata.Enchantment is > 0 ? $"T{metadata.Tier}.{metadata.Enchantment}" : $"T{metadata.Tier}");
-        if (!string.IsNullOrWhiteSpace(metadata.ZoneType)) parts.Add($"{metadata.ZoneType} zone");
-        if (!string.IsNullOrWhiteSpace(metadata.Rarity)) parts.Add(metadata.Rarity);
-        if (!string.IsNullOrWhiteSpace(metadata.Mode)) parts.Add(metadata.Mode);
-        if (!string.IsNullOrWhiteSpace(metadata.Faction)) parts.Add(metadata.Faction);
+        if (!string.IsNullOrWhiteSpace(metadata.ZoneType)) parts.Add(ZoneName(metadata.ZoneType));
+        if (!string.IsNullOrWhiteSpace(metadata.Rarity)) parts.Add(Word(metadata.Rarity));
+        if (!string.IsNullOrWhiteSpace(metadata.Mode)) parts.Add(Word(metadata.Mode));
+        if (!string.IsNullOrWhiteSpace(metadata.Faction)) parts.Add(Word(metadata.Faction));
         if (!string.IsNullOrWhiteSpace(metadata.OriginMapId))
         {
             var origin = AlbionLocations.ResolveActivityLocation(metadata.OriginMapId);
-            if (origin.Kind != ActivityMapKind.Unknown) parts.Add($"From {origin.DisplayName}");
+            if (origin.Kind != ActivityMapKind.Unknown) parts.Add(AppText.Get("activity.history.mapFrom", ("place", AppText.Texts.Place(origin.DisplayName))));
         }
         return string.Join(" · ", parts);
     }
+
+    private static string ZoneName(string color) => color switch
+    {
+        "Blue" => AppText.Get("map.color.blue"),
+        "Yellow" => AppText.Get("map.color.yellow"),
+        "Red" => AppText.Get("map.color.red"),
+        "Black" => AppText.Get("map.color.black"),
+        _ => color
+    };
+
+    // The words saved with an instance: who it is for, its rarity and its faction.
+    private static string Word(string value) => value switch
+    {
+        "Solo" => AppText.Get("activity.mapDetails.solo"),
+        "Duo" => AppText.Get("activity.mapDetails.duo"),
+        "Group" => AppText.Get("activity.mapDetails.group"),
+        "Avalonian" => AppText.Get("activity.mapDetails.avalonian"),
+        "Common" => AppText.Get("activity.mapDetails.common"),
+        "Uncommon" => AppText.Get("activity.mapDetails.uncommon"),
+        "Rare" => AppText.Get("activity.mapDetails.rare"),
+        "Epic" => AppText.Get("activity.mapDetails.epic"),
+        "Legendary" => AppText.Get("activity.mapDetails.legendary"),
+        "Heretics" => AppText.Get("activity.mapDetails.heretics"),
+        "Keepers" => AppText.Get("activity.mapDetails.keepers"),
+        "Morgana" => AppText.Get("activity.mapDetails.morgana"),
+        "Undead" => AppText.Get("activity.mapDetails.undead"),
+        _ => value
+    };
 }
 
 public partial class ActivityHistoryViewModel

@@ -1,5 +1,6 @@
 using AlbionDataAvalonia.Activity;
 using AlbionDataAvalonia.Activity.Models;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Ui;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -35,10 +36,10 @@ public partial class ActivityCurrentViewModel : ObservableObject, IDisposable
     private DateTime currentRunsReadAtUtc;
     private DateTime? currentPlayFromUtc;
 
-    [ObservableProperty] private string currentTitle = "No active session";
-    [ObservableProperty] private string currentDescription = "Start playing to record activity.";
+    [ObservableProperty] private string currentTitle = AppText.Get("activity.current.none");
+    [ObservableProperty] private string currentDescription = AppText.Get("activity.current.noneText");
     // "Session 15m 38s": the label names the period, the value is its length.
-    [ObservableProperty] private string currentTimeLabel = "Session";
+    [ObservableProperty] private string currentTimeLabel = AppText.Get("activity.period.session");
     [ObservableProperty] private string currentTimeValue = "0:00";
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CurrentCombatTimeValue), nameof(CurrentTagsText), nameof(HasCurrentTags))]
@@ -71,7 +72,7 @@ public partial class ActivityCurrentViewModel : ObservableObject, IDisposable
     public string CurrentTagsText => ActivityDisplay.Tags(CurrentSummary.Summary.Tags);
     public bool HasCurrentTags => CurrentTagsText.Length > 0;
     public bool ShowCurrentRuns => IsPlaySessionPeriod && CurrentRuns.Count > 0;
-    public string CurrentRunsText => UiFormat.Count(CurrentRuns.Count, "run");
+    public string CurrentRunsText => AppText.Get("activity.counts.runs", ("count", CurrentRuns.Count));
     public bool HasCurrentState => !string.IsNullOrEmpty(CurrentStateText);
     public bool HasCurrentResources => CurrentResources.Count > 0;
 
@@ -91,7 +92,7 @@ public partial class ActivityCurrentViewModel : ObservableObject, IDisposable
         if (page.IsShowing(ActivityTab.Current)) Meter.Tick(nowUtc);
         if (currentSession is not null && SelectedPeriod.Value == ActivityPeriodMode.CurrentRun)
         {
-            CurrentTimeLabel = "Run";
+            CurrentTimeLabel = AppText.Get("activity.period.run");
             CurrentTimeValue = UiFormat.Duration(ActivityProjection.GetDurationSeconds(currentSession, nowUtc));
         }
         else if (SelectedPeriod.Value != ActivityPeriodMode.CurrentRun)
@@ -111,6 +112,13 @@ public partial class ActivityCurrentViewModel : ObservableObject, IDisposable
         currentResourcesQuery = null;
         ClearCurrentPeriod();
         CurrentLiveTimeline = null;
+    }
+
+    internal void OnNumberDecimalsChanged()
+    {
+        foreach (var row in CurrentRuns) row.RefreshNumbers();
+        // Everything else is read again, as for another scope.
+        OnScopeChanged();
     }
 
     internal void OnCategoriesChanged()
@@ -169,9 +177,9 @@ public partial class ActivityCurrentViewModel : ObservableObject, IDisposable
                 PartySummaryJson = savedSession.PartySummaryJson,
                 ObservedSummaryJson = savedSession.ObservedSummaryJson
             };
-        CurrentTitle = currentSession is { } currentTitle ? ActivityDisplay.SessionTitle(currentTitle) : "No active session";
-        CurrentDescription = currentSession is { } session ? $"{session.CharacterName} · {ActivityDisplay.Server(session.Server)}{(session.IsPartial ? " · incomplete recording" : "")}"
-            : tracker.IsAwaitingContext ? "" : "Start playing to record activity.";
+        CurrentTitle = currentSession is { } currentTitle ? ActivityDisplay.SessionTitle(currentTitle) : AppText.Get("activity.current.none");
+        CurrentDescription = currentSession is { } session ? $"{session.CharacterName} · {ActivityDisplay.Server(session.Server)}" + (session.IsPartial ? UiText.Separator + AppText.Get("activity.current.partial") : "")
+            : tracker.IsAwaitingContext ? "" : AppText.Get("activity.current.noneText");
         if (period == ActivityPeriodMode.PlaySession)
         {
             await RefreshCurrentRunsAsync(context, cancellationToken);
@@ -182,9 +190,9 @@ public partial class ActivityCurrentViewModel : ObservableObject, IDisposable
         {
             var summary = ActivityProjection.GetSummary(current, scope);
             CurrentSummary = new(summary, ActivityProjection.GetRates(summary, current, combatTask.Result, DateTime.UtcNow), true);
-            CurrentTimeLabel = "Run";
+            CurrentTimeLabel = AppText.Get("activity.period.run");
             CurrentTimeValue = UiFormat.Duration(ActivityProjection.GetDurationSeconds(current, DateTime.UtcNow));
-            CurrentPeriodDescription = $"Since {UiFormat.LocalDateTime(current.StartedAtUtc)}";
+            CurrentPeriodDescription = AppText.Get("activity.period.since", ("time", UiFormat.LocalDateTime(current.StartedAtUtc)));
         }
         else if (period == ActivityPeriodMode.CurrentRun) ClearCurrentPeriod();
         if (period == ActivityPeriodMode.CurrentRun)
@@ -277,19 +285,19 @@ public partial class ActivityCurrentViewModel : ObservableObject, IDisposable
     {
         HasCurrentPlaySession = context.PlaySession is not null;
         if (!IsPlaySessionPeriod || context.Owner is null) { CurrentStateText = ""; return; }
-        if (context.PlaySession is not { } playSession) { CurrentStateText = "Starts on your next map or activity outside town"; return; }
+        if (context.PlaySession is not { } playSession) { CurrentStateText = AppText.Get("activity.current.startsNext"); return; }
         // A while without moving or acting warns before the idle limit ends the session.
         var idle = nowUtc - playSession.LastActivityAtUtc;
         if (idle >= IdleNoticeDelay)
-            CurrentStateText = $"Not moving for {UiFormat.Duration(idle.TotalSeconds)} · the session ends at 30 minutes";
-        else CurrentStateText = context.Session is null ? "Between runs" : "";
+            CurrentStateText = AppText.Get("activity.current.idle", ("time", UiFormat.Duration(idle.TotalSeconds)));
+        else CurrentStateText = context.Session is null ? AppText.Get("activity.current.betweenRuns") : "";
     }
 
     private void ApplyCurrentPlayHeader(ActivityCurrentContext context)
     {
         if (context.Owner is not { } owner) return;
-        CurrentTitle = context.PlaySession is null ? "New session"
-            : CurrentRuns.Count > 0 ? ActivityDisplay.PlaySessionTitle(CurrentRuns.Select(row => row.Source).ToArray()) : "Current session";
+        CurrentTitle = context.PlaySession is null ? AppText.Get("activity.current.new")
+            : CurrentRuns.Count > 0 ? ActivityDisplay.PlaySessionTitle(CurrentRuns.Select(row => row.Source).ToArray()) : AppText.Get("activity.current.titled");
         CurrentDescription = $"{owner.CharacterName} · {ActivityDisplay.Server(owner.Server)}";
     }
 
@@ -313,7 +321,7 @@ public partial class ActivityCurrentViewModel : ObservableObject, IDisposable
     {
         if (page.Persistence is not { } persistence || CurrentPeriodQuery(DateTime.UtcNow) is not { } period) return null;
         var query = period with { Scope = ActivityScope.Party };
-        var title = IsLastHoursPeriod ? $"Last {UiFormat.Count((long)LastHours, "hour")}" : CurrentTitle;
+        var title = IsLastHoursPeriod ? AppText.Get("activity.period.lastHours", ("count", (long)LastHours)) : CurrentTitle;
         var totals = persistence.GetPlayersAsync(query);
         var seconds = persistence.GetCombatDurationSecondsAsync(query);
         await Task.WhenAll(totals, seconds);
@@ -321,7 +329,7 @@ public partial class ActivityCurrentViewModel : ObservableObject, IDisposable
     });
 
     private ActivityMeterPeriod? CurrentMeterPeriod(DateTime nowUtc) => CurrentPeriodQuery(nowUtc) is { } query
-        ? new(IsLastHoursPeriod ? $"Last {UiFormat.Count((long)LastHours, "hour")}" : SelectedPeriod.Label, query)
+        ? new(IsLastHoursPeriod ? AppText.Get("activity.period.lastHours", ("count", (long)LastHours)) : SelectedPeriod.Label, query)
         : null;
 
     public void Dispose()

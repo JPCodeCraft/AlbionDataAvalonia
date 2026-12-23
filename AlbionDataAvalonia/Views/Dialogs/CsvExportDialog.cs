@@ -1,3 +1,4 @@
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Network.Services;
 using Avalonia.Automation;
 using Avalonia.Controls;
@@ -14,11 +15,11 @@ public sealed class CsvExportDialog : AppDialog<CsvExportOptions>
     private readonly TextBlock preview;
     private readonly TextBlock error;
 
-    public CsvExportDialog() : base("Export to CSV", 420)
+    public CsvExportDialog() : base(AppText.Get("app.csv.title"), 480)
     {
         var defaults = CsvExportOptions.FromCurrentCulture();
-        AddHeading("Export to CSV");
-        AddMessage("Choose the CSV separator and decimal symbol for this export.");
+        AddHeading(AppText.Get("app.csv.title"));
+        AddMessage(AppText.Get("app.csv.text"));
 
         preview = new TextBlock { TextWrapping = TextWrapping.Wrap };
         Add(new Border
@@ -32,18 +33,18 @@ public sealed class CsvExportDialog : AppDialog<CsvExportOptions>
                     new TextBlock
                     {
                         TextWrapping = TextWrapping.Wrap,
-                        Text = $"Detected from {CultureInfo.CurrentCulture.DisplayName}: separator '{DisplayToken(defaults.Delimiter)}', decimal '{DisplayToken(defaults.DecimalSeparator)}'."
+                        Text = AppText.Get("app.csv.detected", ("region", CultureInfo.CurrentCulture.DisplayName), ("separator", DisplayToken(defaults.Delimiter)), ("decimal", DisplayToken(defaults.DecimalSeparator)))
                     },
                     preview
                 }
             }
         });
 
-        separator = Field("Separator", defaults.Delimiter, ",");
-        decimalSymbol = Field("Decimal symbol", defaults.DecimalSeparator, ".");
+        separator = Field(AppText.Get("app.csv.separator"), defaults.Delimiter, ",");
+        decimalSymbol = Field(AppText.Get("app.csv.decimal"), defaults.DecimalSeparator, ".");
         var fields = new Grid { ColumnDefinitions = new ColumnDefinitions("*,*"), ColumnSpacing = 12 };
-        fields.Children.Add(Labelled("Separator", separator));
-        var right = Labelled("Decimal symbol", decimalSymbol);
+        fields.Children.Add(Labelled(AppText.Get("app.csv.separator"), separator));
+        var right = Labelled(AppText.Get("app.csv.decimal"), decimalSymbol);
         Grid.SetColumn(right, 1);
         fields.Children.Add(right);
         Add(fields);
@@ -52,13 +53,13 @@ public sealed class CsvExportDialog : AppDialog<CsvExportOptions>
         error.IsVisible = false;
 
         AddCancelButton();
-        AddActionButton("Continue", DialogButtonRole.Primary, Continue, isDefault: true);
+        AddActionButton(AppText.Get("app.actions.continue"), DialogButtonRole.Primary, Continue, isDefault: true);
         UpdatePreview();
     }
 
     private TextBox Field(string name, string value, string watermark)
     {
-        var box = new TextBox { Text = value, MaxLength = 4, MinWidth = 120, Watermark = watermark };
+        var box = new TextBox { Text = value, MaxLength = 4, MinWidth = 120, PlaceholderText = watermark };
         AutomationProperties.SetName(box, name);
         box.TextChanged += (_, _) =>
         {
@@ -75,9 +76,9 @@ public sealed class CsvExportDialog : AppDialog<CsvExportOptions>
     {
         var delimiter = separator.Text ?? "";
         var decimalSeparator = decimalSymbol.Text ?? "";
-        var problem = string.IsNullOrEmpty(delimiter) ? "Enter a separator."
-            : string.IsNullOrEmpty(decimalSeparator) ? "Enter a decimal symbol."
-            : delimiter == decimalSeparator ? "Use a different separator and decimal symbol." : null;
+        var problem = string.IsNullOrEmpty(delimiter) ? AppText.Get("app.csv.noSeparator")
+            : string.IsNullOrEmpty(decimalSeparator) ? AppText.Get("app.csv.noDecimal")
+            : delimiter == decimalSeparator ? AppText.Get("app.csv.same") : null;
         if (problem is not null)
         {
             error.Text = problem;
@@ -93,14 +94,14 @@ public sealed class CsvExportDialog : AppDialog<CsvExportOptions>
         var delimiter = separator.Text;
         var decimalSeparator = decimalSymbol.Text;
         preview.Text = string.IsNullOrEmpty(delimiter) || string.IsNullOrEmpty(decimalSeparator)
-            ? "Preview: enter both values to see an example."
-            : $"Preview: Server{delimiter}Item{delimiter}1234{decimalSeparator}56";
+            ? AppText.Get("app.csv.previewEmpty")
+            : AppText.Get("app.csv.preview", ("example", $"Server{delimiter}Item{delimiter}1234{decimalSeparator}56"));
     }
 
     private static string DisplayToken(string value) => value switch
     {
         "\t" => "\\t",
-        " " => "space",
+        " " => AppText.Get("app.csv.space"),
         _ => value
     };
 }

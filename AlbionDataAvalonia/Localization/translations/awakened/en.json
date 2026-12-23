@@ -1,0 +1,207 @@
+{
+  "filters": {
+    "search": "Search",
+    "server": "Server",
+    "ownership": "Ownership",
+    "attunedToMe": "Attuned to me",
+    "saleStatus": "Sale status"
+  },
+  "attunedToMeHint": "Attuned to {name} · {server}",
+  "attunedToMeUnknown": "Enter the game to identify your character.",
+  "refresh": "Refresh",
+  "deleteSelected": "Delete selected…",
+  "table": {
+    "server": "Server",
+    "item": "Item",
+    "attunedTo": "Attuned to",
+    "rating": "Rating",
+    "strain": "Strain",
+    "pvpFame": "PvP fame",
+    "attunementSpent": "Attunement spent",
+    "lastSeen": "Last seen",
+    "saleStatus": "Sale status"
+  },
+  "status": {
+    "active": "Active",
+    "sold": "Sold",
+    "canceled": "Canceled",
+    "notListed": "Not listed"
+  },
+  "empty": {
+    "failed": "Awakened items could not be loaded.",
+    "none": "No awakened items recorded",
+    "noMatch": "No matching items",
+    "select": "Select an item to view its details."
+  },
+  "loadFailed": "Could not load awakened items. Your current list is unchanged. Select Refresh to try again.",
+  "refreshFailed": "Could not refresh awakened items. Select Refresh to try again.",
+  "delete": {
+    "title": "Delete {count, plural, one {awakened item} other {awakened items}}?",
+    "heading": "Delete {count, plural, one {# awakened item} other {# awakened items}}?",
+    "text": "This will delete {count, plural, one {# awakened item} other {# awakened items}} and cannot be recovered from the app.",
+    "done": "Deleted {count, plural, one {# awakened item} other {# awakened items}}."
+  },
+  "details": {
+    "calculator": "View in calculator",
+    "listing": "Sale listing",
+    "currentPrice": "Current price",
+    "lastListed": "Last listed",
+    "markSold": "Mark as sold",
+    "cancelListing": "Cancel listing",
+    "noOrders": "No sale orders have been recorded.",
+    "contact": "Contact",
+    "openDiscordPost": "Open Discord post",
+    "traits": "Traits",
+    "noTraits": "No traits.",
+    "noTraitsShort": "No traits",
+    "stats": "Awakened stats",
+    "pvpFameGained": "PvP fame gained",
+    "attunement": "Attunement",
+    "other": "Other details",
+    "crafter": "Crafter",
+    "location": "Location",
+    "firstSeen": "First seen",
+    "itemId": "Item ID",
+    "latestOrder": "Latest order",
+    "previousOrder": "Previous order",
+    "orders": "Order history · {count, plural, one {# order} other {# orders}}",
+    "silver": "{amount} silver",
+    "contactDiscord": "{name} · Discord: {discord}"
+  },
+  "rarity": {
+    "common": "Common",
+    "uncommon": "Uncommon"
+  },
+  "listing": {
+    "none": "This item is not currently listed on AFM.",
+    "sold": "This listing is marked as sold and is no longer active.",
+    "canceled": "This listing was canceled and is no longer active.",
+    "live": "This listing is live on AFM and can receive price updates."
+  },
+  "action": {
+    "list": "List for sale",
+    "updatePrice": "Update price",
+    "relist": "Relist item"
+  },
+  "discord": {
+    "posted": "Posted to Discord",
+    "notLinked": "Discord not linked",
+    "notMember": "Not in AFM Discord",
+    "rateLimited": "Discord rate-limited",
+    "failed": "Discord post failed",
+    "pending": "Discord post pending",
+    "unavailable": "Discord unavailable"
+  },
+  "ready": {
+    "select": "Select a complete awakened item to list it for sale.",
+    "missing": "This item is missing data required for a sale listing.",
+    "signIn": "Sign in to AFM to list awakened items.",
+    "sold": "This item's AFM sale listing is marked as sold.",
+    "canceled": "This item's AFM sale listing is canceled.",
+    "listed": "This item is currently listed for sale on AFM.",
+    "ready": "This item is ready to list for sale on AFM."
+  },
+  "result": {
+    "selectFirst": "Select an awakened item first.",
+    "signInToList": "Sign in to AFM before listing an awakened item.",
+    "signInToUpdate": "Sign in to AFM before updating an awakened listing.",
+    "noListing": "This item does not have a sale listing.",
+    "noActiveListing": "This item does not have an active sale listing.",
+    "listing": "Listing awakened item for sale...",
+    "markingSold": "Marking awakened item as sold...",
+    "markingAvailable": "Marking awakened item as available...",
+    "canceling": "Canceling awakened sale listing...",
+    "discordRetry": "Discord can be tried again in {time}.",
+    "noSoul": "This item is missing awakened soul metadata.",
+    "noRating": "This item's Legendary Rating could not be calculated.",
+    "emptyResponse": "The backend returned an empty sale listing response.",
+    "noContact": "Failed to contact the AFM awakened sale service.",
+    "requestFailed": "Awakened sale request failed ({status}).",
+    "posted": "Awakened item listed on AFM and posted to Discord.",
+    "notLinked": "Awakened item listed on AFM but not posted to Discord. Make sure Discord is linked on your AFM account and that you have joined the AFM Discord server.",
+    "notMember": "Awakened item listed on AFM but not posted to Discord. Make sure the Discord account linked to AFM has joined the AFM Discord server.",
+    "rateLimited": "Awakened item listed on AFM. The Discord announcement was rate-limited.",
+    "discordFailed": "Awakened item listed on AFM, but the Discord announcement failed.",
+    "discordPending": "Awakened item listed on AFM. The Discord announcement is pending.",
+    "discordUnavailable": "Awakened item listed on AFM. Discord delivery is currently unavailable.",
+    "markedSold": "Awakened item marked as sold.",
+    "listingCanceled": "Awakened sale listing canceled.",
+    "markedAvailable": "Awakened item marked as available."
+  },
+  "sale": {
+    "price": "Asking price",
+    "priceName": "Asking price in silver",
+    "silver": "silver",
+    "contact": "In-game contact",
+    "contactHint": "Albion character name",
+    "checkAccount": "Check AFM account",
+    "openDiscord": "Open AFM Discord",
+    "title": {
+      "list": "List awakened item for sale",
+      "update": "Update awakened listing",
+      "relist": "Relist awakened item"
+    },
+    "preview": {
+      "list": "Listing preview",
+      "update": "Price update preview",
+      "relist": "Relisting preview"
+    },
+    "website": {
+      "list": "AFM website — Will be listed",
+      "update": "AFM website — Listing price will be updated",
+      "relist": "AFM website — Item will be relisted"
+    },
+    "where": "Where this listing will appear",
+    "discordAuto": "Discord — AFM will attempt an automatic post",
+    "discordAutoHelp": "For the automatic Discord post, make sure Discord is linked on your AFM account and that you have joined the AFM Discord server.",
+    "discordSetupHelp": "For future automatic Discord posts, make sure Discord is linked on your AFM account and that you have joined the AFM Discord server.",
+    "running": {
+      "list": "Posting…",
+      "update": "Updating…",
+      "relist": "Relisting…"
+    },
+    "badPrice": "Enter a positive whole-silver price with at most 18 digits.",
+    "badName": "Enter an in-game character name with at most 100 characters.",
+    "failed": "The listing could not be posted. Please try again.",
+    "doneTitle": {
+      "list": "Awakened item listed",
+      "update": "Awakened listing updated",
+      "relist": "Awakened item relisted"
+    },
+    "doneNow": {
+      "list": "Listed just now",
+      "update": "Updated just now",
+      "relist": "Relisted just now"
+    },
+    "doneDelivery": {
+      "list": "Listing posted",
+      "update": "Listing updated",
+      "relist": "Item relisted"
+    },
+    "doneWebsite": {
+      "list": "AFM website — Posted",
+      "update": "AFM website — Price updated",
+      "relist": "AFM website — Relisted"
+    },
+    "discord": {
+      "posted": "Discord — Posted",
+      "postedHelp": "This listing is live on both the AFM website and Discord.",
+      "notLinked": "Discord — Not posted. Make sure Discord is linked on your AFM account.",
+      "notMember": "Discord — Not posted. Make sure the Discord account linked to AFM has joined the AFM Discord server.",
+      "rateLimited": "Discord — Rate-limited; this listing is website-only for now.",
+      "rateLimitedHelp": "Discord delivery was rate-limited. The AFM website listing is still active.",
+      "failed": "Discord — Posting failed; this listing is website-only.",
+      "failedHelp": "The AFM website listing succeeded, but its Discord announcement failed.",
+      "pending": "Discord — Delivery pending",
+      "pendingHelp": "The AFM website listing is live while Discord delivery is still being processed.",
+      "unknown": "Discord — Delivery could not be confirmed; this listing is website-only.",
+      "notPosted": "Discord — Not posted"
+    },
+    "notUpdated": "Update not applied",
+    "notPosted": "Not posted",
+    "websiteUnchanged": "AFM website — Existing listing was not changed",
+    "websiteNotPosted": "AFM website — Not posted",
+    "unchangedHelp": "The existing listing is unchanged. Correct any problem and try again.",
+    "notPostedHelp": "Nothing was published. Correct any problem and try again."
+  }
+}

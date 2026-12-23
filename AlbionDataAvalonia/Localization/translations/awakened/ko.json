@@ -1,0 +1,207 @@
+{
+  "filters": {
+    "search": "검색",
+    "server": "서버",
+    "ownership": "소유",
+    "attunedToMe": "나에게 조정됨",
+    "saleStatus": "판매 상태"
+  },
+  "attunedToMeHint": "조정 대상: {name} · {server}",
+  "attunedToMeUnknown": "캐릭터를 확인하려면 게임에 접속하세요.",
+  "refresh": "새로고침",
+  "deleteSelected": "선택 항목 삭제…",
+  "table": {
+    "server": "서버",
+    "item": "아이템",
+    "attunedTo": "조정 대상",
+    "rating": "등급",
+    "strain": "부담",
+    "pvpFame": "PvP 명성",
+    "attunementSpent": "소비한 조정",
+    "lastSeen": "마지막 확인",
+    "saleStatus": "판매 상태"
+  },
+  "status": {
+    "active": "판매 중",
+    "sold": "판매 완료",
+    "canceled": "취소됨",
+    "notListed": "미등록"
+  },
+  "empty": {
+    "failed": "각성 아이템을 불러오지 못했습니다.",
+    "none": "기록된 각성 아이템 없음",
+    "noMatch": "일치하는 아이템 없음",
+    "select": "아이템을 선택하면 세부 정보가 나옵니다."
+  },
+  "loadFailed": "각성 아이템을 불러오지 못했습니다. 현재 목록은 그대로입니다. 새로고침을 눌러 다시 시도하세요.",
+  "refreshFailed": "각성 아이템을 새로고침하지 못했습니다. 새로고침을 눌러 다시 시도하세요.",
+  "delete": {
+    "title": "{count, plural, other {각성 아이템}}을 삭제할까요?",
+    "heading": "{count, plural, other {각성 아이템 #개}}를 삭제할까요?",
+    "text": "{count, plural, other {각성 아이템 #개}}가 삭제되며 앱에서 복구할 수 없습니다.",
+    "done": "{count, plural, other {각성 아이템 #개}}를 삭제했습니다."
+  },
+  "details": {
+    "calculator": "계산기에서 보기",
+    "listing": "판매 매물",
+    "currentPrice": "현재 가격",
+    "lastListed": "마지막 등록",
+    "markSold": "판매 완료로 표시",
+    "cancelListing": "등록 취소",
+    "noOrders": "기록된 판매 등록이 없습니다.",
+    "contact": "연락처",
+    "openDiscordPost": "Discord 게시물 열기",
+    "traits": "특성",
+    "noTraits": "특성이 없습니다.",
+    "noTraitsShort": "특성 없음",
+    "stats": "각성 능력치",
+    "pvpFameGained": "획득한 PvP 명성",
+    "attunement": "조정",
+    "other": "기타 정보",
+    "crafter": "제작자",
+    "location": "위치",
+    "firstSeen": "처음 확인",
+    "itemId": "아이템 ID",
+    "latestOrder": "최근 등록",
+    "previousOrder": "이전 등록",
+    "orders": "등록 내역 · {count, plural, other {#건}}",
+    "silver": "{amount} 실버",
+    "contactDiscord": "{name} · Discord: {discord}"
+  },
+  "rarity": {
+    "common": "평범한",
+    "uncommon": "대단한"
+  },
+  "listing": {
+    "none": "이 아이템은 현재 AFM에 등록되어 있지 않습니다.",
+    "sold": "판매 완료로 표시된 매물이며 더 이상 활성 상태가 아닙니다.",
+    "canceled": "취소된 매물이며 더 이상 활성 상태가 아닙니다.",
+    "live": "AFM에 등록된 매물이며 가격을 바꿀 수 있습니다."
+  },
+  "action": {
+    "list": "판매 등록",
+    "updatePrice": "가격 변경",
+    "relist": "다시 등록"
+  },
+  "discord": {
+    "posted": "Discord에 게시됨",
+    "notLinked": "Discord 연결 안 됨",
+    "notMember": "AFM Discord에 없음",
+    "rateLimited": "Discord 요청 제한",
+    "failed": "Discord 게시 실패",
+    "pending": "Discord 게시 대기 중",
+    "unavailable": "Discord 사용 불가"
+  },
+  "ready": {
+    "select": "판매 등록하려면 정보가 모두 있는 각성 아이템을 선택하세요.",
+    "missing": "이 아이템은 판매 등록에 필요한 데이터가 부족합니다.",
+    "signIn": "각성 아이템을 등록하려면 AFM에 로그인하세요.",
+    "sold": "이 아이템의 AFM 매물은 판매 완료로 표시되어 있습니다.",
+    "canceled": "이 아이템의 AFM 매물은 취소되었습니다.",
+    "listed": "이 아이템은 현재 AFM에서 판매 중입니다.",
+    "ready": "이 아이템은 AFM에 판매 등록할 수 있습니다."
+  },
+  "result": {
+    "selectFirst": "먼저 각성 아이템을 선택하세요.",
+    "signInToList": "각성 아이템을 등록하려면 먼저 AFM에 로그인하세요.",
+    "signInToUpdate": "각성 아이템 매물을 바꾸려면 먼저 AFM에 로그인하세요.",
+    "noListing": "이 아이템에는 매물이 없습니다.",
+    "noActiveListing": "이 아이템에는 활성 매물이 없습니다.",
+    "listing": "각성 아이템 판매 등록 중...",
+    "markingSold": "각성 아이템을 판매 완료로 표시하는 중...",
+    "markingAvailable": "각성 아이템을 판매 가능으로 표시하는 중...",
+    "canceling": "각성 아이템 등록 취소 중...",
+    "discordRetry": "{time} 후 Discord 게시를 다시 시도할 수 있습니다.",
+    "noSoul": "이 아이템은 각성 영혼 데이터가 없습니다.",
+    "noRating": "이 아이템의 전설 등급을 계산하지 못했습니다.",
+    "emptyResponse": "판매 등록에 대한 서버 응답이 비어 있습니다.",
+    "noContact": "AFM 각성 아이템 판매 서비스에 연결하지 못했습니다.",
+    "requestFailed": "각성 아이템 판매 요청 실패({status}).",
+    "posted": "각성 아이템을 AFM에 등록하고 Discord에 게시했습니다.",
+    "notLinked": "각성 아이템을 AFM에 등록했지만 Discord에는 게시하지 못했습니다. AFM 계정에 Discord가 연결되어 있고 AFM Discord 서버에 들어와 있는지 확인하세요.",
+    "notMember": "각성 아이템을 AFM에 등록했지만 Discord에는 게시하지 못했습니다. AFM에 연결된 Discord 계정이 AFM Discord 서버에 들어와 있는지 확인하세요.",
+    "rateLimited": "각성 아이템을 AFM에 등록했습니다. Discord 공지는 요청 제한에 걸렸습니다.",
+    "discordFailed": "각성 아이템을 AFM에 등록했지만 Discord 공지는 실패했습니다.",
+    "discordPending": "각성 아이템을 AFM에 등록했습니다. Discord 공지는 대기 중입니다.",
+    "discordUnavailable": "각성 아이템을 AFM에 등록했습니다. 지금은 Discord에 게시할 수 없습니다.",
+    "markedSold": "각성 아이템을 판매 완료로 표시했습니다.",
+    "listingCanceled": "각성 아이템 등록을 취소했습니다.",
+    "markedAvailable": "각성 아이템을 판매 가능으로 표시했습니다."
+  },
+  "sale": {
+    "price": "판매 희망가",
+    "priceName": "판매 희망가 (실버)",
+    "silver": "실버",
+    "contact": "게임 내 연락처",
+    "contactHint": "알비온 캐릭터 이름",
+    "checkAccount": "AFM 계정 확인",
+    "openDiscord": "AFM Discord 열기",
+    "title": {
+      "list": "각성 아이템 판매 등록",
+      "update": "각성 아이템 매물 변경",
+      "relist": "각성 아이템 다시 등록"
+    },
+    "preview": {
+      "list": "매물 미리보기",
+      "update": "가격 변경 미리보기",
+      "relist": "다시 등록 미리보기"
+    },
+    "website": {
+      "list": "AFM 웹사이트: 등록됩니다",
+      "update": "AFM 웹사이트: 매물 가격이 바뀝니다",
+      "relist": "AFM 웹사이트: 다시 등록됩니다"
+    },
+    "where": "매물이 표시되는 곳",
+    "discordAuto": "Discord: AFM이 자동 게시를 시도합니다",
+    "discordAutoHelp": "Discord에 자동으로 게시하려면 AFM 계정에 Discord가 연결되어 있고 AFM Discord 서버에 들어와 있어야 합니다.",
+    "discordSetupHelp": "앞으로 Discord에 자동으로 게시하려면 AFM 계정에 Discord를 연결하고 AFM Discord 서버에 들어오세요.",
+    "running": {
+      "list": "등록 중…",
+      "update": "변경 중…",
+      "relist": "다시 등록 중…"
+    },
+    "badPrice": "0보다 큰 실버 가격을 소수점 없이 최대 18자리로 입력하세요.",
+    "badName": "게임 캐릭터 이름을 최대 100자로 입력하세요.",
+    "failed": "매물을 등록하지 못했습니다. 다시 시도하세요.",
+    "doneTitle": {
+      "list": "각성 아이템 등록됨",
+      "update": "각성 아이템 매물 변경됨",
+      "relist": "각성 아이템 다시 등록됨"
+    },
+    "doneNow": {
+      "list": "방금 등록됨",
+      "update": "방금 변경됨",
+      "relist": "방금 다시 등록됨"
+    },
+    "doneDelivery": {
+      "list": "매물 등록됨",
+      "update": "매물 변경됨",
+      "relist": "아이템 다시 등록됨"
+    },
+    "doneWebsite": {
+      "list": "AFM 웹사이트: 등록됨",
+      "update": "AFM 웹사이트: 가격 변경됨",
+      "relist": "AFM 웹사이트: 다시 등록됨"
+    },
+    "discord": {
+      "posted": "Discord: 게시됨",
+      "postedHelp": "매물이 AFM 웹사이트와 Discord에 모두 올라갔습니다.",
+      "notLinked": "Discord: 게시 안 됨. AFM 계정에 Discord가 연결되어 있는지 확인하세요.",
+      "notMember": "Discord: 게시 안 됨. AFM에 연결된 Discord 계정이 AFM Discord 서버에 들어와 있는지 확인하세요.",
+      "rateLimited": "Discord: 요청 제한. 지금은 웹사이트에만 등록됩니다.",
+      "rateLimitedHelp": "Discord 게시가 요청 제한에 걸렸습니다. AFM 웹사이트의 매물은 그대로 활성 상태입니다.",
+      "failed": "Discord: 게시 실패. 웹사이트에만 등록됩니다.",
+      "failedHelp": "AFM 웹사이트에는 등록했지만 Discord 공지는 실패했습니다.",
+      "pending": "Discord: 게시 대기 중",
+      "pendingHelp": "AFM 웹사이트에는 매물이 올라갔고, Discord 게시는 아직 처리 중입니다.",
+      "unknown": "Discord: 게시 여부를 확인하지 못했습니다. 웹사이트에만 등록됩니다.",
+      "notPosted": "Discord: 게시 안 됨"
+    },
+    "notUpdated": "변경되지 않음",
+    "notPosted": "등록되지 않음",
+    "websiteUnchanged": "AFM 웹사이트: 기존 매물이 바뀌지 않았습니다",
+    "websiteNotPosted": "AFM 웹사이트: 등록되지 않음",
+    "unchangedHelp": "기존 매물은 그대로입니다. 문제를 해결하고 다시 시도하세요.",
+    "notPostedHelp": "아무것도 등록되지 않았습니다. 문제를 해결하고 다시 시도하세요."
+  }
+}

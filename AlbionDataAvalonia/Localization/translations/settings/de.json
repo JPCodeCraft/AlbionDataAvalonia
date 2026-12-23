@@ -1,0 +1,304 @@
+{
+  "general": {
+    "tab": "Allgemein",
+    "language": {
+      "caption": "SPRACHE",
+      "sameComputer": "Wie dieser Computer: {language}",
+      "restartHint": "Starte den Client neu, um ihn auf {language} zu sehen.",
+      "restart": "Jetzt neu starten"
+    },
+    "updates": {
+      "caption": "UPDATES",
+      "channel": "Update-Kanal",
+      "stable": "Stabil",
+      "beta": "Beta",
+      "stableHint": "Nur stabile Versionen.",
+      "betaHint": "Beta-Versionen kommen zuerst und können Bugs haben."
+    },
+    "startup": {
+      "caption": "START",
+      "whenStarts": "Wenn der Client startet",
+      "whenStartsHint": "Der Client erfasst in jedem Modus weiter.",
+      "showWindow": "Fenster anzeigen",
+      "minimize": "In Taskleiste minimieren",
+      "hideInTray": "Im Infobereich verstecken",
+      "withWindows": "Mit Windows starten",
+      "withWindowsHint": "Öffnet den AFM Data Client, wenn du dich bei Windows anmeldest."
+    },
+    "window": {
+      "caption": "FENSTERTASTEN",
+      "minimizeToTray": "Minimieren versteckt im Infobereich",
+      "minimizeToTrayHint": "Das Fenster verschwindet aus der Taskleiste. Öffne es wieder über das Symbol im Infobereich.",
+      "closeToTray": "Schließen versteckt im Infobereich",
+      "closeToTrayHint": "Der Client läuft weiter. Beenden kannst du ihn im Menü des Symbols im Infobereich."
+    }
+  },
+  "uploads": {
+    "tab": "Uploads & Teilen",
+    "signedOut": "Abgemeldet. Marktdaten gehen an das Albion Online Data Project. Melde dich an, um den privaten Modus, das Teilen und die Funktionen deines AFM-Kontos zu nutzen.",
+    "orders": {
+      "caption": "MARKTORDERS",
+      "public": "Öffentlich",
+      "publicHint": "Kauf- und Verkaufsorders gehen an das Albion Online Data Project, wo jede Website und Tabelle sie nutzen kann.",
+      "private": "Privater Modus",
+      "privateHint": "Orders gehen nur an AFM, für deinen Flipper und die Preistools der Website. Marktverlauf, Goldpreise, Banditen-Events und Tagesboni bleiben öffentlich."
+    },
+    "sharing": {
+      "caption": "TEILEN IM PRIVATEN MODUS",
+      "users": "Mit AFM-Nutzern teilen",
+      "usersHint": "Andere AFM-Nutzer können deine Orders im Flipper und in den Preistools nutzen. Sie gehen nicht an AODP.",
+      "friends": "Mit Freunden teilen",
+      "friendsHint": "Bis zu fünf Leute, sobald ihr euch gegenseitig hinzugefügt habt. {count} / {max} Freunde",
+      "friendInput": "Nutzer-ID, E-Mail oder AFM-Benutzername",
+      "friendInputName": "Freund zum Hinzufügen",
+      "add": "Hinzufügen",
+      "remove": "Nicht mehr teilen",
+      "yourId": "Freunde fügen dich mit deiner ID hinzu",
+      "copyId": "Deine Nutzer-ID kopieren",
+      "turnOffNote": "Schaltest du das Teilen aus, wird nichts Neues mehr geteilt. Schon geteilte Übersichten laufen innerhalb von zwei Tagen ab.",
+      "status": {
+        "signIn": "Melde dich an, um das private Teilen zu verwalten.",
+        "limit": "{max, plural, one {Du kannst mit höchstens # Freund teilen.} other {Du kannst mit höchstens # Freunden teilen.}}",
+        "saving": "Liste wird gespeichert…",
+        "saveFailed": "Die Freundesliste konnte nicht gespeichert werden. Versuch es gleich noch einmal.",
+        "saved": "Liste aktualisiert.",
+        "loadFailed": "Einstellungen zum privaten Teilen konnten nicht geladen werden.",
+        "loaded": "Einstellungen zum privaten Teilen geladen.",
+        "notAdded": "{count, plural, one {{entries} konnte nicht hinzugefügt werden. Prüfe Nutzer-ID, E-Mail oder AFM-Benutzernamen. Ist der Eintrag nicht eindeutig, nimm die E-Mail.} other {{entries} konnten nicht hinzugefügt werden. Prüfe Nutzer-IDs, E-Mails oder AFM-Benutzernamen. Sind Einträge nicht eindeutig, nimm die E-Mail.}}"
+      }
+    },
+    "account": {
+      "caption": "AFM-KONTO",
+      "specs": "Charakter-Specs hochladen",
+      "specsHint": "Deine Specs erscheinen auf der AFM-Website.",
+      "island": "Insel-Tracker",
+      "islandHint": "Erfasst Inselparzellen und Ernten für dein AFM-Konto. Wenn du ihn wieder einschaltest, verlasse deine Insel und betritt sie neu."
+    },
+    "speed": {
+      "caption": "UPLOAD-TEMPO",
+      "parallelUploads": "Parallele Uploads",
+      "parallelUploadsHint": "Mehr parallele Uploads leeren die Warteschlange schneller, brauchen aber mehr CPU für den Proof-of-Work, den jeder Upload verlangt."
+    }
+  },
+  "trackers": {
+    "tab": "Tracker",
+    "activity": {
+      "caption": "AKTIVITÄT",
+      "record": "Aktivität aufzeichnen",
+      "recordHint": "Speichert Kampf, Sammeln, Angeln und Loot in lokalen Sessions.",
+      "decimals": "Nachkommastellen in Kurzzahlen",
+      "decimalsHint": "Silber, Ruhm, Schaden und Stückzahlen unter Aktivität, z. B. {example}. Hunderter zeigen eine weniger: {hundredsExample}.",
+      "sessions": "So funktionieren Sessions",
+      "sessionsText": "Kampf, Sammeln, Angeln und Loot werden zusammen in lokalen Sessions gespeichert. Eine Session startet, wenn du eine Stadt, einen Rastplatz, eine Portalstadt oder einen Unterschlupf in Richtung offene Welt, Dungeon oder Nebel verlässt oder auf der Seite Aktivität auf Session starten drückst. Was du in der Stadt machst, startet keine. Ihre Zeit läuft, bis du auf Session beenden drückst, den Charakter wechselst, die Aufzeichnung ausschaltest oder dich 30 Minuten nicht bewegst. Verlässt du das Spiel oder schließt die App, pausiert sie und läuft weiter, wenn du innerhalb von 30 Minuten zurück bist. Jeder Dungeon, jeder Besuch in den Nebeln und jeder Abschnitt offene Welt ist darin ein Run, ab dem Moment, in dem du ihn betrittst. Alles bleibt gespeichert, bis du es unter Einstellungen › Daten & Backups löschst.",
+      "partyText": "Gruppenfilter ändern nur die Anzeige. Solange die Aufzeichnung an ist, wird jeder beobachtete Loot gespeichert."
+    },
+    "status": {
+      "kept": "Gespeicherte Aktivität bleibt erhalten, bis du sie löschst.",
+      "enabled": "Aufzeichnung eingeschaltet.",
+      "disabled": "Aufzeichnung ausgeschaltet. Der gespeicherte Verlauf bleibt erhalten.",
+      "suspended": "Aufzeichnung angehalten: Die Datenbank kommt nicht hinterher. Erfasste Ereignisse warten noch.",
+      "captureStopped": "Erfassung gestoppt.",
+      "waiting": "Warte auf Charakter und Karte. Loot in der Nähe kann trotzdem erfasst werden.",
+      "encounter": "Zeichnet Kampf und Session auf.",
+      "session": "Zeichnet die Session auf.",
+      "ready": "Bereit. Eine Session startet, wenn du die Stadt verlässt oder auf Session starten drückst."
+    },
+    "awakened": {
+      "caption": "ERWECKTE GEGENSTÄNDE",
+      "track": "Erweckte Gegenstände erfassen",
+      "trackHint": "Erkennt und speichert erweckte Gegenstände. Beim Ausschalten bleiben vorhandene Einträge erhalten."
+    }
+  },
+  "streamer": {
+    "tab": "Streamer",
+    "intro": "Bis zu drei kompakte Fenster mit deinen Zahlen. Nimm jedes als Fensterquelle in deiner Streaming-App auf.",
+    "view": "Streamer-Ansicht",
+    "viewTab": "Ansicht {number} · {period}",
+    "addView": "Ansicht hinzufügen",
+    "removeView": "Ansicht {number} entfernen",
+    "counts": {
+      "caption": "WAS ZÄHLT",
+      "period": "Zeitraum",
+      "hoursName": "Stunden",
+      "hours": "Stunden",
+      "startNow": "Jetzt starten",
+      "startOver": "Neu starten",
+      "label": "Beschriftung",
+      "labelHint": "Steht bei den Zahlen. Lass das Feld leer, wenn du keine willst.",
+      "party": "Gruppensummen",
+      "partyHint": "Zeigt die Zahlen der Gruppe statt deiner. In den Größen Klein, Mittel und Groß kannst du das auch im Fenster selbst umschalten."
+    },
+    "periods": {
+      "currentRun": "Aktueller Run",
+      "thisRun": "Dieser Run",
+      "session": "Session",
+      "lastXHours": "Letzte X Stunden",
+      "lastHours": "{hours, plural, one {Letzte Stunde} other {Letzte # Stunden}}",
+      "today": "Heute",
+      "stream": "Dieser Stream"
+    },
+    "periodHints": {
+      "currentRun": "Der Run, in dem du gerade bist, z. B. ein Dungeon oder ein Besuch in den Nebeln.",
+      "session": "Deine aktuelle Session, wie auf der Seite Aktivität.",
+      "lastHours": "{hours, plural, one {Zählt deine Sessions der letzten Stunde zusammen.} other {Zählt deine Sessions der letzten # Stunden zusammen.}}",
+      "today": "Zählt deine Sessions seit Mitternacht deiner Ortszeit zusammen.",
+      "streamSince": "Zählt seit {time}. Neu starten zählt ab jetzt.",
+      "stream": "Zählt ab dem Moment, in dem du auf Jetzt starten drückst."
+    },
+    "layout": {
+      "caption": "LAYOUT",
+      "size": "Größe",
+      "sizeName": "Größe der Streamer-Ansicht",
+      "silver": "Silbersummen",
+      "combat": "Kampf",
+      "gathering": "Sammeln",
+      "fame": "Ruhm",
+      "chart": "Diagramm",
+      "chartShows": "Diagramm zeigt",
+      "chartHint": "Erscheint in den Größen Mittel und Groß.",
+      "green": "Grüner Hintergrund",
+      "greenHint": "Für Chroma Key in deiner Streaming-App."
+    },
+    "sizes": {
+      "mini": "Mini",
+      "oneLine": "Eine Zeile",
+      "small": "Klein",
+      "medium": "Mittel",
+      "large": "Groß"
+    },
+    "sizeHints": {
+      "mini": "Nur Zeit, Silber gesamt und Silber pro Stunde, in drei Zeilen.",
+      "oneLine": "Nur Zeit, Silber gesamt und Silber pro Stunde, nebeneinander.",
+      "small": "Nur die wichtigsten Zahlen, ohne Diagramm.",
+      "medium": "Zahlen und Diagramm.",
+      "large": "Dazu Aufschlüsselungen und der Name des Runs."
+    },
+    "openWindow": "Streamer-Fenster öffnen",
+    "closeWindow": "Streamer-Fenster schließen",
+    "openView": "Ansicht {number} öffnen",
+    "closeView": "Ansicht {number} schließen",
+    "reopenHint": "Bleibt es offen, öffnet es sich beim nächsten Start des Clients wieder."
+  },
+  "data": {
+    "tab": "Daten & Backups",
+    "storage": {
+      "caption": "SPEICHER",
+      "refresh": "Aktualisieren",
+      "measuring": "Wird gemessen…",
+      "failed": "Größe der Datenbank konnte nicht ermittelt werden",
+      "database": "Datenbank {size}",
+      "backups": "Backups {size}",
+      "backupsEstimated": "Backups {size} · Größen geschätzt",
+      "other": "Sonstiges"
+    },
+    "types": {
+      "activity": "Aktivität",
+      "trades": "Trades",
+      "mails": "Nachrichten",
+      "awakenedItems": "Erweckte Gegenstände"
+    },
+    "typesInSentence": {
+      "activity": "Aktivität",
+      "trades": "Trades",
+      "mails": "Nachrichten",
+      "awakenedItems": "erweckte Gegenstände"
+    },
+    "counts": {
+      "activity": "{sessions, plural, one {# Session} other {# Sessions}} · {events, plural, one {# Ereignis} other {# Ereignisse}}",
+      "trades": "{count, plural, one {# Trade} other {# Trades}}",
+      "mails": "{count, plural, one {# Nachricht} other {# Nachrichten}}",
+      "awakenedItems": "{count, plural, one {# Gegenstand} other {# Gegenstände}}"
+    },
+    "ages": {
+      "days30": "30 Tage",
+      "days90": "90 Tage",
+      "months6": "6 Monate",
+      "year1": "1 Jahr",
+      "everything": "Alles"
+    },
+    "agesInSentence": {
+      "days30": "älter als 30 Tage",
+      "days90": "älter als 90 Tage",
+      "months6": "älter als 6 Monate",
+      "year1": "älter als 1 Jahr"
+    },
+    "cleanup": {
+      "caption": "AUFRÄUMEN",
+      "outsideParty": "Auch Loot von Spielern außerhalb deiner Gruppe, egal wie alt",
+      "olderThan": "Älter als",
+      "olderThanName": "Einträge entfernen, die älter sind als",
+      "compact": "Danach komprimieren",
+      "compactTip": "Schreibt die Datenbankdatei neu, damit sie kleiner wird. Die Aufzeichnung pausiert dabei kurz.",
+      "deleteButton": "Löschen…",
+      "select": "Wähle aus, was entfernt werden soll.",
+      "checking": "Wird geprüft…",
+      "checkFailed": "Gespeicherte Daten konnten nicht geprüft werden. Versuch es noch einmal.",
+      "nothing": "Nichts zu entfernen.",
+      "nothingOlder": "Nichts zu entfernen, das {age} ist.",
+      "removesAll": "Entfernt alle Einträge: {types}.",
+      "removesOlder": "Entfernt Einträge, die {age} sind: {types}.",
+      "frees": "Macht etwa {size} frei.",
+      "freesCompacted": "Macht etwa {size} frei, sobald die Datenbank komprimiert ist.",
+      "confirmTitle": "Gespeicherte Daten löschen?",
+      "confirm": "{list} von allen Charakteren und Servern endgültig löschen? Das lässt sich nicht rückgängig machen.",
+      "confirmKeepsSession": "{list} von allen Charakteren und Servern endgültig löschen? Die aktuelle Session bleibt erhalten. Das lässt sich nicht rückgängig machen.",
+      "confirmActivity": "{sessions, plural, one {# Session} other {# Sessions}} und {events, plural, one {# Ereignis} other {# Ereignisse}}",
+      "confirmTrades": "{count, plural, one {# Trade} other {# Trades}}",
+      "confirmMails": "{count, plural, one {# Nachricht} other {# Nachrichten}}",
+      "confirmAwakenedItems": "{count, plural, one {# erweckten Gegenstand} other {# erweckte Gegenstände}}",
+      "confirmAnd": "{list} und {last}",
+      "deleting": "Wird gelöscht…",
+      "deletingCompacting": "Wird gelöscht und komprimiert. Das kann eine Minute dauern…",
+      "deleted": "{count, plural, one {# Eintrag gelöscht.} other {# Einträge gelöscht.}}",
+      "deletedCompacted": "{count, plural, one {# Eintrag gelöscht und Datenbank komprimiert.} other {# Einträge gelöscht und Datenbank komprimiert.}}",
+      "failed": "Das Aufräumen ist mittendrin fehlgeschlagen. Schau unten, was noch übrig ist, und versuch es noch einmal."
+    },
+    "backups": {
+      "caption": "BACKUPS",
+      "automatic": "Automatisch, alle 24 Stunden",
+      "automaticHint": "Behält die drei neuesten und dazu Stände, die etwa 5, 10 und 15 Tage alt sind. Backups enthalten deinen Verlauf, aber nicht deine Anmeldung. Melde dich nach dem Wiederherstellen also neu an.",
+      "restore": "So stellst du ein Backup wieder her",
+      "restoreStep1": "1. Beende AFM über den Infobereich und prüfe, dass es nicht mehr läuft.",
+      "restoreStep2": "2. Mach eine Sicherheitskopie des Datenordners unten.",
+      "restoreStep3": "3. Entpacke die gewählte Backup-ZIP. Sie enthält afmdataclient.db.",
+      "restoreStep4": "4. Verschiebe im Datenordner afmdataclient.db und, falls vorhanden, afmdataclient.db-wal und afmdataclient.db-shm an einen anderen Ort.",
+      "restoreStep5": "5. Kopiere die entpackte afmdataclient.db in den Datenordner.",
+      "restoreStep6": "6. Starte AFM, prüfe den wiederhergestellten Verlauf und melde dich neu an."
+    },
+    "folder": {
+      "caption": "DATENORDNER",
+      "history": "Verlaufsdatenbank",
+      "open": "Ordner öffnen"
+    }
+  },
+  "about": {
+    "tab": "Info",
+    "version": {
+      "caption": "VERSION",
+      "updatesWindows": "Updates werden von selbst heruntergeladen und beim nächsten Start des Clients installiert. Jetzt updaten installiert eins sofort.",
+      "updatesOther": "Du siehst einen Hinweis, wenn ein Update bereit ist."
+    },
+    "links": {
+      "caption": "LINKS",
+      "discord": "AFM-Discord"
+    },
+    "diagnostics": {
+      "caption": "DIAGNOSE",
+      "mode": "Diagnosemodus",
+      "modeHint": "Schreibt jedes Paket, das der Client nutzt, für Fehlerberichte in eine eigene Datei. Dateien werden nach 2 Tagen gelöscht. Beim Neustart des Clients schaltet er sich aus.",
+      "recording": "Pakete werden aufgezeichnet"
+    },
+    "pow": {
+      "title": "Proof-of-Work-Leistung",
+      "summary": "Die letzten {count} von {max} Lösungen. Hilfreich, wenn du langsame Uploads meldest.",
+      "latest": "Neueste:",
+      "average": "Durchschnitt:",
+      "median": "Median:",
+      "percentile95": "95. Perzentil:",
+      "min": "Min.:",
+      "max": "Max.:",
+      "stdDev": "Std.-Abw.:",
+      "samples": "Messungen:"
+    }
+  }
+}

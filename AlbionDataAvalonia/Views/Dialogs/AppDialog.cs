@@ -1,3 +1,4 @@
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Ui;
 using Avalonia;
 using Avalonia.Controls;
@@ -61,9 +62,9 @@ public abstract class AppDialog<TResult> : Window
         return control;
     }
 
-    protected Button AddCancelButton(string label = "Cancel")
+    protected Button AddCancelButton(string? label = null)
     {
-        var button = new Button { Content = label, IsCancel = true, Classes = { "UiAction" } };
+        var button = new Button { Content = label ?? AppText.Get("shared.actions.cancel"), IsCancel = true, Classes = { "UiAction" } };
         button.Click += (_, _) => Close();
         buttons.Children.Add(button);
         return button;

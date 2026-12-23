@@ -1,0 +1,107 @@
+{
+  "filters": {
+    "search": "불러온 아이템 검색",
+    "searchHint": "아이템 이름",
+    "count": "불러올 거래 수",
+    "server": "서버",
+    "type": "거래 유형",
+    "operation": "구분",
+    "location": "위치"
+  },
+  "actions": {
+    "refresh": "새로고침",
+    "export": "CSV 내보내기…",
+    "setQuality": "품질 설정…",
+    "addToPortfolio": "포트폴리오에 추가…",
+    "delete": "선택 항목 삭제…"
+  },
+  "table": {
+    "server": "서버",
+    "player": "플레이어",
+    "premium": "프리미엄",
+    "received": "받은 시각",
+    "type": "유형",
+    "operation": "구분",
+    "quality": "품질",
+    "portfolio": "포트폴리오",
+    "item": "아이템",
+    "location": "위치",
+    "amount": "수량",
+    "unitSilver": "개당 실버",
+    "totalSilver": "총 실버"
+  },
+  "type": {
+    "instant": "즉시",
+    "order": "요청서"
+  },
+  "operation": {
+    "buy": "구매",
+    "sell": "판매",
+    "bought": "구매",
+    "sold": "판매"
+  },
+  "yes": "예",
+  "no": "아니요",
+  "ofOrder": "/ {amount}",
+  "ofOrderTip": "전체 요청서 중 체결된 수량",
+  "none": "표시할 거래가 없습니다.",
+  "noneHint": "클라이언트가 켜져 있는 동안 한 시장 거래가 여기에 표시됩니다. 있어야 할 거래가 없다면 위의 필터를 확인하세요.",
+  "footer": {
+    "selected": "선택:",
+    "items": "개",
+    "silver": "실버",
+    "average": "평균:",
+    "copyItems": "선택한 아이템 수 복사",
+    "copySilver": "선택한 실버 복사",
+    "copyAverage": "평균 실버 복사"
+  },
+  "exporting": "CSV 내보내는 중…",
+  "exportTitle": "거래를 CSV로 내보내기",
+  "exportFailed": "내보내지 못했습니다. 파일이 완전하지 않을 수 있습니다.",
+  "loadFailed": "거래를 불러오지 못했습니다. 현재 목록은 그대로입니다. 새로고침을 눌러 다시 시도하세요.",
+  "delete": {
+    "title": "{count, plural, other {거래}}를 삭제할까요?",
+    "heading": "{count, plural, other {거래 #건}}을 삭제할까요?",
+    "text": "{count, plural, other {거래 #건}}이 삭제되며 앱에서 복구할 수 없습니다.",
+    "running": "선택한 거래 삭제 중...",
+    "done": "삭제: {count, plural, other {거래 #건}} 삭제됨."
+  },
+  "quality": {
+    "title": "거래 품질 설정",
+    "text": "{count, plural, other {선택한 거래 #건}}에 저장할 품질을 고르세요.",
+    "name": "거래 품질",
+    "invalid": "품질을 바꾸지 못했습니다. 알 수 없음부터 걸작까지의 품질 중에서 고르세요.",
+    "running": "선택한 거래의 품질 변경 중...",
+    "failed": "품질을 바꾸지 못했습니다. 자세한 내용은 로그를 확인하세요.",
+    "done": "품질: {count, plural, other {거래 #건}} 변경됨 ({quality}).",
+    "skipped": "{count, plural, other {업로드한 거래 #건}} 건너뜀."
+  },
+  "portfolio": {
+    "signInTitle": "로그인 필요",
+    "signIn": "포트폴리오에 거래를 추가하려면 먼저 AFM에 로그인하세요.",
+    "error": "포트폴리오: {error}",
+    "adding": "선택한 거래를 포트폴리오에 추가하는 중…",
+    "failed": "포트폴리오에 업로드하지 못했습니다. 자세한 내용은 로그를 확인하세요.",
+    "againTitle": "{count, plural, other {거래}}를 다시 업로드할까요?",
+    "againText": "{selected, plural, other {선택한 거래 #건}} 중 {count}건은 이미 포트폴리오에 업로드한 것으로 표시되어 있습니다. 계속하면 {count, plural, other {새 포트폴리오 거래로 다시 추가됩니다}}.",
+    "againConfirm": "다시 업로드",
+    "confirmTitle": "포트폴리오 업로드 확인",
+    "confirmText": "{count, plural, other {선택한 거래 #건}}을 포트폴리오에 업로드할까요?",
+    "premium": "{count, plural, other {선택한 판매 #건}}에 프리미엄 적용",
+    "premiumMixed": "선택한 판매의 프리미엄 상태가 서로 다릅니다. 체크하거나 해제하면 선택한 모든 판매에 적용됩니다. 각 판매의 상태를 유지하려면 그대로 두세요.",
+    "premiumNote": "기록된 프리미엄 상태가 틀렸을 때만 바꾸세요. 변경 내용은 선택한 판매 기록에 저장됩니다.",
+    "premiumPurchases": "프리미엄 상태는 판매에만 적용됩니다. 선택한 거래는 모두 구매입니다.",
+    "upload": "업로드",
+    "qualityTitle": "포트폴리오 품질 선택",
+    "qualityText": "선택한 거래 중 품질을 알 수 없는 것이 있습니다. 아이템 그룹마다 포트폴리오에 쓸 품질을 고르세요.",
+    "qualityGroup": "{server} · {count, plural, other {거래 #건}}",
+    "qualityFor": "{item} 품질",
+    "loadFailed": "포트폴리오 포지션을 불러오지 못했습니다.",
+    "imported": "{count}건 추가됨",
+    "reuploaded": "{count}건 다시 업로드됨",
+    "skipped": "{count}건 건너뜀",
+    "failedCount": "{count}건 실패",
+    "result": "포트폴리오: {parts}",
+    "resultNote": "포트폴리오: {parts}. {note}"
+  }
+}

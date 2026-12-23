@@ -60,7 +60,7 @@ public sealed record ActivityPlaySession
     public DateTime? EndedAtUtc { get; init; }
     public ActivityState State { get; init; }
     public ActivityEndReason EndReason { get; init; }
-    // Time between an interruption and the return that continued the session; it doesn't count.
+    // Time that doesn't count: from an interruption to the return that continued the session, and deleted runs.
     public double AwaySeconds { get; init; }
 }
 
@@ -328,7 +328,7 @@ public sealed record ActivitySpellTotal(int Spell, double Amount, long Hits, dou
 // A player's damage dealt, healing done or damage taken in detail: by spell, the biggest hit (its spell, and who it
 // hit or came from), the best 5 and 10 seconds as rates, and for healing the part that overhealed.
 public sealed record ActivityCombatDetail(IReadOnlyList<ActivitySpellTotal> Spells, double Biggest, int BiggestSpell,
-    string BiggestOther, double Peak5, double Peak10, double Overheal = 0)
+    string BiggestOther, double Peak5, double Peak10, double Overheal = 0, bool BiggestOtherIsMob = false)
 {
     public static readonly ActivityCombatDetail Empty = new([], 0, 0, "", 0, 0);
 }

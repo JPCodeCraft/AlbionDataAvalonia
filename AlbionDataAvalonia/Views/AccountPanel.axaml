@@ -1,0 +1,85 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:AlbionDataAvalonia.Localization"
+             xmlns:vm="clr-namespace:AlbionDataAvalonia.ViewModels"
+             xmlns:views="clr-namespace:AlbionDataAvalonia.Views"
+             xmlns:controls="using:AlbionDataAvalonia.Views.Controls"
+             x:Class="AlbionDataAvalonia.Views.AccountPanel"
+             x:DataType="vm:MainViewModel" Classes="AppPage" Width="280">
+    <StackPanel Spacing="12">
+    <!-- Single container for both states -->
+    <Grid>
+        <!-- Login Button (when logged out) -->
+        <StackPanel IsVisible="{Binding !UserLoggedIn}">
+            <Grid ColumnDefinitions="Auto,*" Margin="0,0,0,10">
+                <Border Width="26" Height="26" CornerRadius="13" Margin="0,0,9,0"
+                    VerticalAlignment="Top" Background="{DynamicResource UiNeutralFillBrush}">
+                    <controls:LineIcon Data="{StaticResource UiIconUser}" Width="14" Height="14" Foreground="{DynamicResource UiTextSecondaryBrush}" />
+                </Border>
+                <StackPanel Grid.Column="1" Spacing="1">
+                    <TextBlock Classes="UiRowTitle" Text="{l:T app.account.signedOut}" FontSize="{DynamicResource UiFontSizeBody}" />
+                    <TextBlock Classes="UiFine" Text="{l:T app.account.signedOutHint}" />
+                </StackPanel>
+            </Grid>
+
+            <views:SignInActions />
+        </StackPanel>
+
+        <!-- User Account Section (when logged in) -->
+        <StackPanel IsVisible="{Binding UserLoggedIn}" Orientation="Vertical">
+
+            <!-- Options group -->
+            <StackPanel Margin="0,0,0,10">
+                <TextBlock Classes="UiCaption" Text="{l:T app.orders.title}" Margin="0,0,0,5" />
+                <!-- The same switches as Settings › Uploads & sharing, in a narrow row. -->
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" Margin="0,0,0,6"
+                    ToolTip.Tip="{l:T app.orders.privateHint}">
+                    <TextBlock Text="{l:T app.orders.private}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                    <ToggleSwitch Grid.Column="1" IsChecked="{Binding UploadToAfmOnly}" AutomationProperties.Name="{l:T app.orders.private}" />
+                </Grid>
+                <Border BorderBrush="{DynamicResource UiBorderSubtleBrush}"
+                    BorderThickness="2,0,0,0"
+                    Padding="10,0,0,0"
+                    Margin="0,0,0,6">
+                    <StackPanel Spacing="4">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6" IsEnabled="{Binding UploadToAfmOnly}"
+                            ToolTip.Tip="{l:T app.orders.shareHint}">
+                            <TextBlock Text="{l:T app.orders.share}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                            <ToggleSwitch Grid.Column="1" IsChecked="{Binding ContributeToPublic}" AutomationProperties.Name="{l:T app.orders.share}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6" IsEnabled="{Binding UploadToAfmOnly}"
+                            ToolTip.Tip="{l:T app.orders.friendsHint}">
+                            <TextBlock Text="{l:T app.orders.friends}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                            <ToggleSwitch Grid.Column="1" IsChecked="{Binding ShareWithFriends}" AutomationProperties.Name="{l:T app.orders.friends}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+                <Button Classes="UiLink" FontSize="{DynamicResource UiFontSizeCaption}" Margin="0,2,0,0"
+                    Content="{l:T app.orders.more}"
+                    Command="{Binding ShowUploadSettingsCommand}" />
+            </StackPanel>
+
+            <!-- Logout button -->
+            <Button Command="{Binding LogoutCommand}" HorizontalAlignment="Stretch">
+                <StackPanel Orientation="Horizontal">
+                    <controls:LineIcon Data="{StaticResource UiIconSignOut}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{l:T app.account.signOut}" VerticalAlignment="Center" />
+                        <TextBlock Classes="UiFine"
+                            Text="{Binding FirebaseUser.Initials, StringFormat=' [{0}]'}"
+                            VerticalAlignment="Center"
+                            Margin="4,0,0,0" />
+                    </StackPanel>
+                </StackPanel>
+            </Button>
+        </StackPanel>
+    </Grid>
+        <Rectangle Classes="UiDivider" />
+        <!-- Both sites the uploads go to, and the version players quote in reports. -->
+        <StackPanel Spacing="6">
+            <Button Classes="UiLink" Content="Albion Free Market" Command="{Binding OpenAFMWebsiteCommand}" />
+            <Button Classes="UiLink" Content="Albion Data Project" Command="{Binding OpenAODPWebsiteCommand}" />
+            <TextBlock Classes="UiFine" Text="{Binding AppVersionText}" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

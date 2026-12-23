@@ -1,3 +1,4 @@
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Party;
 using AlbionDataAvalonia.Party.Models;
 using AlbionDataAvalonia.Ui;
@@ -58,12 +59,13 @@ public partial class ActivityCurrentViewModel
             return;
         }
         var size = names.Length + (local is null ? 0 : 1);
-        CurrentPartyText = names.Length == 0 ? "Solo" : $"Party · {size:N0}";
+        CurrentPartyText = names.Length == 0 ? AppText.Get("activity.party.solo") : AppText.Get("activity.party.count", ("count", size));
         CurrentPartyPreviewText = ActivityPartyText.Preview(names);
-        CurrentPartyHeaderText = names.Length == 0 ? "Not in a party" : $"Party · {size:N0} members";
-        CurrentPartyDetailsText = names.Length == 0 ? "Not in a party" : $"Party · {size:N0} members\n{ActivityPartyText.Members(names)}\nClick for details";
+        CurrentPartyHeaderText = names.Length == 0 ? AppText.Get("activity.party.none") : AppText.Get("activity.party.members", ("count", size));
+        CurrentPartyDetailsText = names.Length == 0 ? CurrentPartyHeaderText
+            : $"{CurrentPartyHeaderText}\n{ActivityPartyText.Members(names)}\n" + AppText.Get("activity.party.clickDetails");
         var chips = new List<ActivityPartyMemberChip>(size);
-        if (local is not null) chips.Add(new($"{ActivityDisplay.ActorName(local.Name)} (you)", true));
+        if (local is not null) chips.Add(new(AppText.Get("activity.party.you", ("name", ActivityDisplay.ActorName(local.Name))), true));
         chips.AddRange(names.Select(name => new ActivityPartyMemberChip(name, false)));
         if (!CurrentPartyMembers.SequenceEqual(chips)) CurrentPartyMembers = new(chips);
     }
@@ -71,7 +73,7 @@ public partial class ActivityCurrentViewModel
     // The first snapshot and character switches set a baseline; later differences are changes.
     private void RecordPartyChanges(Guid? localGuid, Dictionary<Guid, string> others)
     {
-        var named = others.Where(x => x.Value != "Unknown").ToDictionary(x => x.Key, x => x.Value);
+        var named = others.Where(x => x.Value != UiText.Unknown).ToDictionary(x => x.Key, x => x.Value);
         if (shownPartyMembers is null || shownPartyLocalGuid != localGuid)
         {
             shownPartyMembers = named;

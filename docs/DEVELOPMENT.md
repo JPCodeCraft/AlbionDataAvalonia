@@ -12,6 +12,7 @@ cd AlbionDataAvalonia
 git submodule update --init --recursive
 dotnet restore AlbionDataAvalonia.sln
 dotnet build -c Debug AlbionDataAvalonia.sln
+dotnet test AlbionDataAvalonia.Tests
 dotnet test PowBench.Tests
 ```
 
@@ -41,7 +42,7 @@ Per-player DPS and HPS divide by the player's own **fight time** (`ActivityFight
 
 While a play session runs, entering any map other than a city, island or hideout opens a run at once, so a run with no activity is still saved with its path; in town only relevant activity opens one. Supported dungeon floors can continue one run. Known-instance reentry within two minutes can resume a run when no intervening relevant activity or local lethal death prevents it; an empty run in between doesn't. Roaming survives ordinary zone changes and ends on hub return, instance entry, Finish, character/server change or 30 minutes without relevant activity. Session DPS/HPS uses the combined combat spans of encounters with activity in the selected scope, excluding time between fights and the closing delay. Earnings per hour use observed session time, including travel and downtime but excluding explicit capture gaps and dungeon-exit intervals.
 
-Mob counts require prior personal/party damage in the same lifetime. Explicit zero health confirms terminal evidence; omitted resulting health is labelled inferred. Visibility departure does not imply death. A dead player who acts or is healed again counts as respawned or revived. Cash silver stays separate from estimated loot value. Only canonical silver pickups contribute cash; overlapping broadcasts remain supplemental. Omitted tax fields count as no tax for you and your party members alike. Reported healing is preserved without claiming effective healing.
+Mob counts require prior personal/party damage in the same lifetime. Explicit zero health confirms terminal evidence; omitted resulting health is labelled inferred. Visibility departure does not imply death. A dead player who acts or is healed again counts as respawned or revived. Cash silver stays separate from estimated loot value. Only canonical silver pickups contribute cash; overlapping broadcasts remain supplemental. An opened silver bag arrives as a pickup whose target is the player who opened it, and is skipped: a looted bag already counts as loot at its full value. Omitted tax fields count as no tax for you and your party members alike. Reported healing is preserved without claiming effective healing.
 
 **Combat Fame** and **Gathering Fame** are separate; Gathering Fame includes fishing, with a fishing breakdown in its tooltip. Fame awards match preceding Destiny Board progression on the same actor and reliable Photon stream, within four messages and 250 ms. The achievement reference's `killmobfame`, `gatherfame`, and `fishingfame` mission types identify the source independently of the active encounter. Missing or conflicting source evidence remains Unknown. Progress updates never create additional awards. The captured positive bonus is applied once to the award; cumulative player fame is retained only as detail. Existing awards with saved, valid components are corrected when their old calculation can be reproduced, but historical source categories are not guessed. PvP fame packet meanings remain unverified; player kills and encounter types cannot supply a fame amount.
 
@@ -92,6 +93,12 @@ extracts and fish sauce), including loadout offers, and confirm no market orders
 reach AODP. Verify history/gold/bandit/festivities uploads remain public. Check tooltips and the
 Sharing field on a narrow window, and add/remove friends by all three identifiers.
 These UI/capture checks require a signed-in client and live game traffic.
+
+## Languages
+
+The app starts in the language chosen in Settings › General, or the computer's (`AppText.Use` in `App.Initialize`). XAML and view models read each text once, when a screen is built, so another language needs a restart. Restart now closes the app like Exit and starts it again with `AFM_RESTARTED_FROM` set to the closing process's ID: the new copy waits for that process to end, because two copies with the same name would stop each other, and always shows its window.
+
+Streamer view labels are saved as text. The ones the app wrote itself ("Today") are put in the new language at the next start (`StreamerSettingsViewModel.TranslateDefaultLabels`); the player's own stay as typed.
 
 ## macOS packaging
 

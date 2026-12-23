@@ -1,0 +1,207 @@
+{
+  "filters": {
+    "search": "Buscar",
+    "server": "Servidor",
+    "ownership": "Dueño",
+    "attunedToMe": "En armonía conmigo",
+    "saleStatus": "Estado de venta"
+  },
+  "attunedToMeHint": "En armonía con {name} · {server}",
+  "attunedToMeUnknown": "Entra al juego para que el cliente identifique a tu personaje.",
+  "refresh": "Actualizar",
+  "deleteSelected": "Eliminar seleccionados…",
+  "table": {
+    "server": "Servidor",
+    "item": "Objeto",
+    "attunedTo": "En armonía con",
+    "rating": "Valor leg.",
+    "strain": "Tensión",
+    "pvpFame": "Fama PvP",
+    "attunementSpent": "Armonización gastada",
+    "lastSeen": "Última vez",
+    "saleStatus": "Estado de venta"
+  },
+  "status": {
+    "active": "En venta",
+    "sold": "Vendido",
+    "canceled": "Cancelado",
+    "notListed": "Sin publicar"
+  },
+  "empty": {
+    "failed": "No se pudieron cargar los objetos despertados.",
+    "none": "No hay objetos despertados registrados",
+    "noMatch": "Ningún objeto coincide",
+    "select": "Selecciona un objeto para ver sus detalles."
+  },
+  "loadFailed": "No se pudieron cargar los objetos despertados. Tu lista actual no ha cambiado. Pulsa Actualizar para intentarlo de nuevo.",
+  "refreshFailed": "No se pudieron actualizar los objetos despertados. Pulsa Actualizar para intentarlo de nuevo.",
+  "delete": {
+    "title": "¿Eliminar {count, plural, one {el objeto despertado} many {los objetos despertados} other {los objetos despertados}}?",
+    "heading": "¿Eliminar {count, plural, one {# objeto despertado} many {# objetos despertados} other {# objetos despertados}}?",
+    "text": "{count, plural, one {Se eliminará # objeto despertado y no se podrá recuperar desde la app.} many {Se eliminarán # objetos despertados y no se podrán recuperar desde la app.} other {Se eliminarán # objetos despertados y no se podrán recuperar desde la app.}}",
+    "done": "{count, plural, one {# objeto despertado eliminado.} many {# objetos despertados eliminados.} other {# objetos despertados eliminados.}}"
+  },
+  "details": {
+    "calculator": "Ver en la calculadora",
+    "listing": "Oferta de venta",
+    "currentPrice": "Precio actual",
+    "lastListed": "Última publicación",
+    "markSold": "Marcar como vendido",
+    "cancelListing": "Cancelar oferta",
+    "noOrders": "No hay órdenes de venta registradas.",
+    "contact": "Contacto",
+    "openDiscordPost": "Abrir publicación de Discord",
+    "traits": "Características",
+    "noTraits": "Sin características.",
+    "noTraitsShort": "Sin características",
+    "stats": "Estadísticas de despertado",
+    "pvpFameGained": "Fama PvP obtenida",
+    "attunement": "Armonización",
+    "other": "Otros detalles",
+    "crafter": "Artesano",
+    "location": "Ubicación",
+    "firstSeen": "Visto por primera vez",
+    "itemId": "ID del objeto",
+    "latestOrder": "Última orden",
+    "previousOrder": "Orden anterior",
+    "orders": "Historial de órdenes · {count, plural, one {# orden} many {# órdenes} other {# órdenes}}",
+    "silver": "{amount} de plata",
+    "contactDiscord": "{name} · Discord: {discord}"
+  },
+  "rarity": {
+    "common": "Común",
+    "uncommon": "Poco común"
+  },
+  "listing": {
+    "none": "Este objeto no está publicado en AFM ahora mismo.",
+    "sold": "Esta oferta está marcada como vendida y ya no está activa.",
+    "canceled": "Esta oferta se canceló y ya no está activa.",
+    "live": "Esta oferta está activa en AFM y puedes cambiarle el precio."
+  },
+  "action": {
+    "list": "Poner a la venta",
+    "updatePrice": "Cambiar precio",
+    "relist": "Volver a publicar"
+  },
+  "discord": {
+    "posted": "Publicado en Discord",
+    "notLinked": "Discord sin vincular",
+    "notMember": "Fuera del Discord de AFM",
+    "rateLimited": "Límite de Discord alcanzado",
+    "failed": "Falló la publicación en Discord",
+    "pending": "Publicación en Discord pendiente",
+    "unavailable": "Discord no disponible"
+  },
+  "ready": {
+    "select": "Selecciona un objeto despertado completo para ponerlo a la venta.",
+    "missing": "A este objeto le faltan datos para poder publicar una oferta.",
+    "signIn": "Inicia sesión en AFM para publicar objetos despertados.",
+    "sold": "La oferta de este objeto en AFM está marcada como vendida.",
+    "canceled": "La oferta de este objeto en AFM está cancelada.",
+    "listed": "Este objeto está a la venta en AFM.",
+    "ready": "Este objeto está listo para ponerlo a la venta en AFM."
+  },
+  "result": {
+    "selectFirst": "Selecciona antes un objeto despertado.",
+    "signInToList": "Inicia sesión en AFM antes de publicar un objeto despertado.",
+    "signInToUpdate": "Inicia sesión en AFM antes de cambiar una oferta.",
+    "noListing": "Este objeto no tiene ninguna oferta de venta.",
+    "noActiveListing": "Este objeto no tiene ninguna oferta de venta activa.",
+    "listing": "Poniendo a la venta el objeto despertado...",
+    "markingSold": "Marcando el objeto despertado como vendido...",
+    "markingAvailable": "Marcando el objeto despertado como disponible...",
+    "canceling": "Cancelando la oferta...",
+    "discordRetry": "Podrás volver a intentarlo en Discord en {time}.",
+    "noSoul": "A este objeto le faltan los datos de su alma despertada.",
+    "noRating": "No se pudo calcular el Valor legendario de este objeto.",
+    "emptyResponse": "El servidor de AFM devolvió una respuesta vacía para la oferta.",
+    "noContact": "No se pudo contactar con el servicio de ofertas de AFM.",
+    "requestFailed": "La solicitud de la oferta falló ({status}).",
+    "posted": "Objeto despertado publicado en AFM y en Discord.",
+    "notLinked": "Objeto despertado publicado en AFM, pero no en Discord. Comprueba que Discord esté vinculado a tu cuenta de AFM y que te hayas unido al servidor de Discord de AFM.",
+    "notMember": "Objeto despertado publicado en AFM, pero no en Discord. Comprueba que la cuenta de Discord vinculada a AFM se haya unido al servidor de Discord de AFM.",
+    "rateLimited": "Objeto despertado publicado en AFM. El anuncio en Discord topó con el límite de envíos.",
+    "discordFailed": "Objeto despertado publicado en AFM, pero falló el anuncio en Discord.",
+    "discordPending": "Objeto despertado publicado en AFM. El anuncio en Discord está pendiente.",
+    "discordUnavailable": "Objeto despertado publicado en AFM. El envío a Discord no está disponible ahora mismo.",
+    "markedSold": "Objeto despertado marcado como vendido.",
+    "listingCanceled": "Oferta cancelada.",
+    "markedAvailable": "Objeto despertado marcado como disponible."
+  },
+  "sale": {
+    "price": "Precio pedido",
+    "priceName": "Precio pedido en plata",
+    "silver": "de plata",
+    "contact": "Contacto en el juego",
+    "contactHint": "Nombre del personaje de Albion",
+    "checkAccount": "Ver cuenta de AFM",
+    "openDiscord": "Abrir Discord de AFM",
+    "title": {
+      "list": "Poner a la venta un objeto despertado",
+      "update": "Cambiar la oferta",
+      "relist": "Volver a publicar el objeto despertado"
+    },
+    "preview": {
+      "list": "Vista previa de la oferta",
+      "update": "Vista previa del nuevo precio",
+      "relist": "Vista previa de la nueva oferta"
+    },
+    "website": {
+      "list": "Sitio de AFM: se publicará",
+      "update": "Sitio de AFM: se cambiará el precio de la oferta",
+      "relist": "Sitio de AFM: se volverá a publicar"
+    },
+    "where": "Dónde aparecerá esta oferta",
+    "discordAuto": "Discord: AFM intentará publicarla automáticamente",
+    "discordAutoHelp": "Para que se publique sola en Discord, vincula Discord a tu cuenta de AFM y únete al servidor de Discord de AFM.",
+    "discordSetupHelp": "Para que las próximas se publiquen solas en Discord, vincula Discord a tu cuenta de AFM y únete al servidor de Discord de AFM.",
+    "running": {
+      "list": "Publicando…",
+      "update": "Actualizando…",
+      "relist": "Publicando…"
+    },
+    "badPrice": "Escribe un precio en plata entero y mayor que cero, con 18 dígitos como máximo.",
+    "badName": "Escribe el nombre de un personaje del juego, con 100 caracteres como máximo.",
+    "failed": "No se pudo publicar la oferta. Inténtalo de nuevo.",
+    "doneTitle": {
+      "list": "Objeto despertado publicado",
+      "update": "Oferta actualizada",
+      "relist": "Objeto despertado publicado de nuevo"
+    },
+    "doneNow": {
+      "list": "Publicado ahora mismo",
+      "update": "Actualizado ahora mismo",
+      "relist": "Publicado de nuevo ahora mismo"
+    },
+    "doneDelivery": {
+      "list": "Oferta publicada",
+      "update": "Oferta actualizada",
+      "relist": "Objeto publicado de nuevo"
+    },
+    "doneWebsite": {
+      "list": "Sitio de AFM: publicado",
+      "update": "Sitio de AFM: precio actualizado",
+      "relist": "Sitio de AFM: publicado de nuevo"
+    },
+    "discord": {
+      "posted": "Discord: publicado",
+      "postedHelp": "Esta oferta está activa en el sitio de AFM y en Discord.",
+      "notLinked": "Discord: no publicado. Comprueba que Discord esté vinculado a tu cuenta de AFM.",
+      "notMember": "Discord: no publicado. Comprueba que la cuenta de Discord vinculada a AFM se haya unido al servidor de Discord de AFM.",
+      "rateLimited": "Discord: límite de envíos alcanzado; por ahora, esta oferta está solo en el sitio.",
+      "rateLimitedHelp": "El envío a Discord topó con el límite. La oferta en el sitio de AFM sigue activa.",
+      "failed": "Discord: falló la publicación; esta oferta está solo en el sitio.",
+      "failedHelp": "La oferta se publicó en el sitio de AFM, pero falló su anuncio en Discord.",
+      "pending": "Discord: envío pendiente",
+      "pendingHelp": "La oferta ya está activa en el sitio de AFM mientras se procesa el envío a Discord.",
+      "unknown": "Discord: no se pudo confirmar el envío; esta oferta está solo en el sitio.",
+      "notPosted": "Discord: no publicado"
+    },
+    "notUpdated": "No se aplicó el cambio",
+    "notPosted": "No publicado",
+    "websiteUnchanged": "Sitio de AFM: la oferta existente no ha cambiado",
+    "websiteNotPosted": "Sitio de AFM: no publicado",
+    "unchangedHelp": "La oferta existente no ha cambiado. Corrige el problema e inténtalo de nuevo.",
+    "notPostedHelp": "No se publicó nada. Corrige el problema e inténtalo de nuevo."
+  }
+}

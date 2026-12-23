@@ -1,0 +1,93 @@
+{
+  "title": "LICZNIK OBRAŻEŃ",
+  "windowTitle": "Licznik obrażeń AFM",
+  "metricName": "Co pokazuje licznik",
+  "rangeName": "Od kiedy liczy licznik",
+  "rangeTip": "„Ta walka” kończy się po 7 sekundach bez ciosów. „Od resetu” liczy od kliknięcia „Resetuj licznik” i przydaje się w długich walkach z przerwami.",
+  "metric": {
+    "damage": "Obrażenia",
+    "healing": "Leczenie",
+    "damageTaken": "Otrzymane obrażenia"
+  },
+  "range": {
+    "fight": "Ta walka",
+    "sinceReset": "Od resetu"
+  },
+  "allTargets": "Wszystkie cele",
+  "target": "Cel",
+  "targetTip": "Licz tylko trafienia w jednego moba i od niego, np. bossa światowego",
+  "fightTime": "Czas walki",
+  "fightTimeTip": "Czas walki drużyny: trafienia, leczenie i otrzymane trafienia wszystkich, bez przerw dłuższych niż 7 sekund",
+  "reset": "Resetuj licznik",
+  "resetShort": "Resetuj",
+  "resetTip": "Zaczyna liczyć od nowa, tutaj i w oknie licznika. Nic nie jest usuwane.",
+  "resetWindowTip": "Zaczyna liczyć od nowa. Nic nie jest usuwane.",
+  "copyTip": "Kopiuje pokazane tu top 5 jako jedną linię na czat w grze",
+  "popOutTip": "Otwiera licznik w osobnym oknie",
+  "player": "Gracz",
+  "you": "Ty",
+  "share": "Udział",
+  "dps": "DPS",
+  "hps": "HPS",
+  "takenPerSecond": "Otrzymane na sekundę",
+  "takenRate": "otrzym./s",
+  "overheal": "Overheal",
+  "large": "Duży",
+  "compact": "Kompaktowy",
+  "sizeTip": "Duży pokazuje wszystkich i opcje; kompaktowy pokazuje top 5 i ciebie",
+  "spellsTip": "Pokaż lub ukryj umiejętności tego gracza",
+  "footnote": "Kliknij gracza, żeby zobaczyć jego umiejętności. Czas walki liczy trafienia, leczenie i otrzymane trafienia każdego gracza. Przerwy dłuższe niż 7 sekund się nie liczą.",
+  "totals": {
+    "damage": "Drużyna: obrażenia {amount} · {rate} DPS · {players}",
+    "healing": "Drużyna: leczenie {amount} · {rate} HPS · {players}",
+    "damageTaken": "Drużyna: otrzymane obrażenia {amount} · {rate} otrzym./s · {players}"
+  },
+  "youRank": "Ty: #{rank} · {share}",
+  "empty": {
+    "fight": "Jeszcze bez walki. Licznik rusza, gdy ty lub ktoś z drużyny zada albo otrzyma cios.",
+    "reset": "Nic od resetu o {time}.",
+    "none": "Nie zapisano jeszcze żadnej walki.",
+    "target": "Brak trafień w cel: {target}."
+  },
+  "spells": {
+    "damage": {
+      "title": "{player} · obrażenia według umiejętności",
+      "empty": "{player}: brak zapisanych obrażeń.",
+      "hit": "Najmocniejszy cios",
+      "best5": "Najlepsze 5 s",
+      "best10": "Najlepsze 10 s",
+      "best5Tip": "Najwięcej obrażeń w dowolnych 5 sekundach, na sekundę",
+      "best10Tip": "Najwięcej obrażeń w dowolnych 10 sekundach, na sekundę"
+    },
+    "healing": {
+      "title": "{player} · leczenie według umiejętności",
+      "empty": "{player}: brak zapisanego leczenia.",
+      "hit": "Największe leczenie",
+      "best5": "Najlepsze 5 s",
+      "best10": "Najlepsze 10 s",
+      "best5Tip": "Najwięcej leczenia w dowolnych 5 sekundach, na sekundę",
+      "best10Tip": "Najwięcej leczenia w dowolnych 10 sekundach, na sekundę"
+    },
+    "damageTaken": {
+      "title": "{player} · otrzymane obrażenia według umiejętności",
+      "empty": "{player}: brak zapisanych otrzymanych obrażeń.",
+      "hit": "Najmocniejszy otrzymany cios",
+      "best5": "Najgorsze 5 s",
+      "best10": "Najgorsze 10 s",
+      "best5Tip": "Najwięcej otrzymanych obrażeń w dowolnych 5 sekundach, na sekundę",
+      "best10Tip": "Najwięcej otrzymanych obrażeń w dowolnych 10 sekundach, na sekundę"
+    },
+    "hitTip": "Największe pojedyncze trafienie",
+    "on": "{spell} → {target}",
+    "from": "{spell} od: {source}",
+    "others": "{count, plural, one {# inna umiejętność} few {# inne umiejętności} many {# innych umiejętności} other {# innej umiejętności}}",
+    "other": "Inne umiejętności",
+    "unknown": "Umiejętność {number}",
+    "autoAttack": "Autoatak",
+    "ofHealing": "{percent} leczenia",
+    "overhealTip": "Leczenie, które trafiło w cel z pełnym zdrowiem. Liczone od tej wersji; starsze sesje pokazują 0.",
+    "average": "śr. {amount}",
+    "max": "maks. {amount}",
+    "hide": "Ukryj"
+  }
+}

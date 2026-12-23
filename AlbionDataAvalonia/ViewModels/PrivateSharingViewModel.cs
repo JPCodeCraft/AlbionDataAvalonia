@@ -1,3 +1,4 @@
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Network.Models;
 using AlbionDataAvalonia.Network.Services;
 using AlbionDataAvalonia.Ui.Services;
@@ -18,7 +19,7 @@ namespace AlbionDataAvalonia.ViewModels;
 public sealed partial class PrivateSharingViewModel : ViewModelBase
 {
     public const int MaxFriends = 5;
-    private const string SignInStatus = "Sign in to manage private sharing.";
+    private static string SignInStatus => AppText.Get("settings.uploads.sharing.status.signIn");
 
     private readonly AFMUploader? afmUploader;
     private readonly IClipboardService? clipboard;
@@ -61,7 +62,7 @@ public sealed partial class PrivateSharingViewModel : ViewModelBase
     /// <summary>A status that isn't the warning about entries that couldn't be added.</summary>
     public bool HasNormalStatus => !string.IsNullOrWhiteSpace(Status) && !HasUnresolvedEntries;
 
-    public string LimitText => $"{Friends.Count} / {MaxFriends} friends";
+    public string LimitText => AppText.Get("settings.uploads.sharing.friendsHint", ("count", Friends.Count), ("max", MaxFriends));
     public string RedactedUserId => Redact(UserId);
 
     /// <summary>Called when the signed-in account changes; an empty ID means signed out.</summary>
@@ -96,7 +97,7 @@ public sealed partial class PrivateSharingViewModel : ViewModelBase
         if (string.IsNullOrWhiteSpace(value)) return;
         if (Friends.Count >= MaxFriends)
         {
-            Status = $"You can share with up to {MaxFriends} friends.";
+            Status = AppText.Get("settings.uploads.sharing.status.limit", ("max", MaxFriends));
             return;
         }
 
@@ -130,19 +131,21 @@ public sealed partial class PrivateSharingViewModel : ViewModelBase
         await RunAsync(async () =>
         {
             UnresolvedEntriesText = "";
-            Status = "Saving sharing list…";
+            Status = AppText.Get("settings.uploads.sharing.status.saving");
             var response = await afmUploader.SavePrivateOrderSharesAsync(friends);
             if (!IsCurrentUser(expectedUserId)) return;
             if (response is null)
             {
-                Status = "Could not save the friends list. Try again in a moment.";
+                Status = AppText.Get("settings.uploads.sharing.status.saveFailed");
                 return;
             }
 
             Apply(response.SharedUsers);
             UnresolvedEntriesText = string.Join(", ", response.UnresolvedEntries);
             FriendInput = "";
-            Status = response.UnresolvedEntries.Count == 0 ? "Sharing list updated." : UnableToAddMessage(response.UnresolvedEntries);
+            Status = response.UnresolvedEntries.Count == 0
+                ? AppText.Get("settings.uploads.sharing.status.saved")
+                : AppText.Get("settings.uploads.sharing.status.notAdded", ("count", response.UnresolvedEntries.Count), ("entries", UnresolvedEntriesText));
         });
     }
 
@@ -161,13 +164,13 @@ public sealed partial class PrivateSharingViewModel : ViewModelBase
             if (!IsCurrentUser(expectedUserId)) return;
             if (response is null)
             {
-                if (showStatus) Status = "Failed to load private sharing settings.";
+                if (showStatus) Status = AppText.Get("settings.uploads.sharing.status.loadFailed");
                 return;
             }
 
             Apply(response.SharedUsers);
             UnresolvedEntriesText = "";
-            if (showStatus) Status = "Private sharing settings loaded.";
+            if (showStatus) Status = AppText.Get("settings.uploads.sharing.status.loaded");
         });
     }
 
@@ -200,10 +203,6 @@ public sealed partial class PrivateSharingViewModel : ViewModelBase
         OnPropertyChanged(nameof(LimitText));
         OnPropertyChanged(nameof(CanAdd));
     }
-
-    private static string UnableToAddMessage(IReadOnlyCollection<string> entries) => entries.Count == 1
-        ? $"Unable to add {entries.First()}. Check the user ID, email or AFM username. If the entry is ambiguous, use the email instead."
-        : $"Unable to add {string.Join(", ", entries)}. Check the user IDs, emails or AFM usernames. For ambiguous entries, use email instead.";
 
     private static string DedupeKey(string value) => value.Contains('@', StringComparison.Ordinal)
         ? $"email:{value.Trim().ToLowerInvariant()}"

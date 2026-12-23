@@ -1,3 +1,5 @@
+using AFMDataClient.Core.Localization;
+using AlbionDataAvalonia.Localization;
 using System;
 using System.Globalization;
 
@@ -11,7 +13,10 @@ public static class UiFormat
 {
     private static CultureInfo Culture => CultureInfo.CurrentCulture;
 
-    /// <summary>"1 trade", "2,330 trades". Pass the plural when it isn't the singular plus "s".</summary>
+    /// <summary>
+    /// "1 trade", "2,330 trades", for Copy diagnostics, which stays in English. Screens use a text with a plural.
+    /// Pass the plural when it isn't the singular plus "s".
+    /// </summary>
     public static string Count(long count, string singular, string? plural = null) =>
         $"{Whole(count)} {Noun(count, singular, plural)}";
 
@@ -25,19 +30,27 @@ public static class UiFormat
     /// <summary>A share with one decimal: "24.6%".</summary>
     public static string Percent(double fraction) => (fraction * 100).ToString("0.0", Culture) + "%";
 
+    /// <summary>The decimals of short numbers, chosen in Settings › Trackers. The app sets it at startup and on a change.</summary>
+    public static int CompactDecimals { get; set; } = 1;
+
     /// <summary>
     /// A short number as on the AFM website: 5.6, 845, 12.3k, 345k, 12.3M, 345M, 1.2B. Whole numbers under 10 stay whole.
+    /// Each decimal more in <see cref="CompactDecimals"/> adds one digit from 1,000 up: 12.35k, 345.7k, 1.23B.
     /// </summary>
-    public static string Compact(double value)
+    public static string Compact(double value) => Compact(value, CompactDecimals);
+
+    /// <summary>A short number with its own decimals, for a chart's scale. Hundreds show one less, so widths stay about equal.</summary>
+    public static string Compact(double value, int decimals)
     {
         var size = Math.Abs(value);
+        var (tens, hundreds) = ($"F{decimals}", $"F{decimals - 1}");
         var text = size < 10 ? size.ToString(size % 1 == 0 ? "0" : "0.0", Culture)
             : size < 1_000 ? size.ToString("0", Culture)
-            : size < 100_000 ? (size / 1_000).ToString("0.0", Culture) + "k"
-            : size < 1_000_000 ? (size / 1_000).ToString("0", Culture) + "k"
-            : size < 100_000_000 ? (size / 1_000_000).ToString("0.0", Culture) + "M"
-            : size < 1_000_000_000 ? (size / 1_000_000).ToString("0", Culture) + "M"
-            : (size / 1_000_000_000).ToString("0.0", Culture) + "B";
+            : size < 100_000 ? (size / 1_000).ToString(tens, Culture) + "k"
+            : size < 1_000_000 ? (size / 1_000).ToString(hundreds, Culture) + "k"
+            : size < 100_000_000 ? (size / 1_000_000).ToString(tens, Culture) + "M"
+            : size < 1_000_000_000 ? (size / 1_000_000).ToString(hundreds, Culture) + "M"
+            : (size / 1_000_000_000).ToString(tens, Culture) + "B";
         return value < 0 ? "-" + text : text;
     }
 
@@ -48,14 +61,7 @@ public static class UiFormat
         : $"{(bytes / (1024d * 1024 * 1024)).ToString("N1", Culture)} GB";
 
     /// <summary>The two largest units: "2d 5h", "5h 22m", "12m 5s", "45s".</summary>
-    public static string Duration(TimeSpan duration)
-    {
-        duration = TimeSpan.FromSeconds(Math.Floor(Math.Max(0, duration.TotalSeconds)));
-        return duration.TotalDays >= 1 ? $"{(int)duration.TotalDays}d {duration.Hours}h"
-            : duration.TotalHours >= 1 ? $"{duration.Hours}h {duration.Minutes}m"
-            : duration.TotalMinutes >= 1 ? $"{duration.Minutes}m {duration.Seconds}s"
-            : $"{duration.Seconds}s";
-    }
+    public static string Duration(TimeSpan duration) => AppText.Texts.Duration(duration);
 
     public static string Duration(double seconds) => Duration(TimeSpan.FromSeconds(Math.Max(0, seconds)));
 
@@ -69,22 +75,20 @@ public static class UiFormat
     }
 
     /// <summary>"just now", "12 min ago", then the local time once it is an hour old.</summary>
-    public static string Ago(DateTime utc, DateTime nowUtc)
-    {
-        var age = nowUtc - utc;
-        return age < TimeSpan.FromMinutes(1) ? "just now"
-            : age < TimeSpan.FromHours(1) ? $"{(int)age.TotalMinutes} min ago"
-            : LocalShortTime(utc);
-    }
+    public static string Ago(DateTime utc, DateTime nowUtc) =>
+        nowUtc - utc < TimeSpan.FromHours(1) ? TimeAgo(utc, nowUtc) : LocalShortTime(utc);
 
     /// <summary>"just now", "25 min ago", "3h 12m ago", then "1d 4h ago", for things that can be days old.</summary>
-    public static string TimeAgo(DateTime utc, DateTime nowUtc)
+    public static string TimeAgo(DateTime utc, DateTime nowUtc) => TimeAgo(AppText.Texts, utc, nowUtc);
+
+    /// <summary>The same in a language of its own, for Copy diagnostics.</summary>
+    public static string TimeAgo(TextCatalog texts, DateTime utc, DateTime nowUtc)
     {
         var age = nowUtc - utc;
-        return age < TimeSpan.FromMinutes(1) ? "just now"
-            : age < TimeSpan.FromHours(1) ? $"{(int)age.TotalMinutes} min ago"
-            : age < TimeSpan.FromDays(1) ? $"{(int)age.TotalHours}h {age.Minutes}m ago"
-            : $"{(int)age.TotalDays}d {age.Hours}h ago";
+        return age < TimeSpan.FromMinutes(1) ? texts.Get("app.ago.now")
+            : age < TimeSpan.FromHours(1) ? texts.Get("app.ago.minutes", ("minutes", (int)age.TotalMinutes))
+            : age < TimeSpan.FromDays(1) ? texts.Get("app.ago.hours", ("hours", (int)age.TotalHours), ("minutes", age.Minutes))
+            : texts.Get("app.ago.days", ("days", (int)age.TotalDays), ("hours", age.Hours));
     }
 
     /// <summary>The local time with seconds in the user's format, such as "14:05:09" or "2:05:09 PM".</summary>

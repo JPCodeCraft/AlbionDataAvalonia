@@ -111,18 +111,15 @@ public sealed partial class ActivityPersistence
         await using var context = contextFactory();
         await using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
         var preview = await CleanupCountsAsync(context, command.Request, cancellationToken);
-        var removedSessions = new List<Guid>();
+        var removedRuns = new List<DeletedRun>();
         var removedEvents = new List<Guid>();
         var changes = new CommittedChanges();
-        var touchedPlaySessions = new HashSet<Guid>();
         while (true)
         {
             var ids = await CleanupSessions(context, command.Request).OrderBy(s => s.Id).Select(s => s.Id).Take(100).ToArrayAsync(cancellationToken);
             if (ids.Length == 0) break;
-            touchedPlaySessions.UnionWith(await context.ActivitySessions.Where(s => ids.Contains(s.Id) && s.PlaySessionId != null)
-                .Select(s => s.PlaySessionId!.Value).ToArrayAsync(cancellationToken));
+            removedRuns.AddRange(await ReadRunsToDeleteAsync(context.ActivitySessions.Where(s => ids.Contains(s.Id)), cancellationToken));
             await context.ActivitySessions.Where(s => ids.Contains(s.Id)).ExecuteDeleteAsync(cancellationToken);
-            removedSessions.AddRange(ids);
             foreach (var id in ids) changes.Sessions.Add(id);
         }
         // Remaining matches are individual events. Apply their signed contributions before
@@ -143,21 +140,22 @@ public sealed partial class ActivityPersistence
             await context.SaveChangesAsync(cancellationToken);
             context.ChangeTracker.Clear();
         }
-        changes.PlaySessions.UnionWith(touchedPlaySessions);
-        await RefreshPlaySessionsAsync(context, touchedPlaySessions, changes, cancellationToken);
+        foreach (var run in removedRuns) if (run.PlaySessionId is { } id) changes.PlaySessions.Add(id);
+        var refreshed = await RefreshPlaySessionsAsync(context, removedRuns, changes, cancellationToken);
         changes.Items |= preview.ItemPickups > 0;
         await transaction.CommitAsync(cancellationToken);
         lock (acceptedSync)
         {
-            foreach (var id in removedSessions) deletedSessions.Add(id);
+            foreach (var run in removedRuns) deletedSessions.Add(run.Id);
             foreach (var id in removedEvents) deletedEvents.Add(id);
             Interlocked.Increment(ref readVersion);
         }
-        command.Result = new(preview, removedSessions);
+        UpdateRecentPlaySessions(refreshed);
+        command.Result = new(preview, removedRuns.Select(run => run.Id).ToArray());
         NotifyCommitted(changes);
-        foreach (var id in removedSessions)
+        foreach (var run in removedRuns)
         {
-            try { SessionDeleted?.Invoke(id); } catch { }
+            try { SessionDeleted?.Invoke(run); } catch { }
         }
     }
 

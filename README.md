@@ -35,7 +35,7 @@ The client runs on anything that runs Albion Online; on macOS it needs macOS 14 
 1. Download `AFMDataClientSetup_v_x.x.x.x.exe` from the [latest release](https://github.com/JPCodeCraft/AlbionDataAvalonia/releases/latest).
 2. Run the installer. If no capture driver is installed yet, it installs WinPcap for you.
 3. The client opens when setup finishes. It starts with Windows, and closing the window keeps it running in the system tray. To quit, right-click the tray icon and choose Exit.
-4. Updates download by themselves. When one is ready, the sidebar shows **Update now**; if you don't click it, the update installs the next time the client starts.
+4. Updates download by themselves. When one is ready, the top of the window shows **Update now**; if you don't click it, the update installs the next time the client starts.
 
 If the Main tab says the capture driver is missing, click **Download Npcap**, install [Npcap](https://npcap.com/#download) with the default options, and click **Check again**.
 
@@ -114,7 +114,7 @@ Older versions don't offer **Open Anyway**. Remove the download quarantine flag 
 
 </details>
 
-The first time, the Main tab shows `Allow packet capture on this Mac` and the sidebar reads `Capture not set up`. Click **Install permissions** on the Main tab or in the sidebar, approve the administrator prompt, and let the app restart.
+The first time, the Main tab shows `Allow packet capture on this Mac` and the top of the window reads `Capture not set up`. Click **Install permissions** on the Main tab or above it, approve the administrator prompt, and let the app restart.
 
 <img width="242" height="296" alt="The macOS administrator prompt" src="https://github.com/user-attachments/assets/35751693-36b9-459e-b9a5-fbef9a356767" />
 
@@ -149,7 +149,7 @@ Open the client and start Albion Online. The **Main** tab checks each step for y
 
 If a step gets stuck, open **Not working? Troubleshooting** on the Main tab for steps for your system. **Copy diagnostics** copies a report you can paste in the [AFM Discord](https://discord.com/invite/BPmDE3zznH). It covers your setup, network adapters, uploads and recent warnings, and leaves out your character, guild, email, IP address and file paths.
 
-The sidebar always shows the current status, and the **Market orders** box below it switches between public uploads and Private mode (see [Signing in to AFM](#signing-in-to-afm)).
+The top of the window always shows the current status. Once you are signed in, the account button at the bottom left switches between public uploads and Private mode (see [Signing in to AFM](#signing-in-to-afm)).
 
 ## Activity
 
@@ -183,7 +183,7 @@ Fight time is each player's own: the seconds they hit, healed or were hit, witho
 
 **Click a player** to see their damage by spell: each spell's share, hits, average and biggest hit, plus the player's biggest hit and their best 5 and 10 seconds. With **Healing** it lists the heals and how much of the healing was overheal, which is healing that landed on someone with no room for it. Click the player again, or **Hide**, to close it.
 
-**Pop out** opens the meter in its own window, a normal window that is never drawn over the game. **Compact** shows only the top 5 and you.
+**Pop out**, or **Meter** at the top of the page, opens the meter in its own window, a normal window that is never drawn over the game. **Compact** shows only the top 5 and you.
 
 ### History
 
@@ -203,20 +203,29 @@ Loot and gathered items are valued with AFM's estimated market value (EMV). Sign
 
 ### Map
 
-Click **Open map** on the Activity page to open the map in its own window.
+Click **Map** on the Activity page to open the map in its own window.
 
 ![The map replaying a run in Wyre Forest](docs/screenshots/activity-map.png)
 
 - **Live** follows you through the zone and draws your path, kills, loot, gathering, deaths, zone exits and map icons. Choose whether they fade after 1, 5 or 15 minutes, or never.
 - **History** replays any past run. Pick it from the list and press play, or drag along the timeline. Choose how fast it plays, from 1× to 64×; it starts at 2×.
 
-### Streamer window
+### Streamer windows
 
-Click **Open streamer window** for a small window with your current session's numbers that you can capture in OBS or another streaming app. Choose what it shows, its size and a green background for chroma key in **Settings › Streamer**.
+Click **Streamer** on the Activity page for a small window with your numbers that you can capture in OBS or another streaming app. In **Settings › Streamer** you choose what it shows, its label, its size and a green background for chroma key.
+
+**Add view** gives you a second and third window, each with its own settings. Each one counts its own period:
+
+- **Current run** or **Session**: the same numbers as on the Activity page.
+- **Last X hours**: from 1 to 168 hours back.
+- **Today**: since midnight, your time.
+- **This stream**: from when you press **Start now**, also past midnight.
+
+The windows are called **AFM Streamer**, **AFM Streamer 2** and **AFM Streamer 3**, so your streaming app can tell them apart.
 
 ### Turning it off
 
-Press **Disable recording** on the Activity page, or turn off **Record activity** in **Settings › Trackers**. Your saved history stays readable. To free space, delete old sessions in **Settings › Data & backups**.
+Click **Recording** on the Activity page and choose **Disable recording**, or turn off **Record activity** in **Settings › Trackers**. Your saved history stays readable. To free space, delete old sessions in **Settings › Data & backups**.
 
 ## Trades
 
@@ -234,14 +243,14 @@ Press **Disable recording** on the Activity page, or turn off **Record activity*
 
 - **General**: the update channel (**Stable** or **Beta**), what the window does when the client starts, starting with your system, and whether minimize and close hide it in the tray.
 - **Uploads & sharing**: public or Private mode for market orders, sharing, character specs, the island tracker and upload speed.
-- **Trackers**: turn activity recording and awakened items on or off.
-- **Streamer**: what the streamer window shows.
+- **Trackers**: turn activity recording and awakened items on or off, and choose the loot value and how many decimals short numbers such as 11.3M show.
+- **Streamer**: up to three streamer windows, and what each one counts and shows.
 - **Data & backups**: storage used, deleting old history, and automatic backups.
 - **About**: your version, links, and a diagnostics mode for bug reports.
 
 ## Signing in to AFM
 
-Everything above works without an account, and public uploads to AODP never need one. Click **Sign in** in the sidebar and sign in with Google to also:
+Everything above works without an account, and public uploads to AODP never need one. Click the account button at the bottom left, then **Sign in**, and use your Google account to also:
 
 - use **Private mode**, which sends your buy and sell orders only to AFM for your flipper and website price tools instead of AODP. Market history, gold prices, bandit events and festivities stay public. You can share your private orders with other AFM users, or with up to five friends who add each other in **Settings › Uploads & sharing**;
 - upload your character specs to the AFM website;

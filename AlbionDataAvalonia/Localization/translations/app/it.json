@@ -1,0 +1,126 @@
+{
+  "window": {
+    "starting": "Avvio di Albion Data Client…",
+    "version": "Versione dell’app {version}"
+  },
+  "pages": {
+    "main": "Home",
+    "activity": "Attività",
+    "awakened": "Risvegliati",
+    "trades": "Scambi",
+    "settings": "Impostazioni",
+    "logs": "Log"
+  },
+  "tray": {
+    "show": "Mostra finestra",
+    "exit": "Esci"
+  },
+  "update": {
+    "ready": "Aggiornamento pronto",
+    "updateNow": "Aggiorna ora",
+    "updating": "Aggiornamento…",
+    "readyMessage": "La versione {version} si installa al prossimo avvio del client.",
+    "hint": "Chiude il client, installa l’aggiornamento e lo riapre.",
+    "availableTitle": "Aggiornamento disponibile",
+    "availableHeading": "Aggiornamento disponibile ({channel})",
+    "availableText": "È disponibile la versione {version}. Gli aggiornamenti automatici non sono supportati su questa piattaforma: scarica e installa la nuova versione a mano.",
+    "openReleases": "Apri le release",
+    "restartTitle": "Riavvio necessario",
+    "failedHeading": "Aggiornamento alla versione {version} non riuscito",
+    "failedText": "La registrazione si è fermata durante la preparazione dell’aggiornamento. L’app si chiuderà. Riapri AFM per riprendere la registrazione e riprovare l’aggiornamento.",
+    "closeApp": "Chiudi app"
+  },
+  "diagnostics": {
+    "on": "Diagnostica attiva",
+    "hint": "Ogni pacchetto usato dal client viene scritto in un file di diagnostica. Disattivala in Impostazioni › Info o nella scheda Log."
+  },
+  "macPermissions": {
+    "install": "Installa permessi",
+    "update": "Aggiorna permessi",
+    "installing": "Installazione...",
+    "hint": "Avvia la configurazione inclusa per la cattura dei pacchetti su macOS, con la richiesta di amministratore di Apple."
+  },
+  "account": {
+    "signedIn": "Accesso eseguito",
+    "signedOut": "Accesso non eseguito",
+    "signedOutHint": "Gli invii pubblici ad AODP funzionano lo stesso.",
+    "signIn": "Accedi",
+    "signInHint": "Accedi con Google per inviare gli ordini di mercato ad AFM in privato, inviare le tue spec e seguire la tua isola.",
+    "signInWithGoogle": "Accedi con Google",
+    "notNow": "Non ora",
+    "cardTitle": "Accedi per ottenere di più da AFM",
+    "cardText": "Gratis con il tuo account Google.",
+    "benefits": {
+      "loot": "Valore del bottino",
+      "lootText": "I prezzi di AFM per il bottino a cui il gioco non ha ancora dato un valore.",
+      "orders": "Ordini di mercato privati",
+      "ordersText": "I tuoi ordini nel flipper e negli strumenti di prezzo, senza renderli pubblici.",
+      "specs": "Le tue spec e la tua isola",
+      "specsText": "Le tue spec compaiono sul sito AFM e i lotti della tua isola vengono registrati."
+    },
+    "signOut": "Esci",
+    "openBrowser": "Riapri il browser",
+    "copyLink": "Copia link di accesso",
+    "preparing": "Preparazione dell’accesso con Google...",
+    "waiting": "In attesa dell’accesso con Google nel browser...",
+    "notOpened": "AFM non è riuscito ad aprire il browser. Copia il link di accesso e aprilo in un browser su questo computer.",
+    "linkCopied": "Link di accesso copiato. Aprilo in un browser su questo computer.",
+    "linkNotCopied": "Impossibile copiare il link di accesso. Usa invece Riapri il browser.",
+    "linkNotReady": "Il link di accesso non è ancora pronto.",
+    "canceling": "Annullamento dell’accesso...",
+    "canceled": "Accesso annullato.",
+    "timedOut": "Tempo per l’accesso scaduto. Riprova.",
+    "failed": "Accesso non riuscito. Controlla la connessione e riprova.",
+    "denied": "L’accesso con Google è stato annullato o negato.",
+    "noPort": "AFM non è riuscito a riservare una porta locale per l’accesso. Chiudi le altre istanze di AFM e riprova."
+  },
+  "orders": {
+    "title": "ORDINI DI MERCATO",
+    "public": "Invii pubblici",
+    "private": "Modalità privata",
+    "privateHint": "Invia gli ordini di acquisto e di vendita ad AFM, per il tuo flipper e gli strumenti di prezzo del sito, invece che ad AODP. La condivisione segue le opzioni qui sotto. Cronologia di mercato, prezzi dell’oro, Assalti dei Banditi e festività restano pubblici. Richiede l’accesso.",
+    "share": "Condividi con altri utenti AFM",
+    "shareHint": "Gli altri utenti AFM possono usare i tuoi ordini di mercato nel flipper e negli strumenti di prezzo del sito. Questi ordini non vanno ad AODP. Se disattivi la condivisione, i nuovi invii non vengono più condivisi. I riepiloghi dei prezzi già condivisi mantengono la loro scadenza, al massimo due giorni.",
+    "friends": "Condividi con gli amici",
+    "friendsHint": "Condividi gli ordini di mercato con un massimo di cinque persone in Impostazioni › Invii e condivisione, solo se vi siete aggiunti a vicenda. Possono usarli nel flipper e negli strumenti di prezzo del sito. Se disattivi la condivisione, i nuovi invii non vengono più condivisi. I riepiloghi dei prezzi già condivisi mantengono la loro scadenza, al massimo due giorni.",
+    "more": "Altre impostazioni di invio ›"
+  },
+  "words": {
+    "any": "Qualsiasi",
+    "all": "Tutti",
+    "unknown": "Sconosciuto",
+    "unavailable": "Non disponibile",
+    "notRecorded": "Non registrato"
+  },
+  "ago": {
+    "now": "proprio ora",
+    "minutes": "{minutes} min fa",
+    "hours": "{hours}h {minutes}m fa",
+    "days": "{days}g {hours}h fa"
+  },
+  "rates": {
+    "perHour": "{amount} / ora",
+    "perHourShort": "{amount} / h",
+    "dps": "{amount} DPS",
+    "hps": "{amount} HPS"
+  },
+  "csv": {
+    "title": "Esporta in CSV",
+    "text": "Scegli il separatore CSV e il simbolo decimale per questa esportazione.",
+    "detected": "Rilevato da {region}: separatore “{separator}”, decimale “{decimal}”.",
+    "separator": "Separatore",
+    "decimal": "Simbolo decimale",
+    "noSeparator": "Inserisci un separatore.",
+    "noDecimal": "Inserisci un simbolo decimale.",
+    "same": "Separatore e simbolo decimale devono essere diversi.",
+    "files": "File CSV",
+    "preview": "Anteprima: {example}",
+    "previewEmpty": "Anteprima: inserisci entrambi i valori per vedere un esempio.",
+    "space": "spazio"
+  },
+  "actions": {
+    "close": "Chiudi",
+    "continue": "Continua",
+    "save": "Salva"
+  }
+}

@@ -1,5 +1,7 @@
+using AFMDataClient.Core.Localization;
 using AlbionDataAvalonia.Activity;
 using AlbionDataAvalonia.Activity.Models;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Ui;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -23,12 +25,12 @@ public sealed record ActivityDetailHeader
 {
     public static readonly ActivityDetailHeader Empty = new();
 
-    public string Title { get; init; } = "Select a session";
+    public string Title { get; init; } = AppText.Get("activity.history.select");
     public string MapMetadataText { get; init; } = "";
     // Several combined sessions name the span they cover.
     public string SelectionText { get; init; } = "";
     // "Session 56m 43s · Combat 13m 35s": the label is dim, the value bright.
-    public string TimeLabel { get; init; } = "Session";
+    public string TimeLabel { get; init; } = AppText.Get("activity.period.session");
     public string TimeValue { get; init; } = "";
     public string CombatTimeValue { get; init; } = "";
     public string RunsText { get; init; } = "";
@@ -44,10 +46,10 @@ public sealed record ActivityDetailHeader
     public bool HasMultipleRuns { get; init; }
     public bool HasEncounterOrMap { get; init; }
     public bool HasPlayer { get; init; }
-    public string ClearSelectionText { get; init; } = "All encounters";
+    public string ClearSelectionText { get; init; } = AppText.Get("activity.history.allEncounters");
     public bool CanShowOnMap { get; init; }
     public bool CanDelete { get; init; }
-    public string DeleteButtonText { get; init; } = "Delete session…";
+    public string DeleteButtonText { get; init; } = AppText.Get("activity.history.deleteSession");
     public bool CanExportLoot { get; init; }
 
     public bool HasMapMetadata => MapMetadataText.Length > 0;
@@ -57,7 +59,7 @@ public sealed record ActivityDetailHeader
     public bool HasScopeText => ScopeText.Length > 0;
     public bool HasTags => TagsText.Length > 0;
     public bool HasDetailedHistory => !IsImported;
-    public string ImportedText => IsImported ? "Imported gathering totals" : "";
+    public string ImportedText => IsImported ? AppText.Get("activity.history.importedText") : "";
 }
 
 /// <summary>
@@ -89,7 +91,7 @@ public partial class ActivityHistoryViewModel : ObservableObject, IDisposable
     [ObservableProperty] private ActivityDetailHeader detail = ActivityDetailHeader.Empty;
     [ObservableProperty] private ActivitySummaryPresentation detailSummary = ActivitySummaryPresentation.Empty;
     // Whose loot and gathering the Loot and Gathering tabs show.
-    [ObservableProperty] private Option<ActivityScope> selectedSessionLootScope = new(ActivityScope.Personal, "Personal");
+    [ObservableProperty] private Option<ActivityScope> selectedSessionLootScope = null!;
     [ObservableProperty] private ObservableCollection<ActivitySessionRow> sessions = new();
     [ObservableProperty] private ObservableCollection<ActivityEncounterRow> encounters = new();
     // The Players, Mobs, grouped Loot and Party tables reload on every refresh while a session records. Each keeps
@@ -136,6 +138,7 @@ public partial class ActivityHistoryViewModel : ObservableObject, IDisposable
     internal ActivityHistoryViewModel(ActivityViewModel page)
     {
         this.page = page;
+        selectedSessionLootScope = Filters.LootScopeFor(Filters.SelectedScope);
         ChatCopy = new ActivityChatCopy(page.Clipboard);
         page.Export.PropertyChanged += OnExportChanged;
         if (page.Tracker is { } tracker) tracker.Spells.Loaded += OnSpellsLoaded;
@@ -143,7 +146,7 @@ public partial class ActivityHistoryViewModel : ObservableObject, IDisposable
 
     public ActivityChatCopy ChatCopy { get; }
     private static readonly Option<ActivityMeterMetric>[] BreakdownMetrics =
-        [new(ActivityMeterMetric.Damage, "Damage"), new(ActivityMeterMetric.Healing, "Healing"), new(ActivityMeterMetric.DamageTaken, "Damage taken")];
+        [new(ActivityMeterMetric.Damage, AppText.Get("meter.metric.damage")), new(ActivityMeterMetric.Healing, AppText.Get("meter.metric.healing")), new(ActivityMeterMetric.DamageTaken, AppText.Get("meter.metric.damageTaken"))];
     public IReadOnlyList<Option<ActivityMeterMetric>> BreakdownMetricOptions => BreakdownMetrics;
     private (string ActorId, ActivityPlayerDetail Detail)? playerDetail;
 
@@ -186,49 +189,53 @@ public partial class ActivityHistoryViewModel : ObservableObject, IDisposable
             : combined.SelectMany(row => row.PartyMembers).Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.OrdinalIgnoreCase).ToArray();
         return new()
         {
-            Title = map is not null ? map.Name : SelectedEncounter is { } encounter ? $"Encounter {encounter.Number} · {encounter.Classification}"
-                : combined is not null ? $"{combined.Count:N0} sessions" : SelectedSession?.Title ?? SelectedPlaySession?.Title ?? "Select a session",
+            Title = map is not null ? map.Name : SelectedEncounter is { } encounter ? AppText.Get("activity.history.encounter", ("number", encounter.Number), ("kind", encounter.Classification))
+                : combined is not null ? AppText.Get("activity.counts.sessions", ("count", combined.Count)) : SelectedSession?.Title ?? SelectedPlaySession?.Title ?? AppText.Get("activity.history.select"),
             MapMetadataText = map?.DetailsText ?? "",
             SelectionText = combined is null ? "" : CombinedText(combined, imported),
-            TimeLabel = map is not null ? "Recorded" : imported ? "Duration" : SelectedEncounter is not null ? "Combat" : SelectedSession is not null ? "Run" : "Session",
+            TimeLabel = map is not null ? AppText.Get("activity.history.recorded") : imported ? AppText.Get("activity.history.duration") : SelectedEncounter is not null ? AppText.Get("activity.current.combat")
+                : SelectedSession is not null ? AppText.Get("activity.period.run") : AppText.Get("activity.period.session"),
             TimeValue = map is not null ? map.DurationText : SelectedEncounter is { } selected ? selected.DurationText
                 : SelectedSession is { } run ? run.DurationText : UiFormat.Duration(rates.DurationSeconds),
             CombatTimeValue = imported || SelectedEncounter is not null ? "" : UiFormat.Duration(rates.CombatDurationSeconds),
-            RunsText = UiFormat.Count(Sessions.Count, "run"),
-            ScopeText = $"{SelectedPlayer?.Name ?? ""}{(isPartial ? $"{(SelectedPlayer is null ? "" : " · ")}Incomplete recording" : "")}",
+            RunsText = AppText.Get("activity.counts.runs", ("count", Sessions.Count)),
+            ScopeText = string.Join(UiText.Separator, new[] { SelectedPlayer?.Name, isPartial ? AppText.Get("activity.history.incomplete") : null }.Where(text => text is not null)),
             TagsText = map is not null ? ActivityDisplay.Tags(DetailSummary.Summary.Tags)
                 : SelectedSession is { } row ? ActivityDisplay.Tags(ActivityProjection.GetSummary(row.Source, Filters.Scope).Tags)
                 : combined is not null ? ActivityDisplay.Tags(combined.Aggregate(ActivityTags.None, (tags, row) => tags | row.Summary.Tags))
                 : SelectedPlaySession?.TagsText ?? "",
             PartyText = ActivityPartyText.With(partyMembers),
             PartyDetailsText = partyMembers.Count == 0 ? ""
-                : $"Party members in {(combined is null ? "this session" : "these sessions")} ({partyMembers.Count:N0})\n{ActivityPartyText.Members(partyMembers)}",
+                : (combined is null ? AppText.Get("activity.party.inSession", ("count", partyMembers.Count)) : AppText.Get("activity.party.inSessions", ("count", partyMembers.Count))) + "\n" + ActivityPartyText.Members(partyMembers),
             IsImported = imported,
-            ImportedTooltipText = imported
-                ? "Imported totals only: no pickup times or combat." + (LegacyImportInfo?.HasMismatch == true ? $" Saved totals: {LegacyImportInfo.OriginalTotalAmount:N0} items, EMV {LegacyImportInfo.OriginalTotalValue:N0}; item rows differ." : "") : "",
+            ImportedTooltipText = !imported ? ""
+                : LegacyImportInfo?.HasMismatch != true ? AppText.Get("activity.history.importedTip")
+                : AppText.Texts.Sentences(AppText.Get("activity.history.importedTip"), AppText.Get("activity.history.importedMismatch",
+                    ("items", UiFormat.Whole(LegacyImportInfo.OriginalTotalAmount)), ("value", UiFormat.Whole(LegacyImportInfo.OriginalTotalValue)))),
             HasRun = SelectedSession is not null,
             HasMultipleRuns = Sessions.Count > 1,
             HasEncounterOrMap = SelectedEncounter is not null || map is not null,
             HasPlayer = SelectedPlayer is not null,
-            ClearSelectionText = map is not null ? "All maps" : "All encounters",
+            ClearSelectionText = map is not null ? AppText.Get("activity.history.allMaps") : AppText.Get("activity.history.allEncounters"),
             CanShowOnMap = page.MapWindow is not null && MapRunId is not null,
             CanDelete = CanDeleteSelection,
-            DeleteButtonText = SelectedSession is not null ? "Delete run…" : "Delete session…",
+            DeleteButtonText = SelectedSession is not null ? AppText.Get("activity.history.deleteRun") : AppText.Get("activity.history.deleteSession"),
             CanExportLoot = CanExportSessionLoot,
             // One time axis can't show sessions days apart.
             HasCharts = !imported && combined is null,
-            ChartsTip = combined is null ? null : "Charts show one session at a time"
+            ChartsTip = combined is null ? null : AppText.Get("activity.history.chartsTip")
         };
     }
 
     // The span the combined sessions cover, and what imported ones among them add.
     private static string CombinedText(IReadOnlyList<ActivityPlaySessionRow> rows, bool allImported)
     {
-        var text = $"{UiFormat.LocalDateTime(rows.Min(row => ActivityPlaySessionRow.StartOf(row.Header)))} to " +
-            (rows.Any(row => row.IsOpen) ? "now" : UiFormat.LocalDateTime(rows.Max(row => ActivityPlaySessionRow.EndOf(row.Header))));
+        var from = UiFormat.LocalDateTime(rows.Min(row => ActivityPlaySessionRow.StartOf(row.Header)));
+        var text = rows.Any(row => row.IsOpen) ? AppText.Get("activity.history.rangeNow", ("from", from))
+            : AppText.Get("activity.history.range", ("from", from), ("to", UiFormat.LocalDateTime(rows.Max(row => ActivityPlaySessionRow.EndOf(row.Header)))));
         var imported = rows.Count(row => row.IsImported);
         return allImported || imported == 0 ? text
-            : $"{text} · {UiFormat.Count(imported, "imported session")} {(imported == 1 ? "adds" : "add")} gathering totals only";
+            : text + UiText.Separator + AppText.Get("activity.history.importedAdded", ("count", imported));
     }
 
     private void OnExportChanged(object? sender, PropertyChangedEventArgs args)
@@ -277,8 +284,18 @@ public partial class ActivityHistoryViewModel : ObservableObject, IDisposable
         ++historyChangeVersion; ++detailChangeVersion;
         ++sessionListVersion; ++detailVersion;
         ResetEventPages();
-        if (SelectedSessionLootScope.Value != ActivityScope.AllObserved) SelectedSessionLootScope = scope;
+        if (SelectedSessionLootScope.Value != ActivityScope.AllObserved) SelectedSessionLootScope = Filters.LootScopeFor(scope);
         UpdateDetail();
+    }
+
+    // Rows keep their texts while their data stays the same, so the lists are read again for the new decimals.
+    internal void OnNumberDecimalsChanged()
+    {
+        foreach (var row in PlaySessions) row.RefreshNumbers();
+        foreach (var row in Sessions) row.RefreshNumbers();
+        foreach (var row in Encounters) row.RefreshNumbers();
+        ResetEventPages();
+        ++detailChangeVersion; ++detailDataVersion;
     }
 
     internal void OnCategoriesChanged()
@@ -563,8 +580,10 @@ public partial class ActivityHistoryViewModel : ObservableObject, IDisposable
     {
         var fished = rows.Where(row => row.Source == ActivityResourceMethod.Fishing).Sum(row => row.Quantity - row.TrashedQuantity);
         var value = rows.Sum(row => row.KnownValue);
-        return $"Gathered {UiFormat.Compact(rows.Sum(row => row.Quantity - row.TrashedQuantity))}" + (fished > 0 ? $" ({UiFormat.Compact(fished)} fished)" : "") +
-            $" · EMV {(value == 0 && rows.Any(row => row.MissingPriceItems > 0) ? UiText.Unavailable : UiFormat.Compact(value))}";
+        var amount = UiFormat.Compact(rows.Sum(row => row.Quantity - row.TrashedQuantity));
+        var emv = value == 0 && rows.Any(row => row.MissingPriceItems > 0) ? UiText.Unavailable : UiFormat.Compact(value);
+        return fished > 0 ? AppText.Get("activity.gathered.totalFished", ("amount", amount), ("fished", UiFormat.Compact(fished)), ("value", emv))
+            : AppText.Get("activity.gathered.total", ("amount", amount), ("value", emv));
     }
 
     private async Task LoadTimelineAsync(bool append, long? version = null, bool refresh = false)
@@ -796,9 +815,10 @@ public partial class ActivityHistoryViewModel : ObservableObject, IDisposable
         var target = SelectedPlayerTarget?.Value;
         var query = DetailQuery() with { ActorKey = null, Scope = ActivityScope.Party, CombatTarget = target };
         var title = SelectedEncounter is { } fight
-            ? $"Fight {fight.Source.Number}" + (string.IsNullOrWhiteSpace(fight.Source.LocationName) ? "" : $", {fight.Source.LocationName}")
-            : SelectedSession?.Title ?? (IsCombined ? $"{selectedPlaySessions.Count} sessions" : SelectedPlaySession.Title);
-        if (target is not null) title += $" · {target}";
+            ? string.IsNullOrWhiteSpace(fight.Source.LocationName) ? AppText.Get("activity.chat.fight", ("number", fight.Source.Number))
+                : AppText.Get("activity.chat.fightIn", ("number", fight.Source.Number), ("place", fight.Location))
+            : SelectedSession?.Title ?? (IsCombined ? AppText.Get("activity.counts.sessions", ("count", selectedPlaySessions.Count)) : SelectedPlaySession.Title);
+        if (target is not null) title += $" · {GameNames.Current.Mob(target)}";
         var totals = persistence.GetPlayersAsync(query);
         var seconds = persistence.GetCombatDurationSecondsAsync(query);
         await Task.WhenAll(totals, seconds);
@@ -817,8 +837,12 @@ public partial class ActivityHistoryViewModel : ObservableObject, IDisposable
         if (page.Dialogs is not { } dialogs || page.Persistence is not { } persistence || !CanDeleteSelection) return;
         var runId = SelectedSession?.Id;
         var playSessionId = SelectedPlaySession?.Id;
-        var (label, target) = SelectedSession is { } run ? ("run", $"run “{run.Title}”") : ("session", $"session “{SelectedPlaySession?.Title}”");
-        if (!await dialogs.ConfirmAsync($"Delete {label}?", $"Delete the {target} and all activity in it? This cannot be undone.", $"Delete {label}")
+        var confirmed = SelectedSession is { } run
+            ? dialogs.ConfirmAsync(AppText.Get("activity.history.deleteRunTitle"), AppText.Get("activity.history.deleteRunText", ("title", run.Title)),
+                AppText.Get("activity.history.deleteRunConfirm"))
+            : dialogs.ConfirmAsync(AppText.Get("activity.history.deleteSessionTitle"), AppText.Get("activity.history.deleteSessionText", ("title", SelectedPlaySession?.Title)),
+                AppText.Get("activity.history.deleteSessionConfirm"));
+        if (!await confirmed
             || (SelectedPlaySession?.Id, SelectedSession?.Id) != (playSessionId, runId) || !CanDeleteSelection) return;
         await page.RunSafelyAsync(async () =>
         {

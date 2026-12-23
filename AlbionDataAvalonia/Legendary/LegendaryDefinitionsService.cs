@@ -1,3 +1,4 @@
+using AFMDataClient.Core.Localization;
 using AlbionDataAvalonia.Legendary.Models;
 using AlbionDataAvalonia.ReferenceData;
 using Serilog;
@@ -14,7 +15,7 @@ namespace AlbionDataAvalonia.Legendary;
 public sealed class LegendaryDefinitionsService
 {
     private const string DefinitionsUrl = "https://cdn.albionfreemarket.com/ao-bin-dumps/legendaryitems.json";
-    // English only: the merged file carries every language and is 15 times larger for the same names.
+    // One language per file: the merged file carries every language and is 15 times larger for the same names.
     private const string LocalizationUrl = "https://cdn.albionfreemarket.com/AlbionLocalization/processed_localization/en-US.json";
     private const string ItemsUrl = "https://cdn.albionfreemarket.com/AlbionLocalization/processed_items.json";
     private const string SpellsUrl = "https://cdn.albionfreemarket.com/AlbionLocalization/processed_spells.json";
@@ -56,19 +57,22 @@ public sealed class LegendaryDefinitionsService
         try
         {
             var definitionsTask = ReferenceDataLoader.Shared.LoadAsync(DefinitionsUrl, ValidateDefinitions, cancellationToken);
-            var localizationTask = LoadUsNamesAsync(cancellationToken);
+            var localizationTask = LoadNamesAsync(LocalizationUrl, cancellationToken);
+            var gameNames = GameNames.Current;
+            var localizedNamesTask = gameNames.Language == AppLanguages.English ? localizationTask : LoadNamesAsync(gameNames.TextsUrl, cancellationToken);
             var itemPowersTask = LoadItemPowersAsync(cancellationToken);
             var spellEffectsTask = LoadSpellEffectsAsync(cancellationToken);
             var gameDataTask = LoadGameDataAsync(cancellationToken);
 
-            await Task.WhenAll(definitionsTask, localizationTask, itemPowersTask, spellEffectsTask, gameDataTask).ConfigureAwait(false);
+            await Task.WhenAll(definitionsTask, localizationTask, localizedNamesTask, itemPowersTask, spellEffectsTask, gameDataTask).ConfigureAwait(false);
             var json = await definitionsTask.ConfigureAwait(false);
             var usNames = await localizationTask.ConfigureAwait(false);
+            var localizedNames = await localizedNamesTask.ConfigureAwait(false);
             var itemPowers = await itemPowersTask.ConfigureAwait(false);
             var spellEffects = await spellEffectsTask.ConfigureAwait(false);
             var gameData = await gameDataTask.ConfigureAwait(false);
 
-            snapshot = Parse(json, usNames, spellEffects, itemPowers, gameData);
+            snapshot = Parse(json, usNames, localizedNames, spellEffects, itemPowers, gameData);
             Log.Debug(
                 "Loaded {TraitCount} legendary traits. US names: {UsNameCount}; item powers: {ItemPowerCount}; spell effects: {SpellEffectCount}; quality bonuses: {QualityBonusCount}",
                 snapshot.Traits.Count,
@@ -210,7 +214,7 @@ public sealed class LegendaryDefinitionsService
     private static string ValidateDefinitions(string json)
     {
         var empty = LegendaryDefinitionsSnapshot.Empty;
-        var definitions = Parse(json, empty.UsNames,
+        var definitions = Parse(json, empty.UsNames, empty.UsNames,
             new Dictionary<string, LegendaryTraitEffectDefinition>(), empty.ItemPowers, GameDataLookup.Empty);
         if (definitions.Traits.Count == 0 || definitions.TraitVariables.Count == 0
             || definitions.RatingScalings.Count == 0 || definitions.ItemBaseTraits.Count == 0)
@@ -220,15 +224,15 @@ public sealed class LegendaryDefinitionsService
         return json;
     }
 
-    private async Task<IReadOnlyDictionary<string, string>> LoadUsNamesAsync(CancellationToken cancellationToken)
+    private async Task<IReadOnlyDictionary<string, string>> LoadNamesAsync(string url, CancellationToken cancellationToken)
     {
         try
         {
-            return await ReferenceDataLoader.Shared.LoadAsync(LocalizationUrl, ParseUsNames, cancellationToken).ConfigureAwait(false);
+            return await ReferenceDataLoader.Shared.LoadAsync(url, ParseNames, cancellationToken).ConfigureAwait(false);
         }
         catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
         {
-            Log.Warning(ex, "Failed to load US legendary localization from {LocalizationUrl}", LocalizationUrl);
+            Log.Warning(ex, "Failed to load legendary localization from {LocalizationUrl}", url);
             return new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         }
     }
@@ -277,6 +281,7 @@ public sealed class LegendaryDefinitionsService
     private static LegendaryDefinitionsSnapshot Parse(
         string json,
         IReadOnlyDictionary<string, string> usNames,
+        IReadOnlyDictionary<string, string> localizedNames,
         IReadOnlyDictionary<string, LegendaryTraitEffectDefinition> spellEffects,
         IReadOnlyDictionary<string, LegendaryItemPowerDefinition> itemPowers,
         GameDataLookup gameData)
@@ -320,13 +325,11 @@ public sealed class LegendaryDefinitionsService
             }
             nameKey ??= string.Empty;
             var normalizedNameKey = NormalizeKey(nameKey);
-            var usName = usNames.TryGetValue(normalizedNameKey, out var localizedName)
-                && !string.IsNullOrWhiteSpace(localizedName)
-                    ? localizedName
-                    : id;
+            var usName = usNames.GetValueOrDefault(normalizedNameKey, id);
             spellEffects.TryGetValue(spell, out var effect);
             traits[id] = new LegendaryTraitDefinition(
                 usName,
+                localizedNames.GetValueOrDefault(normalizedNameKey, usName),
                 effect,
                 GetString(traitElement, "@rarity"),
                 GetString(traitElement, "@var1config"));
@@ -377,8 +380,8 @@ public sealed class LegendaryDefinitionsService
             itemBaseTraits);
     }
 
-    // The English file maps each lower-case key to its text, or to the key itself when a text has no English.
-    private static IReadOnlyDictionary<string, string> ParseUsNames(string json)
+    // Each language's file maps a lower-case key to its text, or to the key itself when a text has no English.
+    private static IReadOnlyDictionary<string, string> ParseNames(string json)
     {
         using var document = JsonDocument.Parse(json);
         var usNames = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -397,7 +400,7 @@ public sealed class LegendaryDefinitionsService
         }
         if (usNames.Count == 0)
         {
-            throw new InvalidDataException("Legendary localization contains no relevant US names.");
+            throw new InvalidDataException("Legendary localization contains no relevant names.");
         }
         return usNames;
     }

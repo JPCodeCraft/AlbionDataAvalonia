@@ -1,0 +1,304 @@
+{
+  "general": {
+    "tab": "Umum",
+    "language": {
+      "caption": "BAHASA",
+      "sameComputer": "Sama dengan komputer ini: {language}",
+      "restartHint": "Buka ulang client untuk melihatnya dalam {language}.",
+      "restart": "Buka ulang sekarang"
+    },
+    "updates": {
+      "caption": "UPDATE",
+      "channel": "Kanal update",
+      "stable": "Stabil",
+      "beta": "Beta",
+      "stableHint": "Hanya versi stabil.",
+      "betaHint": "Versi beta datang lebih dulu dan bisa punya bug."
+    },
+    "startup": {
+      "caption": "SAAT DIBUKA",
+      "whenStarts": "Saat client dibuka",
+      "whenStartsHint": "Capture tetap jalan di semua mode.",
+      "showWindow": "Tampilkan jendela",
+      "minimize": "Minimalkan ke taskbar",
+      "hideInTray": "Sembunyikan di tray",
+      "withWindows": "Mulai bersama Windows",
+      "withWindowsHint": "Buka AFM Data Client saat kamu masuk ke Windows."
+    },
+    "window": {
+      "caption": "TOMBOL JENDELA",
+      "minimizeToTray": "Minimalkan ke tray",
+      "minimizeToTrayHint": "Jendela hilang dari taskbar. Buka lagi dari ikon tray.",
+      "closeToTray": "Tutup ke tray",
+      "closeToTrayHint": "Client tetap berjalan. Keluar lewat menu ikon tray."
+    }
+  },
+  "uploads": {
+    "tab": "Unggahan & berbagi",
+    "signedOut": "Belum masuk. Data pasar diunggah ke Albion Online Data Project. Masuk untuk memakai mode privat, berbagi, dan fitur akun AFM.",
+    "orders": {
+      "caption": "PESANAN PASAR",
+      "public": "Publik",
+      "publicHint": "Pesanan beli dan jual dikirim ke Albion Online Data Project, dan bisa dipakai situs atau sheet mana pun.",
+      "private": "Mode privat",
+      "privateHint": "Pesanan hanya dikirim ke AFM, untuk flipper dan tool harga milikmu di situs web. Riwayat pasar, harga emas, event bandit, dan perayaan tetap publik."
+    },
+    "sharing": {
+      "caption": "BERBAGI DALAM MODE PRIVAT",
+      "users": "Bagikan ke pengguna AFM lain",
+      "usersHint": "Pengguna AFM lain bisa memakai pesananmu di flipper dan tool harga. Pesanan ini tidak dikirim ke AODP.",
+      "friends": "Bagikan ke teman",
+      "friendsHint": "Maksimal lima orang, setelah kalian saling menambahkan. {count} / {max} teman",
+      "friendInput": "ID pengguna, email, atau nama pengguna AFM",
+      "friendInputName": "Teman yang ditambahkan",
+      "add": "Tambah",
+      "remove": "Hapus dari daftar berbagi",
+      "yourId": "Teman menambahkanmu dengan ID-mu",
+      "copyId": "Salin ID penggunamu",
+      "turnOffNote": "Kalau berbagi dimatikan, unggahan bersama yang baru berhenti. Ringkasan yang sudah kamu bagikan kedaluwarsa dalam dua hari.",
+      "status": {
+        "signIn": "Masuk untuk mengatur berbagi privat.",
+        "limit": "{max, plural, other {Kamu bisa berbagi dengan maksimal # teman.}}",
+        "saving": "Menyimpan daftar berbagi…",
+        "saveFailed": "Daftar teman tidak bisa disimpan. Coba lagi sebentar lagi.",
+        "saved": "Daftar berbagi diperbarui.",
+        "loadFailed": "Gagal memuat pengaturan berbagi privat.",
+        "loaded": "Pengaturan berbagi privat dimuat.",
+        "notAdded": "{count, plural, other {Tidak bisa menambahkan {entries}. Cek ID pengguna, email, atau nama pengguna AFM. Kalau ada yang ambigu, pakai email saja.}}"
+      }
+    },
+    "account": {
+      "caption": "AKUN AFM",
+      "specs": "Unggah spesialisasi karakter",
+      "specsHint": "Spesialisasimu muncul di situs web AFM.",
+      "island": "Pelacak pulau",
+      "islandHint": "Melacak petak pulau dan panen pertanian untuk akun AFM kamu. Setelah dinyalakan lagi, keluar dan masuk lagi ke pulaumu."
+    },
+    "speed": {
+      "caption": "KECEPATAN UNGGAH",
+      "parallelUploads": "Unggahan paralel",
+      "parallelUploadsHint": "Makin banyak unggahan paralel, makin cepat antrean habis, tapi makin banyak CPU terpakai untuk proof-of-work di setiap unggahan."
+    }
+  },
+  "trackers": {
+    "tab": "Pelacak",
+    "activity": {
+      "caption": "AKTIVITAS",
+      "record": "Catat aktivitas",
+      "recordHint": "Menyimpan pertempuran, gathering, memancing, dan loot ke sesi lokal.",
+      "decimals": "Desimal di angka singkat",
+      "decimalsHint": "Perak, ketenaran, damage, dan jumlah item di Aktivitas, misalnya {example}. Angka ratusan tampil dengan satu desimal lebih sedikit: {hundredsExample}.",
+      "sessions": "Cara kerja sesi",
+      "sessionsText": "Pertempuran, gathering, memancing, dan loot disimpan bersama dalam sesi lokal. Sesi dimulai saat kamu keluar dari kota, Rest, Kota Portal, atau persembunyian menuju dunia terbuka, dungeon, atau Kabut, atau saat kamu menekan Mulai sesi di halaman Aktivitas. Apa pun yang kamu lakukan di kota tidak memulai sesi. Waktunya berjalan sampai kamu menekan Akhiri sesi, ganti karakter, atau mematikan pencatatan, atau sampai kamu tidak bergerak selama 30 menit. Keluar dari game atau menutup aplikasi menjeda sesi, dan sesi berlanjut kalau kamu kembali dalam 30 menit. Setiap dungeon, kunjungan ke Kabut, atau perjalanan di dunia terbuka adalah satu run di dalamnya, sejak kamu masuk. Catatan tetap ada sampai kamu menghapusnya di Pengaturan › Data & cadangan.",
+      "partyText": "Filter party hanya mengubah yang ditampilkan. Semua loot yang terlihat diambil tetap dicatat selama pencatatan menyala."
+    },
+    "status": {
+      "kept": "Aktivitas tersimpan tetap ada sampai kamu menghapusnya.",
+      "enabled": "Pencatatan menyala.",
+      "disabled": "Pencatatan mati. Riwayat tersimpan tetap ada.",
+      "suspended": "Pencatatan ditunda: database sedang mengejar antrean. Event yang diterima menunggu disimpan.",
+      "captureStopped": "Capture berhenti.",
+      "waiting": "Menunggu karakter dan peta dipastikan. Loot di sekitar tetap bisa terlihat.",
+      "encounter": "Mencatat pertarungan dan aktivitas sesi.",
+      "session": "Mencatat aktivitas sesi.",
+      "ready": "Siap. Sesi dimulai saat kamu keluar kota atau menekan Mulai sesi."
+    },
+    "awakened": {
+      "caption": "ITEM TERBANGKITKAN",
+      "track": "Lacak item terbangkitkan",
+      "trackHint": "Mendeteksi dan menyimpan item terbangkitkan. Kalau dimatikan, catatan yang ada tetap disimpan."
+    }
+  },
+  "streamer": {
+    "tab": "Streamer",
+    "intro": "Hingga tiga jendela ringkas berisi angkamu. Tangkap masing-masing sebagai sumber jendela di aplikasi streaming-mu.",
+    "view": "Tampilan streamer",
+    "viewTab": "Tampilan {number} · {period}",
+    "addView": "Tambah tampilan",
+    "removeView": "Hapus tampilan {number}",
+    "counts": {
+      "caption": "YANG DIHITUNG",
+      "period": "Periode",
+      "hoursName": "Jam",
+      "hours": "jam",
+      "startNow": "Mulai sekarang",
+      "startOver": "Mulai ulang",
+      "label": "Label",
+      "labelHint": "Tampil bersama angkanya. Kosongkan kalau tidak perlu.",
+      "party": "Total party",
+      "partyHint": "Tampilkan angka party, bukan angkamu. Di ukuran Kecil, Sedang, dan Besar, kamu juga bisa menggantinya langsung di jendelanya."
+    },
+    "periods": {
+      "currentRun": "Run saat ini",
+      "thisRun": "Run ini",
+      "session": "Sesi",
+      "lastXHours": "X jam terakhir",
+      "lastHours": "{hours, plural, other {# jam terakhir}}",
+      "today": "Hari ini",
+      "stream": "Stream ini"
+    },
+    "periodHints": {
+      "currentRun": "Run yang sedang kamu jalani, misalnya satu dungeon atau satu kunjungan ke Kabut.",
+      "session": "Sesimu saat ini, seperti di halaman Aktivitas.",
+      "lastHours": "{hours, plural, other {Menjumlahkan sesimu dari # jam terakhir.}}",
+      "today": "Menjumlahkan sesimu sejak tengah malam, waktu setempatmu.",
+      "streamSince": "Menghitung sejak {time}. Mulai ulang menghitung dari sekarang.",
+      "stream": "Menghitung sejak kamu menekan Mulai sekarang."
+    },
+    "layout": {
+      "caption": "TATA LETAK",
+      "size": "Ukuran",
+      "sizeName": "Ukuran streamer",
+      "silver": "Total perak",
+      "combat": "Pertempuran",
+      "gathering": "Gathering",
+      "fame": "Ketenaran",
+      "chart": "Grafik",
+      "chartShows": "Isi grafik",
+      "chartHint": "Tampil di ukuran Sedang dan Besar.",
+      "green": "Latar hijau",
+      "greenHint": "Untuk chroma key di aplikasi streaming-mu."
+    },
+    "sizes": {
+      "mini": "Mini",
+      "oneLine": "Satu baris",
+      "small": "Kecil",
+      "medium": "Sedang",
+      "large": "Besar"
+    },
+    "sizeHints": {
+      "mini": "Hanya waktu, total perak, dan perak per jam, dalam tiga baris.",
+      "oneLine": "Hanya waktu, total perak, dan perak per jam, berjajar.",
+      "small": "Hanya angka utama, tanpa grafik.",
+      "medium": "Angka dan grafik.",
+      "large": "Ditambah rincian dan nama run."
+    },
+    "openWindow": "Buka jendela streamer",
+    "closeWindow": "Tutup jendela streamer",
+    "openView": "Buka tampilan {number}",
+    "closeView": "Tutup tampilan {number}",
+    "reopenHint": "Kalau dibiarkan terbuka, jendela ini terbuka lagi saat client dibuka."
+  },
+  "data": {
+    "tab": "Data & cadangan",
+    "storage": {
+      "caption": "PENYIMPANAN",
+      "refresh": "Segarkan",
+      "measuring": "Mengukur…",
+      "failed": "Ukuran database tidak bisa diukur",
+      "database": "Database {size}",
+      "backups": "Cadangan {size}",
+      "backupsEstimated": "Cadangan {size} · ukuran hanya perkiraan",
+      "other": "Lainnya"
+    },
+    "types": {
+      "activity": "Aktivitas",
+      "trades": "Transaksi",
+      "mails": "Catatan surat",
+      "awakenedItems": "Item terbangkitkan"
+    },
+    "typesInSentence": {
+      "activity": "aktivitas",
+      "trades": "transaksi",
+      "mails": "catatan surat",
+      "awakenedItems": "item terbangkitkan"
+    },
+    "counts": {
+      "activity": "{sessions, plural, other {# sesi}} · {events, plural, other {# event}}",
+      "trades": "{count, plural, other {# transaksi}}",
+      "mails": "{count, plural, other {# surat}}",
+      "awakenedItems": "{count, plural, other {# item}}"
+    },
+    "ages": {
+      "days30": "30 hari",
+      "days90": "90 hari",
+      "months6": "6 bulan",
+      "year1": "1 tahun",
+      "everything": "Semuanya"
+    },
+    "agesInSentence": {
+      "days30": "yang lebih lama dari 30 hari",
+      "days90": "yang lebih lama dari 90 hari",
+      "months6": "yang lebih lama dari 6 bulan",
+      "year1": "yang lebih lama dari 1 tahun"
+    },
+    "cleanup": {
+      "caption": "BERSIHKAN",
+      "outsideParty": "Termasuk loot yang diambil orang di luar party-mu, dari kapan pun",
+      "olderThan": "Lebih lama dari",
+      "olderThanName": "Hapus catatan yang lebih lama dari",
+      "compact": "Padatkan setelahnya",
+      "compactTip": "Menulis ulang file database supaya lebih kecil. Pencatatan dijeda sebentar selama proses ini.",
+      "deleteButton": "Hapus…",
+      "select": "Pilih yang mau dihapus.",
+      "checking": "Mengecek…",
+      "checkFailed": "Data tersimpan tidak bisa dicek. Coba lagi.",
+      "nothing": "Tidak ada yang perlu dihapus.",
+      "nothingOlder": "Tidak ada data {age} untuk dihapus.",
+      "removesAll": "Menghapus semua catatan dari {types}.",
+      "removesOlder": "Menghapus catatan {age} dari {types}.",
+      "frees": "Membebaskan sekitar {size}.",
+      "freesCompacted": "Membebaskan sekitar {size} setelah database dipadatkan.",
+      "confirmTitle": "Hapus data tersimpan?",
+      "confirm": "Hapus permanen {list} di semua karakter dan server? Ini tidak bisa dibatalkan.",
+      "confirmKeepsSession": "Hapus permanen {list} di semua karakter dan server? Sesi aktivitas saat ini tetap disimpan. Ini tidak bisa dibatalkan.",
+      "confirmActivity": "{sessions, plural, other {# sesi aktivitas}} dan {events, plural, other {# event}}",
+      "confirmTrades": "{count, plural, other {# transaksi}}",
+      "confirmMails": "{count, plural, other {# catatan surat}}",
+      "confirmAwakenedItems": "{count, plural, other {# item terbangkitkan}}",
+      "confirmAnd": "{list} dan {last}",
+      "deleting": "Menghapus…",
+      "deletingCompacting": "Menghapus dan memadatkan. Ini bisa makan waktu satu menit…",
+      "deleted": "{count, plural, other {# catatan dihapus.}}",
+      "deletedCompacted": "{count, plural, other {# catatan dihapus dan database dipadatkan.}}",
+      "failed": "Pembersihan gagal di tengah jalan. Cek sisanya di bawah, lalu coba lagi."
+    },
+    "backups": {
+      "caption": "CADANGAN",
+      "automatic": "Otomatis, setiap 24 jam",
+      "automaticHint": "Menyimpan tiga yang terbaru, ditambah yang berumur sekitar 5, 10, dan 15 hari. Cadangan berisi riwayatmu, bukan data masukmu, jadi masuk lagi setelah memulihkan.",
+      "restore": "Cara memulihkan cadangan",
+      "restoreStep1": "1. Keluar dari AFM lewat system tray dan pastikan sudah tidak berjalan.",
+      "restoreStep2": "2. Buat salinan pengaman dari folder data di bawah.",
+      "restoreStep3": "3. Ekstrak ZIP cadangan yang dipilih. Isinya afmdataclient.db.",
+      "restoreStep4": "4. Di folder data, pindahkan afmdataclient.db dan file afmdataclient.db-wal atau afmdataclient.db-shm kalau ada ke tempat lain.",
+      "restoreStep5": "5. Salin afmdataclient.db hasil ekstrak ke folder data.",
+      "restoreStep6": "6. Buka AFM, cek riwayat yang dipulihkan, lalu masuk lagi."
+    },
+    "folder": {
+      "caption": "FOLDER DATA",
+      "history": "Database riwayat",
+      "open": "Buka folder"
+    }
+  },
+  "about": {
+    "tab": "Tentang",
+    "version": {
+      "caption": "VERSI",
+      "updatesWindows": "Update diunduh sendiri dan dipasang saat client dibuka lagi. Update sekarang langsung memasangnya.",
+      "updatesOther": "Kamu akan melihat pemberitahuan saat ada update yang siap."
+    },
+    "links": {
+      "caption": "TAUTAN",
+      "discord": "Discord AFM"
+    },
+    "diagnostics": {
+      "caption": "DIAGNOSTIK",
+      "mode": "Mode diagnostik",
+      "modeHint": "Menulis setiap paket yang dipakai client ke file terpisah untuk laporan bug. File dihapus setelah 2 hari. Mode ini mati saat client dibuka ulang.",
+      "recording": "Mencatat paket"
+    },
+    "pow": {
+      "title": "Performa proof-of-work",
+      "summary": "{count} dari {max} penyelesaian terakhir. Berguna saat melaporkan unggahan yang lambat.",
+      "latest": "Terbaru:",
+      "average": "Rata-rata:",
+      "median": "Median:",
+      "percentile95": "Persentil ke-95:",
+      "min": "Min:",
+      "max": "Maks:",
+      "stdDev": "Simpangan baku:",
+      "samples": "Sampel:"
+    }
+  }
+}

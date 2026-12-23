@@ -1,0 +1,15 @@
+{
+  "diagnosticsOn": "Diagnostics mode is on",
+  "diagnosticsText": "Packets go to {file} and are deleted after 2 days.",
+  "turnOff": "Turn off",
+  "search": "Search logs",
+  "rows": "Rows",
+  "show": "Show",
+  "showTip": "Filters this list only. The log file always keeps Debug and up.",
+  "andUp": "{level} and up",
+  "time": "Time",
+  "level": "Level",
+  "message": "Message",
+  "none": "No log entries to show.",
+  "noneHint": "Try another search, or show more levels."
+}

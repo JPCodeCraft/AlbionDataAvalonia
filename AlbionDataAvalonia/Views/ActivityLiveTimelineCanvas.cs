@@ -1,3 +1,5 @@
+using AFMDataClient.Core.Localization;
+using AlbionDataAvalonia.Localization;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -22,25 +24,25 @@ internal sealed class ActivityLiveTimelineCanvas : Control
 {
     private static readonly Series[] CombatDealtSeries =
     [
-        new("Damage dealt", ActivityPalette.Damage, sample => sample.DamageDealt),
-        new("Healing done", ActivityPalette.Healing, sample => sample.HealingDone)
+        new(AppText.Get("chart.series.damageDealt"), AppText.Get("chart.toggle.damageDealt"), ActivityPalette.Damage, sample => sample.DamageDealt),
+        new(AppText.Get("chart.series.healingDone"), AppText.Get("chart.toggle.healingDone"), ActivityPalette.Healing, sample => sample.HealingDone)
     ];
     private static readonly Series[] CombatReceivedSeries =
     [
-        new("Damage received", ActivityPalette.Damage, sample => sample.DamageReceived),
-        new("Healing received", ActivityPalette.Healing, sample => sample.HealingReceived)
+        new(AppText.Get("chart.series.damageReceived"), AppText.Get("chart.toggle.damageReceived"), ActivityPalette.Damage, sample => sample.DamageReceived),
+        new(AppText.Get("chart.series.healingReceived"), AppText.Get("chart.toggle.healingReceived"), ActivityPalette.Healing, sample => sample.HealingReceived)
     ];
     // Fishing counts as gathering, as everywhere else; only its markers stay apart.
     private static readonly Series[] GatheringSeries =
     [
-        new("Gathering", ActivityPalette.Gathering, sample => sample.GatheringQuantity + sample.FishingQuantity)
+        new(AppText.Get("chart.series.gathering"), AppText.Get("chart.toggle.gathering"), ActivityPalette.Gathering, sample => sample.GatheringQuantity + sample.FishingQuantity)
     ];
     private static readonly Series[] FameSeries =
     [
-        new("PvE fame", ActivityPalette.Damage, sample => sample.PveFame),
-        new("PvP fame", ActivityPalette.Kill, sample => sample.PvpFame),
-        new("Gathering fame", ActivityPalette.Gathering, sample => sample.GatheringFame + sample.FishingFame),
-        new("Unknown fame", ActivityPalette.Unknown, sample => sample.UnknownFame)
+        new(AppText.Get("chart.series.pveFame"), AppText.Get("chart.toggle.pveFame"), ActivityPalette.Damage, sample => sample.PveFame),
+        new(AppText.Get("chart.series.pvpFame"), AppText.Get("chart.toggle.pvpFame"), ActivityPalette.Kill, sample => sample.PvpFame),
+        new(AppText.Get("chart.series.gatheringFame"), AppText.Get("chart.toggle.gatheringFame"), ActivityPalette.Gathering, sample => sample.GatheringFame + sample.FishingFame),
+        new(AppText.Get("chart.series.unknownFame"), AppText.Get("chart.toggle.unknownFame"), ActivityPalette.Unknown, sample => sample.UnknownFame)
     ];
     private static ImmutablePen GridPen => UiPalette.Pen(UiPalette.Grid);
     private readonly List<MarkerHit> markerHits = new();
@@ -90,9 +92,9 @@ internal sealed class ActivityLiveTimelineCanvas : Control
     internal IReadOnlyList<Series> VisibleSeries => ModeSeries.Where(series => !HiddenSeries.Contains(series.Label)).ToArray();
     private string RateUnit => ChartMode switch
     {
-        ActivityTimelineChartMode.Gathering => "items/s",
-        ActivityTimelineChartMode.Fame => "fame/s",
-        _ => "HP/s"
+        ActivityTimelineChartMode.Gathering => AppText.Get("chart.unit.items"),
+        ActivityTimelineChartMode.Fame => AppText.Get("chart.unit.fame"),
+        _ => AppText.Get("chart.unit.hp")
     };
     public bool IsLive { get; set; } = true;
     public bool IsReplay { get; set; }
@@ -159,7 +161,8 @@ internal sealed class ActivityLiveTimelineCanvas : Control
         {
             var y = plot.Bottom - plot.Height * line / 3;
             context.DrawLine(GridPen, new Point(plot.Left, y), new Point(plot.Right, y));
-            Text(context, UiFormat.Compact(max * line / 3), new Point(plot.Left - 7, y - 7), 11, UiPalette.Muted, rightAligned: true);
+            // The scale is round and its margin narrow, so it keeps one decimal.
+            Text(context, UiFormat.Compact(max * line / 3, 1), new Point(plot.Left - 7, y - 7), 11, UiPalette.Muted, rightAligned: true);
         }
         Text(context, RateUnit, new Point(3, ChartTop - 19), 10, UiPalette.Muted);
         using (context.PushClip(plot))
@@ -178,7 +181,7 @@ internal sealed class ActivityLiveTimelineCanvas : Control
         DrawEncounters(context);
         DrawMarkers(context);
         if (snapshot?.HasContext != true || (samples.Count == 0 && snapshot.Markers.Count == 0))
-            Text(context, "No activity in this period", new Point(plot.Center.X, plot.Center.Y - 8), 12, UiPalette.Muted, centered: true);
+            Text(context, AppText.Get("chart.empty"), new Point(plot.Center.X, plot.Center.Y - 8), 12, UiPalette.Muted, centered: true);
         if (pointer is { } position && position.X >= plot.Left && position.X <= plot.Right)
         {
             context.DrawLine(UiPalette.Pen(UiPalette.Cursor), new Point(position.X, ChartTop), new Point(position.X, ChartBottom));
@@ -283,7 +286,7 @@ internal sealed class ActivityLiveTimelineCanvas : Control
         {
             var x = Plot.Left + Plot.Width * step / divisions;
             var time = StartUtc.AddSeconds(WindowSeconds * step / divisions);
-            var label = step == divisions && IsLive ? "Now" : UiFormat.LocalTime(time);
+            var label = step == divisions && IsLive ? AppText.Get("chart.now") : UiFormat.LocalTime(time);
             context.DrawLine(GridPen, new Point(x, ChartBottom), new Point(x, ChartBottom + 4));
             Text(context, label, new Point(x, ChartBottom + 10), 11, UiPalette.Muted, centered: step != divisions, rightAligned: step == divisions);
         }
@@ -310,7 +313,7 @@ internal sealed class ActivityLiveTimelineCanvas : Control
                 else if (rect.Width >= 22) Text(context, "#" + encounter.Number, new Point(rect.Center.X, rect.Top + 4), 10, UiPalette.Text, centered: true);
             }
         }
-        if (encounterHits.Count == 0) Text(context, "Encounters", new Point(Plot.Left, EncounterTop + 5), 11, UiPalette.Muted);
+        if (encounterHits.Count == 0) Text(context, AppText.Get("chart.encounters"), new Point(Plot.Left, EncounterTop + 5), 11, UiPalette.Muted);
     }
 
     private void DrawMarkers(DrawingContext context)
@@ -363,10 +366,10 @@ internal sealed class ActivityLiveTimelineCanvas : Control
             var lines = group.Take(4).Select(marker => (marker.Tooltip?.TimeText ??
                 UiFormat.LocalTime(marker.CapturedAtUtc)) +
                 " · " + marker.Label + " · " + marker.ValueText).ToList();
-            if (group.Count > 4) lines.Add($"+{group.Count - 4:N0} more groups");
-            var tooltip = new ActivityLiveTimelineTooltip("More activity", "", $"{group.Count:N0} groups", lines);
+            if (group.Count > 4) lines.Add(AppText.Get("chart.moreGroups", ("count", group.Count - 4)));
+            var tooltip = new ActivityLiveTimelineTooltip(AppText.Get("chart.moreActivity"), "", AppText.Get("chart.groups", ("count", group.Count)), lines);
             var overflow = new ActivityLiveTimelineMarker("timeline-overflow:" + group[0].Id, ActivityLiveTimelineMarkerKind.Overflow, time,
-                "More activity", string.Join("\n", lines), group.SelectMany(marker => marker.EventIds).Distinct().ToArray(), null,
+                AppText.Get("chart.moreActivity"), string.Join("\n", lines), group.SelectMany(marker => marker.EventIds).Distinct().ToArray(), null,
                 group.Count, ValueText: $"+{group.Count:N0}", Tooltip: tooltip,
                 EndedAtUtc: group.Max(marker => marker.EndedAtUtc ?? marker.CapturedAtUtc));
             var x = X(time);
@@ -444,12 +447,12 @@ internal sealed class ActivityLiveTimelineCanvas : Control
                 time < BucketEndUtc(item));
             var title = ChartMode switch
             {
-                ActivityTimelineChartMode.Gathering => "Gathering rate",
-                ActivityTimelineChartMode.Fame => "Fame gained",
-                _ => ShowReceived ? "Combat received" : "Combat dealt"
+                ActivityTimelineChartMode.Gathering => AppText.Get("chart.hover.gathering"),
+                ActivityTimelineChartMode.Fame => AppText.Get("chart.hover.fame"),
+                _ => ShowReceived ? AppText.Get("chart.hover.received") : AppText.Get("chart.hover.dealt")
             };
             tooltip = new(title, timeText, "", VisibleSeries.Select(item =>
-                $"{item.Label}: {UiFormat.Compact(sample != null ? item.Value(sample) : 0)} {RateUnit}").ToArray());
+                Rate(item.Label, UiFormat.Compact(sample != null ? item.Value(sample) : 0))).ToArray());
         }
         Cursor = new Cursor(encounter != null ? StandardCursorType.Hand : StandardCursorType.Cross);
         var text = tooltip.Title + "\n" + tooltip.TimeText + "\n" + tooltip.ContextText + "\n" + string.Join("\n", tooltip.Lines) +
@@ -464,37 +467,48 @@ internal sealed class ActivityLiveTimelineCanvas : Control
         var open = encounter.State == ActivityState.Open;
         var kind = EncounterKind(encounter.Kind);
         var seconds = Math.Max(1, (encounter.LastCombatAtUtc - encounter.StartedAtUtc).TotalSeconds);
-        var duration = UiFormat.Duration(seconds) + (IsReplay && open ? " so far" : " of combat");
+        var time = UiFormat.Duration(seconds);
+        var duration = IsReplay && open ? AppText.Get("chart.encounter.soFar", ("time", time)) : AppText.Get("chart.encounter.ofCombat", ("time", time));
         var lines = new List<string>();
         if (encounter.Summary is { } summary)
         {
             var rates = ActivityProjection.GetRates(summary, seconds);
-            void Add(string label, double value, string rate = "")
-            {
-                if (value > 0) lines.Add($"{label}: {UiFormat.Compact(value)}{rate}");
-            }
-            Add("Damage dealt", summary.DamageDealt, $" ({UiFormat.Compact(rates.DamagePerSecond)} DPS)");
-            Add("Damage received", summary.DamageReceived);
-            Add("Healing done", summary.HealingDone, $" ({UiFormat.Compact(rates.HealingPerSecond)} HPS)");
-            Add("Healing received", summary.HealingReceived);
-            Add("Combat fame", summary.CombatFame, summary.PvpFame > 0 ? $" (PvP {UiFormat.Compact(summary.PvpFame)})" : "");
-            Add("Silver", summary.Silver);
-            if (summary.LootItems > 0)
-                lines.Add($"Loot: {UiFormat.Compact(summary.LootItems)} items · " + (summary.LootValue > 0 ? $"EMV {UiFormat.Compact(summary.LootValue)} silver" : "EMV unavailable"));
+            if (summary.DamageDealt > 0) lines.Add(AppText.Get("chart.encounter.damageDealt", ("amount", UiFormat.Compact(summary.DamageDealt)), ("rate", UiFormat.Compact(rates.DamagePerSecond))));
+            if (summary.DamageReceived > 0) lines.Add(AppText.Get("chart.encounter.damageReceived", ("amount", UiFormat.Compact(summary.DamageReceived))));
+            if (summary.HealingDone > 0) lines.Add(AppText.Get("chart.encounter.healingDone", ("amount", UiFormat.Compact(summary.HealingDone)), ("rate", UiFormat.Compact(rates.HealingPerSecond))));
+            if (summary.HealingReceived > 0) lines.Add(AppText.Get("chart.encounter.healingReceived", ("amount", UiFormat.Compact(summary.HealingReceived))));
+            if (summary.CombatFame > 0) lines.Add(summary.PvpFame > 0
+                ? AppText.Get("chart.encounter.combatFamePvp", ("amount", UiFormat.Compact(summary.CombatFame)), ("pvp", UiFormat.Compact(summary.PvpFame)))
+                : AppText.Get("chart.encounter.combatFame", ("amount", UiFormat.Compact(summary.CombatFame))));
+            if (summary.Silver > 0) lines.Add(AppText.Get("chart.encounter.silver", ("amount", UiFormat.Compact(summary.Silver))));
+            if (summary.LootItems > 0) lines.Add(summary.LootValue > 0
+                ? AppText.Get("chart.encounter.loot", ("amount", UiFormat.Compact(summary.LootItems)), ("value", UiFormat.Compact(summary.LootValue)))
+                : AppText.Get("chart.encounter.lootNoEmv", ("amount", UiFormat.Compact(summary.LootItems))));
             var kills = new List<string>();
-            if (summary.MobKills > 0) kills.Add(UiFormat.Count(summary.MobKills, "mob"));
-            if (summary.PlayerKills > 0) kills.Add(UiFormat.Count(summary.PlayerKills, "player") + ActivityDisplay.NonLethal(summary.NonLethalPlayerKills));
+            if (summary.MobKills > 0) kills.Add(AppText.Get("activity.counts.mobs", ("count", summary.MobKills)));
+            if (summary.PlayerKills > 0) kills.Add(AppText.Get("activity.counts.players", ("count", summary.PlayerKills)) + ActivityDisplay.NonLethal(summary.NonLethalPlayerKills));
             var outcomes = new List<string>();
-            if (kills.Count > 0) outcomes.Add("Kills: " + string.Join(" · ", kills));
-            if (summary.Deaths > 0) outcomes.Add($"Deaths: {summary.Deaths:N0}{ActivityDisplay.NonLethal(summary.NonLethalDeaths)}");
-            if (summary.Knockdowns > 0) outcomes.Add($"Knockdowns: {summary.Knockdowns:N0}");
+            if (kills.Count > 0) outcomes.Add(AppText.Get("chart.encounter.kills", ("list", string.Join(" · ", kills))));
+            if (summary.Deaths > 0) outcomes.Add(AppText.Get("chart.encounter.deaths", ("count", UiFormat.Whole(summary.Deaths) + ActivityDisplay.NonLethal(summary.NonLethalDeaths))));
+            if (summary.Knockdowns > 0) outcomes.Add(AppText.Get("chart.encounter.knockdowns", ("count", summary.Knockdowns)));
             if (outcomes.Count > 0) lines.Add(string.Join(" · ", outcomes));
         }
-        lines.Add("Click to open in History");
-        return new($"Encounter #{encounter.Number}{(kind.Length == 0 ? "" : " · " + kind)} · {(open ? "in progress" : "ended")}",
+        lines.Add(AppText.Get("chart.encounter.openInHistory"));
+        var number = encounter.Number.ToString(CultureInfo.InvariantCulture);
+        var title = kind.Length == 0
+            ? open ? AppText.Get("chart.encounter.open", ("number", number)) : AppText.Get("chart.encounter.ended", ("number", number))
+            : open ? AppText.Get("chart.encounter.openKind", ("number", number), ("kind", kind)) : AppText.Get("chart.encounter.endedKind", ("number", number), ("kind", kind));
+        return new(title,
             UiFormat.LocalTime(encounter.StartedAtUtc),
-            string.Join(" · ", new[] { encounter.LocationName, duration }.Where(x => !string.IsNullOrWhiteSpace(x))), lines);
+            string.Join(" · ", new[] { AppText.Texts.Place(encounter.LocationName), duration }.Where(x => !string.IsNullOrWhiteSpace(x))), lines);
     }
+
+    private string Rate(string label, string amount) => ChartMode switch
+    {
+        ActivityTimelineChartMode.Gathering => AppText.Get("chart.rate.items", ("label", label), ("amount", amount)),
+        ActivityTimelineChartMode.Fame => AppText.Get("chart.rate.fame", ("label", label), ("amount", amount)),
+        _ => AppText.Get("chart.rate.hp", ("label", label), ("amount", amount))
+    };
 
     private void HideTooltip()
     {
@@ -527,12 +541,14 @@ internal sealed class ActivityLiveTimelineCanvas : Control
     }
 
     private double X(DateTime time) => Plot.Left + (time - StartUtc).TotalSeconds / WindowSeconds * Plot.Width;
-    private static string EncounterKind(ActivityEncounterKind kind) => kind switch { ActivityEncounterKind.Pve => "PvE", ActivityEncounterKind.Pvp => "PvP", ActivityEncounterKind.Unknown => "", _ => kind.ToString() };
+    private static string EncounterKind(ActivityEncounterKind kind) => kind == ActivityEncounterKind.Unknown ? "" : ActivityDisplay.EncounterKind(kind);
     private static string GapLabel(string reason) => reason switch
     {
-        "Capture paused" => "Recording paused",
-        "Outside the session" => "Outside session",
-        "No tracked activity" => "No activity recorded",
+        "Capture paused" => AppText.Get("chart.gap.paused"),
+        "Outside the session" => AppText.Get("chart.gap.outside"),
+        "No tracked activity" => AppText.Get("chart.gap.none"),
+        "Before session" => AppText.Get("chart.gap.beforeSession"),
+        "Before selected period" => AppText.Get("chart.gap.beforePeriod"),
         _ => reason
     };
     private static int Priority(ActivityLiveTimelineMarkerKind kind) => kind switch
@@ -637,7 +653,7 @@ internal sealed class ActivityLiveTimelineCanvas : Control
     private static TextLayout MakeText(string value, double size, Color color) => ChartDrawing.Text(value, size, color);
     private static void Text(DrawingContext context, string value, Point position, double size, Color color, bool centered = false, bool rightAligned = false) =>
         ChartDrawing.DrawText(context, value, position, size, color, centered ? TextAlign.Center : rightAligned ? TextAlign.Right : TextAlign.Left);
-    internal sealed record Series(string Label, Color Color, Func<ActivityLiveTimelineSample, double> Value);
+    internal sealed record Series(string Label, string ToggleTip, Color Color, Func<ActivityLiveTimelineSample, double> Value);
     // Lists compare by reference: a new snapshot brings new lists.
     private sealed record ShapeKey(IReadOnlyList<ActivityLiveTimelineSample> Samples, IReadOnlyList<ActivityLiveTimelineGap> Gaps,
         double Maximum, double Width, double Window, double SampleSeconds);

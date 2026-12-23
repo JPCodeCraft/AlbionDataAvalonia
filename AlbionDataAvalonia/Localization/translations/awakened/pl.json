@@ -1,0 +1,207 @@
+{
+  "filters": {
+    "search": "Szukaj",
+    "server": "Serwer",
+    "ownership": "Właściciel",
+    "attunedToMe": "Dostrojone do mnie",
+    "saleStatus": "Status sprzedaży"
+  },
+  "attunedToMeHint": "Dostrojone do: {name} · {server}",
+  "attunedToMeUnknown": "Wejdź do gry, żeby klient rozpoznał twoją postać.",
+  "refresh": "Odśwież",
+  "deleteSelected": "Usuń zaznaczone…",
+  "table": {
+    "server": "Serwer",
+    "item": "Przedmiot",
+    "attunedTo": "Dostrojony do",
+    "rating": "Współczynnik",
+    "strain": "Obciążenie",
+    "pvpFame": "Sława z PvP",
+    "attunementSpent": "Wydane dostrojenie",
+    "lastSeen": "Ostatnio widziany",
+    "saleStatus": "Status sprzedaży"
+  },
+  "status": {
+    "active": "Aktywna",
+    "sold": "Sprzedana",
+    "canceled": "Anulowana",
+    "notListed": "Brak oferty"
+  },
+  "empty": {
+    "failed": "Nie udało się wczytać przebudzonych przedmiotów.",
+    "none": "Brak zapisanych przebudzonych przedmiotów",
+    "noMatch": "Brak pasujących przedmiotów",
+    "select": "Wybierz przedmiot, żeby zobaczyć szczegóły."
+  },
+  "loadFailed": "Nie udało się wczytać przebudzonych przedmiotów. Twoja obecna lista się nie zmieniła. Kliknij Odśwież, żeby spróbować ponownie.",
+  "refreshFailed": "Nie udało się odświeżyć przebudzonych przedmiotów. Kliknij Odśwież, żeby spróbować ponownie.",
+  "delete": {
+    "title": "Usunąć {count, plural, one {przebudzony przedmiot} few {przebudzone przedmioty} many {przebudzone przedmioty} other {przebudzone przedmioty}}?",
+    "heading": "Usunąć {count, plural, one {# przebudzony przedmiot} few {# przebudzone przedmioty} many {# przebudzonych przedmiotów} other {# przebudzonego przedmiotu}}?",
+    "text": "Usunie to {count, plural, one {# przebudzony przedmiot} few {# przebudzone przedmioty} many {# przebudzonych przedmiotów} other {# przebudzonego przedmiotu}}. W aplikacji nie da się tego przywrócić.",
+    "done": "Usunięto {count, plural, one {# przebudzony przedmiot} few {# przebudzone przedmioty} many {# przebudzonych przedmiotów} other {# przebudzonego przedmiotu}}."
+  },
+  "details": {
+    "calculator": "Zobacz w kalkulatorze",
+    "listing": "Oferta sprzedaży",
+    "currentPrice": "Obecna cena",
+    "lastListed": "Ostatnio wystawiony",
+    "markSold": "Oznacz jako sprzedany",
+    "cancelListing": "Anuluj ofertę",
+    "noOrders": "Nie zapisano żadnych zleceń sprzedaży.",
+    "contact": "Kontakt",
+    "openDiscordPost": "Otwórz post na Discordzie",
+    "traits": "Cechy",
+    "noTraits": "Brak cech.",
+    "noTraitsShort": "Brak cech",
+    "stats": "Statystyki przebudzenia",
+    "pvpFameGained": "Zdobyta Sława z PvP",
+    "attunement": "Dostrojenie",
+    "other": "Inne szczegóły",
+    "crafter": "Rzemieślnik",
+    "location": "Lokacja",
+    "firstSeen": "Pierwszy raz widziany",
+    "itemId": "ID przedmiotu",
+    "latestOrder": "Najnowsze zlecenie",
+    "previousOrder": "Poprzednie zlecenie",
+    "orders": "Historia zleceń · {count, plural, one {# zlecenie} few {# zlecenia} many {# zleceń} other {# zlecenia}}",
+    "silver": "{amount} srebra",
+    "contactDiscord": "{name} · Discord: {discord}"
+  },
+  "rarity": {
+    "common": "Pospolita",
+    "uncommon": "Niepospolita"
+  },
+  "listing": {
+    "none": "Ten przedmiot nie jest teraz wystawiony w AFM.",
+    "sold": "Ta oferta jest oznaczona jako sprzedana i nie jest już aktywna.",
+    "canceled": "Ta oferta została anulowana i nie jest już aktywna.",
+    "live": "Ta oferta jest aktywna w AFM i można zmieniać jej cenę."
+  },
+  "action": {
+    "list": "Wystaw na sprzedaż",
+    "updatePrice": "Zmień cenę",
+    "relist": "Wystaw ponownie"
+  },
+  "discord": {
+    "posted": "Opublikowano na Discordzie",
+    "notLinked": "Discord niepołączony",
+    "notMember": "Brak na Discordzie AFM",
+    "rateLimited": "Limit postów na Discordzie",
+    "failed": "Post na Discordzie nieudany",
+    "pending": "Post na Discordzie w drodze",
+    "unavailable": "Discord niedostępny"
+  },
+  "ready": {
+    "select": "Wybierz przebudzony przedmiot z pełnymi danymi, żeby go wystawić.",
+    "missing": "Temu przedmiotowi brakuje danych potrzebnych do oferty.",
+    "signIn": "Zaloguj się do AFM, żeby wystawiać przebudzone przedmioty.",
+    "sold": "Oferta tego przedmiotu w AFM jest oznaczona jako sprzedana.",
+    "canceled": "Oferta tego przedmiotu w AFM jest anulowana.",
+    "listed": "Ten przedmiot jest teraz wystawiony na sprzedaż w AFM.",
+    "ready": "Ten przedmiot można wystawić na sprzedaż w AFM."
+  },
+  "result": {
+    "selectFirst": "Najpierw wybierz przebudzony przedmiot.",
+    "signInToList": "Zaloguj się do AFM, żeby wystawić przebudzony przedmiot.",
+    "signInToUpdate": "Zaloguj się do AFM, żeby zmienić ofertę.",
+    "noListing": "Ten przedmiot nie ma oferty sprzedaży.",
+    "noActiveListing": "Ten przedmiot nie ma aktywnej oferty sprzedaży.",
+    "listing": "Wystawianie przebudzonego przedmiotu...",
+    "markingSold": "Oznaczanie przedmiotu jako sprzedany...",
+    "markingAvailable": "Oznaczanie przedmiotu jako dostępny...",
+    "canceling": "Anulowanie oferty...",
+    "discordRetry": "Discorda można spróbować ponownie za {time}.",
+    "noSoul": "Temu przedmiotowi brakuje danych o przebudzonej duszy.",
+    "noRating": "Nie udało się obliczyć Legendarnego Współczynnika tego przedmiotu.",
+    "emptyResponse": "Serwer zwrócił pustą odpowiedź o ofercie.",
+    "noContact": "Nie udało się połączyć z usługą sprzedaży przebudzonych przedmiotów AFM.",
+    "requestFailed": "Operacja na ofercie nie powiodła się ({status}).",
+    "posted": "Przedmiot wystawiono w AFM i opublikowano na Discordzie.",
+    "notLinked": "Przedmiot wystawiono w AFM, ale nie opublikowano na Discordzie. Sprawdź, czy Discord jest połączony z twoim kontem AFM i czy jesteś na serwerze Discord AFM.",
+    "notMember": "Przedmiot wystawiono w AFM, ale nie opublikowano na Discordzie. Sprawdź, czy konto Discord połączone z AFM jest na serwerze Discord AFM.",
+    "rateLimited": "Przedmiot wystawiono w AFM. Ogłoszenie na Discordzie zatrzymał limit postów.",
+    "discordFailed": "Przedmiot wystawiono w AFM, ale ogłoszenie na Discordzie się nie udało.",
+    "discordPending": "Przedmiot wystawiono w AFM. Ogłoszenie na Discordzie jest w drodze.",
+    "discordUnavailable": "Przedmiot wystawiono w AFM. Discord jest teraz niedostępny.",
+    "markedSold": "Oznaczono przedmiot jako sprzedany.",
+    "listingCanceled": "Anulowano ofertę.",
+    "markedAvailable": "Oznaczono przedmiot jako dostępny."
+  },
+  "sale": {
+    "price": "Cena wywoławcza",
+    "priceName": "Cena wywoławcza w srebrze",
+    "silver": "srebra",
+    "contact": "Kontakt w grze",
+    "contactHint": "Nazwa postaci w Albionie",
+    "checkAccount": "Sprawdź konto AFM",
+    "openDiscord": "Otwórz Discord AFM",
+    "title": {
+      "list": "Wystaw przebudzony przedmiot",
+      "update": "Zmień ofertę przebudzonego przedmiotu",
+      "relist": "Wystaw ponownie przebudzony przedmiot"
+    },
+    "preview": {
+      "list": "Podgląd oferty",
+      "update": "Podgląd zmiany ceny",
+      "relist": "Podgląd ponownej oferty"
+    },
+    "website": {
+      "list": "Strona AFM: oferta zostanie dodana",
+      "update": "Strona AFM: cena oferty zostanie zmieniona",
+      "relist": "Strona AFM: przedmiot zostanie wystawiony ponownie"
+    },
+    "where": "Gdzie pojawi się ta oferta",
+    "discordAuto": "Discord: AFM spróbuje opublikować post automatycznie",
+    "discordAutoHelp": "Żeby post na Discordzie pojawił się automatycznie, połącz Discorda z kontem AFM i dołącz do serwera Discord AFM.",
+    "discordSetupHelp": "Żeby kolejne posty na Discordzie pojawiały się automatycznie, połącz Discorda z kontem AFM i dołącz do serwera Discord AFM.",
+    "running": {
+      "list": "Publikowanie…",
+      "update": "Zmienianie…",
+      "relist": "Wystawianie…"
+    },
+    "badPrice": "Wpisz dodatnią cenę w pełnym srebrze, maksymalnie 18 cyfr.",
+    "badName": "Wpisz nazwę postaci z gry, maksymalnie 100 znaków.",
+    "failed": "Nie udało się opublikować oferty. Spróbuj ponownie.",
+    "doneTitle": {
+      "list": "Przebudzony przedmiot wystawiony",
+      "update": "Oferta zmieniona",
+      "relist": "Przebudzony przedmiot wystawiony ponownie"
+    },
+    "doneNow": {
+      "list": "Wystawiono przed chwilą",
+      "update": "Zmieniono przed chwilą",
+      "relist": "Wystawiono ponownie przed chwilą"
+    },
+    "doneDelivery": {
+      "list": "Oferta opublikowana",
+      "update": "Oferta zmieniona",
+      "relist": "Przedmiot wystawiony ponownie"
+    },
+    "doneWebsite": {
+      "list": "Strona AFM: opublikowano",
+      "update": "Strona AFM: zmieniono cenę",
+      "relist": "Strona AFM: wystawiono ponownie"
+    },
+    "discord": {
+      "posted": "Discord: opublikowano",
+      "postedHelp": "Ta oferta jest widoczna na stronie AFM i na Discordzie.",
+      "notLinked": "Discord: nie opublikowano. Sprawdź, czy Discord jest połączony z twoim kontem AFM.",
+      "notMember": "Discord: nie opublikowano. Sprawdź, czy konto Discord połączone z AFM jest na serwerze Discord AFM.",
+      "rateLimited": "Discord: limit postów, oferta jest na razie tylko na stronie.",
+      "rateLimitedHelp": "Limit postów zatrzymał publikację na Discordzie. Oferta na stronie AFM nadal jest aktywna.",
+      "failed": "Discord: publikacja się nie udała, oferta jest tylko na stronie.",
+      "failedHelp": "Oferta jest na stronie AFM, ale ogłoszenie na Discordzie się nie udało.",
+      "pending": "Discord: post w drodze",
+      "pendingHelp": "Oferta jest już na stronie AFM, a post na Discordzie jest jeszcze przetwarzany.",
+      "unknown": "Discord: brak potwierdzenia publikacji, oferta jest tylko na stronie.",
+      "notPosted": "Discord: nie opublikowano"
+    },
+    "notUpdated": "Zmiana niezapisana",
+    "notPosted": "Nie opublikowano",
+    "websiteUnchanged": "Strona AFM: obecna oferta się nie zmieniła",
+    "websiteNotPosted": "Strona AFM: nie opublikowano",
+    "unchangedHelp": "Obecna oferta się nie zmieniła. Popraw błędy i spróbuj ponownie.",
+    "notPostedHelp": "Nic nie opublikowano. Popraw błędy i spróbuj ponownie."
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "filters": {
+    "search": "Buscar nos itens carregados",
+    "searchHint": "Nome do item",
+    "count": "Negociações a carregar",
+    "server": "Servidor",
+    "type": "Tipo de negociação",
+    "operation": "Operação",
+    "location": "Local"
+  },
+  "actions": {
+    "refresh": "Atualizar",
+    "export": "Exportar CSV…",
+    "setQuality": "Definir qualidade…",
+    "addToPortfolio": "Adicionar ao Portfólio…",
+    "delete": "Excluir selecionadas…"
+  },
+  "table": {
+    "server": "Servidor",
+    "player": "Jogador",
+    "premium": "Premium",
+    "received": "Recebida em",
+    "type": "Tipo",
+    "operation": "Operação",
+    "quality": "Qualidade",
+    "portfolio": "Portfólio",
+    "item": "Item",
+    "location": "Local",
+    "amount": "Quantidade",
+    "unitSilver": "Prata por unidade",
+    "totalSilver": "Prata total"
+  },
+  "type": {
+    "instant": "Instantânea",
+    "order": "Pedido"
+  },
+  "operation": {
+    "buy": "Compra",
+    "sell": "Venda",
+    "bought": "Compra",
+    "sold": "Venda"
+  },
+  "yes": "Sim",
+  "no": "Não",
+  "ofOrder": "de {amount}",
+  "ofOrderTip": "Quantidade concluída do pedido inteiro",
+  "none": "Nenhuma negociação para mostrar.",
+  "noneHint": "As negociações que você faz no mercado com o client aberto aparecem aqui. Se você esperava alguma, confira os filtros acima.",
+  "footer": {
+    "selected": "Selecionado:",
+    "items": "itens",
+    "silver": "de prata",
+    "average": "Média:",
+    "copyItems": "Copiar os itens selecionados",
+    "copySilver": "Copiar a prata selecionada",
+    "copyAverage": "Copiar a média de prata"
+  },
+  "exporting": "Exportando CSV…",
+  "exportTitle": "Exportar negociações para CSV",
+  "exportFailed": "A exportação falhou. O arquivo pode estar incompleto.",
+  "loadFailed": "Não foi possível carregar as negociações. A sua lista atual não mudou. Clique em Atualizar para tentar de novo.",
+  "delete": {
+    "title": "Excluir {count, plural, one {a negociação} many {as negociações} other {as negociações}}?",
+    "heading": "Excluir {count, plural, one {# negociação} many {# de negociações} other {# negociações}}?",
+    "text": "{count, plural, one {# negociação será excluída e não poderá ser recuperada pelo app.} many {# de negociações serão excluídas e não poderão ser recuperadas pelo app.} other {# negociações serão excluídas e não poderão ser recuperadas pelo app.}}",
+    "running": "Excluindo as negociações selecionadas...",
+    "done": "{count, plural, one {# negociação excluída.} many {# de negociações excluídas.} other {# negociações excluídas.}}"
+  },
+  "quality": {
+    "title": "Definir qualidade da negociação",
+    "text": "Escolha a qualidade para salvar em {count, plural, one {# negociação selecionada} many {# de negociações selecionadas} other {# negociações selecionadas}}.",
+    "name": "Qualidade da negociação",
+    "invalid": "Não foi possível mudar a qualidade. Escolha uma qualidade entre Desconhecida e Obra-prima.",
+    "running": "Mudando a qualidade das negociações selecionadas...",
+    "failed": "Não foi possível mudar a qualidade. Veja os detalhes nos logs.",
+    "done": "Qualidade: {count, plural, one {# negociação agora está como {quality}.} many {# de negociações agora estão como {quality}.} other {# negociações agora estão como {quality}.}}",
+    "skipped": "{count, plural, one {# negociação já enviada ficou de fora.} many {# de negociações já enviadas ficaram de fora.} other {# negociações já enviadas ficaram de fora.}}"
+  },
+  "portfolio": {
+    "signInTitle": "É preciso entrar",
+    "signIn": "Entre no AFM antes de adicionar negociações ao Portfólio.",
+    "error": "Portfólio: {error}",
+    "adding": "Adicionando as negociações selecionadas ao Portfólio…",
+    "failed": "O envio ao Portfólio falhou. Veja os detalhes nos logs.",
+    "againTitle": "Enviar {count, plural, one {a negociação} many {as negociações} other {as negociações}} de novo?",
+    "againText": "Você selecionou {selected, plural, one {# negociação} many {# de negociações} other {# negociações}}, e {count, plural, one {# já está marcada como enviada ao Portfólio. Se continuar, ela será adicionada de novo como uma nova transação do Portfólio.} many {# já estão marcadas como enviadas ao Portfólio. Se continuar, elas serão adicionadas de novo como novas transações do Portfólio.} other {# já estão marcadas como enviadas ao Portfólio. Se continuar, elas serão adicionadas de novo como novas transações do Portfólio.}}",
+    "againConfirm": "Enviar de novo",
+    "confirmTitle": "Confirmar envio ao Portfólio",
+    "confirmText": "Enviar {count, plural, one {# negociação selecionada} many {# de negociações selecionadas} other {# negociações selecionadas}} ao Portfólio?",
+    "premium": "Premium ativo em {count, plural, one {# venda selecionada} many {# de vendas selecionadas} other {# vendas selecionadas}}",
+    "premiumMixed": "As vendas selecionadas têm estados de Premium diferentes. Marcar ou desmarcar muda todas elas; deixe no meio-termo para manter o estado de cada venda.",
+    "premiumNote": "Mude só se o Premium registrado estiver errado. A mudança fica salva nas vendas selecionadas.",
+    "premiumPurchases": "O Premium só vale para vendas; todas as negociações selecionadas são compras.",
+    "upload": "Enviar",
+    "qualityTitle": "Escolher a qualidade no Portfólio",
+    "qualityText": "Algumas negociações selecionadas têm qualidade desconhecida. Escolha a qualidade a usar no Portfólio para cada grupo de itens.",
+    "qualityGroup": "{server} · {count, plural, one {# negociação} many {# de negociações} other {# negociações}}",
+    "qualityFor": "Qualidade de {item}",
+    "loadFailed": "Não foi possível carregar as posições do Portfólio.",
+    "imported": "adicionadas: {count}",
+    "reuploaded": "enviadas de novo: {count}",
+    "skipped": "puladas: {count}",
+    "failedCount": "falhas: {count}",
+    "result": "Portfólio: {parts}",
+    "resultNote": "Portfólio: {parts}. {note}"
+  }
+}

@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:AlbionDataAvalonia.Localization"
              xmlns:vm="clr-namespace:AlbionDataAvalonia.ViewModels"
              xmlns:items="clr-namespace:AlbionDataAvalonia.Items"
              xmlns:views="clr-namespace:AlbionDataAvalonia.Views"
@@ -10,38 +11,37 @@
     <UserControl.Resources>
         <!-- A bin: lid with a handle and a body with two slots. Marks an amount some of which was trashed. -->
         <StreamGeometry x:Key="ActivityTrashIcon">F1 M6,1 L10,1 L10,2.5 L6,2.5 Z M1.5,2.5 L14.5,2.5 L14.5,4.5 L1.5,4.5 Z M3,5.5 L13,5.5 L12,15 L4,15 Z M6,7.5 L6,13 L7.2,13 L7.2,7.5 Z M8.8,7.5 L8.8,13 L10,13 L10,7.5 Z</StreamGeometry>
-        <StreamGeometry x:Key="ActivityPartyIcon">M6,2.5 A2.5,2.5 0 1 0 6,7.5 A2.5,2.5 0 1 0 6,2.5 Z M1,14 C1,10.5 3,9 6,9 C9,9 11,10.5 11,14 Z M11.5,2.5 A2,2 0 1 0 11.5,6.5 A2,2 0 1 0 11.5,2.5 Z M12,8.5 C14,8.7 15.5,10 15.5,13 L12.3,13 C12.1,11 11.5,9.6 10.6,8.9 C11,8.6 11.5,8.5 12,8.5 Z</StreamGeometry>
         <!-- The stat cards both tabs show: Silver, Fame, Combat and Kills. Gathering sits in Silver and Fame, with fishing.
              A card with nothing to say (combat on an imported session) stays away; an empty row inside a card dims. -->
         <DataTemplate x:Key="SummaryTemplate" x:DataType="vm:ActivitySummaryPresentation">
-            <views:ResponsiveUniformGrid MaximumColumns="4" MinimumItemWidth="210" Margin="-3">
-                <controls:StatCard Classes="Accent" Margin="3" Caption="SILVER" Value="{Binding TotalSilver}" Unit="{Binding TotalSilverUnit}" ToolTip.Tip="{Binding TotalSilverDetailsText}">
+            <views:ResponsiveUniformGrid MaximumColumns="4" MinimumItemWidth="204" ColumnSpacing="8" RowSpacing="8">
+                <controls:StatCard Classes="Accent" Caption="{l:T activity.stats.silver}" Value="{Binding TotalSilver}" Unit="{Binding TotalSilverUnit}" ToolTip.Tip="{Binding TotalSilverDetailsText}">
                     <StackPanel Spacing="3">
-                        <controls:StatRow Label="Picked up" Value="{Binding Silver}" Rate="{Binding SilverRowRate}" IsVisible="{Binding !IsImported}" ToolTip.Tip="{Binding SilverDetailsText}" />
-                        <controls:StatRow Label="Loot EMV" Value="{Binding LootValueRowText}" Rate="{Binding LootRowRate}" Classes.Dim="{Binding !HasLoot}" IsVisible="{Binding !IsImported}" ToolTip.Tip="{Binding ItemsDetailsText}" />
-                        <controls:StatRow Label="Gathering EMV" Value="{Binding ResourceValueRowText}" Rate="{Binding ResourceValueRate}" Classes.Dim="{Binding !HasResources}" ToolTip.Tip="{Binding GatheringRowDetails}" />
+                        <controls:StatRow Label="{l:T activity.stats.pickedUp}" Value="{Binding Silver}" Rate="{Binding SilverRowRate}" IsVisible="{Binding !IsImported}" ToolTip.Tip="{Binding SilverDetailsText}" />
+                        <controls:StatRow Label="{l:T activity.stats.lootEmv}" Value="{Binding LootValueRowText}" Rate="{Binding LootRowRate}" Classes.Dim="{Binding !HasLoot}" IsVisible="{Binding !IsImported}" ToolTip.Tip="{Binding ItemsDetailsText}" />
+                        <controls:StatRow Label="{l:T activity.stats.gatheringEmv}" Value="{Binding ResourceValueRowText}" Rate="{Binding ResourceValueRate}" Classes.Dim="{Binding !HasResources}" ToolTip.Tip="{Binding GatheringRowDetails}" />
                     </StackPanel>
                 </controls:StatCard>
-                <controls:StatCard Classes="Accent" Margin="3" Caption="FAME" Value="{Binding TotalFame}" Unit="{Binding TotalFameUnit}" ToolTip.Tip="{Binding TotalFameDetailsText}" IsVisible="{Binding !IsImported}">
+                <controls:StatCard Classes="Accent" Caption="{l:T activity.stats.fame}" Value="{Binding TotalFame}" Unit="{Binding TotalFameUnit}" ToolTip.Tip="{Binding TotalFameDetailsText}" IsVisible="{Binding !IsImported}">
                     <StackPanel Spacing="3">
-                        <controls:StatRow Label="PvE" Value="{Binding PveFame}" Rate="{Binding PveFameRowRate}" Classes.Dim="{Binding !HasPveFame}" />
-                        <controls:StatRow Label="PvP" Value="{Binding PvpFame}" Rate="{Binding PvpFameRowRate}" Classes.Dim="{Binding !HasPvpFame}" />
-                        <controls:StatRow Label="Gathering" Value="{Binding GatheringFame}" Rate="{Binding GatheringFameRowRate}" Classes.Dim="{Binding !HasGatheringFame}" ToolTip.Tip="{Binding GatheringFameDetailsText}" />
-                        <controls:StatRow Label="Unknown" Value="{Binding UnknownFame}" IsVisible="{Binding HasUnknownFame}" ToolTip.Tip="Fame without a known activity" />
+                        <controls:StatRow Label="{l:T activity.stats.pve}" Value="{Binding PveFame}" Rate="{Binding PveFameRowRate}" Classes.Dim="{Binding !HasPveFame}" />
+                        <controls:StatRow Label="{l:T activity.stats.pvp}" Value="{Binding PvpFame}" Rate="{Binding PvpFameRowRate}" Classes.Dim="{Binding !HasPvpFame}" />
+                        <controls:StatRow Label="{l:T activity.stats.gathering}" Value="{Binding GatheringFame}" Rate="{Binding GatheringFameRowRate}" Classes.Dim="{Binding !HasGatheringFame}" ToolTip.Tip="{Binding GatheringFameDetailsText}" />
+                        <controls:StatRow Label="{l:T activity.stats.unknown}" Value="{Binding UnknownFame}" IsVisible="{Binding HasUnknownFame}" ToolTip.Tip="{l:T activity.stats.unknownTip}" />
                     </StackPanel>
                 </controls:StatCard>
-                <controls:StatCard Margin="3" Caption="COMBAT" Value="{Binding DamageDealt}" Unit="{Binding DamageDealtUnit}" IsVisible="{Binding !IsImported}">
+                <controls:StatCard Caption="{l:T activity.stats.combat}" Value="{Binding DamageDealt}" Unit="{Binding DamageDealtUnit}" IsVisible="{Binding !IsImported}">
                     <StackPanel Spacing="3">
-                        <controls:StatRow Label="Damage received" Value="{Binding DamageReceived}" Rate="{Binding DamageReceivedRate}" />
-                        <controls:StatRow Label="Healing done" Value="{Binding HealingDone}" Rate="{Binding HealingRate}" />
-                        <controls:StatRow Label="Healing received" Value="{Binding HealingReceived}" Rate="{Binding HealingReceivedRate}" />
+                        <controls:StatRow Label="{l:T activity.stats.damageReceived}" Value="{Binding DamageReceived}" Rate="{Binding DamageReceivedRate}" />
+                        <controls:StatRow Label="{l:T activity.stats.healingDone}" Value="{Binding HealingDone}" Rate="{Binding HealingRate}" />
+                        <controls:StatRow Label="{l:T activity.stats.healingReceived}" Value="{Binding HealingReceived}" Rate="{Binding HealingReceivedRate}" />
                     </StackPanel>
                 </controls:StatCard>
-                <controls:StatCard Margin="3" Caption="KILLS" Value="{Binding MobKills}" Unit="mobs" ToolTip.Tip="{Binding OutcomesDetailsText}" IsVisible="{Binding !IsImported}">
+                <controls:StatCard Caption="{l:T activity.stats.kills}" Value="{Binding MobKills}" Unit="{l:T activity.stats.mobs}" ToolTip.Tip="{Binding OutcomesDetailsText}" IsVisible="{Binding !IsImported}">
                     <StackPanel Spacing="3">
-                        <controls:StatRow Label="PvP kills" Value="{Binding PlayerKills}" Rate="{Binding PlayerKillsRowRate}" Classes.Dim="{Binding !HasPlayerKills}" />
-                        <controls:StatRow Label="Deaths" Value="{Binding DeathsText}" Rate="{Binding DeathsRowRate}" Classes.Dim="{Binding !HasDeaths}" />
-                        <controls:StatRow Label="Knockdowns" Value="{Binding KnockdownsText}" Classes.Dim="{Binding !HasKnockdowns}" />
+                        <controls:StatRow Label="{l:T activity.stats.pvpKills}" Value="{Binding PlayerKills}" Rate="{Binding PlayerKillsRowRate}" Classes.Dim="{Binding !HasPlayerKills}" />
+                        <controls:StatRow Label="{l:T activity.stats.deaths}" Value="{Binding DeathsText}" Rate="{Binding DeathsRowRate}" Classes.Dim="{Binding !HasDeaths}" />
+                        <controls:StatRow Label="{l:T activity.stats.knockdowns}" Value="{Binding KnockdownsText}" Classes.Dim="{Binding !HasKnockdowns}" />
                     </StackPanel>
                 </controls:StatCard>
             </views:ResponsiveUniformGrid>
@@ -67,12 +67,12 @@
         <DataTemplate x:Key="ActivityVisibilityTemplate" x:DataType="vm:ActivityFilterState">
             <!-- Several kinds can be on at once; All turns the others off. The negative margin drops the last row's gap. -->
             <WrapPanel Margin="0,0,0,-4">
-                <TextBlock Text="Show" Classes="UiLabel" VerticalAlignment="Center" Margin="0,0,12,4" />
-                <ToggleButton Theme="{StaticResource UiToggleChip}" Content="All" IsChecked="{Binding ShowAllActivities, Mode=TwoWay}" />
-                <ToggleButton Theme="{StaticResource UiToggleChip}" Content="Gathering" IsChecked="{Binding ShowGathering, Mode=TwoWay}" ToolTip.Tip="Gathering and fishing" />
-                <ToggleButton Theme="{StaticResource UiToggleChip}" Content="PvE" IsChecked="{Binding ShowPve, Mode=TwoWay}" />
-                <ToggleButton Theme="{StaticResource UiToggleChip}" Content="PvP" IsChecked="{Binding ShowPvp, Mode=TwoWay}" />
-                <ToggleButton Theme="{StaticResource UiToggleChip}" Content="Other" IsChecked="{Binding ShowOther, Mode=TwoWay}" />
+                <TextBlock Text="{l:T activity.filter.show}" Classes="UiLabel" VerticalAlignment="Center" Margin="0,0,12,4" />
+                <ToggleButton Theme="{StaticResource UiToggleChip}" Content="{l:T activity.filter.all}" IsChecked="{Binding ShowAllActivities, Mode=TwoWay}" />
+                <ToggleButton Theme="{StaticResource UiToggleChip}" Content="{l:T activity.filter.gathering}" IsChecked="{Binding ShowGathering, Mode=TwoWay}" ToolTip.Tip="{l:T activity.filter.gatheringTip}" />
+                <ToggleButton Theme="{StaticResource UiToggleChip}" Content="{l:T activity.filter.pve}" IsChecked="{Binding ShowPve, Mode=TwoWay}" />
+                <ToggleButton Theme="{StaticResource UiToggleChip}" Content="{l:T activity.filter.pvp}" IsChecked="{Binding ShowPvp, Mode=TwoWay}" />
+                <ToggleButton Theme="{StaticResource UiToggleChip}" Content="{l:T activity.filter.other}" IsChecked="{Binding ShowOther, Mode=TwoWay}" />
             </WrapPanel>
         </DataTemplate>
         <DataTemplate x:Key="ActivityResourceTileTemplate" x:DataType="vm:ActivityResourceRow">
@@ -81,11 +81,11 @@
                     <Image Grid.RowSpan="2" Width="32" Height="32" Stretch="Uniform" items:LazyItemImage.ItemUniqueName="{Binding ItemUniqueName}" items:LazyItemImage.Quality="{Binding ImageQuality}" />
                     <Grid Grid.Column="1" ColumnDefinitions="*,Auto" ColumnSpacing="6">
                         <TextBlock Text="{Binding ItemName}" FontSize="{DynamicResource UiFontSizeSmall}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
-                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="3"><TextBlock Text="×" FontSize="{DynamicResource UiFontSizeSmall}" /><TextBlock Text="{Binding QuantityText}" FontSize="{DynamicResource UiFontSizeCompact}" FontWeight="SemiBold" /><PathIcon Data="{StaticResource ActivityTrashIcon}" Width="10" Height="10" Margin="2,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource UiDangerTextBrush}" IsVisible="{Binding HasTrashed}" /></StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="3"><TextBlock Text="×" FontSize="{DynamicResource UiFontSizeSmall}" /><TextBlock Text="{Binding QuantityText}" FontSize="{DynamicResource UiFontSizeBody}" FontWeight="SemiBold" /><PathIcon Data="{StaticResource ActivityTrashIcon}" Width="10" Height="10" Margin="2,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource UiDangerTextBrush}" IsVisible="{Binding HasTrashed}" /></StackPanel>
                     </Grid>
                     <Grid Grid.Row="1" Grid.Column="1" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="5">
                         <TextBlock Classes="UiFine" Text="{Binding ValueLabel}" VerticalAlignment="Center" />
-                        <TextBlock Grid.Column="1" Text="{Binding ValueText}" FontSize="{DynamicResource UiFontSizeCompact}" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Grid.Column="1" Text="{Binding ValueText}" FontSize="{DynamicResource UiFontSizeBody}" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                         <TextBlock Grid.Column="2" Classes="UiWarning" Text="*" IsVisible="{Binding HasMissingPrices}" VerticalAlignment="Center" />
                     </Grid>
                 </Grid>
@@ -109,9 +109,9 @@
     <!-- The session list and party changes appear only here. -->
     <UserControl.Styles>
         <Style Selector="ListBox.ActivitySessionList"><Setter Property="Background" Value="Transparent" /><Setter Property="BorderThickness" Value="0" /></Style>
-        <Style Selector="ListBox.ActivitySessionList ListBoxItem"><Setter Property="Background" Value="Transparent" /><Setter Property="Padding" Value="12,10" /><Setter Property="HorizontalContentAlignment" Value="Stretch" /></Style>
-        <Style Selector="ListBox.ActivitySessionList ListBoxItem:pointerover"><Setter Property="Background" Value="{DynamicResource UiInputBrush}" /></Style>
-        <Style Selector="ListBox.ActivitySessionList ListBoxItem:selected"><Setter Property="Background" Value="{DynamicResource UiSelectedBrush}" /><Setter Property="BorderBrush" Value="{DynamicResource UiAccentTextBrush}" /><Setter Property="BorderThickness" Value="3,0,0,0" /></Style>
+        <Style Selector="ListBox.ActivitySessionList ListBoxItem"><Setter Property="Background" Value="Transparent" /><Setter Property="Padding" Value="10,9" /><Setter Property="Margin" Value="0,0,0,2" /><Setter Property="CornerRadius" Value="{DynamicResource UiRadiusControl}" /><Setter Property="HorizontalContentAlignment" Value="Stretch" /></Style>
+        <Style Selector="ListBox.ActivitySessionList ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="{DynamicResource UiHoverBrush}" /></Style>
+        <Style Selector="ListBox.ActivitySessionList ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="{DynamicResource UiSegmentBrush}" /></Style>
         <Style Selector="ListBox.ActivityRunList ListBoxItem"><Setter Property="Margin" Value="0,0,6,0" /></Style>
         <Style Selector="TextBlock.PartyChange"><Setter Property="Foreground" Value="{DynamicResource UiNegativeTextBrush}" /></Style>
         <!-- Loot tables tint the rows of trashed items. The tint follows each row's item, which a shared row theme can't see. -->
@@ -121,81 +121,69 @@
         <Style Selector="TextBlock.PartyChange.Joined"><Setter Property="Foreground" Value="{DynamicResource UiPositiveTextBrush}" /></Style>
     </UserControl.Styles>
 
-    <Grid RowDefinitions="Auto,*" Margin="0,8,0,0" RowSpacing="12">
-        <StackPanel Spacing="8">
-            <!-- Toolbar: recording state and scope on the left, actions on the right. -->
-            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
-                <WrapPanel VerticalAlignment="Center">
-                    <Border Classes="UiChip" Margin="0,0,12,4" VerticalAlignment="Center" ToolTip.Tip="Recording status">
-                        <StackPanel Orientation="Horizontal" Spacing="6">
-                            <Ellipse Classes="UiStatusDot" Classes.Ok="{Binding IsStatusRecording}" Classes.Busy="{Binding IsStatusWaiting}" />
-                            <TextBlock Text="{Binding StatusText}" />
-                        </StackPanel>
-                    </Border>
-                    <controls:SegmentedSelector ItemsSource="{Binding Filters.ScopeOptions}" SelectedItem="{Binding Filters.SelectedScope, Mode=TwoWay}" IsVisible="{Binding ShowActivityScope}"
-                                                AutomationProperties.Name="Activity scope" VerticalAlignment="Center" />
-                </WrapPanel>
-                <WrapPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">
-                    <Button Classes="UiAction" Content="{Binding MeterWindowButtonText}" Command="{Binding ToggleMeterWindowCommand}" IsVisible="{Binding CanOpenMeterWindow}"
-                            ToolTip.Tip="The damage meter in its own window" Margin="10,0,0,4" />
-                    <Button Classes="UiAction" Content="{Binding StreamerWindowButtonText}" Command="{Binding ToggleStreamerWindowCommand}" IsVisible="{Binding CanOpenStreamerWindow}"
-                            ToolTip.Tip="Compact window for streaming. Set it up in Settings › Streamer." Margin="10,0,0,4" />
-                    <Button Classes="UiAction" Content="{Binding MapWindowButtonText}" Command="{Binding ToggleMapWindowCommand}" IsVisible="{Binding CanOpenMapWindow}"
-                            ToolTip.Tip="Live map of your current zone with your path and events, and a replay of past runs." Margin="10,0,0,4" />
-                    <Button Classes="UiAction" Content="{Binding RecordingButtonText}" Command="{Binding ToggleRecordingCommand}" Margin="10,0,0,4" />
-                    <Button Classes="UiAction" Content="Start session" Command="{Binding StartSessionCommand}" IsEnabled="{Binding CanStartSession}"
-                            IsVisible="{Binding !Current.HasCurrentPlaySession}" Margin="10,0,0,4"
-                            ToolTip.Tip="Starts a session now. It runs until you press End session or stop moving for 30 minutes." />
-                    <Button Classes="UiAction" Content="End session…" Command="{Binding EndSessionCommand}" IsVisible="{Binding Current.HasCurrentPlaySession}" Margin="10,0,0,4"
-                            ToolTip.Tip="Ends the session now. Your next activity starts a new session." />
-                </WrapPanel>
-            </Grid>
-            <TextBlock Classes="UiWarning" Text="{Binding LegacyImportWarningText}" IsVisible="{Binding HasLegacyImportWarning}" TextWrapping="Wrap" />
-            <TextBlock Classes="UiError" Text="{Binding ErrorText}" IsVisible="{Binding HasError}" />
+    <DockPanel Margin="0,4,0,0">
+        <StackPanel DockPanel.Dock="Top" Spacing="8">
+            <TextBlock Classes="UiWarning" Text="{Binding LegacyImportWarningText}" IsVisible="{Binding HasLegacyImportWarning}" TextWrapping="Wrap" Margin="0,0,0,8" />
+            <TextBlock Classes="UiError" Text="{Binding ErrorText}" IsVisible="{Binding HasError}" Margin="0,0,0,8" />
         </StackPanel>
-        <TabControl Grid.Row="1" SelectedIndex="{Binding SelectedTabIndex, Mode=TwoWay}">
-            <TabItem Header="Current">
+        <TabControl Theme="{StaticResource UiToolbarTabs}" SelectedIndex="{Binding SelectedTabIndex, Mode=TwoWay}">
+            <!-- One row with the tabs: whose activity shows and the recording state, then the extra windows and the session. -->
+            <TabControl.Tag>
+                <WrapPanel ItemSpacing="4" LineSpacing="4" ItemsAlignment="End" HorizontalAlignment="Right">
+                    <controls:SegmentedSelector ItemsSource="{Binding Filters.ScopeOptions}" SelectedItem="{Binding Filters.SelectedScope, Mode=TwoWay}" IsVisible="{Binding ShowActivityScope}"
+                                                AutomationProperties.Name="{l:T activity.scope.name}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <Button Classes="UiTool" Classes.Open="{Binding IsMeterWindowOpen}" Command="{Binding ToggleMeterWindowCommand}" IsVisible="{Binding CanOpenMeterWindow}"
+                            ToolTip.Tip="{l:T activity.windows.meterTip}" AutomationProperties.Name="{Binding MeterWindowButtonText}">
+                        <controls:IconText Icon="{StaticResource UiIconMeter}" Text="{l:T activity.windows.meter}" />
+                    </Button>
+                    <Button Classes="UiTool" Classes.Open="{Binding IsStreamerWindowOpen}" Command="{Binding ToggleStreamerWindowCommand}" IsVisible="{Binding CanOpenStreamerWindow}"
+                            ToolTip.Tip="{l:T activity.windows.streamerTip}" AutomationProperties.Name="{Binding StreamerWindowButtonText}">
+                        <controls:IconText Icon="{StaticResource UiIconStreamer}" Text="{l:T activity.windows.streamer}" />
+                    </Button>
+                    <Button Classes="UiTool" Classes.Open="{Binding IsMapWindowOpen}" Command="{Binding ToggleMapWindowCommand}" IsVisible="{Binding CanOpenMapWindow}"
+                            ToolTip.Tip="{l:T activity.windows.mapTip}" AutomationProperties.Name="{Binding MapWindowButtonText}">
+                        <controls:IconText Icon="{StaticResource UiIconMap}" Text="{l:T activity.windows.map}" />
+                    </Button>
+                    <!-- The state is also the switch: its menu turns recording off and on. -->
+                    <Button Classes="UiChipButton" CornerRadius="{DynamicResource UiRadiusPill}" MinHeight="32" Margin="8,0,4,0" ToolTip.Tip="{l:T activity.status.tip}">
+                        <StackPanel Orientation="Horizontal" Spacing="7">
+                            <Ellipse Classes="UiStatusDot" Classes.Ok="{Binding IsStatusRecording}" Classes.Busy="{Binding IsStatusWaiting}" />
+                            <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center" />
+                            <controls:LineIcon Classes="Muted" Data="{StaticResource UiIconChevronDown}" Width="12" Height="12" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <Button.Flyout>
+                            <MenuFlyout Placement="BottomEdgeAlignedRight">
+                                <MenuItem Header="{Binding RecordingButtonText}" Command="{Binding ToggleRecordingCommand}" />
+                            </MenuFlyout>
+                        </Button.Flyout>
+                    </Button>
+                    <Button Classes="UiAction" Content="{l:T activity.session.start}" Command="{Binding StartSessionCommand}" IsEnabled="{Binding CanStartSession}"
+                            IsVisible="{Binding !Current.HasCurrentPlaySession}" ToolTip.Tip="{l:T activity.session.startTip}" />
+                    <Button Classes="UiAction" Content="{l:T activity.session.end}" Command="{Binding EndSessionCommand}" IsVisible="{Binding Current.HasCurrentPlaySession}"
+                            ToolTip.Tip="{l:T activity.session.endTip}" />
+                </WrapPanel>
+            </TabControl.Tag>
+            <TabItem Header="{l:T activity.tabs.current}">
                 <ScrollViewer HorizontalScrollBarVisibility="Disabled" DataContext="{Binding Current}" x:DataType="vm:ActivityCurrentViewModel">
-                    <StackPanel Spacing="12" Margin="0,8,12,8">
-                        <StackPanel Spacing="8">
-                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
-                                <StackPanel Spacing="2">
+                    <StackPanel Spacing="12" Margin="0,4,12,8">
+                        <StackPanel Spacing="12">
+                            <controls:ActionRow>
+                                <StackPanel Spacing="3">
                                     <TextBlock Classes="UiTitle" Text="{Binding CurrentTitle}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding CurrentTitle}" />
-                                    <TextBlock Classes="UiLabel" Text="{Binding CurrentDescription}" IsVisible="{Binding CurrentDescription, Converter={x:Static converters:StringConverters.IsNotNullOrEmpty}}" TextWrapping="Wrap" />
-                                </StackPanel>
-                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                                    <Button Classes="UiAction" Content="{Binding ChatCopy.Label}" IsVisible="{Binding ChatCopy.IsAvailable}" IsEnabled="{Binding HasCurrentPlaySession}"
-                                            ToolTip.Tip="Copies your party's top 5 for what this tab shows as one line for the game chat">
-                                        <Button.Flyout>
-                                            <MenuFlyout>
-                                                <MenuItem Header="Damage" Command="{Binding CopyForChatCommand}" CommandParameter="{x:Static vm:ActivityChatMetric.Damage}" />
-                                                <MenuItem Header="Healing" Command="{Binding CopyForChatCommand}" CommandParameter="{x:Static vm:ActivityChatMetric.Healing}" />
-                                            </MenuFlyout>
-                                        </Button.Flyout>
-                                    </Button>
-                                    <Button Classes="UiAction" Content="View session" Command="{Binding OpenCurrentSessionCommand}" IsEnabled="{Binding HasCurrentPlaySession}" />
-                                </StackPanel>
-                            </Grid>
-                            <WrapPanel Margin="0,0,0,-4">
-                                <controls:SegmentedSelector ItemsSource="{Binding PeriodOptions}" SelectedItem="{Binding SelectedPeriod, Mode=TwoWay}" AutomationProperties.Name="Current totals period" Margin="0,0,8,0" />
-                                <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding IsLastHoursPeriod}" Margin="0,0,0,4" VerticalAlignment="Center">
-                                    <NumericUpDown Value="{Binding LastHours, Mode=TwoWay}" Minimum="1" Maximum="168" Increment="1" FormatString="0" Width="124" Height="32" Background="{DynamicResource UiInputBrush}" BorderBrush="{DynamicResource UiBorderBrush}" ToolTip.Tip="Show activity from the last 1–168 hours" />
-                                    <TextBlock Text="hours" Classes="UiLabel" VerticalAlignment="Center" />
-                                </StackPanel>
-                            </WrapPanel>
-                            <StackPanel Spacing="4">
-                                <TextBlock Text="{Binding CurrentPeriodDescription}" MinHeight="16" Classes="UiLabel" />
-                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                                     <WrapPanel ToolTip.Tip="{Binding CurrentPeriodWarning}" Margin="0,0,0,-4">
+                                        <TextBlock Classes="UiMuted" Text="{Binding CurrentDescription}" IsVisible="{Binding CurrentDescription, Converter={x:Static converters:StringConverters.IsNotNullOrEmpty}}" Margin="0,0,14,4" />
                                         <TextBlock Margin="0,0,14,4"><Run Text="{Binding CurrentTimeLabel}" Foreground="{DynamicResource UiTextSecondaryBrush}" /><Run Text=" " /><Run Text="{Binding CurrentTimeValue}" /></TextBlock>
-                                        <TextBlock Margin="0,0,14,4"><Run Text="Combat " Foreground="{DynamicResource UiTextSecondaryBrush}" /><Run Text="{Binding CurrentCombatTimeValue}" /></TextBlock>
+                                        <TextBlock Margin="0,0,14,4"><Run Text="{l:T activity.current.combat}" Foreground="{DynamicResource UiTextSecondaryBrush}" /><Run Text=" " /><Run Text="{Binding CurrentCombatTimeValue}" /></TextBlock>
                                         <TextBlock Text="{Binding CurrentTagsText}" Foreground="{DynamicResource UiPositiveTextBrush}" Margin="0,0,14,4" IsVisible="{Binding HasCurrentTags}" />
                                         <TextBlock Text="{Binding CurrentStateText}" IsVisible="{Binding HasCurrentState}" Foreground="{DynamicResource UiAccentTextBrush}" Margin="0,0,0,4" />
                                     </WrapPanel>
-                                    <Button Grid.Column="1" Classes="UiChipButton" CornerRadius="{DynamicResource UiRadiusPill}" MinHeight="28" IsVisible="{Binding HasCurrentParty}" ToolTip.Tip="{Binding CurrentPartyDetailsText}"
-                                            HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-5,0,0" AutomationProperties.Name="Current party">
+                                    <TextBlock Classes="UiFine" Text="{Binding CurrentPeriodDescription}" MinHeight="16" TextWrapping="Wrap" />
+                                </StackPanel>
+                                <WrapPanel ItemSpacing="8" LineSpacing="4" VerticalAlignment="Top">
+                                    <Button Classes="UiChipButton" CornerRadius="{DynamicResource UiRadiusPill}" MinHeight="32" IsVisible="{Binding HasCurrentParty}" ToolTip.Tip="{Binding CurrentPartyDetailsText}"
+                                            AutomationProperties.Name="{l:T activity.party.name}">
                                         <StackPanel Orientation="Horizontal" Spacing="6">
-                                            <PathIcon Data="{StaticResource ActivityPartyIcon}" Width="14" Height="14" Foreground="{DynamicResource UiAccentTextBrush}" />
+                                            <controls:LineIcon Data="{StaticResource UiIconUsers}" Foreground="{DynamicResource UiAccentTextBrush}" />
                                             <TextBlock Text="{Binding CurrentPartyText}" FontWeight="SemiBold" Foreground="{DynamicResource UiAccentTextBrush}" VerticalAlignment="Center" />
                                             <TextBlock Classes="UiMuted" Text="{Binding CurrentPartyPreviewText}" IsVisible="{Binding HasCurrentPartyPreview}" MaxWidth="240" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
                                         </StackPanel>
@@ -216,7 +204,7 @@
                                                         </ItemsControl>
                                                     </ScrollViewer>
                                                     <StackPanel Spacing="4" IsVisible="{Binding HasCurrentPartyChanges}">
-                                                        <TextBlock Text="Recent changes" Classes="UiLabel" />
+                                                        <TextBlock Text="{l:T activity.party.recent}" Classes="UiLabel" />
                                                         <ItemsControl ItemsSource="{Binding CurrentPartyChanges}">
                                                             <ItemsControl.ItemTemplate>
                                                                 <DataTemplate x:DataType="vm:ActivityPartyChangeRow">
@@ -224,21 +212,39 @@
                                                                         <TextBlock Text="{Binding TimeText}" Classes="UiLabel" VerticalAlignment="Center" />
                                                                         <TextBlock Grid.Column="1" Text="{Binding Change}" Classes="PartyChange" Classes.Joined="{Binding Joined}" FontSize="{DynamicResource UiFontSizeSmall}" VerticalAlignment="Center" />
                                                                         <TextBlock Grid.Column="2" Text="{Binding Player}" ToolTip.Tip="{Binding PlayerDetails}" FontSize="{DynamicResource UiFontSizeSmall}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
-                                                                        <TextBlock Grid.Column="3" Text="{Binding PartySizeText}" Classes="UiLabel" VerticalAlignment="Center" ToolTip.Tip="Party size after the change" />
+                                                                        <TextBlock Grid.Column="3" Text="{Binding PartySizeText}" Classes="UiLabel" VerticalAlignment="Center" ToolTip.Tip="{l:T activity.party.sizeTip}" />
                                                                     </Grid>
                                                                 </DataTemplate>
                                                             </ItemsControl.ItemTemplate>
                                                         </ItemsControl>
                                                     </StackPanel>
-                                                    <TextBlock Text="Joins and departures are saved with the session. See History → Party for the full timeline." Classes="UiLabel" />
+                                                    <TextBlock Text="{l:T activity.party.savedHint}" Classes="UiLabel" />
                                                 </StackPanel>
                                             </Flyout>
                                         </Button.Flyout>
                                     </Button>
-                                </Grid>
-                            </StackPanel>
-                            <!-- The runs stay on one line and scroll sideways; a chip opens that run in History. -->
-                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10" IsVisible="{Binding ShowCurrentRuns}">
+                                    <Button Classes="UiAction" Content="{Binding ChatCopy.Label}" IsVisible="{Binding ChatCopy.IsAvailable}" IsEnabled="{Binding HasCurrentPlaySession}"
+                                            ToolTip.Tip="{l:T activity.chat.tip}">
+                                        <Button.Flyout>
+                                            <MenuFlyout>
+                                                <MenuItem Header="{l:T activity.chat.damage}" Command="{Binding CopyForChatCommand}" CommandParameter="{x:Static vm:ActivityChatMetric.Damage}" />
+                                                <MenuItem Header="{l:T activity.chat.healing}" Command="{Binding CopyForChatCommand}" CommandParameter="{x:Static vm:ActivityChatMetric.Healing}" />
+                                            </MenuFlyout>
+                                        </Button.Flyout>
+                                    </Button>
+                                    <Button Classes="UiAction" Content="{l:T activity.current.view}" Command="{Binding OpenCurrentSessionCommand}" IsEnabled="{Binding HasCurrentPlaySession}" />
+                                </WrapPanel>
+                            </controls:ActionRow>
+                            <!-- The period, then its runs on one line that scrolls sideways; a chip opens that run in History. -->
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                            <WrapPanel VerticalAlignment="Center">
+                                <controls:SegmentedSelector ItemsSource="{Binding PeriodOptions}" SelectedItem="{Binding SelectedPeriod, Mode=TwoWay}" AutomationProperties.Name="{l:T activity.period.name}" Margin="0,0,8,0" />
+                                <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding IsLastHoursPeriod}" VerticalAlignment="Center">
+                                    <NumericUpDown Value="{Binding LastHours, Mode=TwoWay}" Minimum="1" Maximum="168" Increment="1" FormatString="0" Width="124" Height="32" Background="{DynamicResource UiInputBrush}" BorderBrush="{DynamicResource UiBorderBrush}" ToolTip.Tip="{l:T activity.period.hoursTip}" />
+                                    <TextBlock Text="{l:T activity.period.hours}" Classes="UiLabel" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </WrapPanel>
+                            <Grid Grid.Column="1" ColumnDefinitions="Auto,*" ColumnSpacing="10" IsVisible="{Binding ShowCurrentRuns}">
                                 <TextBlock Text="{Binding CurrentRunsText}" Classes="UiLabel" VerticalAlignment="Center" />
                                 <controls:ScrollRail Grid.Column="1">
                                     <ItemsControl ItemsSource="{Binding CurrentRuns}">
@@ -257,49 +263,50 @@
                                     </ItemsControl>
                                 </controls:ScrollRail>
                             </Grid>
+                            </Grid>
                         </StackPanel>
                         <ContentControl Content="{Binding CurrentSummary}" ContentTemplate="{StaticResource SummaryTemplate}" />
                         <views:ActivityMeterView DataContext="{Binding Meter}"
                                                  PopOutCommand="{Binding $parent[views:ActivityView].((vm:ActivityViewModel)DataContext).ToggleMeterWindowCommand}"
                                                  PopOutText="{Binding $parent[views:ActivityView].((vm:ActivityViewModel)DataContext).MeterPopOutText}" />
                         <!-- A tile list in a scroller that sizes to it needs a row of minimum height: with none, the list sees no room and one row of tiles shows nothing. -->
-                        <Expander Header="Gathered" IsExpanded="False" HorizontalAlignment="Stretch" Padding="0">
-                            <StackPanel Margin="8,8,8,2"><controls:EmptyState Classes="Inline" Message="No items gathered yet." IsVisible="{Binding !HasCurrentResources}" Margin="4,4,4,8" /><ScrollViewer MinHeight="56" MaxHeight="144" HorizontalScrollBarVisibility="Disabled" IsVisible="{Binding HasCurrentResources}"><ItemsRepeater ItemsSource="{Binding CurrentResources}" ItemTemplate="{StaticResource ActivityResourceTileTemplate}"><ItemsRepeater.Layout><UniformGridLayout MinItemWidth="236" MinItemHeight="56" ItemsStretch="None" /></ItemsRepeater.Layout></ItemsRepeater></ScrollViewer></StackPanel>
+                        <Expander Header="{l:T activity.current.gathered}" IsExpanded="False" HorizontalAlignment="Stretch" Padding="0">
+                            <StackPanel Margin="8,8,8,2"><controls:EmptyState Classes="Inline" Message="{l:T activity.current.noGathered}" IsVisible="{Binding !HasCurrentResources}" Margin="4,4,4,8" /><ScrollViewer MinHeight="56" MaxHeight="144" HorizontalScrollBarVisibility="Disabled" IsVisible="{Binding HasCurrentResources}"><ItemsRepeater ItemsSource="{Binding CurrentResources}" ItemTemplate="{StaticResource ActivityResourceTileTemplate}"><ItemsRepeater.Layout><UniformGridLayout MinItemWidth="236" MinItemHeight="56" ItemsStretch="None" /></ItemsRepeater.Layout></ItemsRepeater></ScrollViewer></StackPanel>
                         </Expander>
-                        <Expander Header="Killed mobs" IsExpanded="{Binding IsCurrentMobsExpanded, Mode=TwoWay}" HorizontalAlignment="Stretch" Padding="0">
-                            <StackPanel Margin="8,8,8,2"><controls:EmptyState Classes="Inline" Message="No mobs killed yet." IsVisible="{Binding !HasCurrentMobs}" Margin="4,4,4,8" /><ScrollViewer MinHeight="58" MaxHeight="144" HorizontalScrollBarVisibility="Disabled" IsVisible="{Binding HasCurrentMobs}"><ItemsRepeater ItemsSource="{Binding CurrentMobs}" ItemTemplate="{StaticResource ActivityMobTileTemplate}"><ItemsRepeater.Layout><UniformGridLayout MinItemWidth="236" MinItemHeight="58" ItemsStretch="None" /></ItemsRepeater.Layout></ItemsRepeater></ScrollViewer></StackPanel>
+                        <Expander Header="{l:T activity.current.killedMobs}" IsExpanded="{Binding IsCurrentMobsExpanded, Mode=TwoWay}" HorizontalAlignment="Stretch" Padding="0">
+                            <StackPanel Margin="8,8,8,2"><controls:EmptyState Classes="Inline" Message="{l:T activity.current.noMobs}" IsVisible="{Binding !HasCurrentMobs}" Margin="4,4,4,8" /><ScrollViewer MinHeight="58" MaxHeight="144" HorizontalScrollBarVisibility="Disabled" IsVisible="{Binding HasCurrentMobs}"><ItemsRepeater ItemsSource="{Binding CurrentMobs}" ItemTemplate="{StaticResource ActivityMobTileTemplate}"><ItemsRepeater.Layout><UniformGridLayout MinItemWidth="236" MinItemHeight="58" ItemsStretch="None" /></ItemsRepeater.Layout></ItemsRepeater></ScrollViewer></StackPanel>
                         </Expander>
-                        <Expander x:Name="CurrentLootPanel" Header="Loot" IsExpanded="{Binding IsCurrentLootExpanded, Mode=TwoWay}" HorizontalAlignment="Stretch" Padding="0">
+                        <Expander x:Name="CurrentLootPanel" Header="{l:T activity.tabs.loot}" IsExpanded="{Binding IsCurrentLootExpanded, Mode=TwoWay}" HorizontalAlignment="Stretch" Padding="0">
                             <StackPanel Margin="8,8,8,2" Spacing="8">
-                                <controls:EmptyState Classes="Inline" Message="No loot picked up yet." IsVisible="{Binding !HasCurrentLoot}" Margin="4,4,4,8" />
+                                <controls:EmptyState Classes="Inline" Message="{l:T activity.current.noLoot}" IsVisible="{Binding !HasCurrentLoot}" Margin="4,4,4,8" />
                                 <DataGrid ItemsSource="{Binding CurrentLoot}" Classes="Compact LootRows" RowHeight="40" IsVisible="{Binding HasCurrentLoot}" MaxHeight="220">
                                     <DataGrid.Columns>
-                                        <DataGridTextColumn Header="Time" Binding="{Binding TimeText}" SortMemberPath="CapturedAtUtc" />
-                                        <DataGridTemplateColumn Header="Item" Width="*" MinWidth="200" CellTemplate="{StaticResource LootTemplate}" SortMemberPath="ItemName" />
-                                        <DataGridTextColumn Header="Quantity" Binding="{Binding AmountText}" SortMemberPath="Quantity" />
-                                        <DataGridTextColumn Header="EMV" Binding="{Binding ValueText}" SortMemberPath="Value" />
-                                        <DataGridTemplateColumn Header="Recipient" MinWidth="110" SortMemberPath="Recipient">
+                                        <DataGridTextColumn Header="{l:T activity.table.time}" Binding="{Binding TimeText}" SortMemberPath="CapturedAtUtc" />
+                                        <DataGridTemplateColumn Header="{l:T activity.table.item}" Width="*" MinWidth="200" CellTemplate="{StaticResource LootTemplate}" SortMemberPath="ItemName" />
+                                        <DataGridTextColumn Header="{l:T activity.table.quantity}" Binding="{Binding AmountText}" SortMemberPath="Quantity" />
+                                        <DataGridTextColumn Header="{l:T activity.table.emv}" Binding="{Binding ValueText}" SortMemberPath="Value" />
+                                        <DataGridTemplateColumn Header="{l:T activity.table.recipient}" MinWidth="110" SortMemberPath="Recipient">
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate x:DataType="vm:ActivityLootRow">
-                                                    <TextBlock Text="{Binding Recipient}" ToolTip.Tip="{Binding RecipientDetails}" VerticalAlignment="Center" />
+                                                    <TextBlock Text="{Binding Recipient}" Margin="12,0" ToolTip.Tip="{Binding RecipientDetails}" VerticalAlignment="Center" />
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
-                                        <DataGridTextColumn Header="Guild" Binding="{Binding Guild}" />
-                                        <DataGridTextColumn Header="Alliance" Binding="{Binding Alliance}" />
-                                        <DataGridTextColumn Header="Source" Binding="{Binding Source}" />
-                                        <DataGridTextColumn Header="Source guild" Binding="{Binding LootSourceGuild}" />
-                                        <DataGridTextColumn Header="Source alliance" Binding="{Binding LootSourceAlliance}" />
+                                        <DataGridTextColumn Header="{l:T activity.table.guild}" Binding="{Binding Guild}" />
+                                        <DataGridTextColumn Header="{l:T activity.table.alliance}" Binding="{Binding Alliance}" />
+                                        <DataGridTextColumn Header="{l:T activity.table.source}" Binding="{Binding Source}" />
+                                        <DataGridTextColumn Header="{l:T activity.table.sourceGuild}" Binding="{Binding LootSourceGuild}" />
+                                        <DataGridTextColumn Header="{l:T activity.table.sourceAlliance}" Binding="{Binding LootSourceAlliance}" />
                                     </DataGrid.Columns>
                                 </DataGrid>
                                 <WrapPanel Margin="4,0,4,6" IsVisible="{Binding HasCurrentLoot}">
                                     <TextBlock Text="{Binding CurrentSummary.LootItemsText}" Classes="UiLabel" Margin="0,0,14,0" VerticalAlignment="Center" />
                                     <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,0,14,0" VerticalAlignment="Center">
-                                        <TextBlock Text="Loot EMV" Classes="UiLabel" />
+                                        <TextBlock Text="{l:T activity.stats.lootEmv}" Classes="UiLabel" />
                                         <TextBlock Text="{Binding CurrentSummary.LootValue}" FontWeight="SemiBold" />
-                                        <TextBlock Text="silver" Classes="UiLabel" />
+                                        <TextBlock Text="{l:T activity.loot.silver}" Classes="UiLabel" />
                                     </StackPanel>
-                                    <Button Classes="UiAction" Content="Load more" Command="{Binding LoadMoreCurrentLootCommand}" IsVisible="{Binding HasMoreCurrentLoot}" Margin="0,0,8,0" />
+                                    <Button Classes="UiAction" Content="{l:T activity.loot.more}" Command="{Binding LoadMoreCurrentLootCommand}" IsVisible="{Binding HasMoreCurrentLoot}" Margin="0,0,8,0" />
                                     <views:ActivityLootExportBar Export="{Binding Export}" ExportCommand="{Binding ExportCurrentLootCommand}" CanExport="{Binding Export.CanStart}" />
                                 </WrapPanel>
                                 <TextBlock Classes="UiLabel" Text="{Binding Export.StatusText}" IsVisible="{Binding Export.HasStatus}" TextWrapping="Wrap" Margin="4,0,4,6" />
@@ -311,7 +318,7 @@
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
-            <TabItem Header="History">
+            <TabItem Header="{l:T activity.tabs.history}">
                 <Grid Margin="0,8,0,0" DataContext="{Binding History}" x:DataType="vm:ActivityHistoryViewModel">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" MinWidth="180" MaxWidth="320" />
@@ -319,12 +326,12 @@
                         <ColumnDefinition Width="3*" />
                     </Grid.ColumnDefinitions>
                     <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12">
-                    <Grid ColumnDefinitions="*,Auto">
-                        <TextBlock Classes="UiSectionTitle" Text="Sessions" />
-                        <TextBlock Grid.Column="1" Classes="UiLabel" Text="{Binding CombineHintText}" VerticalAlignment="Center"
-                                   ToolTip.Tip="Select several sessions to see their combined totals. Shift+click selects a range." />
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                        <TextBlock Classes="UiSectionTitle" Text="{l:T activity.history.sessions}" />
+                        <TextBlock Grid.Column="1" Classes="UiLabel" Text="{Binding CombineHintText}" TextAlignment="Right" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
+                                   ToolTip.Tip="{l:T activity.history.combineTip}" />
                     </Grid>
-                    <Border Grid.Row="1" Background="{DynamicResource UiSurfaceBrush}" CornerRadius="6">
+                    <Border Grid.Row="1" Classes="UiCard" Padding="4">
                         <!-- Ctrl and Shift add sessions; code-behind hands the whole selection to the view model. -->
                         <ListBox x:Name="SessionList" Classes="ActivitySessionList" ItemsSource="{Binding PlaySessions}" SelectedItem="{Binding SelectedPlaySession, Mode=OneWay}"
                                  SelectionMode="Multiple" SelectionChanged="SessionList_SelectionChanged">
@@ -334,14 +341,14 @@
                                         <TextBlock Classes="UiRowTitle" Text="{Binding Title}" MaxLines="2" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Title}" />
                                         <TextBlock Grid.Column="1" Classes="UiLabel" Classes.UiAccent="{Binding IsOpen}" Text="{Binding WhenText}" TextWrapping="NoWrap"
                                                    ToolTip.Tip="{Binding WhenDetailsText}" Margin="0,1,0,0" />
-                                        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
+                                        <Grid Grid.Row="1" ColumnDefinitions="Auto,*" ColumnSpacing="8">
                                             <TextBlock Text="{Binding DurationText}" />
-                                            <TextBlock Text="{Binding RunsText}" IsVisible="{Binding HasSeveralRuns}" Classes="UiLabel" VerticalAlignment="Center" />
-                                        </StackPanel>
+                                            <TextBlock Grid.Column="1" Text="{Binding RunsText}" IsVisible="{Binding HasSeveralRuns}" Classes="UiLabel" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                        </Grid>
                                         <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding TotalSilverText}" IsVisible="{Binding HasTotalSilver}" Classes="UiAccent" FontWeight="SemiBold"
-                                                   HorizontalAlignment="Right" ToolTip.Tip="Total silver: silver + loot EMV + gathering EMV" />
+                                                   HorizontalAlignment="Right" ToolTip.Tip="{l:T activity.history.totalSilverTip}" />
                                         <DockPanel Grid.Row="2" Grid.ColumnSpan="2" IsVisible="{Binding HasFooter}">
-                                            <TextBlock DockPanel.Dock="Left" Text="{Binding TagsText}" Classes="UiLabel" Foreground="{DynamicResource UiPositiveTextBrush}" TextWrapping="NoWrap" Margin="0,0,8,0" />
+                                            <TextBlock DockPanel.Dock="Left" Text="{Binding TagsText}" Classes="UiLabel" Foreground="{DynamicResource UiPositiveTextBrush}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Margin="0,0,8,0" />
                                             <TextBlock Text="{Binding DetailsText}" IsVisible="{Binding HasDetails}" ToolTip.Tip="{Binding PartyDetailsText}"
                                                        Classes="UiLabel" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
                                         </DockPanel>
@@ -351,20 +358,20 @@
                         </ListBox>
                     </Border>
                     <StackPanel Grid.Row="2" Spacing="8">
-                        <WrapPanel><Button Classes="UiAction" Content="Load more" Command="{Binding LoadMoreSessionsCommand}" IsVisible="{Binding HasMoreSessions}" Margin="0,0,8,6" /><Button Classes="UiAction UiDanger" Content="{Binding Detail.DeleteButtonText}" Command="{Binding DeleteSessionCommand}" IsEnabled="{Binding Detail.CanDelete}" Margin="0,0,0,6" /></WrapPanel>
+                        <WrapPanel><Button Classes="UiAction" Content="{l:T activity.loot.more}" Command="{Binding LoadMoreSessionsCommand}" IsVisible="{Binding HasMoreSessions}" Margin="0,0,8,6" /><Button Classes="UiAction UiDanger" Content="{Binding Detail.DeleteButtonText}" Command="{Binding DeleteSessionCommand}" IsEnabled="{Binding Detail.CanDelete}" Margin="0,0,0,6" /></WrapPanel>
                     </StackPanel>
                     </Grid>
                     <GridSplitter Grid.Column="1" Width="1" HorizontalAlignment="Center" />
-                    <controls:EmptyState Grid.Column="2" Message="Choose a session to view its activity." IsVisible="{Binding !HasSelectedPlaySession}" />
+                    <controls:EmptyState Grid.Column="2" Message="{Binding NothingSelectedText}" IsVisible="{Binding !HasSelectedPlaySession}" />
                     <ScrollViewer x:Name="HistorySessionDetailScroll" Grid.Column="2" HorizontalScrollBarVisibility="Disabled" IsVisible="{Binding HasSelectedPlaySession}">
-                    <StackPanel Spacing="12">
+                    <StackPanel Spacing="12" Margin="0,0,12,0">
                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                             <!-- Two lines: the title, then everything about the selection in one wrapping line. -->
                             <StackPanel Spacing="3" MinWidth="0">
                                 <TextBlock Classes="UiTitle" Text="{Binding Detail.Title}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Detail.Title}" />
                                 <WrapPanel Margin="0,0,0,-4">
                                     <TextBlock Margin="0,0,14,4"><Run Text="{Binding Detail.TimeLabel}" Foreground="{DynamicResource UiTextSecondaryBrush}" /><Run Text=" " /><Run Text="{Binding Detail.TimeValue}" /></TextBlock>
-                                    <TextBlock Margin="0,0,14,4" IsVisible="{Binding Detail.HasCombatTime}"><Run Text="Combat " Foreground="{DynamicResource UiTextSecondaryBrush}" /><Run Text="{Binding Detail.CombatTimeValue}" /></TextBlock>
+                                    <TextBlock Margin="0,0,14,4" IsVisible="{Binding Detail.HasCombatTime}"><Run Text="{l:T activity.current.combat}" Foreground="{DynamicResource UiTextSecondaryBrush}" /><Run Text=" " /><Run Text="{Binding Detail.CombatTimeValue}" /></TextBlock>
                                     <TextBlock Text="{Binding Detail.TagsText}" IsVisible="{Binding Detail.HasTags}" Foreground="{DynamicResource UiPositiveTextBrush}" Margin="0,0,14,4" />
                                     <TextBlock Text="{Binding Detail.ScopeText}" IsVisible="{Binding Detail.HasScopeText}" Classes="UiWarning" Margin="0,0,14,4" />
                                     <TextBlock Text="{Binding Detail.PartyText}" IsVisible="{Binding Detail.HasParty}" ToolTip.Tip="{Binding Detail.PartyDetailsText}" Foreground="{DynamicResource UiAccentTextBrush}" Margin="0,0,14,4" />
@@ -374,20 +381,20 @@
                                 </WrapPanel>
                             </StackPanel>
                             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                                <Button Classes="UiAction" Content="Show on map" Command="{Binding ShowRunOnMapCommand}" IsVisible="{Binding Detail.CanShowOnMap}"
-                                        ToolTip.Tip="Replay this run's path and events on the map" />
-                                <Button Classes="UiAction" Content="All runs" Command="{Binding ClearRunCommand}" IsVisible="{Binding Detail.HasRun}" />
+                                <Button Classes="UiAction" Content="{l:T activity.history.showOnMap}" Command="{Binding ShowRunOnMapCommand}" IsVisible="{Binding Detail.CanShowOnMap}"
+                                        ToolTip.Tip="{l:T activity.history.showOnMapTip}" />
+                                <Button Classes="UiAction" Content="{l:T activity.history.allRuns}" Command="{Binding ClearRunCommand}" IsVisible="{Binding Detail.HasRun}" />
                                 <Button Classes="UiAction" Content="{Binding Detail.ClearSelectionText}" Command="{Binding ClearEncounterCommand}" IsVisible="{Binding Detail.HasEncounterOrMap}" />
-                                <Button Classes="UiAction" Content="All players" Command="{Binding ClearPlayerCommand}" IsVisible="{Binding Detail.HasPlayer}" />
+                                <Button Classes="UiAction" Content="{l:T activity.history.allPlayers}" Command="{Binding ClearPlayerCommand}" IsVisible="{Binding Detail.HasPlayer}" />
                             </StackPanel>
                         </Grid>
                         <!-- The runs stay on one line and scroll sideways; the list's own scrolling is off so the rail does it. -->
                         <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10" IsVisible="{Binding Detail.HasMultipleRuns}">
-                            <TextBlock Text="{Binding Detail.RunsText}" Classes="UiLabel" VerticalAlignment="Center" ToolTip.Tip="Choose a run to see only that run" />
+                            <TextBlock Text="{Binding Detail.RunsText}" Classes="UiLabel" VerticalAlignment="Center" ToolTip.Tip="{l:T activity.history.runTip}" />
                             <controls:ScrollRail Grid.Column="1">
                                 <ListBox x:Name="RunList" Classes="UiChipList ActivityRunList" ItemsSource="{Binding Sessions}" SelectedItem="{Binding SelectedSession, Mode=TwoWay}" SelectionMode="Single"
                                          SelectionChanged="RunList_SelectionChanged" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Disabled"
-                                         AutomationProperties.Name="Runs in this session">
+                                         AutomationProperties.Name="{l:T activity.history.runs}">
                                     <ListBox.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate></ListBox.ItemsPanel>
                                     <ListBox.ItemTemplate>
                                         <DataTemplate x:DataType="vm:ActivitySessionRow">
@@ -402,49 +409,48 @@
                         </Grid>
                         <ContentControl Content="{Binding DetailSummary}" ContentTemplate="{StaticResource SummaryTemplate}" />
                         <TabControl SelectedIndex="{Binding SelectedDetailTabIndex, Mode=TwoWay}">
-                            <TabItem Header="Charts" IsEnabled="{Binding Detail.HasCharts}" ToolTip.ShowOnDisabled="True"
+                            <TabItem Header="{l:T activity.tabs.charts}" IsEnabled="{Binding Detail.HasCharts}" ToolTip.ShowOnDisabled="True"
                                      ToolTip.Tip="{Binding Detail.ChartsTip}">
                                 <StackPanel Spacing="12">
                                     <ContentControl Content="{Binding Filters}" ContentTemplate="{StaticResource ActivityVisibilityTemplate}" />
-                                    <views:ActivityLiveTimelineView Snapshot="{Binding HistoryLiveTimeline}" ReplaySnapshot="{Binding HistoryReplayTimeline}" ReplayWindowCommand="{Binding LoadHistoryReplayCommand}" ShowReplayControls="True" ChartMode="{Binding Filters.ChartMode, Mode=TwoWay}" IsRolling="False" ShowWindowSelector="False" Title="Activity over time" OpenEncounterCommand="{Binding OpenTimelineEncounterCommand}" />
+                                    <views:ActivityLiveTimelineView Snapshot="{Binding HistoryLiveTimeline}" ReplaySnapshot="{Binding HistoryReplayTimeline}" ReplayWindowCommand="{Binding LoadHistoryReplayCommand}" ShowReplayControls="True" ChartMode="{Binding Filters.ChartMode, Mode=TwoWay}" IsRolling="False" ShowWindowSelector="False" Title="{l:T activity.history.chartTitle}" OpenEncounterCommand="{Binding OpenTimelineEncounterCommand}" />
                                 </StackPanel>
                             </TabItem>
                             <!-- Loot and Gathering share one scope: whose items they show. -->
-                            <TabItem Header="Loot" IsEnabled="{Binding Detail.HasDetailedHistory}">
+                            <TabItem Header="{l:T activity.tabs.loot}" IsEnabled="{Binding Detail.HasDetailedHistory}">
                                 <StackPanel Spacing="12">
-                                    <!-- The scope and grouping on the left, the export and what it last did on the right. The chips keep
-                                         4px under them for wrapping, so moving them down 2px centers them on the export button. -->
+                                    <!-- The scope and grouping on the left, the export and what it last did on the right. -->
                                     <controls:ActionRow>
-                                        <WrapPanel ItemSpacing="12" LineSpacing="6" VerticalAlignment="Center" Margin="0,2,0,-2">
-                                            <controls:SegmentedSelector ItemsSource="{Binding Filters.LootScopeOptions}" SelectedItem="{Binding SelectedSessionLootScope, Mode=TwoWay}" AutomationProperties.Name="Session loot scope" />
-                                            <ToggleButton Theme="{StaticResource UiToggleChip}" Content="Group by item" IsChecked="{Binding GroupSessionLoot, Mode=TwoWay}"
-                                                          ToolTip.Tip="One row per item, with its pickups added up as in the Loot EMV total. The export still lists each pickup." />
+                                        <WrapPanel ItemSpacing="12" LineSpacing="6" VerticalAlignment="Center">
+                                            <controls:SegmentedSelector ItemsSource="{Binding Filters.LootScopeOptions}" SelectedItem="{Binding SelectedSessionLootScope, Mode=TwoWay}" AutomationProperties.Name="{l:T activity.history.lootScope}" />
+                                            <ToggleButton Theme="{StaticResource UiToggleChip}" Content="{l:T activity.history.groupByItem}" IsChecked="{Binding GroupSessionLoot, Mode=TwoWay}"
+                                                          ToolTip.Tip="{l:T activity.history.groupByItemTip}" />
                                         </WrapPanel>
                                         <WrapPanel ItemsAlignment="End" ItemSpacing="12" LineSpacing="6" VerticalAlignment="Center" IsVisible="{Binding !HasNoSessionLoot}">
                                             <TextBlock Classes="UiLabel" Text="{Binding Export.StatusText}" IsVisible="{Binding Export.HasStatus}" TextWrapping="Wrap" VerticalAlignment="Center" />
                                             <views:ActivityLootExportBar Export="{Binding Export}" ExportCommand="{Binding ExportSessionLootCommand}" CanExport="{Binding Detail.CanExportLoot}" ShowLootLoggerLink="True" HorizontalAlignment="Right" />
                                         </WrapPanel>
                                     </controls:ActionRow>
-                                    <controls:EmptyState Classes="Inline" Message="No loot picked up." IsVisible="{Binding HasNoSessionLoot}" />
+                                    <controls:EmptyState Classes="Inline" Message="{l:T activity.loot.none}" IsVisible="{Binding HasNoSessionLoot}" />
                                     <DataGrid ItemsSource="{Binding SessionLoot}" IsVisible="{Binding ShowSessionLootList}" Classes="Compact LootRows" RowHeight="40" Height="{Binding SessionLoot.Count, Converter={x:Static views:ActivityView.HistoryLootTableHeightConverter}}" MaxHeight="{Binding #HistorySessionDetailScroll.Bounds.Height, Converter={x:Static views:ActivityView.HistoryTimelineViewportHeightConverter}}" VerticalScrollBarVisibility="Auto">
                                         <DataGrid.Columns>
-                                            <DataGridTextColumn Header="Time" Binding="{Binding TimeText}" SortMemberPath="CapturedAtUtc" />
-                                            <DataGridTemplateColumn Header="Item" Width="*" MinWidth="200" CellTemplate="{StaticResource LootItemTemplate}" SortMemberPath="ItemName" />
-                                            <DataGridTextColumn Header="Quantity" Binding="{Binding AmountText}" SortMemberPath="Quantity" />
-                                            <DataGridTextColumn Header="EMV" Binding="{Binding ValueText}" SortMemberPath="Value" />
-                                            <DataGridTextColumn Header="Recipient" Binding="{Binding Recipient}" MinWidth="110" />
-                                            <DataGridTextColumn Header="Guild" Binding="{Binding Guild}" />
-                                            <DataGridTextColumn Header="Alliance" Binding="{Binding Alliance}" />
-                                            <DataGridTextColumn Header="Source" Binding="{Binding Source}" />
-                                            <DataGridTextColumn Header="Source guild" Binding="{Binding LootSourceGuild}" />
-                                            <DataGridTextColumn Header="Source alliance" Binding="{Binding LootSourceAlliance}" />
-                                            <DataGridTextColumn Header="Location" Binding="{Binding Location}" />
+                                            <DataGridTextColumn Header="{l:T activity.table.time}" Binding="{Binding TimeText}" SortMemberPath="CapturedAtUtc" />
+                                            <DataGridTemplateColumn Header="{l:T activity.table.item}" Width="*" MinWidth="200" CellTemplate="{StaticResource LootItemTemplate}" SortMemberPath="ItemName" />
+                                            <DataGridTextColumn Header="{l:T activity.table.quantity}" Binding="{Binding AmountText}" SortMemberPath="Quantity" />
+                                            <DataGridTextColumn Header="{l:T activity.table.emv}" Binding="{Binding ValueText}" SortMemberPath="Value" />
+                                            <DataGridTextColumn Header="{l:T activity.table.recipient}" Binding="{Binding Recipient}" MinWidth="110" />
+                                            <DataGridTextColumn Header="{l:T activity.table.guild}" Binding="{Binding Guild}" />
+                                            <DataGridTextColumn Header="{l:T activity.table.alliance}" Binding="{Binding Alliance}" />
+                                            <DataGridTextColumn Header="{l:T activity.table.source}" Binding="{Binding Source}" />
+                                            <DataGridTextColumn Header="{l:T activity.table.sourceGuild}" Binding="{Binding LootSourceGuild}" />
+                                            <DataGridTextColumn Header="{l:T activity.table.sourceAlliance}" Binding="{Binding LootSourceAlliance}" />
+                                            <DataGridTextColumn Header="{l:T activity.table.location}" Binding="{Binding Location}" />
                                         </DataGrid.Columns>
                                     </DataGrid>
                                     <DataGrid ItemsSource="{Binding SessionLootTotals}" IsVisible="{Binding ShowSessionLootTotals}" Classes="Compact" RowHeight="40" Height="{Binding SessionLootTotals.Count, Converter={x:Static views:ActivityView.HistoryLootTableHeightConverter}}" MaxHeight="{Binding #HistorySessionDetailScroll.Bounds.Height, Converter={x:Static views:ActivityView.HistoryTimelineViewportHeightConverter}}" VerticalScrollBarVisibility="Auto">
                                         <DataGrid.Columns>
-                                            <DataGridTemplateColumn Header="Item" Width="*" MinWidth="200" CellTemplate="{StaticResource LootTotalItemTemplate}" SortMemberPath="ItemName" />
-                                            <DataGridTemplateColumn Header="Quantity" SortMemberPath="Quantity">
+                                            <DataGridTemplateColumn Header="{l:T activity.table.item}" Width="*" MinWidth="200" CellTemplate="{StaticResource LootTotalItemTemplate}" SortMemberPath="ItemName" />
+                                            <DataGridTemplateColumn Header="{l:T activity.table.quantity}" SortMemberPath="Quantity">
                                                 <DataGridTemplateColumn.CellTemplate>
                                                     <DataTemplate x:DataType="vm:ActivityLootTotalRow">
                                                         <StackPanel Orientation="Horizontal" Spacing="5" Margin="12,0" VerticalAlignment="Center" Background="Transparent" ToolTip.Tip="{Binding QuantityDetails}">
@@ -454,63 +460,61 @@
                                                     </DataTemplate>
                                                 </DataGridTemplateColumn.CellTemplate>
                                             </DataGridTemplateColumn>
-                                            <DataGridTextColumn Header="EMV" Binding="{Binding ValueText}" SortMemberPath="Value" />
-                                            <DataGridTextColumn Header="Pickups" Binding="{Binding PickupsText}" SortMemberPath="Pickups" />
-                                            <DataGridTextColumn Header="Last picked up" Binding="{Binding LastPickedUpText}" SortMemberPath="LastPickedUpUtc" />
+                                            <DataGridTextColumn Header="{l:T activity.table.emv}" Binding="{Binding ValueText}" SortMemberPath="Value" />
+                                            <DataGridTextColumn Header="{l:T activity.table.pickups}" Binding="{Binding PickupsText}" SortMemberPath="Pickups" />
+                                            <DataGridTextColumn Header="{l:T activity.table.lastPickedUp}" Binding="{Binding LastPickedUpText}" SortMemberPath="LastPickedUpUtc" />
                                         </DataGrid.Columns>
                                     </DataGrid>
-                                    <Button Classes="UiAction" Content="Load more" Command="{Binding LoadMoreSessionLootCommand}" IsVisible="{Binding HasMoreSessionLoot}" HorizontalAlignment="Left" />
+                                    <Button Classes="UiAction" Content="{l:T activity.loot.more}" Command="{Binding LoadMoreSessionLootCommand}" IsVisible="{Binding HasMoreSessionLoot}" HorizontalAlignment="Left" />
                                 </StackPanel>
                             </TabItem>
                             <!-- Gathering counts fishing too, as everywhere else. -->
-                            <TabItem Header="Gathering">
+                            <TabItem Header="{l:T activity.tabs.gathering}">
                                 <StackPanel Spacing="12">
                                     <WrapPanel>
-                                        <controls:SegmentedSelector ItemsSource="{Binding Filters.LootScopeOptions}" SelectedItem="{Binding SelectedSessionLootScope, Mode=TwoWay}" AutomationProperties.Name="Session gathering scope" Margin="0,0,14,0" />
+                                        <controls:SegmentedSelector ItemsSource="{Binding Filters.LootScopeOptions}" SelectedItem="{Binding SelectedSessionLootScope, Mode=TwoWay}" AutomationProperties.Name="{l:T activity.history.gatheringScope}" Margin="0,0,14,0" />
                                         <TextBlock Text="{Binding SessionResourcesText}" IsVisible="{Binding HasSessionResources}" FontWeight="SemiBold" VerticalAlignment="Center" />
                                     </WrapPanel>
-                                    <controls:EmptyState Classes="Inline" Message="No items gathered." IsVisible="{Binding HasNoSessionResources}" />
+                                    <controls:EmptyState Classes="Inline" Message="{l:T activity.gathered.none}" IsVisible="{Binding HasNoSessionResources}" />
                                     <ItemsRepeater ItemsSource="{Binding SessionResources}" ItemTemplate="{StaticResource ActivityResourceTileTemplate}" IsVisible="{Binding HasSessionResources}">
                                         <ItemsRepeater.Layout><UniformGridLayout MinItemWidth="236" MinItemHeight="56" ItemsStretch="None" /></ItemsRepeater.Layout>
                                     </ItemsRepeater>
                                 </StackPanel>
                             </TabItem>
-                            <TabItem Header="Mobs" IsEnabled="{Binding Detail.HasDetailedHistory}">
+                            <TabItem Header="{l:T activity.tabs.mobs}" IsEnabled="{Binding Detail.HasDetailedHistory}">
                                 <DataGrid ItemsSource="{Binding Mobs}" RowHeight="36" Height="{Binding Mobs.Count, Converter={x:Static views:ActivityView.HistoryMobTableHeightConverter}}" MaxHeight="{Binding #HistorySessionDetailScroll.Bounds.Height, Converter={x:Static views:ActivityView.HistoryTimelineViewportHeightConverter}}" VerticalScrollBarVisibility="Auto">
                                     <DataGrid.Columns>
-                                        <DataGridTemplateColumn Header="Mob" Width="*" SortMemberPath="Name">
+                                        <DataGridTemplateColumn Header="{l:T activity.table.mob}" Width="*" SortMemberPath="Name">
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate x:DataType="vm:ActivityMobRow">
-                                                    <controls:MobCell MobUniqueName="{Binding MobUniqueName}" IconSize="32" Title="{Binding Name}" Margin="8,0" ToolTip.Tip="{Binding Tip}" />
+                                                    <controls:MobCell MobUniqueName="{Binding MobUniqueName}" IconSize="32" Title="{Binding Name}" ToolTip.Tip="{Binding Tip}" />
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
-                                        <DataGridTextColumn Header="Kills" Binding="{Binding Count}" SortMemberPath="Kills" />
+                                        <DataGridTextColumn Header="{l:T activity.table.kills}" Binding="{Binding Count}" SortMemberPath="Kills" />
                                     </DataGrid.Columns>
                                 </DataGrid>
                             </TabItem>
-                            <TabItem Header="Players" IsEnabled="{Binding Detail.HasDetailedHistory}">
+                            <TabItem Header="{l:T activity.tabs.players}" IsEnabled="{Binding Detail.HasDetailedHistory}">
                                 <StackPanel Spacing="8">
                                     <controls:ActionRow>
-                                        <WrapPanel>
-                                            <ComboBox ItemsSource="{Binding PlayerTargets}" SelectedItem="{Binding SelectedPlayerTarget, Mode=TwoWay}" MinWidth="160" MaxWidth="260"
-                                                      AutomationProperties.Name="Target" Margin="0,0,12,4" ToolTip.Tip="Count only the damage on, and from, one mob, such as a world boss" />
-                                            <TextBlock Classes="UiLabel" Text="DPS and HPS use each player's own fight time. Click a player to see their spells. Copy for chat puts your party's top 5 by DPS on one line." TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,0,4" />
-                                        </WrapPanel>
+                                        <ComboBox ItemsSource="{Binding PlayerTargets}" SelectedItem="{Binding SelectedPlayerTarget, Mode=TwoWay}" MinWidth="160" MaxWidth="260"
+                                                  AutomationProperties.Name="{l:T activity.history.target}" ToolTip.Tip="{l:T activity.history.targetTip}" />
                                         <Button Classes="UiAction" Content="{Binding ChatCopy.Label}" HorizontalAlignment="Right" IsVisible="{Binding ChatCopy.IsAvailable}">
                                             <Button.Flyout>
                                                 <MenuFlyout>
-                                                    <MenuItem Header="Damage" Command="{Binding CopyForChatCommand}" CommandParameter="{x:Static vm:ActivityChatMetric.Damage}" />
-                                                    <MenuItem Header="Healing" Command="{Binding CopyForChatCommand}" CommandParameter="{x:Static vm:ActivityChatMetric.Healing}" />
+                                                    <MenuItem Header="{l:T activity.chat.damage}" Command="{Binding CopyForChatCommand}" CommandParameter="{x:Static vm:ActivityChatMetric.Damage}" />
+                                                    <MenuItem Header="{l:T activity.chat.healing}" Command="{Binding CopyForChatCommand}" CommandParameter="{x:Static vm:ActivityChatMetric.Healing}" />
                                                 </MenuFlyout>
                                             </Button.Flyout>
                                         </Button>
                                     </controls:ActionRow>
+                                    <TextBlock Classes="UiLabel" Text="{l:T activity.history.playersHint}" TextWrapping="Wrap" />
                                     <DataGrid x:Name="HistoryPlayersTable" ItemsSource="{Binding Players}" Height="{Binding Players.Count, Converter={x:Static views:ActivityView.HistoryTableHeightConverter}}" MaxHeight="{Binding #HistorySessionDetailScroll.Bounds.Height, Converter={x:Static views:ActivityView.HistoryTimelineViewportHeightConverter}}" VerticalScrollBarVisibility="Auto" SelectedItem="{Binding SelectedPlayer, Mode=TwoWay}" SelectionMode="Single">
                                         <DataGrid.Columns>
-                                            <DataGridTextColumn Header="Player" Binding="{Binding Name}" Width="*" MinWidth="160" />
-                                            <DataGridTextColumn Header="Group" Binding="{Binding Relationship}" />
-                                            <DataGridTemplateColumn Header="Share" MinWidth="150" SortMemberPath="Share">
+                                            <DataGridTextColumn Header="{l:T activity.table.player}" Binding="{Binding Name}" Width="*" MinWidth="160" />
+                                            <DataGridTextColumn Header="{l:T activity.table.group}" Binding="{Binding Relationship}" />
+                                            <DataGridTemplateColumn Header="{l:T activity.table.share}" MinWidth="150" SortMemberPath="Share">
                                                 <DataGridTemplateColumn.CellTemplate>
                                                     <DataTemplate x:DataType="vm:ActivityPlayerRow">
                                                         <!-- A fixed width for the number: the column sizes once and would cut a later, wider value. -->
@@ -521,120 +525,120 @@
                                                     </DataTemplate>
                                                 </DataGridTemplateColumn.CellTemplate>
                                             </DataGridTemplateColumn>
-                                            <DataGridTextColumn Header="Damage dealt" Binding="{Binding DamageDealt}" SortMemberPath="Source.DamageDealt" />
-                                            <DataGridTextColumn Header="DPS" Binding="{Binding DamageRateText}" SortMemberPath="DamagePerSecond" FontWeight="SemiBold" />
-                                            <DataGridTextColumn Header="Fight time" Binding="{Binding FightTimeText}" SortMemberPath="Source.FightSeconds" />
-                                            <DataGridTextColumn Header="Damage received" Binding="{Binding DamageReceived}" SortMemberPath="Source.DamageReceived" />
-                                            <DataGridTextColumn Header="Healing done" Binding="{Binding HealingDone}" SortMemberPath="Source.HealingDone" />
-                                            <DataGridTextColumn Header="HPS" Binding="{Binding HealingRateText}" SortMemberPath="HealingPerSecond" />
-                                            <DataGridTextColumn Header="Healing received" Binding="{Binding HealingReceived}" SortMemberPath="Source.HealingReceived" />
+                                            <DataGridTextColumn Header="{l:T activity.table.damageDealt}" Binding="{Binding DamageDealt}" SortMemberPath="Source.DamageDealt" />
+                                            <DataGridTextColumn Header="{l:T activity.table.dps}" Binding="{Binding DamageRateText}" SortMemberPath="DamagePerSecond" FontWeight="SemiBold" />
+                                            <DataGridTextColumn Header="{l:T activity.table.fightTime}" Binding="{Binding FightTimeText}" SortMemberPath="Source.FightSeconds" />
+                                            <DataGridTextColumn Header="{l:T activity.stats.damageReceived}" Binding="{Binding DamageReceived}" SortMemberPath="Source.DamageReceived" />
+                                            <DataGridTextColumn Header="{l:T activity.stats.healingDone}" Binding="{Binding HealingDone}" SortMemberPath="Source.HealingDone" />
+                                            <DataGridTextColumn Header="{l:T activity.table.hps}" Binding="{Binding HealingRateText}" SortMemberPath="HealingPerSecond" />
+                                            <DataGridTextColumn Header="{l:T activity.stats.healingReceived}" Binding="{Binding HealingReceived}" SortMemberPath="Source.HealingReceived" />
                                             <!-- Earnings columns appear only when the session recorded them. -->
-                                            <DataGridTextColumn Header="Fame" Binding="{Binding Fame}" SortMemberPath="Source.Fame" Tag="Fame" IsVisible="False" />
-                                            <DataGridTextColumn Header="Silver" Binding="{Binding Silver}" SortMemberPath="Source.SilverRaw" Tag="Silver" IsVisible="False" />
-                                            <DataGridTextColumn Header="Loot (items)" Binding="{Binding Loot}" SortMemberPath="Source.LootValue" Tag="Loot" IsVisible="False" />
-                                            <DataGridTextColumn Header="Gathered (items)" Binding="{Binding Gathered}" SortMemberPath="Source.GatheredValue" Tag="Gathered" IsVisible="False" />
-                                            <DataGridTextColumn Header="Deaths" Binding="{Binding Deaths}" SortMemberPath="Source.Deaths" Tag="Deaths" IsVisible="False" />
+                                            <DataGridTextColumn Header="{l:T activity.table.fame}" Binding="{Binding Fame}" SortMemberPath="Source.Fame" Tag="Fame" IsVisible="False" />
+                                            <DataGridTextColumn Header="{l:T activity.table.silver}" Binding="{Binding Silver}" SortMemberPath="Source.SilverRaw" Tag="Silver" IsVisible="False" />
+                                            <DataGridTextColumn Header="{l:T activity.table.lootItems}" Binding="{Binding Loot}" SortMemberPath="Source.LootValue" Tag="Loot" IsVisible="False" />
+                                            <DataGridTextColumn Header="{l:T activity.table.gatheredItems}" Binding="{Binding Gathered}" SortMemberPath="Source.GatheredValue" Tag="Gathered" IsVisible="False" />
+                                            <DataGridTextColumn Header="{l:T activity.table.deaths}" Binding="{Binding Deaths}" SortMemberPath="Source.Deaths" Tag="Deaths" IsVisible="False" />
                                         </DataGrid.Columns>
                                     </DataGrid>
                                     <!-- The chosen player's numbers by spell; choosing a player also narrows the other tabs to them. -->
                                     <Border Classes="UiCard Sunken" IsVisible="{Binding PlayerBreakdown, Converter={x:Static ObjectConverters.IsNotNull}}">
                                         <StackPanel Spacing="8">
                                             <controls:SegmentedSelector ItemsSource="{Binding BreakdownMetricOptions}" SelectedItem="{Binding SelectedBreakdownMetric, Mode=TwoWay}"
-                                                                        AutomationProperties.Name="What the breakdown shows" HorizontalAlignment="Left" />
+                                                                        AutomationProperties.Name="{l:T activity.history.breakdownName}" HorizontalAlignment="Left" />
                                             <views:SpellBreakdownView DataContext="{Binding PlayerBreakdown}"
                                                                       CloseCommand="{Binding $parent[TabItem].((vm:ActivityHistoryViewModel)DataContext).ClearPlayerCommand}" />
                                         </StackPanel>
                                     </Border>
                                 </StackPanel>
                             </TabItem>
-                            <TabItem Header="Maps" IsEnabled="{Binding Detail.HasDetailedHistory}">
+                            <TabItem Header="{l:T activity.tabs.maps}" IsEnabled="{Binding Detail.HasDetailedHistory}">
                                 <Grid RowDefinitions="Auto,Auto,Auto" RowSpacing="6">
-                                    <TextBlock Text="Select a map to see its totals." Classes="UiLabel" />
+                                    <TextBlock Text="{l:T activity.history.selectMap}" Classes="UiLabel" />
                                     <DataGrid x:Name="HistoryMapsTable" Grid.Row="1" ItemsSource="{Binding Maps}" SelectedItem="{Binding SelectedMap, Mode=TwoWay}" SelectionMode="Single" RowHeight="48"
                                               Height="{Binding Maps.Count, Converter={x:Static views:ActivityView.HistoryMapTableHeightConverter}}"
                                               MaxHeight="{Binding #HistorySessionDetailScroll.Bounds.Height, Converter={x:Static views:ActivityView.HistoryTimelineViewportHeightConverter}}" VerticalScrollBarVisibility="Auto">
                                         <DataGrid.Columns>
-                                            <DataGridTemplateColumn Header="Map" Width="*" MinWidth="200" SortMemberPath="Name">
+                                            <DataGridTemplateColumn Header="{l:T activity.table.map}" Width="*" MinWidth="200" SortMemberPath="Name">
                                                 <DataGridTemplateColumn.CellTemplate>
                                                     <DataTemplate x:DataType="vm:ActivityMapRow">
-                                                        <StackPanel VerticalAlignment="Center" Spacing="2" Margin="8,0" ToolTip.Tip="{Binding DetailsText}">
+                                                        <StackPanel VerticalAlignment="Center" Spacing="2" Margin="12,0" ToolTip.Tip="{Binding DetailsText}">
                                                             <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
                                                             <TextBlock Text="{Binding DetailsText}" IsVisible="{Binding HasDetails}" Classes="UiLabel" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
                                                         </StackPanel>
                                                     </DataTemplate>
                                                 </DataGridTemplateColumn.CellTemplate>
                                             </DataGridTemplateColumn>
-                                            <DataGridTextColumn Header="First visit" Binding="{Binding StartedText}" SortMemberPath="Source.StartedAtUtc" />
-                                            <DataGridTextColumn Header="Visits" Binding="{Binding VisitCount}" />
-                                            <DataGridTextColumn Header="Recorded time" Binding="{Binding DurationText}" SortMemberPath="DurationSeconds" />
+                                            <DataGridTextColumn Header="{l:T activity.table.firstVisit}" Binding="{Binding StartedText}" SortMemberPath="Source.StartedAtUtc" />
+                                            <DataGridTextColumn Header="{l:T activity.table.visits}" Binding="{Binding VisitCount}" />
+                                            <DataGridTextColumn Header="{l:T activity.table.recordedTime}" Binding="{Binding DurationText}" SortMemberPath="DurationSeconds" />
                                         </DataGrid.Columns>
                                     </DataGrid>
-                                    <Button Grid.Row="2" Classes="UiAction" Content="Load more" Command="{Binding LoadMoreMapsCommand}" IsVisible="{Binding HasMoreMaps}" HorizontalAlignment="Left" />
+                                    <Button Grid.Row="2" Classes="UiAction" Content="{l:T activity.loot.more}" Command="{Binding LoadMoreMapsCommand}" IsVisible="{Binding HasMoreMaps}" HorizontalAlignment="Left" />
                                 </Grid>
                             </TabItem>
-                            <TabItem Header="Encounters" IsEnabled="{Binding Detail.HasDetailedHistory}">
+                            <TabItem Header="{l:T activity.tabs.encounters}" IsEnabled="{Binding Detail.HasDetailedHistory}">
                                 <Grid RowDefinitions="Auto,Auto" RowSpacing="6">
                                     <DataGrid ItemsSource="{Binding Encounters}" Height="{Binding Encounters.Count, Converter={x:Static views:ActivityView.HistoryTableHeightConverter}}" MaxHeight="{Binding #HistorySessionDetailScroll.Bounds.Height, Converter={x:Static views:ActivityView.HistoryTimelineViewportHeightConverter}}" VerticalScrollBarVisibility="Auto" SelectedItem="{Binding SelectedEncounter, Mode=TwoWay}" SelectionMode="Single">
                                         <DataGrid.Columns>
                                             <DataGridTextColumn Header="#" Binding="{Binding Number}" />
-                                            <DataGridTextColumn Header="Started" Binding="{Binding StartedText}" SortMemberPath="Source.StartedAtUtc" />
-                                            <DataGridTextColumn Header="Location" Binding="{Binding Location}" Width="*" />
-                                            <DataGridTextColumn Header="Type" Binding="{Binding Classification}" />
-                                            <DataGridTextColumn Header="Duration" Binding="{Binding DurationText}" SortMemberPath="Source.CombatDurationSeconds" />
-                                            <DataGridTextColumn Header="Damage" Binding="{Binding DamageText}" SortMemberPath="DamageDealt" />
-                                            <DataGridTextColumn Header="DPS" Binding="{Binding DamageRateText}" SortMemberPath="DamagePerSecond" />
-                                            <DataGridTextColumn Header="Healing" Binding="{Binding HealingText}" SortMemberPath="HealingDone" />
-                                            <DataGridTextColumn Header="HPS" Binding="{Binding HealingRateText}" SortMemberPath="HealingPerSecond" />
+                                            <DataGridTextColumn Header="{l:T activity.table.started}" Binding="{Binding StartedText}" SortMemberPath="Source.StartedAtUtc" />
+                                            <DataGridTextColumn Header="{l:T activity.table.location}" Binding="{Binding Location}" Width="*" />
+                                            <DataGridTextColumn Header="{l:T activity.table.type}" Binding="{Binding Classification}" />
+                                            <DataGridTextColumn Header="{l:T activity.table.duration}" Binding="{Binding DurationText}" SortMemberPath="Source.CombatDurationSeconds" />
+                                            <DataGridTextColumn Header="{l:T activity.table.damage}" Binding="{Binding DamageText}" SortMemberPath="DamageDealt" />
+                                            <DataGridTextColumn Header="{l:T activity.table.dps}" Binding="{Binding DamageRateText}" SortMemberPath="DamagePerSecond" />
+                                            <DataGridTextColumn Header="{l:T activity.table.healing}" Binding="{Binding HealingText}" SortMemberPath="HealingDone" />
+                                            <DataGridTextColumn Header="{l:T activity.table.hps}" Binding="{Binding HealingRateText}" SortMemberPath="HealingPerSecond" />
                                         </DataGrid.Columns>
                                     </DataGrid>
-                                    <Button Grid.Row="1" Classes="UiAction" Content="Load more" Command="{Binding LoadMoreEncountersCommand}" IsVisible="{Binding HasMoreEncounters}" HorizontalAlignment="Left" />
+                                    <Button Grid.Row="1" Classes="UiAction" Content="{l:T activity.loot.more}" Command="{Binding LoadMoreEncountersCommand}" IsVisible="{Binding HasMoreEncounters}" HorizontalAlignment="Left" />
                                 </Grid>
                             </TabItem>
-                            <TabItem Header="Party" IsEnabled="{Binding Detail.HasDetailedHistory}">
+                            <TabItem Header="{l:T activity.tabs.party}" IsEnabled="{Binding Detail.HasDetailedHistory}">
                                 <StackPanel Spacing="12">
-                                    <controls:EmptyState Classes="Inline" Message="No party members were recorded." IsVisible="{Binding !HasPartyHistory}" />
+                                    <controls:EmptyState Classes="Inline" Message="{l:T activity.history.noParty}" IsVisible="{Binding !HasPartyHistory}" />
                                     <TextBlock Text="{Binding PartyHistory.SummaryText}" IsVisible="{Binding HasPartyHistory}" Classes="UiLabel" />
                                     <DataGrid ItemsSource="{Binding PartyMembers}" IsVisible="{Binding HasPartyHistory}" Height="{Binding PartyHistory.MemberCount, Converter={x:Static views:ActivityView.HistoryTableHeightConverter}}" MaxHeight="{Binding #HistorySessionDetailScroll.Bounds.Height, Converter={x:Static views:ActivityView.HistoryTimelineViewportHeightConverter}}" VerticalScrollBarVisibility="Auto">
                                         <DataGrid.Columns>
-                                            <DataGridTextColumn Header="Member" Binding="{Binding Name}" Width="*" MinWidth="160" />
-                                            <DataGridTextColumn Header="Joined" Binding="{Binding JoinedText}" SortMemberPath="FirstSeenUtc" />
-                                            <DataGridTextColumn Header="Left" Binding="{Binding LeftText}" SortMemberPath="LastSeenUtc" />
-                                            <DataGridTextColumn Header="Time in party" Binding="{Binding DurationText}" SortMemberPath="Duration" />
+                                            <DataGridTextColumn Header="{l:T activity.table.member}" Binding="{Binding Name}" Width="*" MinWidth="160" />
+                                            <DataGridTextColumn Header="{l:T activity.table.joined}" Binding="{Binding JoinedText}" SortMemberPath="FirstSeenUtc" />
+                                            <DataGridTextColumn Header="{l:T activity.table.left}" Binding="{Binding LeftText}" SortMemberPath="LastSeenUtc" />
+                                            <DataGridTextColumn Header="{l:T activity.table.timeInParty}" Binding="{Binding DurationText}" SortMemberPath="Duration" />
                                         </DataGrid.Columns>
                                     </DataGrid>
                                     <StackPanel Spacing="6" IsVisible="{Binding HasPartyChanges}">
-                                        <TextBlock Text="Changes" Classes="UiSectionTitle" />
+                                        <TextBlock Text="{l:T activity.history.changes}" Classes="UiSectionTitle" />
                                         <DataGrid ItemsSource="{Binding PartyChanges}" Height="{Binding PartyHistory.ChangeCount, Converter={x:Static views:ActivityView.HistoryTableHeightConverter}}" MaxHeight="{Binding #HistorySessionDetailScroll.Bounds.Height, Converter={x:Static views:ActivityView.HistoryTimelineViewportHeightConverter}}" VerticalScrollBarVisibility="Auto">
                                             <DataGrid.Columns>
-                                                <DataGridTextColumn Header="Time" Binding="{Binding TimeText}" SortMemberPath="AtUtc" />
-                                                <DataGridTemplateColumn Header="Change" SortMemberPath="Change">
+                                                <DataGridTextColumn Header="{l:T activity.table.time}" Binding="{Binding TimeText}" SortMemberPath="AtUtc" />
+                                                <DataGridTemplateColumn Header="{l:T activity.table.change}" SortMemberPath="Change">
                                                     <DataGridTemplateColumn.CellTemplate>
                                                         <DataTemplate x:DataType="vm:ActivityPartyChangeRow">
                                                             <TextBlock Text="{Binding Change}" Classes="PartyChange" Classes.Joined="{Binding Joined}" VerticalAlignment="Center" Margin="12,0" />
                                                         </DataTemplate>
                                                     </DataGridTemplateColumn.CellTemplate>
                                                 </DataGridTemplateColumn>
-                                                <DataGridTemplateColumn Header="Members" Width="*" MinWidth="160" SortMemberPath="Player">
+                                                <DataGridTemplateColumn Header="{l:T activity.table.members}" Width="*" MinWidth="160" SortMemberPath="Player">
                                                     <DataGridTemplateColumn.CellTemplate>
                                                         <DataTemplate x:DataType="vm:ActivityPartyChangeRow">
                                                             <TextBlock Text="{Binding Player}" ToolTip.Tip="{Binding PlayerDetails}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="12,0" />
                                                         </DataTemplate>
                                                     </DataGridTemplateColumn.CellTemplate>
                                                 </DataGridTemplateColumn>
-                                                <DataGridTextColumn Header="Party size" Binding="{Binding PartySizeText}" SortMemberPath="PartySize" />
+                                                <DataGridTextColumn Header="{l:T activity.table.partySize}" Binding="{Binding PartySizeText}" SortMemberPath="PartySize" />
                                             </DataGrid.Columns>
                                         </DataGrid>
                                     </StackPanel>
                                 </StackPanel>
                             </TabItem>
-                            <TabItem Header="Timeline" IsEnabled="{Binding Detail.HasDetailedHistory}">
+                            <TabItem Header="{l:T activity.tabs.timeline}" IsEnabled="{Binding Detail.HasDetailedHistory}">
                                 <Grid RowDefinitions="Auto,Auto,Auto" RowSpacing="6">
                                     <ContentControl Content="{Binding Filters}" ContentTemplate="{StaticResource ActivityVisibilityTemplate}" />
                                     <DataGrid x:Name="HistoryTimelineTable" Grid.Row="1" ItemsSource="{Binding Timeline}" Height="{Binding Timeline.Count, Converter={x:Static views:ActivityView.HistoryTableHeightConverter}}"
                                               MaxHeight="{Binding #HistorySessionDetailScroll.Bounds.Height, Converter={x:Static views:ActivityView.HistoryTimelineViewportHeightConverter}}" VerticalScrollBarVisibility="Auto">
-                                        <DataGrid.Columns><DataGridTextColumn Header="Time" Binding="{Binding TimeText}" SortMemberPath="CapturedAtUtc" /><DataGridTextColumn Header="Event" Binding="{Binding Kind}" /><DataGridTemplateColumn Header="Source" SortMemberPath="Source"><DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="vm:ActivityEventRow"><StackPanel Orientation="Horizontal" Spacing="6" Margin="12,0" VerticalAlignment="Center" ToolTip.Tip="{Binding SourceTip}"><Image Width="24" Height="24" Stretch="Uniform" IsVisible="{Binding HasSourceMob}" items:LazyMobImage.MobUniqueName="{Binding SourceMob}" /><TextBlock Text="{Binding Source}" VerticalAlignment="Center" /></StackPanel></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn><DataGridTemplateColumn Header="Target" SortMemberPath="Target"><DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="vm:ActivityEventRow"><StackPanel Orientation="Horizontal" Spacing="6" Margin="12,0" VerticalAlignment="Center" ToolTip.Tip="{Binding TargetTip}"><Image Width="24" Height="24" Stretch="Uniform" IsVisible="{Binding HasTargetMob}" items:LazyMobImage.MobUniqueName="{Binding TargetMob}" /><TextBlock Text="{Binding Target}" VerticalAlignment="Center" /></StackPanel></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn><DataGridTemplateColumn Header="Details" Width="*" MinWidth="160" SortMemberPath="Description"><DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="vm:ActivityEventRow"><StackPanel Orientation="Horizontal" Spacing="6" Margin="12,0" VerticalAlignment="Center" ToolTip.Tip="{Binding ItemTip}"><Image Width="24" Height="24" Stretch="Uniform" IsVisible="{Binding HasItem}" items:LazyItemImage.ItemUniqueName="{Binding ItemUniqueName}" items:LazyItemImage.Quality="{Binding ImageQuality}" /><TextBlock Text="{Binding Description}" VerticalAlignment="Center" /></StackPanel></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn><DataGridTextColumn Header="Location" Binding="{Binding Location}" /></DataGrid.Columns>
+                                        <DataGrid.Columns><DataGridTextColumn Header="{l:T activity.table.time}" Binding="{Binding TimeText}" SortMemberPath="CapturedAtUtc" /><DataGridTextColumn Header="{l:T activity.table.event}" Binding="{Binding Kind}" /><DataGridTemplateColumn Header="{l:T activity.table.source}" SortMemberPath="Source"><DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="vm:ActivityEventRow"><StackPanel Orientation="Horizontal" Spacing="6" Margin="12,0" VerticalAlignment="Center" ToolTip.Tip="{Binding SourceTip}"><Image Width="24" Height="24" Stretch="Uniform" IsVisible="{Binding HasSourceMob}" items:LazyMobImage.MobUniqueName="{Binding SourceMob}" /><TextBlock Text="{Binding Source}" VerticalAlignment="Center" /></StackPanel></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn><DataGridTemplateColumn Header="{l:T activity.table.target}" SortMemberPath="Target"><DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="vm:ActivityEventRow"><StackPanel Orientation="Horizontal" Spacing="6" Margin="12,0" VerticalAlignment="Center" ToolTip.Tip="{Binding TargetTip}"><Image Width="24" Height="24" Stretch="Uniform" IsVisible="{Binding HasTargetMob}" items:LazyMobImage.MobUniqueName="{Binding TargetMob}" /><TextBlock Text="{Binding Target}" VerticalAlignment="Center" /></StackPanel></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn><DataGridTemplateColumn Header="{l:T activity.table.details}" Width="*" MinWidth="160" SortMemberPath="Description"><DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="vm:ActivityEventRow"><StackPanel Orientation="Horizontal" Spacing="6" Margin="12,0" VerticalAlignment="Center" ToolTip.Tip="{Binding ItemTip}"><Image Width="24" Height="24" Stretch="Uniform" IsVisible="{Binding HasItem}" items:LazyItemImage.ItemUniqueName="{Binding ItemUniqueName}" items:LazyItemImage.Quality="{Binding ImageQuality}" /><TextBlock Text="{Binding Description}" VerticalAlignment="Center" /></StackPanel></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn><DataGridTextColumn Header="{l:T activity.table.location}" Binding="{Binding Location}" /></DataGrid.Columns>
                                     </DataGrid>
-                                    <Button Grid.Row="2" Classes="UiAction" Content="Load more" Command="{Binding LoadMoreTimelineCommand}" IsVisible="{Binding HasMoreTimeline}" HorizontalAlignment="Left" />
+                                    <Button Grid.Row="2" Classes="UiAction" Content="{l:T activity.loot.more}" Command="{Binding LoadMoreTimelineCommand}" IsVisible="{Binding HasMoreTimeline}" HorizontalAlignment="Left" />
                                 </Grid>
                             </TabItem>
                         </TabControl>
@@ -642,15 +646,15 @@
                     </ScrollViewer>
                 </Grid>
             </TabItem>
-            <TabItem Header="Items">
+            <TabItem Header="{l:T activity.tabs.items}">
                 <ScrollViewer HorizontalScrollBarVisibility="Disabled" DataContext="{Binding Items}" x:DataType="vm:ActivityItemsViewModel">
-                <StackPanel Spacing="12" Margin="0,8,12,8">
-                    <StackPanel Spacing="4">
+                <StackPanel Spacing="12" Margin="0,4,12,8">
+                    <StackPanel Spacing="10">
                         <!-- The scope and source on the left, the export and what it last did on the right, lined up as on History › Loot. -->
                         <controls:ActionRow>
-                            <WrapPanel ItemSpacing="12" LineSpacing="6" VerticalAlignment="Center" Margin="0,2,0,-2">
-                                <controls:SegmentedSelector ItemsSource="{Binding Filters.LootScopeOptions}" SelectedItem="{Binding SelectedLootScope, Mode=TwoWay}" AutomationProperties.Name="Item scope" />
-                                <controls:SegmentedSelector ItemsSource="{Binding Filters.ItemSourceOptions}" SelectedItem="{Binding SelectedItemSource, Mode=TwoWay}" AutomationProperties.Name="Item source" />
+                            <WrapPanel ItemSpacing="12" LineSpacing="6" VerticalAlignment="Center">
+                                <controls:SegmentedSelector ItemsSource="{Binding Filters.LootScopeOptions}" SelectedItem="{Binding SelectedLootScope, Mode=TwoWay}" AutomationProperties.Name="{l:T activity.items.scope}" />
+                                <controls:SegmentedSelector ItemsSource="{Binding Filters.ItemSourceOptions}" SelectedItem="{Binding SelectedItemSource, Mode=TwoWay}" AutomationProperties.Name="{l:T activity.items.source}" />
                             </WrapPanel>
                             <WrapPanel ItemsAlignment="End" ItemSpacing="12" LineSpacing="6" VerticalAlignment="Center" IsVisible="{Binding ShowGlobalLootList}">
                                 <TextBlock Classes="UiLabel" Text="{Binding Export.StatusText}" IsVisible="{Binding Export.HasStatus}" TextWrapping="Wrap" VerticalAlignment="Center" />
@@ -658,62 +662,62 @@
                             </WrapPanel>
                         </controls:ActionRow>
                         <WrapPanel Margin="0,0,0,-8">
-                            <controls:FilterField Label="Time">
-                                <ComboBox ItemsSource="{Binding Time.PeriodOptions}" SelectedItem="{Binding Time.SelectedPeriod}" Width="140" />
+                            <controls:FilterField Label="{l:T activity.items.time}">
+                                <ComboBox ItemsSource="{Binding Time.PeriodOptions}" SelectedItem="{Binding Time.SelectedPeriod}" MinWidth="140" MaxWidth="240" />
                             </controls:FilterField>
                             <!-- An empty date leaves that side of the range open; the time shows once a date is set. -->
-                            <controls:FilterField Label="From" IsVisible="{Binding Time.IsCustom}">
+                            <controls:FilterField Label="{l:T activity.items.from}" IsVisible="{Binding Time.IsCustom}">
                                 <StackPanel Orientation="Horizontal" Spacing="6">
-                                    <CalendarDatePicker SelectedDate="{Binding Time.FromDate}" Watermark="Earliest" Width="150" AutomationProperties.Name="From date" />
-                                    <TimePicker SelectedTime="{Binding Time.FromTime}" IsVisible="{Binding Time.HasFromDate}" AutomationProperties.Name="From time" />
+                                    <CalendarDatePicker SelectedDate="{Binding Time.FromDate}" PlaceholderText="{l:T activity.items.earliest}" Width="150" AutomationProperties.Name="{l:T activity.items.fromDate}" />
+                                    <TimePicker SelectedTime="{Binding Time.FromTime}" IsVisible="{Binding Time.HasFromDate}" AutomationProperties.Name="{l:T activity.items.fromTime}" />
                                 </StackPanel>
                             </controls:FilterField>
-                            <controls:FilterField Label="To" IsVisible="{Binding Time.IsCustom}">
+                            <controls:FilterField Label="{l:T activity.items.to}" IsVisible="{Binding Time.IsCustom}">
                                 <StackPanel Orientation="Horizontal" Spacing="6">
-                                    <CalendarDatePicker SelectedDate="{Binding Time.ToDate}" Watermark="Now" Width="150" AutomationProperties.Name="To date" />
-                                    <TimePicker SelectedTime="{Binding Time.ToTime}" IsVisible="{Binding Time.HasToDate}" AutomationProperties.Name="To time" />
+                                    <CalendarDatePicker SelectedDate="{Binding Time.ToDate}" PlaceholderText="{l:T activity.items.now}" Width="150" AutomationProperties.Name="{l:T activity.items.toDate}" />
+                                    <TimePicker SelectedTime="{Binding Time.ToTime}" IsVisible="{Binding Time.HasToDate}" AutomationProperties.Name="{l:T activity.items.toTime}" />
                                 </StackPanel>
                             </controls:FilterField>
-                            <controls:FilterField Label="Search loot">
-                                <TextBox Text="{Binding LootSearch}" Watermark="Item, player or source" Width="230">
+                            <controls:FilterField Label="{l:T activity.items.searchLoot}">
+                                <TextBox Text="{Binding LootSearch}" PlaceholderText="{l:T activity.items.searchHint}" Width="230">
                                     <TextBox.KeyBindings>
                                         <KeyBinding Gesture="Enter" Command="{Binding ApplyLootFiltersCommand}" />
                                     </TextBox.KeyBindings>
                                 </TextBox>
                             </controls:FilterField>
-                            <Button Classes="UiAction UiPrimary" Content="Search" Command="{Binding ApplyLootFiltersCommand}" VerticalAlignment="Bottom" Margin="0,0,0,8" />
+                            <Button Classes="UiAction UiPrimary" Content="{l:T activity.items.search}" Command="{Binding ApplyLootFiltersCommand}" VerticalAlignment="Bottom" Margin="0,0,0,8" />
                         </WrapPanel>
-                        <TextBlock Classes="UiWarning" Text="The range ends before it starts, so nothing matches." IsVisible="{Binding Time.IsRangeReversed}" TextWrapping="Wrap" Margin="0,8,0,0" />
+                        <TextBlock Classes="UiWarning" Text="{l:T activity.items.reversed}" IsVisible="{Binding Time.IsRangeReversed}" TextWrapping="Wrap" Margin="0,8,0,0" />
                     </StackPanel>
-                    <Expander Header="Gathered" IsVisible="{Binding HasGlobalResources}" IsExpanded="False" Padding="0" HorizontalAlignment="Stretch">
+                    <Expander Header="{l:T activity.current.gathered}" IsVisible="{Binding HasGlobalResources}" IsExpanded="False" Padding="0" HorizontalAlignment="Stretch">
                                         <ScrollViewer MinHeight="56" MaxHeight="108" HorizontalScrollBarVisibility="Disabled" Margin="8,8,8,2"><ItemsRepeater ItemsSource="{Binding GlobalResources}" ItemTemplate="{StaticResource ActivityResourceTileTemplate}"><ItemsRepeater.Layout><UniformGridLayout MinItemWidth="236" MinItemHeight="56" ItemsStretch="None" /></ItemsRepeater.Layout></ItemsRepeater></ScrollViewer>
                                     </Expander>
-                    <Expander Header="Loot" IsVisible="{Binding ShowGlobalLootList}" IsExpanded="False" Padding="0" HorizontalAlignment="Stretch">
+                    <Expander Header="{l:T activity.tabs.loot}" IsVisible="{Binding ShowGlobalLootList}" IsExpanded="False" Padding="0" HorizontalAlignment="Stretch">
                     <DataGrid ItemsSource="{Binding GlobalLoot}" Classes="Compact LootRows" RowHeight="40" MaxHeight="420">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Time" Binding="{Binding DateTimeText}" SortMemberPath="CapturedAtUtc" />
-                            <DataGridTemplateColumn Header="Item" Width="*" MinWidth="220" CellTemplate="{StaticResource LootTemplate}" SortMemberPath="ItemName" />
-                            <DataGridTextColumn Header="Quantity" Binding="{Binding AmountText}" SortMemberPath="Quantity" />
-                            <DataGridTextColumn Header="EMV" Binding="{Binding ValueText}" SortMemberPath="Value" />
-                            <DataGridTemplateColumn Header="Recipient" MinWidth="130" SortMemberPath="Recipient"><DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="vm:ActivityLootRow"><TextBlock Text="{Binding Recipient}" ToolTip.Tip="{Binding RecipientDetails}" VerticalAlignment="Center" /></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
-                            <DataGridTextColumn Header="Guild" Binding="{Binding Guild}" />
-                            <DataGridTextColumn Header="Alliance" Binding="{Binding Alliance}" />
-                            <DataGridTextColumn Header="Source" Binding="{Binding Source}" />
-                            <DataGridTextColumn Header="Source guild" Binding="{Binding LootSourceGuild}" />
-                            <DataGridTextColumn Header="Source alliance" Binding="{Binding LootSourceAlliance}" />
-                            <DataGridTemplateColumn Header="Location" MinWidth="140" SortMemberPath="Location"><DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="vm:ActivityLootRow"><TextBlock Text="{Binding Location}" ToolTip.Tip="{Binding ContextDetails}" VerticalAlignment="Center" /></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                            <DataGridTextColumn Header="{l:T activity.table.time}" Binding="{Binding DateTimeText}" SortMemberPath="CapturedAtUtc" />
+                            <DataGridTemplateColumn Header="{l:T activity.table.item}" Width="*" MinWidth="220" CellTemplate="{StaticResource LootTemplate}" SortMemberPath="ItemName" />
+                            <DataGridTextColumn Header="{l:T activity.table.quantity}" Binding="{Binding AmountText}" SortMemberPath="Quantity" />
+                            <DataGridTextColumn Header="{l:T activity.table.emv}" Binding="{Binding ValueText}" SortMemberPath="Value" />
+                            <DataGridTemplateColumn Header="{l:T activity.table.recipient}" MinWidth="130" SortMemberPath="Recipient"><DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="vm:ActivityLootRow"><TextBlock Text="{Binding Recipient}" Margin="12,0" ToolTip.Tip="{Binding RecipientDetails}" VerticalAlignment="Center" /></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                            <DataGridTextColumn Header="{l:T activity.table.guild}" Binding="{Binding Guild}" />
+                            <DataGridTextColumn Header="{l:T activity.table.alliance}" Binding="{Binding Alliance}" />
+                            <DataGridTextColumn Header="{l:T activity.table.source}" Binding="{Binding Source}" />
+                            <DataGridTextColumn Header="{l:T activity.table.sourceGuild}" Binding="{Binding LootSourceGuild}" />
+                            <DataGridTextColumn Header="{l:T activity.table.sourceAlliance}" Binding="{Binding LootSourceAlliance}" />
+                            <DataGridTemplateColumn Header="{l:T activity.table.location}" MinWidth="140" SortMemberPath="Location"><DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="vm:ActivityLootRow"><TextBlock Text="{Binding Location}" ToolTip.Tip="{Binding ContextDetails}" VerticalAlignment="Center" /></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
                         </DataGrid.Columns>
                     </DataGrid>
                     </Expander>
-                    <controls:EmptyState Classes="Inline" Message="No items to show." IsVisible="{Binding HasNoItems}"
-                                         Hint="Items you loot or gather while recording appear here. If you expected some, check the filters above." />
+                    <controls:EmptyState Classes="Inline" Message="{l:T activity.loot.nothing}" IsVisible="{Binding HasNoItems}"
+                                         Hint="{l:T activity.loot.nothingHint}" />
                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                         <TextBlock Text="{Binding GlobalLootTotalsText}" IsVisible="{Binding !HasNoItems}" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap" ToolTip.Tip="{Binding GlobalLootDetailsText}" />
-                        <Button Grid.Column="1" Classes="UiAction" Content="Load more" Command="{Binding LoadMoreGlobalLootCommand}" IsVisible="{Binding HasMoreGlobalLoot}" />
+                        <Button Grid.Column="1" Classes="UiAction" Content="{l:T activity.loot.more}" Command="{Binding LoadMoreGlobalLootCommand}" IsVisible="{Binding HasMoreGlobalLoot}" />
                     </Grid>
                 </StackPanel>
                 </ScrollViewer>
             </TabItem>
         </TabControl>
-    </Grid>
+    </DockPanel>
 </UserControl>

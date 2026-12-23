@@ -1,12 +1,13 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:AlbionDataAvalonia.Localization"
         xmlns:vm="clr-namespace:AlbionDataAvalonia.ViewModels"
         xmlns:items="clr-namespace:AlbionDataAvalonia.Items"
         xmlns:controls="using:AlbionDataAvalonia.Views.Controls"
         xmlns:views="clr-namespace:AlbionDataAvalonia.Views"
         x:Class="AlbionDataAvalonia.Views.ActivityMeterWindow"
         x:DataType="vm:ActivityMeterViewModel"
-        Title="AFM Damage meter" Icon="/Assets/logo.ico"
+        Title="{l:T meter.windowTitle}" Icon="/Assets/logo.ico"
         Width="360" Height="560" MinWidth="260" MinHeight="220"
         WindowStartupLocation="CenterScreen"
         Background="{DynamicResource UiWindowBrush}" Classes="AppPage">
@@ -17,7 +18,7 @@
             <Border Classes="MeterRow" Classes.You="{Binding IsYou}">
                 <StackPanel Spacing="6">
                 <Button Classes="MeterRowButton" Command="{Binding $parent[Window].((vm:ActivityMeterViewModel)DataContext).ToggleDetailCommand}" CommandParameter="{Binding}"
-                        ToolTip.Tip="Show or hide this player's spells">
+                        ToolTip.Tip="{l:T meter.spellsTip}">
                 <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
                     <Image Width="34" Height="34" Stretch="Uniform" VerticalAlignment="Center" items:LazyItemImage.ItemUniqueName="{Binding Weapon}" ToolTip.Tip="{Binding WeaponName}" />
                     <StackPanel Grid.Column="1" Spacing="3">
@@ -29,7 +30,7 @@
                                      Classes.Taken="{Binding $parent[Window].((vm:ActivityMeterViewModel)DataContext).IsTaken}" Value="{Binding RateBar}" />
                         <Grid ColumnDefinitions="*,Auto">
                             <TextBlock Text="{Binding DetailText}" Classes="UiLabel" />
-                            <TextBlock Grid.Column="1" Text="{Binding FightClockText}" Classes="UiLabel" ToolTip.Tip="Fight time" />
+                            <TextBlock Grid.Column="1" Text="{Binding FightClockText}" Classes="UiLabel" ToolTip.Tip="{l:T meter.fightTime}" />
                         </Grid>
                     </StackPanel>
                 </Grid>
@@ -88,7 +89,7 @@
                 <TextBlock Text="{Binding YouText}" Classes="UiLabel" IsVisible="{Binding IsCompact}" />
             </StackPanel>
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center"
-                        ToolTip.Tip="The party's fight time: everyone's hits, heals and hits taken, without pauses longer than 7 seconds">
+                        ToolTip.Tip="{l:T meter.fightTimeTip}">
                 <Ellipse Classes="UiStatusDot" Classes.Ok="{Binding IsFighting}" VerticalAlignment="Center" />
                 <TextBlock Text="{Binding ClockText}" Classes="UiValueLarge" />
             </StackPanel>
@@ -96,13 +97,13 @@
         <!-- Compact keeps only the players; Large has the choices. -->
         <WrapPanel Grid.Row="1" IsVisible="{Binding IsLarge}">
             <controls:SegmentedSelector ItemsSource="{Binding MetricOptions}" SelectedItem="{Binding SelectedMetric, Mode=TwoWay}"
-                                        AutomationProperties.Name="What the meter shows" Margin="0,0,6,6" />
+                                        AutomationProperties.Name="{l:T meter.metricName}" Margin="0,0,6,6" />
             <controls:SegmentedSelector ItemsSource="{Binding RangeOptions}" SelectedItem="{Binding SelectedRange, Mode=TwoWay}"
-                                        AutomationProperties.Name="What the meter counts from" Margin="0,0,6,6"
-                                        ToolTip.Tip="This fight ends after 7 seconds without combat. Since reset counts from Reset meter, for long fights with pauses." />
+                                        AutomationProperties.Name="{l:T meter.rangeName}" Margin="0,0,6,6"
+                                        ToolTip.Tip="{l:T meter.rangeTip}" />
             <ComboBox ItemsSource="{Binding Targets}" SelectedItem="{Binding SelectedTarget, Mode=TwoWay}" IsVisible="{Binding CanChooseTarget}"
-                      MinWidth="150" MaxWidth="240" Margin="0,0,6,6" AutomationProperties.Name="Target"
-                      ToolTip.Tip="Count only the hits on, and from, one mob, such as a world boss" />
+                      MinWidth="150" MaxWidth="240" Margin="0,0,6,6" AutomationProperties.Name="{l:T meter.target}"
+                      ToolTip.Tip="{l:T meter.targetTip}" />
         </WrapPanel>
         <Panel Grid.Row="2">
             <controls:EmptyState Classes="Inline" Message="{Binding EmptyText}" IsVisible="{Binding !HasRows}" VerticalAlignment="Top" />
@@ -120,10 +121,10 @@
         <!-- A normal window, never kept above the game: Sandbox Interactive doesn't allow overlays.
              The buttons wrap under each other when the window is narrow. -->
         <WrapPanel Grid.Row="3" HorizontalAlignment="Right">
-            <Button Content="{Binding SizeButtonText}" Command="{Binding ToggleSizeCommand}" Margin="6,0,0,6" ToolTip.Tip="Large lists everyone with the choices; compact shows the top 5 and you" />
-            <Button Content="Reset" Command="{Binding ResetMeterCommand}" Margin="6,0,0,6" ToolTip.Tip="Starts a new count from now. Nothing is deleted." />
+            <Button Content="{Binding SizeButtonText}" Command="{Binding ToggleSizeCommand}" Margin="6,0,0,6" ToolTip.Tip="{l:T meter.sizeTip}" />
+            <Button Content="{l:T meter.resetShort}" Command="{Binding ResetMeterCommand}" Margin="6,0,0,6" ToolTip.Tip="{l:T meter.resetWindowTip}" />
             <Button Content="{Binding ChatCopy.Label}" Command="{Binding CopyForChatCommand}" IsVisible="{Binding ChatCopy.IsAvailable}" Margin="6,0,0,6"
-                    ToolTip.Tip="Copies the top 5 as shown here, as one line for the game chat" />
+                    ToolTip.Tip="{l:T meter.copyTip}" />
         </WrapPanel>
     </Grid>
 </Window>

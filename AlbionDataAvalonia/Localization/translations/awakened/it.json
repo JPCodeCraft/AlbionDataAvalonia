@@ -1,0 +1,207 @@
+{
+  "filters": {
+    "search": "Cerca",
+    "server": "Server",
+    "ownership": "Proprietà",
+    "attunedToMe": "Sintonizzati con me",
+    "saleStatus": "Stato vendita"
+  },
+  "attunedToMeHint": "Sintonizzati con {name} · {server}",
+  "attunedToMeUnknown": "Entra nel gioco per far riconoscere il tuo personaggio.",
+  "refresh": "Aggiorna",
+  "deleteSelected": "Elimina selezionati…",
+  "table": {
+    "server": "Server",
+    "item": "Oggetto",
+    "attunedTo": "Sintonizzato con",
+    "rating": "Valore legg.",
+    "strain": "Sollecitazione",
+    "pvpFame": "Fama PvP",
+    "attunementSpent": "Sintonia spesa",
+    "lastSeen": "Visto il",
+    "saleStatus": "Stato vendita"
+  },
+  "status": {
+    "active": "Attivo",
+    "sold": "Venduto",
+    "canceled": "Annullato",
+    "notListed": "Non in vendita"
+  },
+  "empty": {
+    "failed": "Impossibile caricare gli oggetti risvegliati.",
+    "none": "Nessun oggetto risvegliato registrato",
+    "noMatch": "Nessun oggetto corrispondente",
+    "select": "Seleziona un oggetto per vederne i dettagli."
+  },
+  "loadFailed": "Impossibile caricare gli oggetti risvegliati. L’elenco attuale non è cambiato. Premi Aggiorna per riprovare.",
+  "refreshFailed": "Impossibile aggiornare gli oggetti risvegliati. Premi Aggiorna per riprovare.",
+  "delete": {
+    "title": "Eliminare {count, plural, one {l’oggetto risvegliato} many {gli oggetti risvegliati} other {gli oggetti risvegliati}}?",
+    "heading": "Eliminare {count, plural, one {# oggetto risvegliato} many {# oggetti risvegliati} other {# oggetti risvegliati}}?",
+    "text": "{count, plural, one {# oggetto risvegliato verrà eliminato e non si potrà recuperare dall’app.} many {# oggetti risvegliati verranno eliminati e non si potranno recuperare dall’app.} other {# oggetti risvegliati verranno eliminati e non si potranno recuperare dall’app.}}",
+    "done": "{count, plural, one {# oggetto risvegliato eliminato.} many {# oggetti risvegliati eliminati.} other {# oggetti risvegliati eliminati.}}"
+  },
+  "details": {
+    "calculator": "Vedi nel calcolatore",
+    "listing": "Annuncio di vendita",
+    "currentPrice": "Prezzo attuale",
+    "lastListed": "Ultimo annuncio",
+    "markSold": "Segna come venduto",
+    "cancelListing": "Annulla annuncio",
+    "noOrders": "Nessun ordine di vendita registrato.",
+    "contact": "Contatto",
+    "openDiscordPost": "Apri post su Discord",
+    "traits": "Tratti",
+    "noTraits": "Nessun tratto.",
+    "noTraitsShort": "Nessun tratto",
+    "stats": "Statistiche del risveglio",
+    "pvpFameGained": "Fama PvP ottenuta",
+    "attunement": "Sintonia",
+    "other": "Altri dettagli",
+    "crafter": "Creatore",
+    "location": "Luogo",
+    "firstSeen": "Visto la prima volta",
+    "itemId": "ID oggetto",
+    "latestOrder": "Ultimo ordine",
+    "previousOrder": "Ordine precedente",
+    "orders": "Cronologia ordini · {count, plural, one {# ordine} many {# ordini} other {# ordini}}",
+    "silver": "{amount} di argento",
+    "contactDiscord": "{name} · Discord: {discord}"
+  },
+  "rarity": {
+    "common": "Comune",
+    "uncommon": "Non comune"
+  },
+  "listing": {
+    "none": "Al momento questo oggetto non è in vendita su AFM.",
+    "sold": "Questo annuncio è segnato come venduto e non è più attivo.",
+    "canceled": "Questo annuncio è stato annullato e non è più attivo.",
+    "live": "Questo annuncio è online su AFM e puoi aggiornarne il prezzo."
+  },
+  "action": {
+    "list": "Metti in vendita",
+    "updatePrice": "Aggiorna prezzo",
+    "relist": "Rimetti in vendita"
+  },
+  "discord": {
+    "posted": "Pubblicato su Discord",
+    "notLinked": "Discord non collegato",
+    "notMember": "Non sei nel Discord di AFM",
+    "rateLimited": "Troppi post su Discord",
+    "failed": "Post su Discord non riuscito",
+    "pending": "Post su Discord in attesa",
+    "unavailable": "Discord non disponibile"
+  },
+  "ready": {
+    "select": "Seleziona un oggetto risvegliato con i dati completi per metterlo in vendita.",
+    "missing": "A questo oggetto mancano dei dati necessari per l’annuncio.",
+    "signIn": "Accedi ad AFM per mettere in vendita oggetti risvegliati.",
+    "sold": "L’annuncio di questo oggetto su AFM è segnato come venduto.",
+    "canceled": "L’annuncio di questo oggetto su AFM è annullato.",
+    "listed": "Questo oggetto è in vendita su AFM.",
+    "ready": "Questo oggetto è pronto per essere messo in vendita su AFM."
+  },
+  "result": {
+    "selectFirst": "Seleziona prima un oggetto risvegliato.",
+    "signInToList": "Accedi ad AFM prima di mettere in vendita un oggetto risvegliato.",
+    "signInToUpdate": "Accedi ad AFM prima di aggiornare un annuncio.",
+    "noListing": "Questo oggetto non ha un annuncio di vendita.",
+    "noActiveListing": "Questo oggetto non ha un annuncio di vendita attivo.",
+    "listing": "Pubblicazione dell’annuncio...",
+    "markingSold": "L’oggetto risvegliato viene segnato come venduto...",
+    "markingAvailable": "L’oggetto risvegliato viene segnato come disponibile...",
+    "canceling": "Annullamento dell’annuncio...",
+    "discordRetry": "Puoi riprovare con Discord tra {time}.",
+    "noSoul": "A questo oggetto mancano i dati dell’anima risvegliata.",
+    "noRating": "Impossibile calcolare il Valore leggendario di questo oggetto.",
+    "emptyResponse": "Il server ha dato una risposta vuota per l’annuncio.",
+    "noContact": "Impossibile contattare il servizio di vendita di AFM.",
+    "requestFailed": "Richiesta di vendita non riuscita ({status}).",
+    "posted": "Oggetto risvegliato in vendita su AFM e pubblicato su Discord.",
+    "notLinked": "Oggetto risvegliato in vendita su AFM, ma non pubblicato su Discord. Assicurati di aver collegato Discord al tuo account AFM e di essere nel server Discord di AFM.",
+    "notMember": "Oggetto risvegliato in vendita su AFM, ma non pubblicato su Discord. Assicurati che l’account Discord collegato ad AFM sia entrato nel server Discord di AFM.",
+    "rateLimited": "Oggetto risvegliato in vendita su AFM. Discord ha bloccato il post perché ce ne sono stati troppi.",
+    "discordFailed": "Oggetto risvegliato in vendita su AFM, ma il post su Discord non è riuscito.",
+    "discordPending": "Oggetto risvegliato in vendita su AFM. Il post su Discord è in attesa.",
+    "discordUnavailable": "Oggetto risvegliato in vendita su AFM. Al momento non si può pubblicare su Discord.",
+    "markedSold": "Oggetto risvegliato segnato come venduto.",
+    "listingCanceled": "Annuncio annullato.",
+    "markedAvailable": "Oggetto risvegliato segnato come disponibile."
+  },
+  "sale": {
+    "price": "Prezzo richiesto",
+    "priceName": "Prezzo richiesto in argento",
+    "silver": "di argento",
+    "contact": "Contatto nel gioco",
+    "contactHint": "Nome del personaggio di Albion",
+    "checkAccount": "Controlla account AFM",
+    "openDiscord": "Apri il Discord di AFM",
+    "title": {
+      "list": "Metti in vendita l’oggetto risvegliato",
+      "update": "Aggiorna l’annuncio",
+      "relist": "Rimetti in vendita l’oggetto risvegliato"
+    },
+    "preview": {
+      "list": "Anteprima dell’annuncio",
+      "update": "Anteprima del nuovo prezzo",
+      "relist": "Anteprima del nuovo annuncio"
+    },
+    "website": {
+      "list": "Sito AFM: verrà messo in vendita",
+      "update": "Sito AFM: il prezzo dell’annuncio verrà aggiornato",
+      "relist": "Sito AFM: verrà rimesso in vendita"
+    },
+    "where": "Dove comparirà questo annuncio",
+    "discordAuto": "Discord: AFM proverà a pubblicare un post automatico",
+    "discordAutoHelp": "Per il post automatico su Discord, assicurati di aver collegato Discord al tuo account AFM e di essere nel server Discord di AFM.",
+    "discordSetupHelp": "Per i prossimi post automatici su Discord, assicurati di aver collegato Discord al tuo account AFM e di essere nel server Discord di AFM.",
+    "running": {
+      "list": "Pubblicazione…",
+      "update": "Aggiornamento…",
+      "relist": "Pubblicazione…"
+    },
+    "badPrice": "Inserisci un prezzo in argento intero e positivo, di massimo 18 cifre.",
+    "badName": "Inserisci il nome di un personaggio del gioco, di massimo 100 caratteri.",
+    "failed": "Impossibile pubblicare l’annuncio. Riprova.",
+    "doneTitle": {
+      "list": "Oggetto risvegliato in vendita",
+      "update": "Annuncio aggiornato",
+      "relist": "Oggetto risvegliato di nuovo in vendita"
+    },
+    "doneNow": {
+      "list": "In vendita da ora",
+      "update": "Aggiornato proprio ora",
+      "relist": "Di nuovo in vendita da ora"
+    },
+    "doneDelivery": {
+      "list": "Annuncio pubblicato",
+      "update": "Annuncio aggiornato",
+      "relist": "Oggetto rimesso in vendita"
+    },
+    "doneWebsite": {
+      "list": "Sito AFM: pubblicato",
+      "update": "Sito AFM: prezzo aggiornato",
+      "relist": "Sito AFM: rimesso in vendita"
+    },
+    "discord": {
+      "posted": "Discord: pubblicato",
+      "postedHelp": "Questo annuncio è online sia sul sito AFM sia su Discord.",
+      "notLinked": "Discord: non pubblicato. Assicurati di aver collegato Discord al tuo account AFM.",
+      "notMember": "Discord: non pubblicato. Assicurati che l’account Discord collegato ad AFM sia entrato nel server Discord di AFM.",
+      "rateLimited": "Discord: troppi post, per ora l’annuncio è solo sul sito.",
+      "rateLimitedHelp": "Discord ha bloccato il post perché ce ne sono stati troppi. L’annuncio sul sito AFM è comunque attivo.",
+      "failed": "Discord: post non riuscito, l’annuncio è solo sul sito.",
+      "failedHelp": "L’annuncio è sul sito AFM, ma il post su Discord non è riuscito.",
+      "pending": "Discord: post in attesa",
+      "pendingHelp": "L’annuncio è online sul sito AFM, mentre il post su Discord è ancora in lavorazione.",
+      "unknown": "Discord: impossibile confermare il post, l’annuncio è solo sul sito.",
+      "notPosted": "Discord: non pubblicato"
+    },
+    "notUpdated": "Aggiornamento non applicato",
+    "notPosted": "Non pubblicato",
+    "websiteUnchanged": "Sito AFM: l’annuncio esistente non è stato modificato",
+    "websiteNotPosted": "Sito AFM: non pubblicato",
+    "unchangedHelp": "L’annuncio esistente non è cambiato. Correggi l’eventuale problema e riprova.",
+    "notPostedHelp": "Non è stato pubblicato nulla. Correggi l’eventuale problema e riprova."
+  }
+}

@@ -1,3 +1,5 @@
+using AFMDataClient.Core.Localization;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Network.Models;
 using System;
 using System.Collections.Generic;
@@ -9,10 +11,12 @@ namespace AlbionDataAvalonia.Ui;
 public interface IOption
 {
     string Label { get; }
+    /// <summary>What a segmented selector shows on hover; null shows nothing.</summary>
+    string? Tip { get; }
 }
 
-/// <summary>A value with the label a combo box or segmented selector shows for it.</summary>
-public sealed record Option<T>(T Value, string Label) : IOption
+/// <summary>A value with the label a combo box or segmented selector shows for it, and an optional hover tip.</summary>
+public sealed record Option<T>(T Value, string Label, string? Tip = null) : IOption
 {
     public override string ToString() => Label;
 }
@@ -26,9 +30,12 @@ public static class UiOptions
     /// <summary>How many log lines to keep on screen.</summary>
     public static IReadOnlyList<Option<int>> LogCounts { get; } = Counts(100, 500, 1000, 2000, 3000, 4000, 5000);
 
+    /// <summary>A server's name in the app's language, or Unknown.</summary>
+    public static string ServerName(int? id) => (id is { } known ? AlbionServers.Get(known)?.Name : null) is { } name ? AppText.Texts.Server(name) : UiText.Unknown;
+
     /// <summary>Every server by ID, after "Any" for no server filter.</summary>
     public static IReadOnlyList<Option<int?>> Servers { get; } =
-        [new(null, UiText.Any), .. AlbionServers.GetAll().Select(server => new Option<int?>(server.Id, server.Name))];
+        [new(null, UiText.Any), .. AlbionServers.GetAll().Select(server => new Option<int?>(server.Id, AppText.Texts.Server(server.Name)))];
 
     /// <summary>The option for a value, or the nearest one for a number that isn't offered.</summary>
     public static Option<int> Nearest(IReadOnlyList<Option<int>> options, int value) =>

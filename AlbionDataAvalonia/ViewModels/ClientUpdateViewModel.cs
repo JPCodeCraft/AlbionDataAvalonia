@@ -1,3 +1,4 @@
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Ui;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -6,7 +7,7 @@ using System.Threading.Tasks;
 namespace AlbionDataAvalonia.ViewModels;
 
 /// <summary>
-/// The Update now notice in the sidebar, the tray menu and Settings › About. Updates download in the background and
+/// The Update now notice above the page, in the tray menu and in Settings › About. Updates download in the background and
 /// never install while the client runs: the player clicks Update now, or the update installs on the next start.
 /// </summary>
 public partial class ClientUpdateViewModel : ViewModelBase
@@ -21,7 +22,7 @@ public partial class ClientUpdateViewModel : ViewModelBase
     [NotifyPropertyChangedFor(nameof(InstallButtonText))]
     private bool isInstalling;
 
-    public string InstallButtonText => IsInstalling ? "Updating…" : "Update now";
+    public string InstallButtonText => IsInstalling ? AppText.Get("app.update.updating") : AppText.Get("app.update.updateNow");
 
     public ClientUpdateViewModel()
     {
@@ -41,7 +42,7 @@ public partial class ClientUpdateViewModel : ViewModelBase
         IsReady = ready is not null;
         ReadyMessage = ready is null
             ? string.Empty
-            : $"Version {ready.Version} installs the next time the client starts.";
+            : AppText.Get("app.update.readyMessage", ("version", ready.Version));
     }
 
     [RelayCommand]

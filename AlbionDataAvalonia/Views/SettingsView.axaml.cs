@@ -19,7 +19,7 @@ namespace AlbionDataAvalonia.Views
 
         protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
         {
-            (DataContext as SettingsViewModel)?.UpdateStreamerPreview(false);
+            (DataContext as SettingsViewModel)?.Streamer.SetVisible(false);
             base.OnDetachedFromVisualTree(e);
         }
 
@@ -29,13 +29,13 @@ namespace AlbionDataAvalonia.Views
             base.OnPropertyChanged(change);
             if (change.Property != IsVisibleProperty || VisualRoot is null) return;
             if (IsVisible) Shown();
-            else (DataContext as SettingsViewModel)?.UpdateStreamerPreview(false);
+            else (DataContext as SettingsViewModel)?.Streamer.SetVisible(false);
         }
 
         private void Shown()
         {
             if (DataContext is not SettingsViewModel vm) return;
-            vm.UpdateStreamerPreview(vm.SelectedTabIndex == SettingsViewModel.StreamerTabIndex);
+            vm.Streamer.SetVisible(vm.SelectedTabIndex == SettingsViewModel.StreamerTabIndex);
             if (vm.SelectedTabIndex == SettingsViewModel.DataTabIndex) _ = vm.RefreshStorageAsync();
         }
     }

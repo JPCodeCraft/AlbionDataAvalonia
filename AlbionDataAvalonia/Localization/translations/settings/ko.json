@@ -1,0 +1,304 @@
+{
+  "general": {
+    "tab": "일반",
+    "language": {
+      "caption": "언어",
+      "sameComputer": "컴퓨터 언어와 동일: {language}",
+      "restartHint": "클라이언트를 다시 시작하면 적용됩니다: {language}.",
+      "restart": "지금 다시 시작"
+    },
+    "updates": {
+      "caption": "업데이트",
+      "channel": "업데이트 채널",
+      "stable": "안정 버전",
+      "beta": "베타",
+      "stableHint": "안정 버전만 받습니다.",
+      "betaHint": "베타 버전은 먼저 나오지만 버그가 있을 수 있습니다."
+    },
+    "startup": {
+      "caption": "시작",
+      "whenStarts": "클라이언트가 시작될 때",
+      "whenStartsHint": "어떤 모드에서도 캡처는 계속됩니다.",
+      "showWindow": "창 표시",
+      "minimize": "작업 표시줄로 최소화",
+      "hideInTray": "트레이에 숨기기",
+      "withWindows": "Windows와 함께 시작",
+      "withWindowsHint": "Windows에 로그인하면 AFM Data Client를 엽니다."
+    },
+    "window": {
+      "caption": "창 버튼",
+      "minimizeToTray": "최소화하면 트레이로 숨기기",
+      "minimizeToTrayHint": "창이 작업 표시줄에서 사라집니다. 트레이 아이콘에서 다시 여세요.",
+      "closeToTray": "닫으면 트레이로 숨기기",
+      "closeToTrayHint": "클라이언트는 계속 실행됩니다. 끝내려면 트레이 아이콘 메뉴에서 종료하세요."
+    }
+  },
+  "uploads": {
+    "tab": "업로드 및 공유",
+    "signedOut": "로그아웃 상태입니다. 시장 데이터는 Albion Online Data Project로 업로드됩니다. 비공개 모드, 공유, AFM 계정 기능을 쓰려면 로그인하세요.",
+    "orders": {
+      "caption": "시장 요청서",
+      "public": "공개",
+      "publicHint": "구매·판매 요청서가 Albion Online Data Project로 가며, 어떤 사이트나 시트에서든 쓸 수 있습니다.",
+      "private": "비공개 모드",
+      "privateHint": "요청서가 AFM으로만 가서 내 플리퍼와 웹사이트 가격 도구에 쓰입니다. 시장 기록, 골드 가격, 도적단 이벤트, 일일 보너스는 계속 공개됩니다."
+    },
+    "sharing": {
+      "caption": "비공개 모드 공유",
+      "users": "다른 AFM 사용자와 공유",
+      "usersHint": "다른 AFM 사용자가 플리퍼와 가격 도구에서 내 요청서를 쓸 수 있습니다. AODP로는 보내지 않습니다.",
+      "friends": "친구와 공유",
+      "friendsHint": "서로 추가한 친구 최대 5명과 공유합니다. 친구 {count} / {max}명",
+      "friendInput": "사용자 ID, 이메일 또는 AFM 사용자 이름",
+      "friendInputName": "추가할 친구",
+      "add": "추가",
+      "remove": "공유에서 제거",
+      "yourId": "친구가 나를 추가할 때 쓰는 ID",
+      "copyId": "내 사용자 ID 복사",
+      "turnOffNote": "공유를 끄면 새 업로드는 더 이상 공유되지 않습니다. 이미 공유한 요약은 이틀 안에 만료됩니다.",
+      "status": {
+        "signIn": "비공개 공유를 관리하려면 로그인하세요.",
+        "limit": "{max, plural, other {친구 최대 #명과 공유할 수 있습니다.}}",
+        "saving": "공유 목록 저장 중…",
+        "saveFailed": "친구 목록을 저장하지 못했습니다. 잠시 후 다시 시도하세요.",
+        "saved": "공유 목록을 업데이트했습니다.",
+        "loadFailed": "비공개 공유 설정을 불러오지 못했습니다.",
+        "loaded": "비공개 공유 설정을 불러왔습니다.",
+        "notAdded": "{count, plural, other {추가하지 못했습니다: {entries}. 사용자 ID, 이메일 또는 AFM 사용자 이름을 확인하세요. 비슷한 이름이 여러 개라면 이메일을 쓰세요.}}"
+      }
+    },
+    "account": {
+      "caption": "AFM 계정",
+      "specs": "캐릭터 스펙 업로드",
+      "specsHint": "내 스펙이 AFM 웹사이트에 표시됩니다.",
+      "island": "섬 트래커",
+      "islandHint": "AFM 계정으로 섬의 공터와 농사 수확을 추적합니다. 다시 켠 다음에는 섬에서 나갔다가 다시 들어가세요."
+    },
+    "speed": {
+      "caption": "업로드 속도",
+      "parallelUploads": "동시 업로드",
+      "parallelUploadsHint": "동시 업로드가 많을수록 대기열이 빨리 비지만, 업로드마다 필요한 작업 증명에 CPU를 더 씁니다."
+    }
+  },
+  "trackers": {
+    "tab": "트래커",
+    "activity": {
+      "caption": "활동",
+      "record": "활동 기록",
+      "recordHint": "전투, 채집, 낚시, 전리품을 이 컴퓨터의 세션에 저장합니다.",
+      "decimals": "짧은 숫자의 소수 자릿수",
+      "decimalsHint": "활동 탭의 실버, 명성, 대미지, 아이템 수에 적용됩니다. 예: {example}. 백 단위는 한 자리 적게 표시됩니다: {hundredsExample}.",
+      "sessions": "세션 작동 방식",
+      "sessionsText": "전투, 채집, 낚시, 전리품은 이 컴퓨터의 세션에 함께 저장됩니다. 세션은 도시, 쉼터, 포탈 마을, 은신처를 떠나 오픈 월드, 던전, 안개로 나가거나 활동 페이지에서 세션 시작을 누르면 시작됩니다. 마을 안에서 하는 일로는 시작되지 않습니다. 세션 종료를 누르거나, 캐릭터를 바꾸거나, 기록을 끄거나, 30분간 움직이지 않을 때까지 시간이 흐릅니다. 게임을 나가거나 앱을 닫으면 일시 중지되고, 30분 안에 돌아오면 이어집니다. 던전, 안개 방문, 오픈 월드 구간은 각각 들어간 때부터 세션 안의 런이 됩니다. 기록은 설정 › 데이터 및 백업에서 삭제할 때까지 남습니다.",
+      "partyText": "파티 필터는 표시되는 내용만 바꿉니다. 기록이 켜져 있으면 감지된 전리품 획득이 모두 기록됩니다."
+    },
+    "status": {
+      "kept": "저장된 활동은 직접 삭제할 때까지 남습니다.",
+      "enabled": "기록이 켜져 있습니다.",
+      "disabled": "기록이 꺼져 있습니다. 저장된 내역은 계속 볼 수 있습니다.",
+      "suspended": "기록이 중단됨: 데이터베이스 처리가 밀렸습니다. 받은 이벤트는 저장을 기다리는 중입니다.",
+      "captureStopped": "캡처가 중지되었습니다.",
+      "waiting": "캐릭터와 지도 확인을 기다리는 중입니다. 주변 전리품은 계속 감지할 수 있습니다.",
+      "encounter": "교전과 세션 활동을 기록하는 중입니다.",
+      "session": "세션 활동을 기록하는 중입니다.",
+      "ready": "준비되었습니다. 마을을 떠나거나 세션 시작을 누르면 세션이 시작됩니다."
+    },
+    "awakened": {
+      "caption": "각성 아이템",
+      "track": "각성 아이템 추적",
+      "trackHint": "각성 아이템을 감지해 저장합니다. 꺼도 기존 기록은 남습니다."
+    }
+  },
+  "streamer": {
+    "tab": "스트리머",
+    "intro": "내 수치를 보여 주는 작은 창을 최대 3개까지 쓸 수 있습니다. 방송 프로그램에서 각각 창 캡처 소스로 추가하세요.",
+    "view": "스트리머 화면",
+    "viewTab": "화면 {number} · {period}",
+    "addView": "화면 추가",
+    "removeView": "화면 {number} 제거",
+    "counts": {
+      "caption": "집계 기준",
+      "period": "기간",
+      "hoursName": "시간 수",
+      "hours": "시간",
+      "startNow": "지금 시작",
+      "startOver": "처음부터",
+      "label": "이름",
+      "labelHint": "수치와 함께 표시됩니다. 비워 두면 표시하지 않습니다.",
+      "party": "파티 합계",
+      "partyHint": "내 수치 대신 파티 수치를 보여 줍니다. 소형, 중형, 대형 크기에서는 창에서 바로 바꿀 수도 있습니다."
+    },
+    "periods": {
+      "currentRun": "현재 런",
+      "thisRun": "이번 런",
+      "session": "세션",
+      "lastXHours": "최근 X시간",
+      "lastHours": "{hours, plural, other {최근 #시간}}",
+      "today": "오늘",
+      "stream": "이번 방송"
+    },
+    "periodHints": {
+      "currentRun": "던전 하나나 안개 방문 한 번처럼 지금 진행 중인 런입니다.",
+      "session": "활동 페이지에 나오는 현재 세션입니다.",
+      "lastHours": "{hours, plural, other {최근 #시간의 세션을 합산합니다.}}",
+      "today": "내 시간대 기준 자정 이후의 세션을 합산합니다.",
+      "streamSince": "{time}부터 집계 중입니다. 처음부터를 누르면 지금부터 다시 집계합니다.",
+      "stream": "지금 시작을 누른 때부터 집계합니다."
+    },
+    "layout": {
+      "caption": "레이아웃",
+      "size": "크기",
+      "sizeName": "스트리머 창 크기",
+      "silver": "실버 합계",
+      "combat": "전투",
+      "gathering": "채집",
+      "fame": "명성",
+      "chart": "차트",
+      "chartShows": "차트 표시 항목",
+      "chartHint": "중형과 대형 크기에서 표시됩니다.",
+      "green": "초록색 배경",
+      "greenHint": "방송 프로그램의 크로마 키용입니다."
+    },
+    "sizes": {
+      "mini": "미니",
+      "oneLine": "한 줄",
+      "small": "소형",
+      "medium": "중형",
+      "large": "대형"
+    },
+    "sizeHints": {
+      "mini": "시간, 총 실버, 시간당 실버만 세 줄로 표시합니다.",
+      "oneLine": "시간, 총 실버, 시간당 실버만 한 줄로 표시합니다.",
+      "small": "차트 없이 주요 수치만 표시합니다.",
+      "medium": "수치와 차트를 표시합니다.",
+      "large": "세부 내역과 런 이름도 표시합니다."
+    },
+    "openWindow": "스트리머 창 열기",
+    "closeWindow": "스트리머 창 닫기",
+    "openView": "화면 {number} 열기",
+    "closeView": "화면 {number} 닫기",
+    "reopenHint": "열어 두면 클라이언트를 시작할 때 다시 열립니다."
+  },
+  "data": {
+    "tab": "데이터 및 백업",
+    "storage": {
+      "caption": "저장 공간",
+      "refresh": "새로고침",
+      "measuring": "계산 중…",
+      "failed": "데이터베이스 크기를 확인하지 못했습니다",
+      "database": "데이터베이스 {size}",
+      "backups": "백업 {size}",
+      "backupsEstimated": "백업 {size} · 추정 크기",
+      "other": "기타"
+    },
+    "types": {
+      "activity": "활동",
+      "trades": "거래",
+      "mails": "우편 기록",
+      "awakenedItems": "각성 아이템"
+    },
+    "typesInSentence": {
+      "activity": "활동",
+      "trades": "거래",
+      "mails": "우편 기록",
+      "awakenedItems": "각성 아이템"
+    },
+    "counts": {
+      "activity": "{sessions, plural, other {세션 #개}} · {events, plural, other {이벤트 #개}}",
+      "trades": "{count, plural, other {거래 #건}}",
+      "mails": "{count, plural, other {우편 #통}}",
+      "awakenedItems": "{count, plural, other {아이템 #개}}"
+    },
+    "ages": {
+      "days30": "30일",
+      "days90": "90일",
+      "months6": "6개월",
+      "year1": "1년",
+      "everything": "전체"
+    },
+    "agesInSentence": {
+      "days30": "30일 넘은",
+      "days90": "90일 넘은",
+      "months6": "6개월 넘은",
+      "year1": "1년 넘은"
+    },
+    "cleanup": {
+      "caption": "정리",
+      "outsideParty": "파티 밖 플레이어가 획득한 전리품도 기간과 관계없이 삭제",
+      "olderThan": "경과 기간",
+      "olderThanName": "이 기간이 지난 기록 삭제",
+      "compact": "삭제 후 압축",
+      "compactTip": "데이터베이스 파일을 다시 써서 크기를 줄입니다. 그동안 기록이 잠시 중지됩니다.",
+      "deleteButton": "삭제…",
+      "select": "삭제할 항목을 선택하세요.",
+      "checking": "확인 중…",
+      "checkFailed": "저장된 데이터를 확인하지 못했습니다. 다시 시도하세요.",
+      "nothing": "삭제할 것이 없습니다.",
+      "nothingOlder": "{age} 기록이 없습니다.",
+      "removesAll": "모든 기록을 삭제합니다: {types}.",
+      "removesOlder": "{age} 기록을 삭제합니다: {types}.",
+      "frees": "약 {size} 확보됩니다.",
+      "freesCompacted": "데이터베이스를 압축하면 약 {size} 확보됩니다.",
+      "confirmTitle": "저장된 데이터를 삭제할까요?",
+      "confirm": "영구 삭제할 항목: {list}. 모든 캐릭터와 서버에서 삭제할까요? 되돌릴 수 없습니다.",
+      "confirmKeepsSession": "영구 삭제할 항목: {list}. 모든 캐릭터와 서버에서 삭제할까요? 현재 활동 세션은 유지됩니다. 되돌릴 수 없습니다.",
+      "confirmActivity": "{sessions, plural, other {활동 세션 #개}}와 {events, plural, other {이벤트 #개}}",
+      "confirmTrades": "{count, plural, other {거래 #건}}",
+      "confirmMails": "{count, plural, other {우편 기록 #개}}",
+      "confirmAwakenedItems": "{count, plural, other {각성 아이템 #개}}",
+      "confirmAnd": "{list}, {last}",
+      "deleting": "삭제 중…",
+      "deletingCompacting": "삭제하고 압축하는 중입니다. 1분 정도 걸릴 수 있습니다…",
+      "deleted": "{count, plural, other {기록 #개를 삭제했습니다.}}",
+      "deletedCompacted": "{count, plural, other {기록 #개를 삭제하고 데이터베이스를 압축했습니다.}}",
+      "failed": "정리가 도중에 실패했습니다. 아래에서 남은 항목을 확인하고 다시 시도하세요."
+    },
+    "backups": {
+      "caption": "백업",
+      "automatic": "24시간마다 자동 백업",
+      "automaticHint": "최신 백업 3개와 약 5일, 10일, 15일 전 백업을 보관합니다. 백업에는 내역이 들어 있지만 로그인 정보는 없으므로, 복원한 뒤 다시 로그인하세요.",
+      "restore": "백업 복원 방법",
+      "restoreStep1": "1. 시스템 트레이에서 AFM을 종료하고 더 이상 실행 중이 아닌지 확인하세요.",
+      "restoreStep2": "2. 만일을 위해 아래 데이터 폴더의 복사본을 만드세요.",
+      "restoreStep3": "3. 고른 백업 ZIP의 압축을 푸세요. 안에 afmdataclient.db가 있습니다.",
+      "restoreStep4": "4. 데이터 폴더에서 afmdataclient.db와, 있다면 afmdataclient.db-wal, afmdataclient.db-shm 파일을 다른 곳으로 옮기세요.",
+      "restoreStep5": "5. 압축을 푼 afmdataclient.db를 데이터 폴더에 복사하세요.",
+      "restoreStep6": "6. AFM을 시작해 복원된 내역을 확인하고 다시 로그인하세요."
+    },
+    "folder": {
+      "caption": "데이터 폴더",
+      "history": "내역 데이터베이스",
+      "open": "폴더 열기"
+    }
+  },
+  "about": {
+    "tab": "정보",
+    "version": {
+      "caption": "버전",
+      "updatesWindows": "업데이트는 자동으로 다운로드되고 다음에 클라이언트를 시작할 때 설치됩니다. 바로 설치하려면 지금 업데이트를 누르세요.",
+      "updatesOther": "업데이트가 준비되면 알려 드립니다."
+    },
+    "links": {
+      "caption": "링크",
+      "discord": "AFM Discord"
+    },
+    "diagnostics": {
+      "caption": "진단",
+      "mode": "진단 모드",
+      "modeHint": "버그 신고용으로 클라이언트가 쓰는 모든 패킷을 별도 파일에 기록합니다. 파일은 2일 뒤 삭제됩니다. 클라이언트를 다시 시작하면 꺼집니다.",
+      "recording": "패킷 기록 중"
+    },
+    "pow": {
+      "title": "작업 증명 성능",
+      "summary": "최근 {count}회 풀이 (최대 {max}회). 느린 업로드를 신고할 때 유용합니다.",
+      "latest": "최근:",
+      "average": "평균:",
+      "median": "중앙값:",
+      "percentile95": "95 백분위수:",
+      "min": "최소:",
+      "max": "최대:",
+      "stdDev": "표준 편차:",
+      "samples": "표본:"
+    }
+  }
+}

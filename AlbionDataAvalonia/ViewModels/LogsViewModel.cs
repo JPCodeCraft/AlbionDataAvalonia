@@ -1,4 +1,5 @@
-﻿using AlbionDataAvalonia.Logging;
+﻿using AlbionDataAvalonia.Localization;
+using AlbionDataAvalonia.Logging;
 using AlbionDataAvalonia.Settings;
 using AlbionDataAvalonia.Ui;
 using Avalonia.Threading;
@@ -332,7 +333,7 @@ namespace AlbionDataAvalonia.ViewModels
         }
 
         public bool IsDiagnosticsEnabled => _packetDiagnostics?.IsEnabled == true;
-        public string DiagnosticsFileName => System.IO.Path.GetFileName(_packetDiagnostics?.CurrentFilePath ?? string.Empty);
+        public string DiagnosticsText => AppText.Get("appLogs.diagnosticsText", ("file", System.IO.Path.GetFileName(_packetDiagnostics?.CurrentFilePath ?? string.Empty)));
 
         [CommunityToolkit.Mvvm.Input.RelayCommand]
         private void TurnOffDiagnostics() => _packetDiagnostics?.SetEnabled(false);
@@ -340,7 +341,7 @@ namespace AlbionDataAvalonia.ViewModels
         private void OnDiagnosticsChanged(object? sender, EventArgs e) => Dispatcher.UIThread.Post(() =>
         {
             OnPropertyChanged(nameof(IsDiagnosticsEnabled));
-            OnPropertyChanged(nameof(DiagnosticsFileName));
+            OnPropertyChanged(nameof(DiagnosticsText));
         });
 
         public void Dispose()

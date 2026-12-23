@@ -1,0 +1,161 @@
+{
+  "steps": {
+    "macPermission": "Erfassungsrechte",
+    "library": "Erfassungsbibliothek",
+    "driver": "Erfassungstreiber",
+    "adapters": "Netzwerkadapter",
+    "traffic": "Spielverkehr",
+    "server": "Server",
+    "character": "Charakter",
+    "location": "Ort"
+  },
+  "actions": {
+    "downloadNpcap": "Npcap herunterladen",
+    "checkAgain": "Erneut prüfen"
+  },
+  "checks": "{passed} von {total} Prüfungen bestanden",
+  "step": "Schritt {number} von {total}",
+  "lastSession": "{name} (letzte Session)",
+  "reading": "Wird gelesen…",
+  "notReadYet": "Noch nicht gelesen",
+  "onZone": "Wenn du eine Zone betrittst",
+  "starting": "Startet…",
+  "driver": {
+    "macBlocked": "Von macOS blockiert",
+    "macBlockedHint": "macOS braucht einmal deine Erlaubnis, bevor der Client Netzwerkpakete lesen kann. Du siehst eine Administratorabfrage, danach startet der Client neu.",
+    "checking": "Wird geprüft…",
+    "notFound": "Nicht gefunden",
+    "notFoundHint": "Der Client liest den Spielverkehr über libpcap. Installiere es mit deinem Paketmanager und prüfe dann erneut:",
+    "eitherCommand": "{first}    oder    {second}",
+    "notInstalled": "Nicht installiert",
+    "notInstalledHint": "Der Client liest den Spielverkehr über Npcap, einen kostenlosen Netzwerktreiber. Installiere ihn mit den Standardoptionen und prüfe dann erneut.",
+    "allowed": "Erlaubt",
+    "libpcapFound": "libpcap gefunden",
+    "installed": "Installiert"
+  },
+  "adapters": {
+    "later": "Startet, sobald die Erfassung läuft",
+    "using": "Nutzt {name}",
+    "listening": "{count, plural, one {Lauscht an # Adapter} other {Lauscht an # Adaptern}}",
+    "none": "Keiner gefunden",
+    "noneHint": "Kein Netzwerkadapter verfügbar. Prüfe, ob dieser Computer online ist. Der Client sucht weiter.",
+    "blocked": "Blockiert",
+    "blockedLinuxHint": "Der Client braucht Rechte für die Erfassung. Führe das einmal aus und starte den Client dann neu:",
+    "blockedMacHint": "macOS hat die Erfassung blockiert. Klicke in der Seitenleiste auf Rechte einrichten und starte den Client dann neu.",
+    "blockedWindowsHint": "Npcap ist installiert, konnte aber keinen Adapter öffnen. Installiere Npcap mit den Standardoptionen neu und starte den Client dann neu."
+  },
+  "traffic": {
+    "receiving": "Kommt an",
+    "nothingFor": "Nichts seit {time}",
+    "stuckRouter": "Albion Online läuft, aber beim Client kam kein Spielverkehr an. Pausiere {names} und wechsle dann die Zone.",
+    "stuckSteps": "Albion Online läuft, aber beim Client kam kein Spielverkehr an. Probiere die Schritte unten.",
+    "lastPacket": "Letztes Paket vor {time}",
+    "loginAgain": "Logge dich wieder ein, dann macht der Client da weiter, wo er aufgehört hat.",
+    "waitingRouter": "Warte noch. Pausiere {names} und wechsle dann die Zone.",
+    "waitingSteps": "Warte noch. Ist das Spiel schon offen, probiere die Schritte unten.",
+    "waiting": "Warte auf das Spiel…",
+    "waitingHint": "Starte Albion Online und logge dich mit einem Charakter ein."
+  },
+  "server": {
+    "later": "Ab dem ersten Spielpaket",
+    "unknown": "Unbekannter Server",
+    "unknownHint": "Der Spielverkehr kommt von einem Server, den der Client nicht kennt. Klicke unten auf Diagnose kopieren und füge den Bericht im AFM-Discord ein."
+  },
+  "character": {
+    "hint": "Wechsle einmal die Zone: Nimm einen Zonenausgang oder ein Portal. Der Client wurde erst nach deinem Login geöffnet und hat das verpasst."
+  },
+  "location": {
+    "unknown": "Unbekannte Zone",
+    "unknownHint": "Markt-Uploads pausieren hier. Geh in eine Stadt oder eine andere bekannte Zone.",
+    "sameChange": "Kommt mit demselben Zonenwechsel",
+    "hint": "Wechsle einmal die Zone: Nimm einen Zonenausgang oder ein Portal, damit der Client lesen kann, wo du bist."
+  },
+  "routers": {
+    "list": "{first} und {last}",
+    "running": "{count, plural, one {{names} läuft und leitet den Spielverkehr vielleicht dorthin um, wo der Client ihn nicht sieht. Pausiere es und wechsle dann die Zone.} other {{names} laufen und leiten den Spielverkehr vielleicht dorthin um, wo der Client ihn nicht sieht. Pausiere sie und wechsle dann die Zone.}}",
+    "exitLag": "In ExitLag kannst du stattdessen Tools › Packets redirection method auf Legacy - NDIS stellen."
+  },
+  "hero": {
+    "listening": "Lauscht seit {time}",
+    "macDriver": "Erlaube die Paketerfassung auf diesem Mac",
+    "linuxDriver": "Installiere libpcap, um die Erfassung zu starten",
+    "windowsDriver": "Installiere Npcap, um die Erfassung zu starten",
+    "driverText": "Mehr musst du nicht einrichten. Alles danach wird von selbst erkannt.",
+    "checking": "Erfassung wird geprüft…",
+    "checkingText": "Das dauert einen Moment.",
+    "starting": "Erfassung startet…",
+    "startingText": "Deine Netzwerkadapter werden geöffnet. Das dauert ein paar Sekunden.",
+    "noAdapter": "Kein Netzwerkadapter gefunden",
+    "noAdapterText": "Der Client sucht weiter und startet die Erfassung, sobald einer verfügbar ist.",
+    "adaptersBlocked": "Der Client kann deine Netzwerkadapter nicht öffnen",
+    "adaptersBlockedText": "Behebe den Schritt unten und starte den Client dann neu.",
+    "stuck": "Das Spiel läuft, aber beim Client kommt nichts an",
+    "stuckText": "Meist liegt es an etwas zwischen dem Spiel und deiner Netzwerkkarte.",
+    "closed": "Albion Online geschlossen",
+    "closedText": "{character} war zuletzt hier: {location}. Logge dich wieder ein, dann macht der Client da weiter, wo er aufgehört hat.",
+    "stillWaiting": "Warte noch auf Spielverkehr",
+    "stillWaitingText": "Ist das Spiel schon offen, verdeckt vielleicht etwas seinen Verkehr. Die Schritte unten helfen meistens.",
+    "waiting": "Warte auf Albion Online",
+    "waitingText": "Starte das Spiel und logge dich ein. Diese Seite aktualisiert sich von selbst, du kannst den Client also im Infobereich lassen.",
+    "helpSoon": "Hilfe erscheint nach 1 Minute",
+    "loggingIn": "Login läuft…",
+    "loggingInText": "Spielverkehr gefunden. Charakter und Ort werden gelesen.",
+    "unknownServer": "Spielverkehr gefunden, aber der Server ist unbekannt",
+    "unknownServerText": "Klicke unten auf Diagnose kopieren und füge den Bericht im AFM-Discord ein, damit der Server ergänzt werden kann.",
+    "changeZones": "Noch ein Schritt: Wechsle die Zone",
+    "changeZonesText": "Der Client wurde erst nach deinem Login gestartet. Geh durch einen Zonenausgang oder ein Portal, damit er lesen kann, wer und wo du bist."
+  },
+  "summary": {
+    "notSetUp": "Erfassung nicht eingerichtet",
+    "checking": "Einrichtung wird geprüft…",
+    "starting": "Erfassung startet…",
+    "noAdapter": "Kein Netzwerkadapter",
+    "adaptersBlocked": "Adapter blockiert",
+    "waiting": "Warte auf das Spiel",
+    "noTraffic": "Kein Spielverkehr",
+    "closed": "Spiel geschlossen",
+    "closedText": "Warte auf deinen Login",
+    "loggingIn": "Login läuft…",
+    "changeZones": "Einmal Zone wechseln",
+    "encrypted": "Orders verschlüsselt",
+    "encryptedText": "Alles andere läuft weiter",
+    "encryptedHint": "Marktorders sind gerade verschlüsselt und können deshalb nicht hochgeladen werden.",
+    "ready": "Alles bereit",
+    "readyHint": "Alles, was der Client braucht, ist erkannt."
+  },
+  "help": {
+    "title": "Klappt nicht? Fehlerbehebung für {system}",
+    "vpn": {
+      "title": "Pausiere VPNs und Ping-Booster",
+      "text": "und wechsle dann die Zone."
+    },
+    "linuxRights": {
+      "title": "Gib die Erfassungsrechte neu,",
+      "text": "falls du die App verschoben oder ersetzt hast. Der Installer macht das für dich, oder führe das aus:"
+    },
+    "restart": {
+      "title": "Starte den Client neu.",
+      "text": "Rechtsklick auf das Symbol im Infobereich, dann Beenden, und öffne den AFM Data Client wieder."
+    },
+    "stuck": {
+      "title": "Klappt immer noch nicht?",
+      "text": "Klicke unten auf Diagnose kopieren und füge den Bericht im AFM-Discord ein."
+    },
+    "macPermissions": {
+      "title": "Erneuere die Erfassungsrechte,",
+      "text": "falls die Seitenleiste es anbietet, und starte den Client dann neu."
+    },
+    "macDenied": {
+      "title": "Immer noch verweigert?",
+      "text": "Melde dich bei macOS ab und wieder an oder starte den Mac neu."
+    },
+    "windowsVpn": {
+      "title": "Pausiere Ping-Booster und VPNs",
+      "text": "(ExitLag, WTFast, NoPing und ähnliche). Sie können den Spielverkehr dorthin umleiten, wo der Client ihn nicht sieht. Wechsle dann die Zone."
+    },
+    "npcap": {
+      "title": "Installiere Npcap neu",
+      "text": "von npcap.com. Steht WinPcap unter Installierte Apps, deinstalliere es zuerst."
+    }
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "steps": {
+    "macPermission": "Uprawnienie do odczytu",
+    "library": "Biblioteka sieciowa",
+    "driver": "Sterownik sieciowy",
+    "adapters": "Karty sieciowe",
+    "traffic": "Ruch gry",
+    "server": "Serwer",
+    "character": "Postać",
+    "location": "Lokacja"
+  },
+  "actions": {
+    "downloadNpcap": "Pobierz Npcap",
+    "checkAgain": "Sprawdź ponownie"
+  },
+  "checks": "Gotowe kroki: {passed} z {total}",
+  "step": "Krok {number} z {total}",
+  "lastSession": "{name} (ostatnia sesja)",
+  "reading": "Odczytywanie…",
+  "notReadYet": "Jeszcze nie odczytano",
+  "onZone": "Gdy wejdziesz do strefy",
+  "starting": "Uruchamianie…",
+  "driver": {
+    "macBlocked": "Zablokowane przez macOS",
+    "macBlockedHint": "macOS wymaga jednorazowej zgody, żeby klient mógł odczytywać pakiety sieciowe. Zobaczysz okno administratora, a potem klient uruchomi się ponownie.",
+    "checking": "Sprawdzanie…",
+    "notFound": "Nie znaleziono",
+    "notFoundHint": "Klient odczytuje ruch gry przez libpcap. Zainstaluj ją menedżerem pakietów i sprawdź ponownie:",
+    "eitherCommand": "{first}    lub    {second}",
+    "notInstalled": "Nie zainstalowano",
+    "notInstalledHint": "Klient odczytuje ruch gry przez Npcap, darmowy sterownik sieciowy. Zainstaluj go z domyślnymi opcjami i sprawdź ponownie.",
+    "allowed": "Dozwolone",
+    "libpcapFound": "Znaleziono libpcap",
+    "installed": "Zainstalowano"
+  },
+  "adapters": {
+    "later": "Ruszy, gdy zadziała odczyt",
+    "using": "W użyciu: {name}",
+    "listening": "{count, plural, one {Nasłuch na # karcie} few {Nasłuch na # kartach} many {Nasłuch na # kartach} other {Nasłuch na # karty}}",
+    "none": "Nie znaleziono",
+    "noneHint": "Brak dostępnej karty sieciowej. Sprawdź, czy ten komputer jest online. Klient szuka dalej.",
+    "blocked": "Nie można otworzyć",
+    "blockedLinuxHint": "Klient potrzebuje uprawnień do odczytu. Uruchom to raz, a potem uruchom klienta ponownie:",
+    "blockedMacHint": "macOS zablokował odczyt. Kliknij Nadaj uprawnienia na pasku bocznym, a potem uruchom klienta ponownie.",
+    "blockedWindowsHint": "Npcap jest zainstalowany, ale nie może otworzyć żadnej karty. Zainstaluj Npcap ponownie z domyślnymi opcjami, a potem uruchom klienta ponownie."
+  },
+  "traffic": {
+    "receiving": "Dane docierają",
+    "nothingFor": "Nic od {time}",
+    "stuckRouter": "Albion Online działa, ale ruch gry nie dociera do klienta. Wstrzymaj {names}, a potem zmień strefę.",
+    "stuckSteps": "Albion Online działa, ale ruch gry nie dociera do klienta. Spróbuj kroków poniżej.",
+    "lastPacket": "Ostatni pakiet {time} temu",
+    "loginAgain": "Zaloguj się ponownie, a klient ruszy od miejsca, w którym skończył.",
+    "waitingRouter": "Nadal czekam. Wstrzymaj {names}, a potem zmień strefę.",
+    "waitingSteps": "Nadal czekam. Jeśli gra jest już włączona, spróbuj kroków poniżej.",
+    "waiting": "Czekam na grę…",
+    "waitingHint": "Uruchom Albion Online i zaloguj się na postać."
+  },
+  "server": {
+    "later": "Z pierwszego pakietu gry",
+    "unknown": "Nieznany serwer",
+    "unknownHint": "Ruch gry przychodzi z serwera, którego klient nie zna. Kliknij poniżej Kopiuj diagnostykę i wklej ją na Discordzie AFM."
+  },
+  "character": {
+    "hint": "Zmień raz strefę: przejdź przez dowolne wyjście lub portal. Klient został otwarty po twoim zalogowaniu, więc tego nie zobaczył."
+  },
+  "location": {
+    "unknown": "Nierozpoznana strefa",
+    "unknownHint": "Wysyłanie danych rynkowych jest tu wstrzymane. Przejdź do miasta lub innej znanej strefy.",
+    "sameChange": "Odczyta się przy tej samej zmianie strefy",
+    "hint": "Zmień raz strefę: przejdź przez dowolne wyjście lub portal, żeby klient odczytał, gdzie jesteś."
+  },
+  "routers": {
+    "list": "{first} i {last}",
+    "running": "{count, plural, one {Włączony program: {names}. Może kierować ruch gry tam, gdzie klient go nie widzi. Wstrzymaj go, a potem zmień strefę.} few {Włączone programy: {names}. Mogą kierować ruch gry tam, gdzie klient go nie widzi. Wstrzymaj je, a potem zmień strefę.} many {Włączone programy: {names}. Mogą kierować ruch gry tam, gdzie klient go nie widzi. Wstrzymaj je, a potem zmień strefę.} other {Włączone programy: {names}. Mogą kierować ruch gry tam, gdzie klient go nie widzi. Wstrzymaj je, a potem zmień strefę.}}",
+    "exitLag": "W ExitLag możesz zamiast tego ustawić Tools › Packets redirection method na Legacy - NDIS."
+  },
+  "hero": {
+    "listening": "Nasłuch od {time}",
+    "macDriver": "Zezwól na odczyt pakietów na tym Macu",
+    "linuxDriver": "Zainstaluj libpcap, żeby zacząć odczyt",
+    "windowsDriver": "Zainstaluj Npcap, żeby zacząć odczyt",
+    "driverText": "To jedyny krok konfiguracji. Wszystko po nim wykrywa się samo.",
+    "checking": "Sprawdzanie konfiguracji…",
+    "checkingText": "To potrwa chwilę.",
+    "starting": "Uruchamianie odczytu…",
+    "startingText": "Otwieranie kart sieciowych. To potrwa kilka sekund.",
+    "noAdapter": "Nie znaleziono karty sieciowej",
+    "noAdapterText": "Klient szuka dalej i zacznie odczyt, gdy tylko jakaś będzie dostępna.",
+    "adaptersBlocked": "Klient nie może otworzyć kart sieciowych",
+    "adaptersBlockedText": "Wykonaj krok poniżej, a potem uruchom klienta ponownie.",
+    "stuck": "Gra działa, ale jej ruch nie dociera do klienta",
+    "stuckText": "Zwykle winne jest coś między grą a twoją kartą sieciową.",
+    "closed": "Albion Online zamknięty",
+    "closedText": "Postać {character}, ostatnia lokacja: {location}. Zaloguj się ponownie, a klient ruszy od miejsca, w którym skończył.",
+    "stillWaiting": "Nadal czekam na ruch gry",
+    "stillWaitingText": "Jeśli gra jest już włączona, coś może ukrywać jej ruch. Kroki poniżej zwykle pomagają.",
+    "waiting": "Czekam na Albion Online",
+    "waitingText": "Uruchom grę i zaloguj się. Ta strona aktualizuje się sama, więc możesz zostawić klienta w zasobniku.",
+    "helpSoon": "Pomoc pojawi się po 1 minucie",
+    "loggingIn": "Logowanie…",
+    "loggingInText": "Znaleziono ruch gry. Odczytuję twoją postać i lokację.",
+    "unknownServer": "Znaleziono ruch gry, ale serwer jest nieznany",
+    "unknownServerText": "Kliknij poniżej Kopiuj diagnostykę i wklej ją na Discordzie AFM, żeby można było dodać serwer.",
+    "changeZones": "Jeszcze jeden krok: zmień strefę",
+    "changeZonesText": "Klient uruchomił się po twoim zalogowaniu. Przejdź przez dowolne wyjście lub portal, żeby odczytał, kim i gdzie jesteś."
+  },
+  "summary": {
+    "notSetUp": "Odczyt nieskonfigurowany",
+    "checking": "Sprawdzanie…",
+    "starting": "Uruchamianie odczytu…",
+    "noAdapter": "Brak karty sieciowej",
+    "adaptersBlocked": "Nie można otworzyć kart",
+    "waiting": "Czekam na grę",
+    "noTraffic": "Brak ruchu gry",
+    "closed": "Gra zamknięta",
+    "closedText": "Czekam, aż się zalogujesz",
+    "loggingIn": "Logowanie…",
+    "changeZones": "Zmień raz strefę",
+    "encrypted": "Zlecenia zaszyfrowane",
+    "encryptedText": "Reszta śledzenia działa",
+    "encryptedHint": "Zlecenia rynkowe są teraz zaszyfrowane, więc nie można ich wysłać.",
+    "ready": "Wszystko gotowe",
+    "readyHint": "Klient wykrył wszystko, czego potrzebuje."
+  },
+  "help": {
+    "title": "Nie działa? Rozwiązywanie problemów: {system}",
+    "vpn": {
+      "title": "Wstrzymaj VPN-y i programy obniżające ping,",
+      "text": "a potem zmień strefę."
+    },
+    "linuxRights": {
+      "title": "Nadaj ponownie uprawnienia do odczytu,",
+      "text": "jeśli aplikacja została przeniesiona lub podmieniona. Instalator robi to za ciebie, możesz też uruchomić:"
+    },
+    "restart": {
+      "title": "Uruchom klienta ponownie.",
+      "text": "Kliknij prawym przyciskiem ikonę w zasobniku, wybierz Wyjdź i otwórz AFM Data Client jeszcze raz."
+    },
+    "stuck": {
+      "title": "Dalej nic?",
+      "text": "Kliknij poniżej Kopiuj diagnostykę i wklej ją na Discordzie AFM."
+    },
+    "macPermissions": {
+      "title": "Zaktualizuj uprawnienia do odczytu,",
+      "text": "jeśli pasek boczny to proponuje, a potem uruchom klienta ponownie."
+    },
+    "macDenied": {
+      "title": "Nadal brak dostępu?",
+      "text": "Wyloguj się z macOS i zaloguj ponownie albo uruchom Maca ponownie."
+    },
+    "windowsVpn": {
+      "title": "Wstrzymaj programy obniżające ping i VPN-y",
+      "text": "(ExitLag, WTFast, NoPing i podobne). Mogą kierować ruch gry tam, gdzie klient go nie widzi. Potem zmień strefę."
+    },
+    "npcap": {
+      "title": "Zainstaluj ponownie Npcap",
+      "text": "z npcap.com. Jeśli na liście zainstalowanych aplikacji jest WinPcap, najpierw go odinstaluj."
+    }
+  }
+}

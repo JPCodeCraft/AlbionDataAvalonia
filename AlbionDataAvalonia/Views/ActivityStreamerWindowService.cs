@@ -1,44 +1,81 @@
 using AlbionDataAvalonia.Activity;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Settings;
 using AlbionDataAvalonia.ViewModels;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace AlbionDataAvalonia.Views;
 
-/// <summary>Owns the single streamer window. Its view model reads activity only while the window is open.</summary>
+/// <summary>Owns the streamer windows, one for each view in the settings. A window's view model reads activity only while it is open.</summary>
 public sealed class ActivityStreamerWindowService
 {
     private readonly ActivityTrackerService tracker;
     private readonly ActivityPersistence persistence;
-    private readonly SettingsManager settings;
-    private readonly SingleWindowHost<ActivityStreamerWindow, ActivityStreamerViewModel> host;
+    private readonly UserSettings user;
+    private readonly Dictionary<StreamerViewSettings, SingleWindowHost<ActivityStreamerWindow, ActivityStreamerViewModel>> hosts = new();
 
     public ActivityStreamerWindowService(ActivityTrackerService tracker, ActivityPersistence persistence, SettingsManager settings)
     {
         this.tracker = tracker;
         this.persistence = persistence;
-        this.settings = settings;
-        var user = settings.UserSettings;
-        // Its width follows the size setting and its height the sections shown, so only the spot is restored.
-        host = new(CreateViewModel, model => model.Start(), new WindowMemory(
-            () => user.StreamerWindowOpen, open => user.StreamerWindowOpen = open,
-            () => user.StreamerWindowPlacement, placement => user.StreamerWindowPlacement = placement), restoreSize: false);
+        user = settings.UserSettings;
+        user.PropertyChanged += (_, args) =>
+        {
+            if (args.PropertyName != nameof(UserSettings.StreamerViews)) return;
+            CloseRemovedViews();
+            Changed?.Invoke(this, EventArgs.Empty);
+        };
     }
 
-    public bool IsOpen => host.IsOpen;
-    public string ButtonText => IsOpen ? "Close streamer window" : "Open streamer window";
+    public int OpenCount => hosts.Values.Count(host => host.IsOpen);
+    /// <summary>For the button that opens and closes every view.</summary>
+    public string ButtonText => AllOpen
+        ? AppText.Get("activity.windows.closeStreamer", ("count", user.StreamerViews.Count))
+        : AppText.Get("activity.windows.openStreamer", ("count", user.StreamerViews.Count));
+    private bool AllOpen => user.StreamerViews.All(IsOpen);
 
-    public event EventHandler? IsOpenChanged
+    /// <summary>A window opened or closed, or the number of views changed.</summary>
+    public event EventHandler? Changed;
+
+    public bool IsOpen(StreamerViewSettings view) => hosts.TryGetValue(view, out var host) && host.IsOpen;
+
+    public ActivityStreamerViewModel CreateViewModel(StreamerViewSettings view) => new(tracker, persistence, user, view);
+
+    public void RestoreIfOpen()
     {
-        add => host.IsOpenChanged += value;
-        remove => host.IsOpenChanged -= value;
+        foreach (var view in user.StreamerViews) Host(view).RestoreIfOpen();
     }
 
-    public ActivityStreamerViewModel CreateViewModel() => new(tracker, persistence, settings.UserSettings);
+    public void Toggle(StreamerViewSettings view) => Host(view).Toggle();
 
-    public void RestoreIfOpen() => host.RestoreIfOpen();
+    /// <summary>Opens the views that are closed, or closes them all when every one is open.</summary>
+    public void ToggleAll()
+    {
+        var close = AllOpen;
+        foreach (var view in user.StreamerViews)
+            if (close || !IsOpen(view)) Toggle(view);
+    }
 
-    public void Toggle() => host.Toggle();
+    private SingleWindowHost<ActivityStreamerWindow, ActivityStreamerViewModel> Host(StreamerViewSettings view)
+    {
+        if (hosts.TryGetValue(view, out var host)) return host;
+        // Its width follows the size setting and its height the sections shown, so only the spot is restored.
+        host = new(() => CreateViewModel(view), model => model.Start(), new WindowMemory(
+            () => view.WindowOpen, open => view.WindowOpen = open,
+            () => view.WindowPlacement, placement => view.WindowPlacement = placement), restoreSize: false);
+        host.IsOpenChanged += (_, _) => Changed?.Invoke(this, EventArgs.Empty);
+        hosts.Add(view, host);
+        return host;
+    }
 
-    public void Show() => host.Show();
+    private void CloseRemovedViews()
+    {
+        foreach (var (view, host) in hosts.Where(x => !user.StreamerViews.Contains(x.Key)).ToArray())
+        {
+            hosts.Remove(view);
+            if (host.IsOpen) host.Toggle();
+        }
+    }
 }

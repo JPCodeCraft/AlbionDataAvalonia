@@ -11,6 +11,7 @@ using System.Linq;
 namespace AlbionDataAvalonia.Views;
 
 public sealed record UiKitSwatch(string Key, IBrush Brush);
+public sealed record UiKitIcon(string Key, Geometry Data);
 
 /// <summary>A page of every token and shared control, for checking the look after a theme change.</summary>
 public partial class UiKitWindow : Window
@@ -20,6 +21,8 @@ public partial class UiKitWindow : Window
         InitializeComponent();
         DataContext = this;
         Swatches.ItemsSource = ColorTokens().ToList();
+        LineIcons.ItemsSource = Dictionary("UiIconMain").Where(entry => entry.Value is Geometry).OrderBy(entry => entry.Key)
+            .Select(entry => new UiKitIcon(entry.Key, (Geometry)entry.Value!)).ToList();
     }
 
     public IReadOnlyList<Option<int>> Choices { get; } = [new(0, "First"), new(1, "Second"), new(2, "Third")];
@@ -30,16 +33,20 @@ public partial class UiKitWindow : Window
             4100, 2, "Old White", 3120, 2480), ActivityCombatDetail.Empty, ActivityCombatDetail.Empty), null);
     public IReadOnlyList<string> RailChips { get; } = Enumerable.Range(1, 12).Select(number => $"ScrollRail chip {number}").ToList();
 
-    // The tokens dictionary is the one that defines UiTextColor.
+    // Every entry of the theme dictionary that defines a key.
+    private static List<(string Key, object? Value)> Dictionary(string knownKey)
+    {
+        var dictionary = Application.Current?.Resources.MergedDictionaries
+            .Select(provider => provider is ResourceInclude include ? include.Loaded : provider as IResourceDictionary)
+            .FirstOrDefault(candidate => candidate?.ContainsKey(knownKey) == true);
+        return dictionary?.Keys.OfType<string>().Order().Select(key => (key, dictionary[key])).ToList() ?? [];
+    }
+
     private static IEnumerable<UiKitSwatch> ColorTokens()
     {
-        var tokens = Application.Current?.Resources.MergedDictionaries
-            .Select(provider => provider is ResourceInclude include ? include.Loaded : provider as IResourceDictionary)
-            .FirstOrDefault(dictionary => dictionary?.ContainsKey("UiTextColor") == true);
-        if (tokens is null) yield break;
-        foreach (var key in tokens.Keys.OfType<string>().Where(key => key.StartsWith("Ui", System.StringComparison.Ordinal)).Order())
+        foreach (var (key, value) in Dictionary("UiTextColor").Where(entry => entry.Key.StartsWith("Ui", System.StringComparison.Ordinal)))
         {
-            switch (tokens[key])
+            switch (value)
             {
                 case Color color:
                     yield return new(key, UiPalette.Brush(color));

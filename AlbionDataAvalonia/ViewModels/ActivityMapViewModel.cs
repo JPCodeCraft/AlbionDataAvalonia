@@ -1,5 +1,7 @@
+using AFMDataClient.Core.Localization;
 using AlbionDataAvalonia.Activity;
 using AlbionDataAvalonia.Activity.Models;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Locations;
 using AlbionDataAvalonia.Maps;
 using AlbionDataAvalonia.Settings;
@@ -74,9 +76,9 @@ public sealed partial class ActivityMapViewModel : ObservableObject, IDisposable
     private static readonly int[] FadeOptionValues = [1, 5, 15, 0];
     // How many times faster than in game the replay runs.
     private static readonly int[] SpeedValues = [1, 2, 4, 8, 16, 32, 64];
-    public IReadOnlyList<Option<int>> ModeOptions { get; } = [new(0, "Live"), new(1, "History")];
-    public IReadOnlyList<Option<int>> FadeOptions { get; } = [new(1, "1 min"), new(5, "5 min"), new(15, "15 min"), new(0, "Never")];
-    public IReadOnlyList<Option<int>> ScopeOptions { get; } = [new(0, "Personal"), new(1, "Party")];
+    public IReadOnlyList<Option<int>> ModeOptions { get; } = [new(0, AppText.Get("map.live")), new(1, AppText.Get("map.history"))];
+    public IReadOnlyList<Option<int>> FadeOptions { get; } = [Minutes(1), Minutes(5), Minutes(15), new(0, AppText.Get("map.never"))];
+    public IReadOnlyList<Option<int>> ScopeOptions { get; } = [new(0, AppText.Get("map.personal")), new(1, AppText.Get("map.party"))];
     public IReadOnlyList<Option<int>> SpeedOptions { get; } = SpeedValues.Select(x => new Option<int>(x, $"{x}×")).ToArray();
 
     [ObservableProperty]
@@ -89,7 +91,7 @@ public sealed partial class ActivityMapViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ShowFollow), nameof(HasPlace))]
     private ActivityMapScene? scene;
-    [ObservableProperty] private string title = "Map";
+    [ObservableProperty] private string title = AppText.Get("map.title");
     [ObservableProperty] private string subtitle = "";
 
     [ObservableProperty]
@@ -137,7 +139,7 @@ public sealed partial class ActivityMapViewModel : ObservableObject, IDisposable
     public bool HasRuns => Runs.Count > 0;
     public bool HasMultipleRunMaps => RunMaps.Count > 1;
     public string PlayButtonText => IsPlaying ? "❚❚" : "▶";
-    public string PlayButtonName => IsPlaying ? "Pause replay" : "Play replay";
+    public string PlayButtonName => IsPlaying ? AppText.Get("map.pauseReplay") : AppText.Get("map.playReplay");
     public double TimelineMaximum => TimelineMax;
 
     private ActivityMapLayers Layers =>
@@ -294,21 +296,21 @@ public sealed partial class ActivityMapViewModel : ObservableObject, IDisposable
         if (!IsLive) return;
         liveRenderedAt = DateTime.UtcNow;
         var zone = liveZone is { } view && view.RawMapId == live.RawMapId ? view : null;
-        Title = zone?.Title ?? (string.IsNullOrWhiteSpace(live.MapName) ? "Map" : live.MapName);
+        Title = zone?.Title ?? (string.IsNullOrWhiteSpace(live.MapName) ? AppText.Get("map.title") : AppText.Texts.Place(live.MapName));
         Subtitle = zone?.Subtitle ?? "";
         if (live.RawMapId.Length == 0)
         {
-            Note = "Waiting for the game. The map follows you once you enter a zone.";
+            Note = AppText.Get("map.note.noZone");
             Scene = null;
             return;
         }
 
         var geometry = zone?.Geometry ?? LiveFallbackGeometry();
-        Note = live.Position is null ? "Waiting for your position. Take a few steps in game."
-            : zone is { Failed: true } ? "Couldn't load map data. Check your connection; your path still shows."
+        Note = live.Position is null ? AppText.Get("map.note.noPosition")
+            : zone is { Failed: true } ? AppText.Get("map.note.loadFailed")
             : zone is { Zone: null } && live.Layout is null && AlbionLocations.ResolveActivityLocation(live.RawMapId).Kind == ActivityMapKind.Mists
-                ? "Finding this Mists layout. The map shows once a wisp or exit comes into view."
-            : zone is { Image: null } ? "No map image for this zone. Showing your path only."
+                ? AppText.Get("map.note.mists")
+            : zone is { Image: null } ? AppText.Get("map.note.noImage")
             : "";
         if (geometry is null)
         {
@@ -361,14 +363,14 @@ public sealed partial class ActivityMapViewModel : ObservableObject, IDisposable
             SelectedRun = options.FirstOrDefault(x => x.Id == requested) ?? options.FirstOrDefault();
             if (SelectedRun is null)
             {
-                Note = "No runs with positions yet. Runs record your path from now on.";
+                Note = AppText.Get("map.note.noRuns");
                 Scene = null;
             }
         }
         catch (Exception error) when (error is not OperationCanceledException)
         {
             Log.Warning(error, "Could not load runs for the map.");
-            Note = "Couldn't load your runs. Try again.";
+            Note = AppText.Get("map.note.runsFailed");
         }
     }
 
@@ -385,7 +387,7 @@ public sealed partial class ActivityMapViewModel : ObservableObject, IDisposable
             {
                 RunMaps = [];
                 SelectedRunMap = null;
-                Note = "This run no longer exists.";
+                Note = AppText.Get("map.note.runGone");
                 Scene = null;
                 return;
             }
@@ -408,14 +410,14 @@ public sealed partial class ActivityMapViewModel : ObservableObject, IDisposable
             {
                 RunSummaryText = "";
                 Ticks = [];
-                Note = "This run recorded no positions. Runs record your path from now on.";
+                Note = AppText.Get("map.note.noPositions");
                 Scene = null;
             }
         }
         catch (Exception error) when (error is not OperationCanceledException)
         {
             Log.Warning(error, "Could not load the run map.");
-            Note = "Couldn't load this run. Try again.";
+            Note = AppText.Get("map.note.runFailed");
         }
     }
 
@@ -437,7 +439,7 @@ public sealed partial class ActivityMapViewModel : ObservableObject, IDisposable
         if (!IsHistory) return;
         if (runMap is null || SelectedRunMap is not { } option)
         {
-            Title = "History";
+            Title = AppText.Get("map.history");
             Subtitle = "";
             Scene = null;
             return;
@@ -454,8 +456,8 @@ public sealed partial class ActivityMapViewModel : ObservableObject, IDisposable
         var points = option.Points.Select(x => (x.X, x.Y)).Concat(markers.Select(x => (x.X, x.Y))).ToArray();
         var geometry = zone?.Geometry ?? (points.Length == 0 ? null
             : FallbackGeometry((points.Min(x => x.X), points.Min(x => x.Y), points.Max(x => x.X), points.Max(x => x.Y))));
-        Note = zone is { Failed: true } ? "Couldn't load map data. Check your connection; your path still shows."
-            : zone is { Image: null } ? "No map image for this zone. Showing your path only."
+        Note = zone is { Failed: true } ? AppText.Get("map.note.loadFailed")
+            : zone is { Image: null } ? AppText.Get("map.note.noImage")
             : "";
         if (geometry is null)
         {
@@ -499,7 +501,7 @@ public sealed partial class ActivityMapViewModel : ObservableObject, IDisposable
             foreach (var exit in zone.Exits)
             {
                 var target = await maps.ZoneAsync(exit.TargetId);
-                exits.Add(new ActivityMapExit(exit.Position, $"To {target?.DisplayName ?? exit.TargetId}", Zone(target?.PvpCategory)));
+                exits.Add(new ActivityMapExit(exit.Position, AppText.Get("map.exitTo", ("place", AppText.Texts.Place(target?.DisplayName ?? exit.TargetId))), Zone(target?.PvpCategory)));
             }
 
             var icons = await iconsTask;
@@ -565,26 +567,26 @@ public sealed partial class ActivityMapViewModel : ObservableObject, IDisposable
     {
         var kind = zone.MapCategory switch
         {
-            "openworld" => "Open world",
-            "city" or "startingcity" or "portalcity" => "City",
-            "roads" => "Roads of Avalon",
-            "dungeon" => "Dungeon",
-            "corrupted" => "Corrupted dungeon",
-            "hellden" => "Hellgate",
-            "hideout" => "Hideout area",
-            "expedition" => "Expedition",
-            "arena" => "Arena",
-            "island" => "Island",
-            "passage" => "Passage",
+            "openworld" => AppText.Get("map.zone.openWorld"),
+            "city" or "startingcity" or "portalcity" => AppText.Get("map.zone.city"),
+            "roads" => AppText.Get("map.zone.roads"),
+            "dungeon" => AppText.Get("map.zone.dungeon"),
+            "corrupted" => AppText.Get("map.zone.corrupted"),
+            "hellden" => AppText.Get("map.zone.hellgate"),
+            "hideout" => AppText.Get("map.zone.hideout"),
+            "expedition" => AppText.Get("map.zone.expedition"),
+            "arena" => AppText.Get("map.zone.arena"),
+            "island" => AppText.Get("map.zone.island"),
+            "passage" => AppText.Get("map.zone.passage"),
             _ => ""
         };
         var zoneColor = zone.PvpCategory switch
         {
-            "blue" => "Blue zone",
-            "yellow" => "Yellow zone",
-            "red" => "Red zone",
-            "orange" => "Orange zone",
-            "black" => "Black zone",
+            "blue" => AppText.Get("map.color.blue"),
+            "yellow" => AppText.Get("map.color.yellow"),
+            "red" => AppText.Get("map.color.red"),
+            "orange" => AppText.Get("map.color.orange"),
+            "black" => AppText.Get("map.color.black"),
             _ => ""
         };
         return string.Join(" · ", new[] { kind, zone.Tier is > 0 ? $"T{zone.Tier}" : "", zoneColor }.Where(x => x.Length > 0));
@@ -607,14 +609,18 @@ public sealed partial class ActivityMapViewModel : ObservableObject, IDisposable
         }
     }
 
+    private static Option<int> Minutes(int minutes) => new(minutes, AppText.Get("map.minutes", ("count", minutes)));
+
     private static string RunLabel(ActivitySession run)
     {
         var started = run.StartedAtUtc.ToLocalTime();
         var ended = (run.ClosedAtUtc ?? run.LastObservedAtUtc).ToLocalTime();
-        var day = started.Date == DateTime.Today ? "Today" : started.Date == DateTime.Today.AddDays(-1) ? "Yesterday"
-            : started.ToString("d", CultureInfo.CurrentCulture);
-        var title = string.IsNullOrWhiteSpace(run.Title) ? run.LocationName : run.Title;
-        return $"{title} · {day} {started.ToString("t", CultureInfo.CurrentCulture)} – {ended.ToString("t", CultureInfo.CurrentCulture)}";
+        var title = AppText.Texts.Place(string.IsNullOrWhiteSpace(run.Title) ? run.LocationName : run.Title);
+        var from = started.ToString("t", CultureInfo.CurrentCulture);
+        var to = ended.ToString("t", CultureInfo.CurrentCulture);
+        return started.Date == DateTime.Today ? AppText.Get("map.runLabel.today", ("title", title), ("from", from), ("to", to))
+            : started.Date == DateTime.Today.AddDays(-1) ? AppText.Get("map.runLabel.yesterday", ("title", title), ("from", from), ("to", to))
+            : AppText.Get("map.runLabel.date", ("title", title), ("date", started.ToString("d", CultureInfo.CurrentCulture)), ("from", from), ("to", to));
     }
 
     private static string RunSummary(ActivityRunMap run, IReadOnlyList<ActivityMapRunMapOption> mapsInRun, IReadOnlyList<ActivityMapMarker> markers)
@@ -622,13 +628,13 @@ public sealed partial class ActivityMapViewModel : ObservableObject, IDisposable
         var duration = (run.Run.ClosedAtUtc ?? run.Run.LastObservedAtUtc) - run.Run.StartedAtUtc;
         var parts = new List<string>
         {
-            UiFormat.Count(mapsInRun.Count, "map"),
+            AppText.Get("map.counts.maps", ("count", mapsInRun.Count)),
             UiFormat.Duration(duration)
         };
         var kills = markers.Count(x => x.Kind == ActivityMapMarkerKind.Kill);
-        if (kills > 0) parts.Add(UiFormat.Count(kills, "kill"));
+        if (kills > 0) parts.Add(AppText.Get("map.counts.kills", ("count", kills)));
         var loot = markers.Count(x => x.Kind == ActivityMapMarkerKind.Loot);
-        if (loot > 0) parts.Add(UiFormat.Count(loot, "pickup"));
+        if (loot > 0) parts.Add(AppText.Get("map.counts.pickups", ("count", loot)));
         return string.Join(" · ", parts);
     }
 

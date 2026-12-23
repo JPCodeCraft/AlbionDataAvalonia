@@ -1,0 +1,15 @@
+{
+  "diagnosticsOn": "Diagnosemodus ist an",
+  "diagnosticsText": "Pakete landen in {file} und werden nach 2 Tagen gelöscht.",
+  "turnOff": "Ausschalten",
+  "search": "Logs durchsuchen",
+  "rows": "Zeilen",
+  "show": "Anzeigen",
+  "showTip": "Filtert nur diese Liste. Die Logdatei enthält immer alles ab Debug.",
+  "andUp": "Ab {level}",
+  "time": "Zeit",
+  "level": "Level",
+  "message": "Meldung",
+  "none": "Keine Logeinträge.",
+  "noneHint": "Suche nach etwas anderem oder zeige mehr Level an."
+}

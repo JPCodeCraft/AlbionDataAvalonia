@@ -1,3 +1,4 @@
+using AFMDataClient.Core.Localization;
 using AlbionDataAvalonia.ReferenceData;
 using Serilog;
 using System;
@@ -17,7 +18,7 @@ public sealed record ActivitySpell(string UniqueName, string Name, string Icon);
 /// <summary>
 /// Names the spell numbers that hits and heals carry. The game numbers the spells of its spells.xml in file order:
 /// one number for each passive, active and toggle spell, and one more right after an active spell that has a
-/// channelling part. Names come from the English game texts; a spell without its own text (the hit of a spell,
+/// channelling part. Names come from the game texts in the language chosen for item names; a spell without its own text (the hit of a spell,
 /// such as MULTISHOT2_EFFECT) takes the name and icon of the spell it belongs to. The list loads once, when the
 /// first fight starts, so a player who never fights never downloads it.
 /// </summary>
@@ -25,7 +26,6 @@ public sealed class ActivitySpellCatalog
 {
     public const string AutoAttackName = "Auto attack";
     private const string SpellsUrl = "https://cdn.albionfreemarket.com/ao-bin-dumps/spells.xml";
-    private const string LocalizationUrl = "https://cdn.albionfreemarket.com/AlbionLocalization/processed_localization/en-US.json";
     private static readonly TimeSpan RetryAfter = TimeSpan.FromMinutes(5);
     private readonly object sync = new();
     private ActivitySpell[] spells = [];
@@ -52,7 +52,7 @@ public sealed class ActivitySpellCatalog
     {
         try
         {
-            var texts = ReferenceDataLoader.Shared.LoadAsync(LocalizationUrl, ParseTexts);
+            var texts = ReferenceDataLoader.Shared.LoadAsync(GameNames.Current.TextsUrl, ParseTexts);
             var xml = await ReferenceDataLoader.Shared.LoadAsync(SpellsUrl, x => x).ConfigureAwait(false);
             Use(Parse(xml, await texts.ConfigureAwait(false)));
             Log.Debug("Loaded {Count} spell numbers for the damage meter.", spells.Length);

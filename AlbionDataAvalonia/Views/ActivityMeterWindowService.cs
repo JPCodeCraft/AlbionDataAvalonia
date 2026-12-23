@@ -1,5 +1,6 @@
 using AlbionDataAvalonia.Activity;
 using AlbionDataAvalonia.Activity.Models;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Settings;
 using AlbionDataAvalonia.Ui.Services;
 using AlbionDataAvalonia.ViewModels;
@@ -20,7 +21,7 @@ public sealed class ActivityMeterWindowService
     {
         var user = settings.UserSettings;
         host = new(() => new ActivityMeterViewModel(tracker, persistence, clipboard, _ => tracker.CurrentPlaySessionId is { } id
-                ? new ActivityMeterPeriod("Session", new ActivityQuery { PlaySessionId = id, Scope = ActivityScope.Party })
+                ? new ActivityMeterPeriod(AppText.Get("activity.period.session"), new ActivityQuery { PlaySessionId = id, Scope = ActivityScope.Party })
                 : null, user),
             model => model.Start(), new WindowMemory(
                 () => user.MeterWindowOpen, open => user.MeterWindowOpen = open,
@@ -28,7 +29,7 @@ public sealed class ActivityMeterWindowService
     }
 
     public bool IsOpen => host.IsOpen;
-    public string ButtonText => IsOpen ? "Close meter window" : "Open meter window";
+    public string ButtonText => IsOpen ? AppText.Get("activity.windows.closeMeter") : AppText.Get("activity.windows.openMeter");
 
     public event EventHandler? IsOpenChanged
     {

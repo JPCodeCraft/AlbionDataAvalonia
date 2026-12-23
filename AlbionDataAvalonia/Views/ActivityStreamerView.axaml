@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:AlbionDataAvalonia.Localization"
              xmlns:vm="clr-namespace:AlbionDataAvalonia.ViewModels"
              xmlns:views="clr-namespace:AlbionDataAvalonia.Views"
              xmlns:controls="using:AlbionDataAvalonia.Views.Controls"
@@ -29,12 +30,12 @@
                 <Setter Property="FontWeight" Value="SemiBold" />
             </Style>
         </ControlTheme>
-        <!-- Personal or party totals, switchable from the window itself; shares the setting with Settings › Streamer. -->
+        <!-- Personal or party totals, switchable from the window itself; shares the view's setting with Settings › Streamer. -->
         <DataTemplate x:Key="StreamerScopeSwitch" x:DataType="vm:ActivityStreamerViewModel">
             <Border Background="{DynamicResource UiInputBrush}" BorderBrush="{DynamicResource UiBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource UiRadiusPill}" Padding="1">
                 <StackPanel Orientation="Horizontal">
-                    <RadioButton Theme="{StaticResource StreamerScopeButton}" Content="Personal" IsChecked="{Binding IsPersonalScope}" />
-                    <RadioButton Theme="{StaticResource StreamerScopeButton}" Content="Party" IsChecked="{Binding IsPartyScope}" />
+                    <RadioButton Theme="{StaticResource StreamerScopeButton}" Content="{l:T streamer.personal}" IsChecked="{Binding IsPersonalScope}" />
+                    <RadioButton Theme="{StaticResource StreamerScopeButton}" Content="{l:T streamer.party}" IsChecked="{Binding IsPartyScope}" />
                 </StackPanel>
             </Border>
         </DataTemplate>
@@ -53,36 +54,75 @@
         <Style Selector="Grid.StreamerRow TextBlock.StreamerValue"><Setter Property="Margin" Value="10,0" /></Style>
         <Style Selector="Grid.StreamerRow TextBlock.StreamerSilver"><Setter Property="FontSize" Value="{DynamicResource UiFontSizeTitle}" /><Setter Property="Margin" Value="10,0" /></Style>
         <Style Selector="TextBlock"><Setter Property="TextTrimming" Value="CharacterEllipsis" /></Style>
+        <!-- Mini and one line have no card around them, so the window's own edge is its only padding. -->
+        <Style Selector="StackPanel.StreamerRoot"><Setter Property="Margin" Value="8" /></Style>
+        <Style Selector="StackPanel.StreamerRoot.Bare"><Setter Property="Margin" Value="6,3" /></Style>
+        <!-- Mini is meant to sit small in a corner of the stream, so its text is a step below the other sizes. -->
+        <Style Selector="TextBlock.StreamerMiniValue"><Setter Property="FontSize" Value="{DynamicResource UiFontSizeBody}" /><Setter Property="FontWeight" Value="SemiBold" /></Style>
+        <Style Selector="TextBlock.StreamerMiniSilver"><Setter Property="FontSize" Value="{DynamicResource UiFontSizeSection}" /></Style>
+        <Style Selector="TextBlock.StreamerMiniAccent"><Setter Property="Foreground" Value="{DynamicResource UiAccentTextBrush}" /></Style>
+        <Style Selector="TextBlock.StreamerTitle"><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="Foreground" Value="{DynamicResource UiTextSecondaryBrush}" /></Style>
+        <Style Selector="TextBlock.StreamerMiniTitle"><Setter Property="FontSize" Value="{DynamicResource UiFontSizeCaption}" /></Style>
+        <Style Selector="StackPanel.StreamerLine TextBlock"><Setter Property="VerticalAlignment" Value="Center" /></Style>
+        <Style Selector="TextBlock.StreamerMiniWaiting"><Setter Property="FontWeight" Value="Normal" /><Setter Property="Foreground" Value="{DynamicResource UiTextSecondaryBrush}" /></Style>
+        <Style Selector="Run.StreamerUnit">
+            <Setter Property="FontSize" Value="{DynamicResource UiFontSizeCaption}" />
+            <Setter Property="FontWeight" Value="Normal" />
+            <Setter Property="Foreground" Value="{DynamicResource UiTextSecondaryBrush}" />
+        </Style>
     </UserControl.Styles>
-    <StackPanel Margin="8" Spacing="6">
+    <StackPanel Classes="StreamerRoot" Classes.Bare="{Binding IsBare}" Spacing="6">
+        <!-- Mini: three lines for a corner of the stream: the clock, total silver and silver per hour.
+             It has no Personal/Party switch; Settings › Streamer › Party totals picks whose numbers. -->
+        <StackPanel IsVisible="{Binding IsMini}">
+            <TextBlock Text="{Binding View.Label}" Classes="StreamerTitle StreamerMiniTitle" IsVisible="{Binding HasLabel}" />
+            <TextBlock Text="{Binding ClockText}" Classes="StreamerMiniValue" IsVisible="{Binding HasSession}" />
+            <TextBlock Text="{Binding WaitingShortText}" Classes="StreamerMiniValue StreamerMiniWaiting" IsVisible="{Binding !HasSession}" />
+            <TextBlock Classes="StreamerMiniValue StreamerMiniSilver StreamerMiniAccent"><Run Text="{Binding Summary.TotalSilver}" /><Run Text=" " /><Run Classes="StreamerUnit" Text="{l:T streamer.unitSilver}" /></TextBlock>
+            <TextBlock Classes="StreamerMiniValue StreamerMiniAccent"><Run Text="{Binding Summary.TotalSilverPerHour}" /><Run Text=" " /><Run Classes="StreamerUnit" Text="{l:T streamer.unitPerHour}" /></TextBlock>
+        </StackPanel>
+
+        <!-- One line: the same three side by side, for a strip along an edge of the stream. Each keeps room for longer numbers,
+             so a crop in the streaming app stays put as they grow. -->
+        <StackPanel Classes="StreamerLine" Orientation="Horizontal" Spacing="10" IsVisible="{Binding IsOneLine}">
+            <TextBlock Text="{Binding View.Label}" Classes="StreamerTitle StreamerMiniTitle" Margin="0,2,0,0" IsVisible="{Binding HasLabel}" />
+            <Panel MinWidth="58" VerticalAlignment="Center">
+                <TextBlock Text="{Binding ClockText}" Classes="StreamerMiniValue" IsVisible="{Binding HasSession}" />
+                <TextBlock Text="{Binding WaitingShortText}" Classes="StreamerMiniValue StreamerMiniWaiting" IsVisible="{Binding !HasSession}" />
+            </Panel>
+            <TextBlock MinWidth="{Binding OneLineSilverWidth}" Classes="StreamerMiniValue StreamerMiniSilver StreamerMiniAccent"><Run Text="{Binding Summary.TotalSilver}" /><Run Text=" " /><Run Classes="StreamerUnit" Text="{l:T streamer.unitSilver}" /></TextBlock>
+            <TextBlock MinWidth="{Binding OneLineRateWidth}" Classes="StreamerMiniValue StreamerMiniAccent"><Run Text="{Binding Summary.TotalSilverPerHour}" /><Run Text=" " /><Run Classes="StreamerUnit" Text="{l:T streamer.unitPerHour}" /></TextBlock>
+        </StackPanel>
+
         <!-- Small: one card with the headline numbers only, padded less so the session time fits beside the switch. -->
         <Border Classes="StreamerCard" IsVisible="{Binding IsSmall}" Padding="8">
             <StackPanel Spacing="3" Grid.IsSharedSizeScope="True">
+                <TextBlock Text="{Binding View.Label}" Classes="StreamerLabel StreamerTitle" IsVisible="{Binding HasLabel}" />
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
                     <TextBlock Text="{Binding SessionTimeText}" Classes="StreamerLabel" TextWrapping="Wrap" VerticalAlignment="Center" />
                     <ContentControl Grid.Column="1" Content="{Binding}" ContentTemplate="{StaticResource StreamerScopeSwitch}" VerticalAlignment="Top" />
                 </Grid>
-                <Grid Classes="StreamerRow" IsVisible="{Binding Settings.StreamerShowSilver}">
+                <Grid Classes="StreamerRow" IsVisible="{Binding View.ShowSilver}">
                     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" SharedSizeGroup="Label" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                    <TextBlock Text="Silver" Classes="StreamerLabel" />
+                    <TextBlock Text="{l:T streamer.silver}" Classes="StreamerLabel" />
                     <TextBlock Grid.Column="1" Text="{Binding Summary.TotalSilver}" Classes="StreamerSilver" />
                     <TextBlock Grid.Column="2" Text="{Binding SilverPerHourShortText}" Classes="StreamerLabel" />
                 </Grid>
                 <Grid Classes="StreamerRow" IsVisible="{Binding ShowFame}">
                     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" SharedSizeGroup="Label" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                    <TextBlock Text="Fame" Classes="StreamerLabel" />
+                    <TextBlock Text="{l:T streamer.fame}" Classes="StreamerLabel" />
                     <TextBlock Grid.Column="1" Text="{Binding Summary.TotalFame}" Classes="StreamerValue" />
                     <TextBlock Grid.Column="2" Text="{Binding FamePerHourShortText}" Classes="StreamerLabel" />
                 </Grid>
-                <Grid Classes="StreamerRow" IsVisible="{Binding Settings.StreamerShowCombat}">
+                <Grid Classes="StreamerRow" IsVisible="{Binding View.ShowCombat}">
                     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" SharedSizeGroup="Label" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                    <TextBlock Text="Damage" Classes="StreamerLabel" />
+                    <TextBlock Text="{l:T streamer.damage}" Classes="StreamerLabel" />
                     <TextBlock Grid.Column="1" Text="{Binding Summary.DamageDealt}" Classes="StreamerValue" />
                     <TextBlock Grid.Column="2" Text="{Binding DpsShortText}" Classes="StreamerLabel" />
                 </Grid>
-                <Grid Classes="StreamerRow" IsVisible="{Binding Settings.StreamerShowGathering}">
+                <Grid Classes="StreamerRow" IsVisible="{Binding View.ShowGathering}">
                     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" SharedSizeGroup="Label" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                    <TextBlock Text="Gathering EMV" Classes="StreamerLabel" />
+                    <TextBlock Text="{l:T streamer.gatheringEmv}" Classes="StreamerLabel" />
                     <TextBlock Grid.Column="1" Text="{Binding Summary.ResourceValueText}" Classes="StreamerValue" />
                     <TextBlock Grid.Column="2" Text="{Binding GatheredPerHourShortText}" Classes="StreamerLabel" />
                 </Grid>
@@ -91,52 +131,55 @@
 
         <!-- Medium and large: one card per section; large adds the session name and breakdown lines. -->
         <Border Classes="StreamerCard" IsVisible="{Binding ShowCards}">
-            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                <!-- Large has the run's name, then both times on one line; beside the switch, medium has room for one time per line. -->
-                <StackPanel Spacing="2" IsVisible="{Binding IsLarge}">
-                    <TextBlock Classes="UiSectionTitle" Text="{Binding TitleText}" />
-                    <TextBlock Text="{Binding DurationText}" Classes="StreamerLabel" IsVisible="{Binding HasSession}" />
-                </StackPanel>
-                <StackPanel Spacing="2" IsVisible="{Binding !IsLarge}">
-                    <TextBlock Text="{Binding SessionTimeText}" Classes="StreamerLabel" />
-                    <TextBlock Text="{Binding CombatTimeText}" Classes="StreamerLabel" IsVisible="{Binding HasSession}" />
-                </StackPanel>
-                <ContentControl Grid.Column="1" Content="{Binding}" ContentTemplate="{StaticResource StreamerScopeSwitch}" VerticalAlignment="Top" />
-            </Grid>
+            <StackPanel Spacing="3">
+                <TextBlock Text="{Binding View.Label}" Classes="StreamerLabel StreamerTitle" IsVisible="{Binding HasLabel}" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <!-- Large has the run's name, then both times on one line; beside the switch, medium has room for one time per line. -->
+                    <StackPanel Spacing="2" IsVisible="{Binding IsLarge}">
+                        <TextBlock Classes="UiSectionTitle" Text="{Binding TitleText}" />
+                        <TextBlock Text="{Binding DurationText}" Classes="StreamerLabel" IsVisible="{Binding HasSession}" />
+                    </StackPanel>
+                    <StackPanel Spacing="2" IsVisible="{Binding !IsLarge}">
+                        <TextBlock Text="{Binding SessionTimeText}" Classes="StreamerLabel" />
+                        <TextBlock Text="{Binding CombatTimeText}" Classes="StreamerLabel" IsVisible="{Binding HasSession}" />
+                    </StackPanel>
+                    <ContentControl Grid.Column="1" Content="{Binding}" ContentTemplate="{StaticResource StreamerScopeSwitch}" VerticalAlignment="Top" />
+                </Grid>
+            </StackPanel>
         </Border>
 
         <StackPanel Spacing="6" IsVisible="{Binding ShowCards}">
-            <Border Classes="StreamerCard" IsVisible="{Binding Settings.StreamerShowSilver}">
+            <Border Classes="StreamerCard" IsVisible="{Binding View.ShowSilver}">
                 <StackPanel Spacing="2">
                     <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
                         <controls:StatTile Classes="Accent Compact" Classes.Heading="{Binding !IsLarge}" Classes.Large="{Binding IsLarge}"
-                                           Label="Total silver" Value="{Binding Summary.TotalSilver}" />
+                                           Label="{l:T streamer.totalSilver}" Value="{Binding Summary.TotalSilver}" />
                         <controls:StatTile Grid.Column="1" Classes="Accent Compact" Classes.Heading="{Binding !IsLarge}" Classes.Large="{Binding IsLarge}"
-                                           Label="Silver / hour" Value="{Binding Summary.TotalSilverPerHour}" />
+                                           Label="{l:T streamer.silverPerHour}" Value="{Binding Summary.TotalSilverPerHour}" />
                     </Grid>
                     <TextBlock Text="{Binding SilverBreakdownText}" Classes="StreamerLabel" IsVisible="{Binding IsLarge}" />
                 </StackPanel>
             </Border>
 
-            <Border Classes="StreamerCard" IsVisible="{Binding Settings.StreamerShowCombat}">
+            <Border Classes="StreamerCard" IsVisible="{Binding View.ShowCombat}">
                 <StackPanel Spacing="2">
                     <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
                         <controls:StatTile Classes="Compact" Classes.Small="{Binding !IsLarge}"
-                                           Label="Damage dealt" Value="{Binding Summary.DamageDealt}" Detail="{Binding Summary.DamageRate}" />
+                                           Label="{l:T streamer.damageDealt}" Value="{Binding Summary.DamageDealt}" Detail="{Binding Summary.DamageRate}" />
                         <controls:StatTile Grid.Column="1" Classes="Compact" Classes.Small="{Binding !IsLarge}"
-                                           Label="Combat fame" Value="{Binding Summary.CombatFame}" Detail="{Binding Summary.CombatFameRate}" />
+                                           Label="{l:T streamer.combatFame}" Value="{Binding Summary.CombatFame}" Detail="{Binding Summary.CombatFameRate}" />
                     </Grid>
                     <TextBlock Text="{Binding KillsText}" Classes="StreamerLabel" IsVisible="{Binding IsLarge}" />
                 </StackPanel>
             </Border>
 
-            <Border Classes="StreamerCard" IsVisible="{Binding Settings.StreamerShowGathering}">
+            <Border Classes="StreamerCard" IsVisible="{Binding View.ShowGathering}">
                 <StackPanel Spacing="2">
                     <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
                         <controls:StatTile Classes="Compact" Classes.Small="{Binding !IsLarge}"
-                                           Label="Gathering EMV" Value="{Binding Summary.ResourceValueText}" Detail="{Binding Summary.ResourceItemsText}" />
+                                           Label="{l:T streamer.gatheringEmv}" Value="{Binding Summary.ResourceValueText}" Detail="{Binding Summary.ResourceItemsText}" />
                         <controls:StatTile Grid.Column="1" Classes="Compact" Classes.Small="{Binding !IsLarge}"
-                                           Label="Gathering fame" Value="{Binding Summary.GatheringFame}" Detail="{Binding Summary.GatheringFameRate}" />
+                                           Label="{l:T streamer.gatheringFame}" Value="{Binding Summary.GatheringFame}" Detail="{Binding Summary.GatheringFameRate}" />
                     </Grid>
                     <TextBlock Text="{Binding Summary.ResourceRateText}" Classes="StreamerLabel" IsVisible="{Binding IsLarge}" />
                 </StackPanel>
@@ -146,7 +189,7 @@
         <views:ActivityLiveTimelineView IsVisible="{Binding ShowChart}" IsCompact="True" ShowWindowSelector="False"
                                         ChartMode="{Binding ChartMode}" Snapshot="{Binding Timeline}" />
 
-        <TextBlock Text="Choose what to show in Settings › Streamer." IsVisible="{Binding ShowNothingSelected}"
+        <TextBlock Text="{l:T streamer.nothing}" IsVisible="{Binding ShowNothingSelected}"
                    Classes="StreamerLabel" TextWrapping="Wrap" Margin="2" />
     </StackPanel>
 </UserControl>

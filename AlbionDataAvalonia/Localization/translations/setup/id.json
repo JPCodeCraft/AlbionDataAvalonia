@@ -1,0 +1,161 @@
+{
+  "steps": {
+    "macPermission": "Izin capture",
+    "library": "Library capture",
+    "driver": "Driver capture",
+    "adapters": "Adaptor jaringan",
+    "traffic": "Trafik game",
+    "server": "Server",
+    "character": "Karakter",
+    "location": "Lokasi"
+  },
+  "actions": {
+    "downloadNpcap": "Unduh Npcap",
+    "checkAgain": "Cek lagi"
+  },
+  "checks": "{passed} dari {total} pengecekan lolos",
+  "step": "Langkah {number} dari {total}",
+  "lastSession": "{name} (sesi terakhir)",
+  "reading": "Membaca…",
+  "notReadYet": "Belum terbaca",
+  "onZone": "Saat kamu masuk ke zona",
+  "starting": "Memulai…",
+  "driver": {
+    "macBlocked": "Diblokir macOS",
+    "macBlockedHint": "macOS perlu izin satu kali sebelum client bisa membaca paket jaringan. Permintaan administrator akan muncul, lalu client dibuka ulang.",
+    "checking": "Mengecek…",
+    "notFound": "Tidak ditemukan",
+    "notFoundHint": "Client membaca trafik game lewat libpcap. Pasang dengan package manager-mu, lalu cek lagi:",
+    "eitherCommand": "{first}    atau    {second}",
+    "notInstalled": "Belum terpasang",
+    "notInstalledHint": "Client membaca trafik game lewat Npcap, driver capture jaringan gratis. Pasang dengan opsi bawaan, lalu cek lagi.",
+    "allowed": "Diizinkan",
+    "libpcapFound": "libpcap ditemukan",
+    "installed": "Terpasang"
+  },
+  "adapters": {
+    "later": "Dimulai setelah capture jalan",
+    "using": "Memakai {name}",
+    "listening": "{count, plural, other {Memantau # adaptor}}",
+    "none": "Tidak ada yang ditemukan",
+    "noneHint": "Tidak ada adaptor jaringan yang tersedia. Pastikan komputer ini online. Client terus mencari.",
+    "blocked": "Tidak bisa dibuka",
+    "blockedLinuxHint": "Client perlu izin untuk capture. Jalankan ini sekali, lalu buka ulang client:",
+    "blockedMacHint": "macOS memblokir capture. Pilih Pasang izin di bilah samping, lalu buka ulang client.",
+    "blockedWindowsHint": "Npcap terpasang tapi tidak bisa membuka adaptor mana pun. Pasang ulang Npcap dengan opsi bawaan, lalu buka ulang client."
+  },
+  "traffic": {
+    "receiving": "Menerima",
+    "nothingFor": "Tidak ada apa-apa selama {time}",
+    "stuckRouter": "Albion Online berjalan, tapi tidak ada trafik game yang sampai ke client. Jeda {names}, lalu pindah zona.",
+    "stuckSteps": "Albion Online berjalan, tapi tidak ada trafik game yang sampai ke client. Coba langkah di bawah.",
+    "lastPacket": "Paket terakhir {time} lalu",
+    "loginAgain": "Login lagi ke game dan client melanjutkan dari yang terakhir.",
+    "waitingRouter": "Masih menunggu. Jeda {names}, lalu pindah zona.",
+    "waitingSteps": "Masih menunggu. Kalau game sudah terbuka, coba langkah di bawah.",
+    "waiting": "Menunggu game…",
+    "waitingHint": "Buka Albion Online dan login ke karakter."
+  },
+  "server": {
+    "later": "Dari paket game pertama",
+    "unknown": "Server tidak dikenal",
+    "unknownHint": "Trafik game datang dari server yang tidak dikenal client. Pakai Salin diagnostik di bawah dan tempel di Discord AFM."
+  },
+  "character": {
+    "hint": "Pindah zona sekali: lewati pintu keluar zona atau portal mana pun. Client dibuka setelah kamu login, jadi data ini terlewat."
+  },
+  "location": {
+    "unknown": "Zona tidak dikenali",
+    "unknownHint": "Unggahan pasar dijeda di sini. Pindah ke kota atau zona lain yang dikenal.",
+    "sameChange": "Ikut terbaca saat pindah zona",
+    "hint": "Pindah zona sekali: lewati pintu keluar zona atau portal mana pun supaya client bisa membaca lokasimu."
+  },
+  "routers": {
+    "list": "{first} dan {last}",
+    "running": "{count, plural, other {{names} sedang berjalan dan mungkin mengirim trafik game lewat jalur yang tidak terlihat client. Jeda dulu, lalu pindah zona.}}",
+    "exitLag": "Di ExitLag, kamu juga bisa mengatur Tools › Packets redirection method ke Legacy - NDIS."
+  },
+  "hero": {
+    "listening": "Memantau selama {time}",
+    "macDriver": "Izinkan capture paket di Mac ini",
+    "linuxDriver": "Pasang libpcap untuk memulai capture",
+    "windowsDriver": "Pasang Npcap untuk memulai capture",
+    "driverText": "Hanya itu yang perlu disiapkan. Sisanya terdeteksi sendiri.",
+    "checking": "Mengecek penyiapan capture…",
+    "checkingText": "Tunggu sebentar.",
+    "starting": "Memulai capture…",
+    "startingText": "Membuka adaptor jaringanmu. Ini perlu beberapa detik.",
+    "noAdapter": "Adaptor jaringan tidak ditemukan",
+    "noAdapterText": "Client terus mencari dan memulai capture begitu ada yang tersedia.",
+    "adaptersBlocked": "Client tidak bisa membuka adaptor jaringanmu",
+    "adaptersBlockedText": "Bereskan langkah di bawah, lalu buka ulang client.",
+    "stuck": "Game berjalan, tapi tidak ada trafik yang sampai ke client",
+    "stuckText": "Biasanya penyebabnya ada di antara game dan kartu jaringanmu.",
+    "closed": "Albion Online ditutup",
+    "closedText": "{character} terakhir terlihat di {location}. Login lagi ke game dan client melanjutkan dari yang terakhir.",
+    "stillWaiting": "Masih menunggu trafik game",
+    "stillWaitingText": "Kalau game sudah terbuka, mungkin ada yang menyembunyikan trafiknya. Langkah di bawah biasanya membantu.",
+    "waiting": "Menunggu Albion Online",
+    "waitingText": "Buka game dan login. Halaman ini diperbarui sendiri, jadi client bisa kamu biarkan di tray.",
+    "helpSoon": "Bantuan muncul setelah 1 menit",
+    "loggingIn": "Sedang login…",
+    "loggingInText": "Trafik game ditemukan. Membaca karakter dan lokasimu.",
+    "unknownServer": "Trafik game ditemukan, tapi servernya tidak dikenal",
+    "unknownServerText": "Pakai Salin diagnostik di bawah dan tempel di Discord AFM supaya servernya bisa ditambahkan.",
+    "changeZones": "Satu langkah lagi: pindah zona",
+    "changeZonesText": "Client dibuka setelah kamu login. Lewati pintu keluar zona atau portal mana pun supaya client bisa membaca siapa kamu dan di mana kamu berada."
+  },
+  "summary": {
+    "notSetUp": "Capture belum disiapkan",
+    "checking": "Mengecek penyiapan…",
+    "starting": "Memulai capture…",
+    "noAdapter": "Tidak ada adaptor jaringan",
+    "adaptersBlocked": "Adaptor tidak bisa dibuka",
+    "waiting": "Menunggu game",
+    "noTraffic": "Tidak ada trafik game",
+    "closed": "Game ditutup",
+    "closedText": "Menunggu kamu login",
+    "loggingIn": "Sedang login…",
+    "changeZones": "Pindah zona sekali",
+    "encrypted": "Pesanan dienkripsi",
+    "encryptedText": "Pelacakan lain tetap jalan",
+    "encryptedHint": "Pesanan pasar sedang dienkripsi, jadi tidak bisa diunggah.",
+    "ready": "Semua siap",
+    "readyHint": "Semua yang dibutuhkan client sudah terdeteksi."
+  },
+  "help": {
+    "title": "Tidak jalan? Pemecahan masalah untuk {system}",
+    "vpn": {
+      "title": "Jeda VPN dan penurun ping,",
+      "text": "lalu pindah zona."
+    },
+    "linuxRights": {
+      "title": "Beri lagi izin capture",
+      "text": "kalau kamu memindahkan atau mengganti aplikasinya. Installer melakukannya untukmu, atau jalankan:"
+    },
+    "restart": {
+      "title": "Buka ulang client.",
+      "text": "Klik kanan ikon tray, pilih Keluar, lalu buka AFM Data Client lagi."
+    },
+    "stuck": {
+      "title": "Masih bermasalah?",
+      "text": "Pakai Salin diagnostik di bawah dan tempel di Discord AFM."
+    },
+    "macPermissions": {
+      "title": "Perbarui izin capture",
+      "text": "kalau ditawarkan di bilah samping, lalu buka ulang client."
+    },
+    "macDenied": {
+      "title": "Masih ditolak?",
+      "text": "Log out dari macOS lalu masuk lagi, atau mulai ulang Mac."
+    },
+    "windowsVpn": {
+      "title": "Jeda penurun ping dan VPN",
+      "text": "(ExitLag, WTFast, NoPing, dan sejenisnya). Program ini bisa mengalihkan trafik game ke jalur yang tidak terlihat client. Lalu pindah zona."
+    },
+    "npcap": {
+      "title": "Pasang ulang Npcap",
+      "text": "dari npcap.com. Kalau WinPcap ada di daftar aplikasi terinstal, hapus dulu."
+    }
+  }
+}

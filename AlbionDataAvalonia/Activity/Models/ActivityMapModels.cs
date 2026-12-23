@@ -1,3 +1,5 @@
+using AFMDataClient.Core.Localization;
+using AlbionDataAvalonia.Localization;
 using System;
 using System.Collections.Generic;
 
@@ -25,27 +27,29 @@ public sealed record ActivityMapMarker(ActivityMapMarkerKind Kind, string RawMap
         var targetSelf = value.TargetRelationship == ActorRelationship.Self;
         var targetParty = value.TargetRelationship == ActorRelationship.Party;
         var confirmed = value.Evidence == ActivityEvidence.Confirmed;
-        var source = Name(value.SourceName, "A party member");
-        var target = Name(value.TargetName, "A party member");
-        var item = Name(value.ItemName, "an item");
+        var source = Name(value.SourceName, AppText.Get("map.marker.member"));
+        var target = Name(value.TargetName, AppText.Get("map.marker.member"));
+        var item = GameNames.Current.Item(value.ItemUniqueName, Name(value.ItemName, AppText.Get("map.marker.item")));
+        var mob = GameNames.Current.Mob(value.TargetName);
+        var killer = value.SourceKind == ActivityActorKind.Mob ? GameNames.Current.Mob(value.SourceName) : value.SourceName;
         (ActivityMapMarkerKind Kind, string Title, string Detail, bool Own, string Subject)? marker = value.Kind switch
         {
             ActivityEventKind.MobKilled when value.ParticipatedSelf || value.ParticipatedParty =>
-                (ActivityMapMarkerKind.Kill, value.ParticipatedSelf ? $"Killed {Name(value.TargetName, "a mob")}" : $"Party killed {Name(value.TargetName, "a mob")}",
-                    "", value.ParticipatedSelf, Name(value.TargetName, "Unknown mob")),
+                (ActivityMapMarkerKind.Kill, MobKillTitle(mob, value.ParticipatedSelf),
+                    "", value.ParticipatedSelf, Name(mob, AppText.Get("map.marker.unknownMob"))),
             ActivityEventKind.PlayerKilled when (self || party) && confirmed =>
-                (ActivityMapMarkerKind.Kill, self ? $"Killed {Name(value.TargetName, "a player")}" : $"{source} killed {Name(value.TargetName, "a player")}",
-                    Guild(value.TargetGuild, value.TargetAlliance), self, Name(value.TargetName, "Unknown player")),
+                (ActivityMapMarkerKind.Kill, PlayerKillTitle(value.TargetName, self ? null : source),
+                    Guild(value.TargetGuild, value.TargetAlliance), self, Name(value.TargetName, AppText.Get("map.marker.unknownPlayer"))),
             ActivityEventKind.Death when (targetSelf || targetParty) && confirmed =>
-                (ActivityMapMarkerKind.Death, targetSelf ? "You died" : $"{target} died", By(value.SourceName), targetSelf, target),
+                (ActivityMapMarkerKind.Death, targetSelf ? AppText.Get("map.marker.youDied") : AppText.Get("map.marker.died", ("member", target)), By(killer), targetSelf, target),
             ActivityEventKind.Knockdown when (targetSelf || targetParty) && confirmed =>
-                (ActivityMapMarkerKind.Death, targetSelf ? "Knocked down" : $"{target} was knocked down", By(value.SourceName), targetSelf, target),
+                (ActivityMapMarkerKind.Death, targetSelf ? AppText.Get("map.marker.knockedDown") : AppText.Get("map.marker.memberKnockedDown", ("member", target)), By(killer), targetSelf, target),
             ActivityEventKind.Loot when (self || party) && confirmed =>
-                (ActivityMapMarkerKind.Loot, self ? "Looted" : $"{source} looted", From(value.LootSourceName), self, item),
+                (ActivityMapMarkerKind.Loot, self ? AppText.Get("map.marker.looted") : AppText.Get("map.marker.memberLooted", ("member", source)), From(value.LootSourceKind == "Mob" ? GameNames.Current.Mob(value.LootSourceName) : value.LootSourceName), self, item),
             ActivityEventKind.Gathered when self || party =>
-                (ActivityMapMarkerKind.Gathering, self ? "Gathered" : $"{source} gathered", "", self, item),
+                (ActivityMapMarkerKind.Gathering, self ? AppText.Get("map.marker.gathered") : AppText.Get("map.marker.memberGathered", ("member", source)), "", self, item),
             ActivityEventKind.FishingReward when self || party =>
-                (ActivityMapMarkerKind.Gathering, self ? "Caught" : $"{source} caught", "", self, item),
+                (ActivityMapMarkerKind.Gathering, self ? AppText.Get("map.marker.caught") : AppText.Get("map.marker.memberCaught", ("member", source)), "", self, item),
             _ => null
         };
         if (marker is not { } found) return null;
@@ -57,8 +61,14 @@ public sealed record ActivityMapMarker(ActivityMapMarkerKind Kind, string RawMap
     }
 
     private static string Name(string name, string fallback) => string.IsNullOrWhiteSpace(name) ? fallback : name;
-    private static string By(string name) => string.IsNullOrWhiteSpace(name) ? "" : $"by {name}";
-    private static string From(string name) => string.IsNullOrWhiteSpace(name) ? "" : $"from {name}";
+    private static string MobKillTitle(string name, bool self) => string.IsNullOrWhiteSpace(name)
+        ? self ? AppText.Get("map.marker.killedMob") : AppText.Get("map.marker.partyKilledMob")
+        : self ? AppText.Get("map.marker.killed", ("name", name)) : AppText.Get("map.marker.partyKilled", ("name", name));
+    private static string PlayerKillTitle(string name, string? member) => string.IsNullOrWhiteSpace(name)
+        ? member is null ? AppText.Get("map.marker.killedPlayer") : AppText.Get("map.marker.memberKilledPlayer", ("member", member))
+        : member is null ? AppText.Get("map.marker.killed", ("name", name)) : AppText.Get("map.marker.memberKilled", ("member", member), ("name", name));
+    private static string By(string name) => string.IsNullOrWhiteSpace(name) ? "" : AppText.Get("map.marker.by", ("name", name));
+    private static string From(string name) => string.IsNullOrWhiteSpace(name) ? "" : AppText.Get("map.marker.from", ("name", name));
     // A filled journal's price is already the full journal minus the empty one.
     private static long? TotalValue(ActivityEvent value) => value.EstimatedUnitValue is { } price && value.Quantity >= 0 &&
         (value.Quantity == 0 || price <= long.MaxValue / value.Quantity) ? price * value.Quantity : null;

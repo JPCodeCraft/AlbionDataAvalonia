@@ -138,6 +138,15 @@ public sealed partial class ActivityTrackerService
         headersDirty = true;
     }
 
+    // Deleting a run of the active play session takes its time off too, not only its totals.
+    private void TakeOffDeletedRun(DeletedRun run)
+    {
+        if (playSession is not { } active || active.Id != run.PlaySessionId) return;
+        playSession = active with { AwaySeconds = active.AwaySeconds + run.Seconds, Revision = active.Revision + 1 };
+        playSessionDirty = true;
+        headersDirty = true;
+    }
+
     // Moving shows the player is still there, so the session doesn't end as idle.
     private void MarkPresence(DateTime at)
     {

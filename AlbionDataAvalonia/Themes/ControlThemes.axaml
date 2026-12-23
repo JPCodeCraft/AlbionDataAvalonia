@@ -10,13 +10,14 @@
 
     <!-- SegmentedSelector -->
     <ControlTheme x:Key="SegmentItemTheme" TargetType="ListBoxItem">
-        <Setter Property="Height" Value="32" />
-        <Setter Property="Margin" Value="0,0,4,4" />
-        <Setter Property="Padding" Value="12,4" />
-        <Setter Property="Background" Value="{DynamicResource UiInputBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource UiBorderStrongBrush}" />
+        <Setter Property="Height" Value="26" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="{DynamicResource UiRadiusControl}" />
+        <Setter Property="Foreground" Value="{DynamicResource UiTextSecondaryBrush}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource UiRadiusSegment}" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Template">
@@ -36,15 +37,17 @@
             </ControlTemplate>
         </Setter>
         <Style Selector="^:pointerover">
-            <Setter Property="Background" Value="{DynamicResource UiInputHoverBrush}" />
+            <Setter Property="Background" Value="{DynamicResource UiHoverBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}" />
         </Style>
         <Style Selector="^:selected">
-            <Setter Property="Background" Value="{DynamicResource UiSelectedBrush}" />
-            <Setter Property="BorderBrush" Value="{DynamicResource UiAccentTextBrush}" />
-            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Background" Value="{DynamicResource UiSegmentBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource UiSegmentBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource UiSegmentTextBrush}" />
         </Style>
         <Style Selector="^:selected:pointerover">
-            <Setter Property="Background" Value="{DynamicResource UiSelectedHoverBrush}" />
+            <Setter Property="Background" Value="{DynamicResource UiSegmentBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource UiSegmentTextBrush}" />
         </Style>
         <Style Selector="^:focus-visible /template/ Border#SelectionBorder">
             <Setter Property="BorderBrush" Value="{DynamicResource UiFocusBrush}" />
@@ -63,10 +66,10 @@
         <Setter Property="Height" Value="32" />
         <Setter Property="Margin" Value="0,0,4,4" />
         <Setter Property="Padding" Value="12,4" />
-        <Setter Property="FontSize" Value="{DynamicResource UiFontSizeCompact}" />
-        <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}" />
-        <Setter Property="Background" Value="{DynamicResource UiInputBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource UiBorderStrongBrush}" />
+        <Setter Property="FontSize" Value="{DynamicResource UiFontSizeBody}" />
+        <Setter Property="Foreground" Value="{DynamicResource UiTextSecondaryBrush}" />
+        <Setter Property="Background" Value="{DynamicResource UiTrackBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource UiTrackBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="{DynamicResource UiRadiusControl}" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
@@ -88,15 +91,15 @@
             </ControlTemplate>
         </Setter>
         <Style Selector="^:pointerover">
-            <Setter Property="Background" Value="{DynamicResource UiInputHoverBrush}" />
+            <Setter Property="Background" Value="{DynamicResource UiHoverBrush}" />
         </Style>
         <Style Selector="^:checked">
-            <Setter Property="Background" Value="{DynamicResource UiSelectedBrush}" />
-            <Setter Property="BorderBrush" Value="{DynamicResource UiAccentTextBrush}" />
-            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Background" Value="{DynamicResource UiSegmentBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource UiSegmentBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource UiSegmentTextBrush}" />
         </Style>
         <Style Selector="^:checked:pointerover">
-            <Setter Property="Background" Value="{DynamicResource UiSelectedHoverBrush}" />
+            <Setter Property="Background" Value="{DynamicResource UiSegmentBrush}" />
         </Style>
         <Style Selector="^:focus-visible /template/ Border#ChipBorder">
             <Setter Property="BorderBrush" Value="{DynamicResource UiFocusBrush}" />
@@ -124,19 +127,22 @@
         </Setter>
         <Setter Property="ItemTemplate">
             <DataTemplate x:DataType="ui:IOption">
-                <TextBlock Text="{Binding Label}" FontSize="{DynamicResource UiFontSizeCompact}" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding Label}" ToolTip.Tip="{Binding Tip}" FontSize="{DynamicResource UiFontSizeBody}" VerticalAlignment="Center" />
             </DataTemplate>
         </Setter>
         <Setter Property="Template">
             <ControlTemplate>
-                <ItemsPresenter x:Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+                <Border Padding="2" Background="{DynamicResource UiTrackBrush}" BorderBrush="{DynamicResource UiTrackBorderBrush}" BorderThickness="1"
+                        CornerRadius="{DynamicResource UiRadiusTrack}">
+                    <ItemsPresenter x:Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+                </Border>
             </ControlTemplate>
         </Setter>
     </ControlTheme>
 
     <!-- SettingsGroup and SettingsRow -->
     <ControlTheme x:Key="{x:Type controls:SettingsGroup}" TargetType="controls:SettingsGroup">
-        <Setter Property="Background" Value="{DynamicResource UiSurfaceBrush}" />
+        <Setter Property="Background" Value="{DynamicResource UiCardBrush}" />
         <Setter Property="CornerRadius" Value="{DynamicResource UiRadiusCard}" />
         <Setter Property="ItemsPanel">
             <ItemsPanelTemplate>
@@ -153,7 +159,8 @@
                                       FontSize="{DynamicResource UiFontSizeCaption}"
                                       FontWeight="SemiBold"
                                       Foreground="{DynamicResource UiTextTertiaryBrush}" />
-                    <Border x:Name="PART_Card" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" ClipToBounds="True">
+                    <Border x:Name="PART_Card" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" ClipToBounds="True"
+                            BorderBrush="{DynamicResource UiCardBorderBrush}" BorderThickness="1">
                         <ItemsPresenter x:Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
                     </Border>
                 </StackPanel>
@@ -253,7 +260,9 @@
             </ControlTemplate>
         </Setter>
         <Style Selector="^.Card">
-            <Setter Property="Background" Value="{DynamicResource UiSurfaceBrush}" />
+            <Setter Property="Background" Value="{DynamicResource UiCardBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource UiCardBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="{DynamicResource UiRadiusCard}" />
             <Setter Property="Padding" Value="10,8" />
         </Style>
@@ -286,7 +295,9 @@
 
     <!-- StatCard: a caption, a headline value with its unit, and the detail rows in the content. -->
     <ControlTheme x:Key="{x:Type controls:StatCard}" TargetType="controls:StatCard">
-        <Setter Property="Background" Value="{DynamicResource UiSurfaceBrush}" />
+        <Setter Property="Background" Value="{DynamicResource UiCardBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource UiCardBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="{DynamicResource UiRadiusCard}" />
         <Setter Property="Padding" Value="12,10" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
@@ -595,6 +606,89 @@
                                    TextTrimming="CharacterEllipsis" />
                     </StackPanel>
                 </Grid>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <!-- NavItem: a page in the rail, its name under its icon, with a bar marking the open page. -->
+    <ControlTheme x:Key="{x:Type controls:NavItem}" TargetType="controls:NavItem">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource UiTextSecondaryBrush}" />
+        <Setter Property="FontSize" Value="{DynamicResource UiFontSizeCaption}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource UiRadiusCard}" />
+        <Setter Property="Padding" Value="2,9,2,7" />
+        <Setter Property="Margin" Value="6,2" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="AutomationProperties.Name" Value="{Binding Text, RelativeSource={RelativeSource Self}}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel>
+                    <Border x:Name="PART_Back" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+                        <StackPanel Spacing="5">
+                            <controls:LineIcon x:Name="PART_Icon" Data="{TemplateBinding Icon}" Width="22" Height="22" HorizontalAlignment="Center" />
+                            <TextBlock Text="{TemplateBinding Text}" TextAlignment="Center" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                    </Border>
+                    <Border x:Name="PART_Bar" Width="3" Height="28" Margin="-6,0,0,0" CornerRadius="0,2,2,0" HorizontalAlignment="Left" VerticalAlignment="Center"
+                            Background="{DynamicResource UiAccentBrush}" IsVisible="False" />
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource UiHoverBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}" />
+        </Style>
+        <Style Selector="^:pressed">
+            <Setter Property="Background" Value="{DynamicResource UiActiveBrush}" />
+        </Style>
+        <Style Selector="^.Active">
+            <Setter Property="Background" Value="{DynamicResource UiNavActiveBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource UiNavActiveTextBrush}" />
+            <Style Selector="^ /template/ Border#PART_Bar">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+        </Style>
+        <!-- Signed out: the one gold button of the rail. -->
+        <Style Selector="^.SignIn">
+            <Setter Property="Background" Value="{DynamicResource UiPrimaryBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource UiOnAccentBrush}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="{DynamicResource UiAccentHoverBrush}" />
+            </Style>
+            <Style Selector="^:pressed">
+                <Setter Property="Background" Value="{DynamicResource UiAccentPressedBrush}" />
+            </Style>
+        </Style>
+        <Style Selector="^:focus-visible /template/ Border#PART_Back">
+            <Setter Property="BorderBrush" Value="{DynamicResource UiFocusBrush}" />
+            <Setter Property="BorderThickness" Value="2" />
+        </Style>
+    </ControlTheme>
+
+    <!-- A TabControl whose Tag is a toolbar on the same row as the tabs. It moves under them when both don't fit. -->
+    <ControlTheme x:Key="UiToolbarTabs" TargetType="TabControl" BasedOn="{StaticResource {x:Type TabControl}}">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <DockPanel>
+                    <controls:ActionRow DockPanel.Dock="Top" Spacing="8" Margin="0,0,12,0">
+                        <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" VerticalAlignment="Center" />
+                        <ContentPresenter Content="{TemplateBinding Tag}" VerticalAlignment="Center" />
+                    </controls:ActionRow>
+                    <ContentPresenter Name="PART_SelectedContentHost" Content="{TemplateBinding SelectedContent}" ContentTemplate="{TemplateBinding SelectedContentTemplate}" />
+                </DockPanel>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+    <!-- IconText -->
+    <ControlTheme x:Key="{x:Type controls:IconText}" TargetType="controls:IconText">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <StackPanel Orientation="Horizontal" Spacing="7">
+                    <controls:LineIcon Data="{TemplateBinding Icon}" Width="16" Height="16" VerticalAlignment="Center" />
+                    <TextBlock Text="{TemplateBinding Text}" VerticalAlignment="Center" />
+                </StackPanel>
             </ControlTemplate>
         </Setter>
     </ControlTheme>

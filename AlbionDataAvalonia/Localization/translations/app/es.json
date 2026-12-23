@@ -1,0 +1,126 @@
+{
+  "window": {
+    "starting": "Iniciando Albion Data Client…",
+    "version": "Versión {version}"
+  },
+  "pages": {
+    "main": "Inicio",
+    "activity": "Actividad",
+    "awakened": "Despertados",
+    "trades": "Operaciones",
+    "settings": "Ajustes",
+    "logs": "Logs"
+  },
+  "tray": {
+    "show": "Mostrar ventana",
+    "exit": "Salir"
+  },
+  "update": {
+    "ready": "Actualización lista",
+    "updateNow": "Actualizar ahora",
+    "updating": "Actualizando…",
+    "readyMessage": "La versión {version} se instala la próxima vez que se abra el cliente.",
+    "hint": "Cierra el cliente, instala la actualización y vuelve a abrirlo.",
+    "availableTitle": "Actualización disponible",
+    "availableHeading": "Actualización {channel} disponible",
+    "availableText": "La versión {version} está disponible. En esta plataforma no hay actualizaciones automáticas, así que descarga e instala la nueva versión a mano.",
+    "openReleases": "Abrir versiones",
+    "restartTitle": "Hay que reiniciar",
+    "failedHeading": "Falló la actualización a la versión {version}",
+    "failedText": "El registro se detuvo al preparar la actualización. La app se cerrará. Vuelve a abrir AFM para seguir registrando e intenta actualizar otra vez.",
+    "closeApp": "Cerrar la app"
+  },
+  "diagnostics": {
+    "on": "Diagnóstico activado",
+    "hint": "Se guarda cada paquete que usa el cliente en un archivo de diagnóstico. Desactívalo en Ajustes › Acerca de o en la pestaña Logs."
+  },
+  "macPermissions": {
+    "install": "Instalar permisos",
+    "update": "Actualizar permisos",
+    "installing": "Instalando...",
+    "hint": "Ejecuta la configuración de captura de paquetes para macOS incluida en la app, con la solicitud de administrador de Apple."
+  },
+  "account": {
+    "signedIn": "Sesión iniciada",
+    "signedOut": "Sin sesión iniciada",
+    "signedOutHint": "Las subidas públicas a AODP siguen funcionando.",
+    "signIn": "Iniciar sesión",
+    "signInHint": "Inicia sesión con Google para enviar órdenes de mercado en privado a AFM, subir tus specs y seguir tu isla.",
+    "signInWithGoogle": "Iniciar sesión con Google",
+    "notNow": "Ahora no",
+    "cardTitle": "Inicia sesión y sácale más partido a AFM",
+    "cardText": "Gratis con tu cuenta de Google.",
+    "benefits": {
+      "loot": "Valor del loot",
+      "lootText": "Precios de AFM para el loot que el juego aún no ha valorado.",
+      "orders": "Órdenes de mercado privadas",
+      "ordersText": "Tus órdenes en el flipper y las herramientas de precios, sin hacerlas públicas.",
+      "specs": "Tus specs y tu isla",
+      "specsText": "Tus specs aparecen en el sitio de AFM y se registran las parcelas de tu isla."
+    },
+    "signOut": "Cerrar sesión",
+    "openBrowser": "Abrir el navegador otra vez",
+    "copyLink": "Copiar enlace de acceso",
+    "preparing": "Preparando el inicio de sesión con Google...",
+    "waiting": "Esperando a que inicies sesión con Google en el navegador...",
+    "notOpened": "AFM no pudo abrir tu navegador. Copia el enlace de acceso y ábrelo en un navegador de este ordenador.",
+    "linkCopied": "Enlace de acceso copiado. Ábrelo en un navegador de este ordenador.",
+    "linkNotCopied": "No se pudo copiar el enlace de acceso. Usa Abrir el navegador otra vez.",
+    "linkNotReady": "El enlace de acceso aún no está listo.",
+    "canceling": "Cancelando el inicio de sesión...",
+    "canceled": "Inicio de sesión cancelado.",
+    "timedOut": "Se acabó el tiempo para iniciar sesión. Inténtalo de nuevo.",
+    "failed": "No se pudo iniciar sesión. Revisa tu conexión e inténtalo de nuevo.",
+    "denied": "El inicio de sesión con Google se canceló o se denegó.",
+    "noPort": "AFM no pudo reservar un puerto local para iniciar sesión. Cierra las demás ventanas de AFM e inténtalo de nuevo."
+  },
+  "orders": {
+    "title": "ÓRDENES DE MERCADO",
+    "public": "Subidas públicas",
+    "private": "Modo privado",
+    "privateHint": "Envía las órdenes de compra y venta a AFM, para tu flipper y las herramientas de precios del sitio, en lugar de a AODP. Con quién se comparten depende de las opciones de abajo. El historial del mercado, los precios del oro, los eventos de bandidos y las festividades siguen siendo públicos. Hay que iniciar sesión.",
+    "share": "Compartir con otros usuarios de AFM",
+    "shareHint": "Deja que otros usuarios de AFM usen tus órdenes de mercado en el flipper y las herramientas de precios del sitio. Estas órdenes no se envían a AODP. Si dejas de compartir, las nuevas subidas ya no se comparten. Los resúmenes de precios ya compartidos conservan su caducidad, de hasta dos días.",
+    "friends": "Compartir con amigos",
+    "friendsHint": "Comparte órdenes de mercado con hasta cinco personas en Ajustes › Subir y compartir, solo si se han añadido mutuamente. Pueden usarlas en el flipper y las herramientas de precios del sitio. Si dejas de compartir, las nuevas subidas ya no se comparten. Los resúmenes de precios ya compartidos conservan su caducidad, de hasta dos días.",
+    "more": "Más ajustes de subida ›"
+  },
+  "words": {
+    "any": "Cualquiera",
+    "all": "Todos",
+    "unknown": "Desconocido",
+    "unavailable": "No disponible",
+    "notRecorded": "Sin registrar"
+  },
+  "ago": {
+    "now": "ahora mismo",
+    "minutes": "hace {minutes} min",
+    "hours": "hace {hours}h {minutes}m",
+    "days": "hace {days}d {hours}h"
+  },
+  "rates": {
+    "perHour": "{amount} / hora",
+    "perHourShort": "{amount} / h",
+    "dps": "{amount} DPS",
+    "hps": "{amount} HPS"
+  },
+  "csv": {
+    "title": "Exportar a CSV",
+    "text": "Elige el separador del CSV y el símbolo decimal de esta exportación.",
+    "detected": "Detectado por la región {region}: separador ''{separator}'', decimal ''{decimal}''.",
+    "separator": "Separador",
+    "decimal": "Símbolo decimal",
+    "noSeparator": "Escribe un separador.",
+    "noDecimal": "Escribe un símbolo decimal.",
+    "same": "Usa un separador y un símbolo decimal distintos.",
+    "files": "Archivos CSV",
+    "preview": "Vista previa: {example}",
+    "previewEmpty": "Vista previa: rellena los dos campos para ver un ejemplo.",
+    "space": "espacio"
+  },
+  "actions": {
+    "close": "Cerrar",
+    "continue": "Continuar",
+    "save": "Guardar"
+  }
+}

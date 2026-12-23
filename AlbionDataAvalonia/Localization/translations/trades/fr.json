@@ -1,0 +1,107 @@
+{
+  "filters": {
+    "search": "Rechercher dans les objets chargés",
+    "searchHint": "Nom de l’objet",
+    "count": "Échanges à charger",
+    "server": "Serveur",
+    "type": "Type d’échange",
+    "operation": "Opération",
+    "location": "Lieu"
+  },
+  "actions": {
+    "refresh": "Actualiser",
+    "export": "Exporter en CSV…",
+    "setQuality": "Définir la qualité…",
+    "addToPortfolio": "Ajouter au Portfolio…",
+    "delete": "Supprimer la sélection…"
+  },
+  "table": {
+    "server": "Serveur",
+    "player": "Joueur",
+    "premium": "Premium",
+    "received": "Reçu le",
+    "type": "Type",
+    "operation": "Opération",
+    "quality": "Qualité",
+    "portfolio": "Portfolio",
+    "item": "Objet",
+    "location": "Lieu",
+    "amount": "Quantité",
+    "unitSilver": "Prix unitaire",
+    "totalSilver": "Argent total"
+  },
+  "type": {
+    "instant": "Instantané",
+    "order": "Ordre"
+  },
+  "operation": {
+    "buy": "Achat",
+    "sell": "Vente",
+    "bought": "Acheté",
+    "sold": "Vendu"
+  },
+  "yes": "Oui",
+  "no": "Non",
+  "ofOrder": "sur {amount}",
+  "ofOrderTip": "Quantité exécutée sur l’ordre complet",
+  "none": "Aucun échange à afficher.",
+  "noneHint": "Les échanges que vous faites au marché pendant que le client tourne s’affichent ici. Si vous en attendiez, vérifiez les filtres ci-dessus.",
+  "footer": {
+    "selected": "Sélection :",
+    "items": "objets",
+    "silver": "d’argent",
+    "average": "Moyenne :",
+    "copyItems": "Copier le nombre d’objets sélectionnés",
+    "copySilver": "Copier l’argent sélectionné",
+    "copyAverage": "Copier l’argent moyen"
+  },
+  "exporting": "Export CSV en cours…",
+  "exportTitle": "Exporter les échanges en CSV",
+  "exportFailed": "L’export a échoué. Le fichier est peut-être incomplet.",
+  "loadFailed": "Impossible de charger les échanges. Votre liste actuelle n’a pas changé. Cliquez sur Actualiser pour réessayer.",
+  "delete": {
+    "title": "Supprimer {count, plural, one {l’échange} many {les échanges} other {les échanges}} ?",
+    "heading": "Supprimer {count, plural, one {# échange} many {# échanges} other {# échanges}} ?",
+    "text": "{count, plural, one {# échange sera supprimé et ne pourra pas être récupéré depuis l’app.} many {# échanges seront supprimés et ne pourront pas être récupérés depuis l’app.} other {# échanges seront supprimés et ne pourront pas être récupérés depuis l’app.}}",
+    "running": "Suppression des échanges sélectionnés...",
+    "done": "{count, plural, one {# échange supprimé.} many {# échanges supprimés.} other {# échanges supprimés.}}"
+  },
+  "quality": {
+    "title": "Définir la qualité",
+    "text": "Choisissez la qualité à enregistrer pour {count, plural, one {# échange sélectionné} many {# échanges sélectionnés} other {# échanges sélectionnés}}.",
+    "name": "Qualité de l’échange",
+    "invalid": "La qualité n’a pas été modifiée. Sélectionnez une qualité entre Inconnue et Exceptionnelle.",
+    "running": "Modification de la qualité des échanges sélectionnés...",
+    "failed": "La qualité n’a pas été modifiée. Consultez les logs pour plus de détails.",
+    "done": "Qualité : {count, plural, one {# échange passé en qualité {quality}} many {# échanges passés en qualité {quality}} other {# échanges passés en qualité {quality}}}.",
+    "skipped": "{count, plural, one {# échange déjà envoyé a été ignoré.} many {# échanges déjà envoyés ont été ignorés.} other {# échanges déjà envoyés ont été ignorés.}}"
+  },
+  "portfolio": {
+    "signInTitle": "Connexion requise",
+    "signIn": "Connectez-vous à AFM avant d’ajouter des échanges au Portfolio.",
+    "error": "Portfolio : {error}",
+    "adding": "Ajout des échanges sélectionnés au Portfolio…",
+    "failed": "L’envoi au Portfolio a échoué. Consultez les logs pour plus de détails.",
+    "againTitle": "Renvoyer {count, plural, one {l’échange} many {les échanges} other {les échanges}} ?",
+    "againText": "Vous avez sélectionné {selected, plural, one {# échange} many {# échanges} other {# échanges}}, dont {count, plural, one {# déjà marqué comme envoyé au Portfolio. Si vous continuez, il sera ajouté à nouveau comme nouvelle transaction du Portfolio} many {# déjà marqués comme envoyés au Portfolio. Si vous continuez, ils seront ajoutés à nouveau comme nouvelles transactions du Portfolio} other {# déjà marqués comme envoyés au Portfolio. Si vous continuez, ils seront ajoutés à nouveau comme nouvelles transactions du Portfolio}}.",
+    "againConfirm": "Renvoyer",
+    "confirmTitle": "Confirmer l’envoi au Portfolio",
+    "confirmText": "Envoyer {count, plural, one {# échange sélectionné} many {# échanges sélectionnés} other {# échanges sélectionnés}} au Portfolio ?",
+    "premium": "Premium actif pour {count, plural, one {# vente sélectionnée} many {# ventes sélectionnées} other {# ventes sélectionnées}}",
+    "premiumMixed": "Les ventes sélectionnées ont des statuts Premium différents. Cocher ou décocher cette case les change toutes ; laissez-la dans l’état intermédiaire pour garder le statut de chaque vente.",
+    "premiumNote": "Ne changez ceci que si le statut Premium capturé était faux. Le changement est enregistré dans les ventes sélectionnées.",
+    "premiumPurchases": "Le statut Premium ne concerne que les ventes ; tous les échanges sélectionnés sont des achats.",
+    "upload": "Envoyer",
+    "qualityTitle": "Choisir la qualité pour le Portfolio",
+    "qualityText": "Certains échanges sélectionnés ont une qualité Inconnue. Choisissez la qualité à utiliser dans le Portfolio pour chaque groupe d’objets.",
+    "qualityGroup": "{server} · {count, plural, one {# échange} many {# échanges} other {# échanges}}",
+    "qualityFor": "Qualité pour {item}",
+    "loadFailed": "Impossible de charger les positions du Portfolio.",
+    "imported": "importés : {count}",
+    "reuploaded": "renvoyés : {count}",
+    "skipped": "ignorés : {count}",
+    "failedCount": "échecs : {count}",
+    "result": "Portfolio : {parts}",
+    "resultNote": "Portfolio : {parts}. {note}"
+  }
+}

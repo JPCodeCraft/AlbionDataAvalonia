@@ -7,11 +7,13 @@
 
     <!-- Cards. Variants change the fill; size and shape come from the tokens. -->
     <Style Selector="Border.UiCard">
-        <Setter Property="Background" Value="{DynamicResource UiSurfaceBrush}" />
+        <Setter Property="Background" Value="{DynamicResource UiCardBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource UiCardBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="{DynamicResource UiRadiusCard}" />
         <Setter Property="Padding" Value="{DynamicResource UiCardPadding}" />
     </Style>
-    <!-- A lighter card that sits on the window, such as the sidebar boxes and the Main tab identity card. -->
+    <!-- A lighter card that sits on the window, such as the Main tab's identity card. -->
     <Style Selector="Border.UiCard.Subtle">
         <Setter Property="Background" Value="{DynamicResource UiSurfaceSubtleBrush}" />
     </Style>

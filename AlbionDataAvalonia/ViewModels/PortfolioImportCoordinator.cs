@@ -1,3 +1,5 @@
+using AFMDataClient.Core.Localization;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Network.Models;
 using AlbionDataAvalonia.Network.Services;
 using AlbionDataAvalonia.State;
@@ -44,7 +46,7 @@ public sealed class PortfolioImportCoordinator(PortfolioUploadService uploads, T
         catch (Exception ex)
         {
             Log.Warning(ex, "Failed to refresh uploaded Portfolio trade ids");
-            result = PortfolioUploadedTradeIdsResult.Failed("Failed to load portfolio positions.");
+            result = PortfolioUploadedTradeIdsResult.Failed(AppText.Get("trades.portfolio.loadFailed"));
         }
 
         if (!refreshes.IsCurrent(ticket)) return new(false, false, null);
@@ -125,14 +127,15 @@ public sealed class PortfolioImportCoordinator(PortfolioUploadService uploads, T
             uploadedTradeIds.UnionWith(presentIds);
         }
 
-        var status = $"Portfolio: {UiFormat.Whole(result.ImportedCount)} imported";
-        if (result.ReuploadedCount > 0) status += $", {UiFormat.Whole(result.ReuploadedCount)} reuploaded";
-        if (result.SkippedCount > 0) status += $", {UiFormat.Whole(result.SkippedCount)} skipped";
+        var counts = new List<string> { AppText.Get("trades.portfolio.imported", ("count", result.ImportedCount)) };
+        if (result.ReuploadedCount > 0) counts.Add(AppText.Get("trades.portfolio.reuploaded", ("count", result.ReuploadedCount)));
+        if (result.SkippedCount > 0) counts.Add(AppText.Get("trades.portfolio.skipped", ("count", result.SkippedCount)));
         var failedCount = result.FailedCount + invalidTrades;
-        if (failedCount > 0) status += $", {UiFormat.Whole(failedCount)} failed";
-        if (result.Errors.Count > 0) status += $". {result.Errors[0]}";
-        else if (result.Warnings.Count > 0) status += $". {result.Warnings[0]}";
-        return status;
+        if (failedCount > 0) counts.Add(AppText.Get("trades.portfolio.failedCount", ("count", failedCount)));
+        var parts = AppText.Texts.List(counts);
+        return result.Errors.Concat(result.Warnings).FirstOrDefault() is { } note
+            ? AppText.Get("trades.portfolio.resultNote", ("parts", parts), ("note", note))
+            : AppText.Get("trades.portfolio.result", ("parts", parts));
     }
 
     private async Task SavePremiumOverrideAsync(IReadOnlyList<TradeRowViewModel> rows, bool? premiumOverride, CancellationToken cancellationToken)

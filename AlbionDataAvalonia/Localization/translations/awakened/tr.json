@@ -1,0 +1,207 @@
+{
+  "filters": {
+    "search": "Ara",
+    "server": "Sunucu",
+    "ownership": "Sahiplik",
+    "attunedToMe": "Bana uyumlanmış",
+    "saleStatus": "Satış durumu"
+  },
+  "attunedToMeHint": "Uyumlandığı karakter: {name} · {server}",
+  "attunedToMeUnknown": "Karakterinin tanınması için oyuna gir.",
+  "refresh": "Yenile",
+  "deleteSelected": "Seçilenleri sil…",
+  "table": {
+    "server": "Sunucu",
+    "item": "Eşya",
+    "attunedTo": "Uyumlandığı",
+    "rating": "Derece",
+    "strain": "Gerinim",
+    "pvpFame": "PvP Namı",
+    "attunementSpent": "Harcanan uyumlama",
+    "lastSeen": "Son görülme",
+    "saleStatus": "Satış durumu"
+  },
+  "status": {
+    "active": "Aktif",
+    "sold": "Satıldı",
+    "canceled": "İptal edildi",
+    "notListed": "İlanda değil"
+  },
+  "empty": {
+    "failed": "Uyandırılmış eşyalar yüklenemedi.",
+    "none": "Kayıtlı uyandırılmış eşya yok",
+    "noMatch": "Eşleşen eşya yok",
+    "select": "Ayrıntılarını görmek için bir eşya seç."
+  },
+  "loadFailed": "Uyandırılmış eşyalar yüklenemedi. Mevcut listen değişmedi. Tekrar denemek için Yenile'yi seç.",
+  "refreshFailed": "Uyandırılmış eşyalar yenilenemedi. Tekrar denemek için Yenile'yi seç.",
+  "delete": {
+    "title": "{count, plural, one {Uyandırılmış eşya} other {Uyandırılmış eşyalar}} silinsin mi?",
+    "heading": "{count, plural, one {# uyandırılmış eşya} other {# uyandırılmış eşya}} silinsin mi?",
+    "text": "{count, plural, one {# uyandırılmış eşya} other {# uyandırılmış eşya}} silinecek ve uygulamadan geri getirilemez.",
+    "done": "{count, plural, one {# uyandırılmış eşya} other {# uyandırılmış eşya}} silindi."
+  },
+  "details": {
+    "calculator": "Hesaplayıcıda gör",
+    "listing": "Satış ilanı",
+    "currentPrice": "Güncel fiyat",
+    "lastListed": "Son ilan",
+    "markSold": "Satıldı işaretle",
+    "cancelListing": "İlanı iptal et",
+    "noOrders": "Kaydedilmiş satış emri yok.",
+    "contact": "İletişim",
+    "openDiscordPost": "Discord gönderisini aç",
+    "traits": "Nitelikler",
+    "noTraits": "Nitelik yok.",
+    "noTraitsShort": "Nitelik yok",
+    "stats": "Uyandırma istatistikleri",
+    "pvpFameGained": "Kazanılan PvP Namı",
+    "attunement": "Uyumlama",
+    "other": "Diğer ayrıntılar",
+    "crafter": "Üreten",
+    "location": "Konum",
+    "firstSeen": "İlk görülme",
+    "itemId": "Eşya kimliği",
+    "latestOrder": "Son emir",
+    "previousOrder": "Önceki emir",
+    "orders": "Emir geçmişi · {count, plural, one {# emir} other {# emir}}",
+    "silver": "{amount} gümüş",
+    "contactDiscord": "{name} · Discord: {discord}"
+  },
+  "rarity": {
+    "common": "Sıradan",
+    "uncommon": "Sıra Dışı"
+  },
+  "listing": {
+    "none": "Bu eşya şu anda AFM'de ilanda değil.",
+    "sold": "Bu ilan satıldı olarak işaretlendi ve artık aktif değil.",
+    "canceled": "Bu ilan iptal edildi ve artık aktif değil.",
+    "live": "Bu ilan AFM'de yayında ve fiyatı güncellenebilir."
+  },
+  "action": {
+    "list": "Satışa çıkar",
+    "updatePrice": "Fiyatı güncelle",
+    "relist": "Yeniden ilan ver"
+  },
+  "discord": {
+    "posted": "Discord'da paylaşıldı",
+    "notLinked": "Discord bağlı değil",
+    "notMember": "AFM Discord'unda değil",
+    "rateLimited": "Discord sınırına takıldı",
+    "failed": "Discord gönderisi başarısız",
+    "pending": "Discord gönderisi bekliyor",
+    "unavailable": "Discord kullanılamıyor"
+  },
+  "ready": {
+    "select": "Satışa çıkarmak için bilgileri tam olan bir uyandırılmış eşya seç.",
+    "missing": "Bu eşyada satış ilanı için gereken veriler eksik.",
+    "signIn": "Uyandırılmış eşyaları satışa çıkarmak için AFM'ye giriş yap.",
+    "sold": "Bu eşyanın AFM satış ilanı satıldı olarak işaretli.",
+    "canceled": "Bu eşyanın AFM satış ilanı iptal edildi.",
+    "listed": "Bu eşya şu anda AFM'de satışta.",
+    "ready": "Bu eşya AFM'de satışa çıkarılmaya hazır."
+  },
+  "result": {
+    "selectFirst": "Önce bir uyandırılmış eşya seç.",
+    "signInToList": "Uyandırılmış eşyayı satışa çıkarmadan önce AFM'ye giriş yap.",
+    "signInToUpdate": "Uyandırılmış eşya ilanını güncellemeden önce AFM'ye giriş yap.",
+    "noListing": "Bu eşyanın satış ilanı yok.",
+    "noActiveListing": "Bu eşyanın aktif bir satış ilanı yok.",
+    "listing": "Uyandırılmış eşya satışa çıkarılıyor...",
+    "markingSold": "Uyandırılmış eşya satıldı olarak işaretleniyor...",
+    "markingAvailable": "Uyandırılmış eşya satışta olarak işaretleniyor...",
+    "canceling": "Uyandırılmış eşya ilanı iptal ediliyor...",
+    "discordRetry": "Discord'u tekrar denemek için kalan süre: {time}.",
+    "noSoul": "Bu eşyanın uyandırılmış ruh verisi eksik.",
+    "noRating": "Bu eşyanın Efsanevi Derecesi hesaplanamadı.",
+    "emptyResponse": "Sunucu, satış ilanı için boş bir yanıt gönderdi.",
+    "noContact": "AFM uyandırılmış eşya satış hizmetine ulaşılamadı.",
+    "requestFailed": "Uyandırılmış eşya satış isteği başarısız ({status}).",
+    "posted": "Uyandırılmış eşya AFM'de ilana kondu ve Discord'da paylaşıldı.",
+    "notLinked": "Uyandırılmış eşya AFM'de ilana kondu ama Discord'da paylaşılmadı. AFM hesabına Discord'un bağlı olduğundan ve AFM Discord sunucusuna katıldığından emin ol.",
+    "notMember": "Uyandırılmış eşya AFM'de ilana kondu ama Discord'da paylaşılmadı. AFM'ye bağlı Discord hesabının AFM Discord sunucusuna katıldığından emin ol.",
+    "rateLimited": "Uyandırılmış eşya AFM'de ilana kondu. Discord duyurusu gönderim sınırına takıldı.",
+    "discordFailed": "Uyandırılmış eşya AFM'de ilana kondu ama Discord duyurusu başarısız oldu.",
+    "discordPending": "Uyandırılmış eşya AFM'de ilana kondu. Discord duyurusu bekliyor.",
+    "discordUnavailable": "Uyandırılmış eşya AFM'de ilana kondu. Discord'a gönderim şu anda kullanılamıyor.",
+    "markedSold": "Uyandırılmış eşya satıldı olarak işaretlendi.",
+    "listingCanceled": "Uyandırılmış eşya ilanı iptal edildi.",
+    "markedAvailable": "Uyandırılmış eşya satışta olarak işaretlendi."
+  },
+  "sale": {
+    "price": "İstenen fiyat",
+    "priceName": "İstenen fiyat (gümüş)",
+    "silver": "gümüş",
+    "contact": "Oyun içi iletişim",
+    "contactHint": "Albion karakter adı",
+    "checkAccount": "AFM hesabını kontrol et",
+    "openDiscord": "AFM Discord'unu aç",
+    "title": {
+      "list": "Uyandırılmış eşyayı satışa çıkar",
+      "update": "Uyandırılmış eşya ilanını güncelle",
+      "relist": "Uyandırılmış eşyayı yeniden ilana koy"
+    },
+    "preview": {
+      "list": "İlan önizlemesi",
+      "update": "Fiyat güncelleme önizlemesi",
+      "relist": "Yeniden ilan önizlemesi"
+    },
+    "website": {
+      "list": "AFM sitesi: İlana konacak",
+      "update": "AFM sitesi: İlan fiyatı güncellenecek",
+      "relist": "AFM sitesi: Yeniden ilana konacak"
+    },
+    "where": "Bu ilan nerede görünecek",
+    "discordAuto": "Discord: AFM otomatik paylaşmayı deneyecek",
+    "discordAutoHelp": "Discord'da otomatik paylaşım için AFM hesabına Discord'un bağlı olduğundan ve AFM Discord sunucusuna katıldığından emin ol.",
+    "discordSetupHelp": "Bundan sonra Discord'da otomatik paylaşım için AFM hesabına Discord'un bağlı olduğundan ve AFM Discord sunucusuna katıldığından emin ol.",
+    "running": {
+      "list": "Paylaşılıyor…",
+      "update": "Güncelleniyor…",
+      "relist": "Yeniden ilana konuyor…"
+    },
+    "badPrice": "Sıfırdan büyük, küsuratsız ve en fazla 18 haneli bir gümüş fiyatı gir.",
+    "badName": "En fazla 100 karakterlik bir oyun içi karakter adı gir.",
+    "failed": "İlan paylaşılamadı. Lütfen tekrar dene.",
+    "doneTitle": {
+      "list": "Uyandırılmış eşya ilana kondu",
+      "update": "Uyandırılmış eşya ilanı güncellendi",
+      "relist": "Uyandırılmış eşya yeniden ilana kondu"
+    },
+    "doneNow": {
+      "list": "Az önce ilana kondu",
+      "update": "Az önce güncellendi",
+      "relist": "Az önce yeniden ilana kondu"
+    },
+    "doneDelivery": {
+      "list": "İlan paylaşıldı",
+      "update": "İlan güncellendi",
+      "relist": "Eşya yeniden ilana kondu"
+    },
+    "doneWebsite": {
+      "list": "AFM sitesi: Paylaşıldı",
+      "update": "AFM sitesi: Fiyat güncellendi",
+      "relist": "AFM sitesi: Yeniden ilana kondu"
+    },
+    "discord": {
+      "posted": "Discord: Paylaşıldı",
+      "postedHelp": "Bu ilan hem AFM sitesinde hem Discord'da yayında.",
+      "notLinked": "Discord: Paylaşılmadı. AFM hesabına Discord'un bağlı olduğundan emin ol.",
+      "notMember": "Discord: Paylaşılmadı. AFM'ye bağlı Discord hesabının AFM Discord sunucusuna katıldığından emin ol.",
+      "rateLimited": "Discord: Gönderim sınırına takıldı, bu ilan şimdilik yalnızca sitede.",
+      "rateLimitedHelp": "Discord'a gönderim sınıra takıldı. AFM sitesindeki ilan hâlâ aktif.",
+      "failed": "Discord: Paylaşım başarısız, bu ilan yalnızca sitede.",
+      "failedHelp": "AFM sitesindeki ilan başarılı ama Discord duyurusu başarısız oldu.",
+      "pending": "Discord: Gönderim bekliyor",
+      "pendingHelp": "AFM sitesindeki ilan yayında, Discord'a gönderim ise hâlâ işleniyor.",
+      "unknown": "Discord: Gönderim doğrulanamadı, bu ilan yalnızca sitede.",
+      "notPosted": "Discord: Paylaşılmadı"
+    },
+    "notUpdated": "Güncelleme uygulanmadı",
+    "notPosted": "Paylaşılmadı",
+    "websiteUnchanged": "AFM sitesi: Mevcut ilan değişmedi",
+    "websiteNotPosted": "AFM sitesi: Paylaşılmadı",
+    "unchangedHelp": "Mevcut ilan değişmedi. Sorunu giderip tekrar dene.",
+    "notPostedHelp": "Hiçbir şey yayınlanmadı. Sorunu giderip tekrar dene."
+  }
+}

@@ -78,6 +78,23 @@
             </StackPanel>
 
             <StackPanel Spacing="8">
+                <TextBlock Classes="UiTitle" Text="Icons and the rail" />
+                <ItemsControl x:Name="LineIcons">
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="views:UiKitIcon">
+                            <controls:IconText Icon="{Binding Data}" Text="{Binding Key}" Width="180" Margin="0,0,8,8" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <StackPanel Orientation="Horizontal">
+                    <controls:NavItem Icon="{StaticResource UiIconActivity}" Text="NavItem" Classes="Active" />
+                    <controls:NavItem Icon="{StaticResource UiIconTrades}" Text="Another" />
+                    <Button Classes="UiAccount" VerticalAlignment="Center"><Border Classes="UiAvatar SignedIn"><TextBlock Text="AB" /></Border></Button>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Spacing="8">
                 <TextBlock Classes="UiTitle" Text="Surfaces" />
                 <WrapPanel>
                     <Border Classes="UiCard" Width="200" Margin="0,0,8,8"><TextBlock Text="UiCard" /></Border>
@@ -164,7 +181,7 @@
                 </controls:ActionRow>
                 <WrapPanel>
                     <controls:FilterField Label="FilterField">
-                        <TextBox Width="230" Watermark="Search" />
+                        <TextBox Width="230" PlaceholderText="Search" />
                     </controls:FilterField>
                     <controls:FilterField Label="With a combo box">
                         <ComboBox Width="140" ItemsSource="{Binding Choices}" SelectedIndex="0" />

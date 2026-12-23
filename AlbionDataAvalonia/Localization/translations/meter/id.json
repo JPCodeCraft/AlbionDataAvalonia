@@ -1,0 +1,93 @@
+{
+  "title": "DAMAGE METER",
+  "windowTitle": "Damage meter AFM",
+  "metricName": "Yang ditampilkan meter",
+  "rangeName": "Sejak kapan meter menghitung",
+  "rangeTip": "Pertarungan ini berakhir setelah 7 detik tanpa pertempuran. Sejak reset menghitung dari Reset meter, untuk pertarungan panjang yang ada jedanya.",
+  "metric": {
+    "damage": "Damage",
+    "healing": "Heal",
+    "damageTaken": "Damage diterima"
+  },
+  "range": {
+    "fight": "Pertarungan ini",
+    "sinceReset": "Sejak reset"
+  },
+  "allTargets": "Semua target",
+  "target": "Target",
+  "targetTip": "Hitung hanya hit ke, dan dari, satu mob, misalnya world boss",
+  "fightTime": "Waktu tarung",
+  "fightTimeTip": "Waktu tarung party: hit, heal, dan hit yang diterima semua anggota, tanpa jeda lebih dari 7 detik",
+  "reset": "Reset meter",
+  "resetShort": "Reset",
+  "resetTip": "Mulai hitungan baru dari sekarang, di sini dan di jendela meter. Tidak ada yang dihapus.",
+  "resetWindowTip": "Mulai hitungan baru dari sekarang. Tidak ada yang dihapus.",
+  "copyTip": "Menyalin top 5 seperti yang tampil di sini, jadi satu baris untuk chat game",
+  "popOutTip": "Membuka meter di jendelanya sendiri",
+  "player": "Pemain",
+  "you": "Kamu",
+  "share": "Porsi",
+  "dps": "DPS",
+  "hps": "HPS",
+  "takenPerSecond": "Diterima per detik",
+  "takenRate": "diterima/dtk",
+  "overheal": "Overheal",
+  "large": "Besar",
+  "compact": "Ringkas",
+  "sizeTip": "Besar menampilkan semua orang beserta pilihannya; Ringkas menampilkan top 5 dan kamu",
+  "spellsTip": "Tampilkan atau sembunyikan skill pemain ini",
+  "footnote": "Klik pemain untuk melihat skill-nya. Waktu tarung menghitung hit, heal, dan hit yang diterima masing-masing pemain. Jeda lebih dari 7 detik tidak dihitung.",
+  "totals": {
+    "damage": "Party: {amount} damage · {rate} DPS · {players}",
+    "healing": "Party: {amount} heal · {rate} HPS · {players}",
+    "damageTaken": "Party: {amount} damage diterima · {rate} diterima/dtk · {players}"
+  },
+  "youRank": "Kamu: #{rank} · {share}",
+  "empty": {
+    "fight": "Belum ada pertarungan. Meter terisi saat kamu atau party-mu menyerang atau diserang.",
+    "reset": "Belum ada apa-apa sejak reset pukul {time}.",
+    "none": "Belum ada pertempuran yang tercatat.",
+    "target": "Belum ada hit ke {target}."
+  },
+  "spells": {
+    "damage": {
+      "title": "{player} · damage per skill",
+      "empty": "Tidak ada damage dari {player} yang tercatat di sini.",
+      "hit": "Hit terbesar",
+      "best5": "5 dtk terbaik",
+      "best10": "10 dtk terbaik",
+      "best5Tip": "Damage terbanyak dalam 5 detik mana pun, per detik",
+      "best10Tip": "Damage terbanyak dalam 10 detik mana pun, per detik"
+    },
+    "healing": {
+      "title": "{player} · heal per skill",
+      "empty": "Tidak ada heal dari {player} yang tercatat di sini.",
+      "hit": "Heal terbesar",
+      "best5": "5 dtk terbaik",
+      "best10": "10 dtk terbaik",
+      "best5Tip": "Heal terbanyak dalam 5 detik mana pun, per detik",
+      "best10Tip": "Heal terbanyak dalam 10 detik mana pun, per detik"
+    },
+    "damageTaken": {
+      "title": "{player} · damage diterima per skill",
+      "empty": "Tidak ada damage yang diterima {player} yang tercatat di sini.",
+      "hit": "Hit terbesar yang diterima",
+      "best5": "5 dtk terburuk",
+      "best10": "10 dtk terburuk",
+      "best5Tip": "Damage terbanyak yang diterima dalam 5 detik mana pun, per detik",
+      "best10Tip": "Damage terbanyak yang diterima dalam 10 detik mana pun, per detik"
+    },
+    "hitTip": "Satu hit yang paling besar",
+    "on": "{spell} ke {target}",
+    "from": "{spell} dari {source}",
+    "others": "{count, plural, other {# skill lainnya}}",
+    "other": "Skill lainnya",
+    "unknown": "Skill {number}",
+    "autoAttack": "Auto-Serang",
+    "ofHealing": "{percent} dari heal",
+    "overhealTip": "Heal ke target yang HP-nya sudah penuh. Dihitung mulai versi ini; sesi lama menampilkan 0.",
+    "average": "rata-rata {amount}",
+    "max": "maks {amount}",
+    "hide": "Sembunyikan"
+  }
+}

@@ -1,9 +1,11 @@
+using AFMDataClient.Core.Localization;
 using AlbionDataAvalonia.Auth.Services;
 using AlbionDataAvalonia.Activity;
 using AlbionDataAvalonia.DB;
 using AlbionDataAvalonia.Legendary;
 using AlbionDataAvalonia.Items;
 using AlbionDataAvalonia.Items.Services;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Locations;
 using AlbionDataAvalonia.Logging;
 using AlbionDataAvalonia.Maps;
@@ -13,6 +15,7 @@ using AlbionDataAvalonia.Players;
 using AlbionDataAvalonia.ReferenceData;
 using AlbionDataAvalonia.Settings;
 using AlbionDataAvalonia.State;
+using AlbionDataAvalonia.Ui;
 using AlbionDataAvalonia.Ui.Services;
 using AlbionDataAvalonia.ViewModels;
 using AlbionDataAvalonia.Views;
@@ -20,7 +23,6 @@ using AlbionDataAvalonia.Views.Dialogs;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Data.Core.Plugins;
 using Avalonia.Markup.Xaml;
 using Avalonia.Threading;
 using Microsoft.EntityFrameworkCore;
@@ -52,12 +54,16 @@ public partial class App : Application
     private readonly object _shownManualUpdateDialogsLock = new();
     private bool _showMainWindowWhenReady;
 
+    // Set for the copy that Restart now starts, to the process ID of the one that is closing.
+    private const string RestartedFromVariable = "AFM_RESTARTED_FROM";
+
     MainViewModel? vm;
 
     public override void Initialize()
     {
         try
         {
+            WaitForRestartedApp();
             CheckAppAlreadyRunning();
         }
         catch (Exception ex)
@@ -65,7 +71,12 @@ public partial class App : Application
             Log.Warning(ex, "Failed to check whether app is already running.");
         }
 
+        // Before any XAML: the tray menu reads its texts here.
+        var (language, itemNamesLanguage) = SettingsManager.ReadSavedLanguages();
+        AppText.Use(language);
+        GameNames.Use(itemNamesLanguage, AppText.Language);
         AvaloniaXamlLoader.Load(this);
+        UiFonts.Load(this);
     }
 
     public override async void OnFrameworkInitializationCompleted()
@@ -98,10 +109,6 @@ public partial class App : Application
     {
         var startupStopwatch = Stopwatch.StartNew();
 
-        // Line below is needed to remove Avalonia data validation.
-        // Without this line you will get duplicate validations from both Avalonia and CT
-        BindingPlugins.DataValidators.RemoveAt(0);
-
         //DI SETUP
         var collection = new ServiceCollection();
         collection.AddCommonServices();
@@ -109,6 +116,7 @@ public partial class App : Application
         LazyItemImage.Configure(services.GetRequiredService<ItemImageService>());
         LazySpellImage.Configure(services.GetRequiredService<ItemImageService>());
         LazyMobImage.Configure(services.GetRequiredService<MobImageService>());
+        WindowsTitleBar.Register();
 
         //LOGGING
         SetupLogging(services.GetRequiredService<ListSink>());
@@ -157,6 +165,14 @@ public partial class App : Application
         //INITIALIZE SETTINGS
         var settings = services.GetRequiredService<SettingsManager>();
         await settings.InitializeSettings();
+        StreamerSettingsViewModel.TranslateDefaultLabels(settings.UserSettings);
+        StreamerSettingsViewModel.LabelFirstView(settings.UserSettings);
+        // Subscribed before the view models, so they already format with the new decimals when they hear of a change.
+        UiFormat.CompactDecimals = settings.UserSettings.NumberDecimals;
+        settings.UserSettings.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(UserSettings.NumberDecimals)) UiFormat.CompactDecimals = settings.UserSettings.NumberDecimals;
+        };
         // The CDN sends the JSON 6 to 18 times smaller when asked; otherwise each start downloads about 26 MB.
         var referenceDataHandler = new System.Net.Http.SocketsHttpHandler { AutomaticDecompression = System.Net.DecompressionMethods.All };
         ReferenceDataLoader.ConfigureShared(new System.Net.Http.HttpClient(referenceDataHandler) { Timeout = Timeout.InfiniteTimeSpan },
@@ -413,12 +429,12 @@ public partial class App : Application
             if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
             {
                 var dialog = new ConfirmDialog(
-                    "Update available",
-                    $"{update.ChannelLabel} update available",
-                    $"Version {update.Version} is available. Automatic updates are not supported on this platform, so download and install the new version manually.",
-                    "Open releases",
+                    AppText.Get("app.update.availableTitle"),
+                    AppText.Get("app.update.availableHeading", ("channel", update.IsBeta ? AppText.Get("settings.general.updates.beta") : AppText.Get("settings.general.updates.stable"))),
+                    AppText.Get("app.update.availableText", ("version", update.Version)),
+                    AppText.Get("app.update.openReleases"),
                     destructive: false,
-                    cancel: "OK");
+                    cancel: AppText.Get("shared.actions.ok"));
                 if (await dialog.ShowAsync(desktop.MainWindow)
                     && Uri.TryCreate(update.ReleasePageUrl, UriKind.Absolute, out var releases))
                 {
@@ -441,10 +457,10 @@ public partial class App : Application
         {
             var owner = (Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.MainWindow;
             return new AlertDialog(
-                "Restart required",
-                $"Update to version {version} failed",
-                "Recording has stopped while preparing the update. The app will close. Reopen AFM to resume recording and try the update again.",
-                "Close app").ShowAsync(owner);
+                AppText.Get("app.update.restartTitle"),
+                AppText.Get("app.update.failedHeading", ("version", version)),
+                AppText.Get("app.update.failedText"),
+                AppText.Get("app.update.closeApp")).ShowAsync(owner);
         });
         await dialogTask.ConfigureAwait(false);
     }
@@ -484,6 +500,27 @@ public partial class App : Application
     {
         if (Current is not App app) return Task.CompletedTask;
         lock (app._shutdownLock) return app._shutdownTask ??= app.StopServicesAsync();
+    }
+
+    /// <summary>Closes the app as Exit does and opens it again, with its window on screen whatever the startup setting.</summary>
+    public static async Task RestartAsync()
+    {
+        if (Environment.ProcessPath is not { } path) return;
+        Log.Information("Restarting the application");
+        await ShutdownAsync();
+        var start = new ProcessStartInfo(path) { UseShellExecute = false };
+        start.Environment[RestartedFromVariable] = Environment.ProcessId.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        try
+        {
+            Process.Start(start);
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "Could not open the application again. It closes and has to be opened by hand.");
+        }
+
+        Log.CloseAndFlush();
+        Environment.Exit(0);
     }
 
     public static bool IsShuttingDown => Current is App { _shutdownTask: not null };
@@ -549,6 +586,23 @@ public partial class App : Application
         desktop.MainWindow.Activate();
     }
 
+    // The closing app still runs for a moment, and a second one with its name would stop itself.
+    private void WaitForRestartedApp()
+    {
+        var restartedFrom = Environment.GetEnvironmentVariable(RestartedFromVariable);
+        if (restartedFrom is null) return;
+        Environment.SetEnvironmentVariable(RestartedFromVariable, null);
+        _showMainWindowWhenReady = true;
+        try
+        {
+            if (int.TryParse(restartedFrom, out var id)) Process.GetProcessById(id).WaitForExit(TimeSpan.FromSeconds(10));
+        }
+        catch (ArgumentException)
+        {
+            // It has already closed.
+        }
+    }
+
     private void CheckAppAlreadyRunning()
     {
         var currentProcess = Process.GetCurrentProcess();
@@ -595,7 +649,7 @@ public static class ServiceCollectionExtensions
         collection.AddSingleton<DesktopClientCore>();
         collection.AddSingleton<MailService>();
         collection.AddSingleton<TradeService>();
-        collection.AddSingleton(provider => new PortfolioUploadService(provider.GetRequiredService<DesktopClientCore>().Core));
+        collection.AddSingleton(provider => new PortfolioUploadService(provider.GetRequiredService<DesktopClientCore>().Core, AppText.Texts));
         collection.AddSingleton<MobsService>();
         collection.AddSingleton(provider => provider.GetRequiredService<DesktopClientCore>().Core.Items);
         collection.AddSingleton(provider => provider.GetRequiredService<DesktopClientCore>().Core.Achievements);

@@ -1,0 +1,50 @@
+{
+  "detecting": "Détection…",
+  "server": "SERVEUR",
+  "character": "PERSONNAGE",
+  "location": "LIEU",
+  "premium": {
+    "yes": "Premium",
+    "no": "Sans Premium",
+    "unknown": "Premium inconnu"
+  },
+  "encrypted": {
+    "title": "Les ordres du marché sont chiffrés en ce moment",
+    "text": "Le client ne peut pas lire les ordres d’achat et de vente, donc il ne peut pas les envoyer. Le reste du suivi continue.",
+    "link": "Infos sur le Discord d’AFM"
+  },
+  "unrecognized": {
+    "title": "Zone non reconnue",
+    "text": "Les envois du marché sont en pause jusqu’à ce que vous arriviez dans une ville ou une autre zone connue."
+  },
+  "uploads": {
+    "public": "PUBLIC · AODP",
+    "private": "PRIVÉ · AFM",
+    "sinceStart": "envois depuis le démarrage",
+    "failed": "{count} en échec",
+    "privateMode": "mode privé activé",
+    "signIn": "Connectez-vous pour envoyer vos specs, les données de votre île et vos ordres privés.",
+    "details": "Détails des envois",
+    "offers": "Ordres de vente",
+    "requests": "Ordres d’achat",
+    "gold": "Historiques de l’or",
+    "monthly": "Historiques mensuels",
+    "weekly": "Historiques hebdo",
+    "daily": "Historiques quotidiens",
+    "bandit": "Événements de bandits",
+    "festivities": "Festivités",
+    "specs": "Specs",
+    "multipliers": "Multiplicateurs globaux",
+    "emv": "Valeurs marchandes estimées",
+    "islands": "Envois d’îles",
+    "islandsHint": "Envois réussis de données d’île, de parcelles et de récoltes de ferme depuis l’ouverture du client."
+  },
+  "copyDiagnostics": "Copier le diagnostic",
+  "copied": "Copié",
+  "copyFailed": "Copie impossible",
+  "copyDiagnosticsHint": "Copie un rapport sur votre configuration, vos adaptateurs, vos envois et les avertissements récents, à coller sur le Discord d’AFM. Il ne contient ni votre personnage, ni votre guilde, ni votre e-mail, ni votre adresse IP, ni vos chemins de fichiers.",
+  "copying": "Copie…",
+  "uploading": "Envois en cours : {running} · en attente : {waiting}",
+  "idle": "Aucun envoi en cours",
+  "startLater": "Les envois démarrent dès que vous êtes détecté"
+}

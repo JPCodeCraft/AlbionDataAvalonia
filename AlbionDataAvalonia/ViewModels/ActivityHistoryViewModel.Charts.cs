@@ -1,5 +1,6 @@
 using AlbionDataAvalonia.Activity;
 using AlbionDataAvalonia.Activity.Models;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Views;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -14,7 +15,7 @@ namespace AlbionDataAvalonia.ViewModels;
 // The Charts tab: an overview of the whole selection, and a replay window the chart asks for while playing.
 public partial class ActivityHistoryViewModel
 {
-    private const string ReplayReadError = "Could not load replay. Try again.";
+    private static string ReplayReadError => AppText.Get("activity.errors.replay");
     private CancellationTokenSource historyReplayCancellation = new();
     private long historyReplayReadVersion;
 

@@ -1,3 +1,4 @@
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Ui;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -12,9 +13,9 @@ public partial class MainViewModel
 {
     public SetupStatusViewModel Setup { get; } = new();
 
-    [ObservableProperty] private string uploadStatusText = "Uploads start once you’re detected";
+    [ObservableProperty] private string uploadStatusText = AppText.Get("dashboard.startLater");
     [ObservableProperty] private bool isUploading;
-    [ObservableProperty] private string copyDiagnosticsLabel = "Copy diagnostics";
+    [ObservableProperty] private string copyDiagnosticsLabel = AppText.Get("dashboard.copyDiagnostics");
     [ObservableProperty] private bool isDiagnosticsEnabled;
 
     [RelayCommand]
@@ -24,8 +25,8 @@ public partial class MainViewModel
     {
         IsUploading = UploadQueueSize > 0 || RunningTasksCount > 0;
         UploadStatusText = IsUploading
-            ? $"Uploading {UiFormat.Whole(RunningTasksCount)} · {UiFormat.Whole(UploadQueueSize)} waiting"
-            : Setup.IsReady ? "Uploads idle" : "Uploads start once you’re detected";
+            ? AppText.Get("dashboard.uploading", ("running", RunningTasksCount), ("waiting", UploadQueueSize))
+            : Setup.IsReady ? AppText.Get("dashboard.idle") : AppText.Get("dashboard.startLater");
     }
 
     [RelayCommand]
@@ -34,7 +35,7 @@ public partial class MainViewModel
         var copied = false;
         if (_clipboard is not null && _diagnosticsReport is not null)
         {
-            CopyDiagnosticsLabel = "Copying…";
+            CopyDiagnosticsLabel = AppText.Get("dashboard.copying");
             try
             {
                 copied = await _clipboard.SetTextAsync(await _diagnosticsReport.BuildAsync(Setup));
@@ -45,8 +46,8 @@ public partial class MainViewModel
             }
         }
 
-        CopyDiagnosticsLabel = copied ? "Copied" : "Couldn’t copy";
+        CopyDiagnosticsLabel = copied ? AppText.Get("dashboard.copied") : AppText.Get("dashboard.copyFailed");
         await Task.Delay(TimeSpan.FromSeconds(2));
-        CopyDiagnosticsLabel = "Copy diagnostics";
+        CopyDiagnosticsLabel = AppText.Get("dashboard.copyDiagnostics");
     }
 }

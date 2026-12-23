@@ -1,7 +1,9 @@
+using AFMDataClient.Core.Localization;
 using AlbionDataAvalonia.Auth.Services;
 using AlbionDataAvalonia.Items;
 using AlbionDataAvalonia.Legendary;
 using AlbionDataAvalonia.Legendary.Models;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Network.Models;
 using AlbionDataAvalonia.Settings;
 using AlbionDataAvalonia.State;
@@ -51,10 +53,10 @@ public partial class LegendaryViewModel : ViewModelBase
     public IReadOnlyList<Option<LegendarySaleFilter>> SaleStatuses { get; } =
     [
         new(LegendarySaleFilter.All, UiText.All),
-        new(LegendarySaleFilter.Active, "Active"),
-        new(LegendarySaleFilter.Sold, "Sold"),
-        new(LegendarySaleFilter.Canceled, "Canceled"),
-        new(LegendarySaleFilter.NotListed, "Not listed")
+        new(LegendarySaleFilter.Active, AppText.Get("awakened.status.active")),
+        new(LegendarySaleFilter.Sold, AppText.Get("awakened.status.sold")),
+        new(LegendarySaleFilter.Canceled, AppText.Get("awakened.status.canceled")),
+        new(LegendarySaleFilter.NotListed, AppText.Get("awakened.status.notListed"))
     ];
 
     [ObservableProperty]
@@ -73,7 +75,7 @@ public partial class LegendaryViewModel : ViewModelBase
     private LegendaryItemRowViewModel? selectedItem;
 
     [ObservableProperty]
-    private string saleStatus = "Select a complete awakened item to list it for sale.";
+    private string saleStatus = AppText.Get("awakened.ready.select");
 
     [ObservableProperty]
     private bool isPosting;
@@ -86,8 +88,8 @@ public partial class LegendaryViewModel : ViewModelBase
     public bool HasLoadError => !string.IsNullOrEmpty(LoadError);
     public bool HasItems => Items.Count > 0;
     public string EmptyStateText => HasLoadError
-        ? "Awakened items could not be loaded."
-        : unfilteredItems.Count == 0 ? "No awakened items recorded" : "No matching items";
+        ? AppText.Get("awakened.empty.failed")
+        : unfilteredItems.Count == 0 ? AppText.Get("awakened.empty.none") : AppText.Get("awakened.empty.noMatch");
 
     public bool CanListSelectedItem =>
         SelectedItem?.CanPost == true
@@ -103,8 +105,8 @@ public partial class LegendaryViewModel : ViewModelBase
 
     public bool CanFilterAttunedToMe => filterPlayer.HasValue;
     public string AttunedToMeHint => filterPlayer is { } player
-        ? $"Attuned to {player.PlayerName} · {AlbionServers.Get(player.ServerId)?.Name}"
-        : "Enter the game to identify your character.";
+        ? AppText.Get("awakened.attunedToMeHint", ("name", player.PlayerName), ("server", UiOptions.ServerName(player.ServerId)))
+        : AppText.Get("awakened.attunedToMeUnknown");
 
     public bool IsSignedIn => !string.IsNullOrWhiteSpace(authService?.FirebaseUserId);
 
@@ -175,7 +177,7 @@ public partial class LegendaryViewModel : ViewModelBase
         catch (Exception ex)
         {
             Log.Warning(ex, "Failed to refresh awakened items");
-            LoadError = "Could not refresh awakened items. Select Refresh to try again.";
+            LoadError = AppText.Get("awakened.refreshFailed");
         }
     }
 
@@ -193,7 +195,7 @@ public partial class LegendaryViewModel : ViewModelBase
             selectedItems.Select(item => item.Source.Id),
             cancellationToken);
         await LoadItemsAsync();
-        SaleStatus = $"Deleted {UiFormat.Count(deletedCount, "awakened item")}.";
+        SaleStatus = AppText.Get("awakened.delete.done", ("count", deletedCount));
         return deletedCount;
     }
 
@@ -206,24 +208,24 @@ public partial class LegendaryViewModel : ViewModelBase
         var selectedItem = SelectedItem;
         if (selectedItem is null)
         {
-            return LegendarySaleOperationResult.Failed("Select an awakened item first.");
+            return LegendarySaleOperationResult.Failed(AppText.Get("awakened.result.selectFirst"));
         }
         if (!IsSignedIn)
         {
-            return LegendarySaleOperationResult.Failed("Sign in to AFM before listing an awakened item.");
+            return LegendarySaleOperationResult.Failed(AppText.Get("awakened.result.signInToList"));
         }
         if (!selectedItem.CanPost)
         {
-            return LegendarySaleOperationResult.Failed("This item is missing data required for a sale listing.");
+            return LegendarySaleOperationResult.Failed(AppText.Get("awakened.ready.missing"));
         }
 
         IsPosting = true;
-        SaleStatus = "Listing awakened item for sale...";
+        SaleStatus = AppText.Get("awakened.result.listing");
         try
         {
             var result = await saleService.CreateSellOrderAsync(selectedItem.Source, priceSilver, inGameName);
             SaleStatus = result.RetryAfterSeconds is { } retry
-                ? $"{result.Message} Discord can be tried again in {TimeSpan.FromSeconds(retry):g}."
+                ? AppText.Texts.Sentences(result.Message, AppText.Get("awakened.result.discordRetry", ("time", $"{TimeSpan.FromSeconds(retry):g}")))
                 : result.Message;
             if (result.Listing is not null)
             {
@@ -243,11 +245,11 @@ public partial class LegendaryViewModel : ViewModelBase
         var selected = SelectedItem;
         if (selected?.Source.SoulId is not { } soulId || !selected.HasListing)
         {
-            return LegendarySaleOperationResult.Failed("This item does not have a sale listing.");
+            return LegendarySaleOperationResult.Failed(AppText.Get("awakened.result.noListing"));
         }
 
         IsPosting = true;
-        SaleStatus = sold ? "Marking awakened item as sold..." : "Marking awakened item as available...";
+        SaleStatus = sold ? AppText.Get("awakened.result.markingSold") : AppText.Get("awakened.result.markingAvailable");
         try
         {
             var result = await saleService.SetSoldAsync(selected.Source.AlbionServerId, soulId, sold);
@@ -270,11 +272,11 @@ public partial class LegendaryViewModel : ViewModelBase
         var selected = SelectedItem;
         if (selected?.Source.SoulId is not { } soulId || !selected.IsActiveListing)
         {
-            return LegendarySaleOperationResult.Failed("This item does not have an active sale listing.");
+            return LegendarySaleOperationResult.Failed(AppText.Get("awakened.result.noActiveListing"));
         }
 
         IsPosting = true;
-        SaleStatus = "Canceling awakened sale listing...";
+        SaleStatus = AppText.Get("awakened.result.canceling");
         try
         {
             var result = await saleService.CancelAsync(selected.Source.AlbionServerId, soulId);
@@ -421,7 +423,7 @@ public partial class LegendaryViewModel : ViewModelBase
             {
                 if (itemLoads.IsCurrent(version))
                 {
-                    LoadError = "Could not load awakened items. Your current list is unchanged. Select Refresh to try again.";
+                    LoadError = AppText.Get("awakened.loadFailed");
                 }
             });
         }
@@ -435,13 +437,13 @@ public partial class LegendaryViewModel : ViewModelBase
     {
         SaleStatus = SelectedItem switch
         {
-            null => "Select a complete awakened item to list it for sale.",
-            { CanPost: false } => "This item is missing data required for a sale listing.",
-            _ when !IsSignedIn => "Sign in to AFM to list awakened items.",
-            { HasListing: true, IsSold: true } => "This item's AFM sale listing is marked as sold.",
-            { HasListing: true, IsCanceled: true } => "This item's AFM sale listing is canceled.",
-            { HasListing: true } => "This item is currently listed for sale on AFM.",
-            _ => "This item is ready to list for sale on AFM."
+            null => AppText.Get("awakened.ready.select"),
+            { CanPost: false } => AppText.Get("awakened.ready.missing"),
+            _ when !IsSignedIn => AppText.Get("awakened.ready.signIn"),
+            { HasListing: true, IsSold: true } => AppText.Get("awakened.ready.sold"),
+            { HasListing: true, IsCanceled: true } => AppText.Get("awakened.ready.canceled"),
+            { HasListing: true } => AppText.Get("awakened.ready.listed"),
+            _ => AppText.Get("awakened.ready.ready")
         };
     }
 
@@ -552,9 +554,10 @@ public sealed class LegendaryItemRowViewModel
             .ToList()
             ?? [];
         var itemNameFallback = string.IsNullOrWhiteSpace(source.ItemName) ? source.ItemUniqueName : source.ItemName;
-        ItemName = ItemNameFormatter.FormatUsName(
+        var englishName = ItemNameFormatter.FormatUsName(
             source.ItemUniqueName,
             definitions.FindItemUsName(source.ItemUniqueName, itemNameFallback));
+        ItemName = GameNames.Current.Item(source.ItemUniqueName, englishName);
         var awakenedItemPowerBonus = definitions.CalculateAwakenedItemPowerBonus(source.Traits);
         Traits = source.Traits
             .OrderBy(trait => trait.Position)
@@ -578,7 +581,10 @@ public sealed class LegendaryItemRowViewModel
             ItemName,
             Quality,
             source.AttunedToPlayerName,
-            string.Join(' ', Traits.Select(trait => trait.Name))
+            string.Join(' ', Traits.Select(trait => trait.Name)),
+            // The English names find an item in every language.
+            englishName,
+            string.Join(' ', source.Traits.Select(trait => definitions.FindTrait(trait.TraitId)?.UsName))
         }.Where(value => !string.IsNullOrWhiteSpace(value)));
     }
 
@@ -593,8 +599,8 @@ public sealed class LegendaryItemRowViewModel
     public string ItemUniqueName => Source.ItemUniqueName;
     public string? CalculatorUrl { get; }
     public bool CanViewInCalculator => CalculatorUrl is not null;
-    public string ServerName => AlbionServers.Get(Source.AlbionServerId)?.Name ?? UiText.Unknown;
-    public string Quality => ItemQuality.Format(Source.Quality);
+    public string ServerName => UiOptions.ServerName(Source.AlbionServerId);
+    public string Quality => UiText.Quality(Source.Quality);
     // Quality and soul share one line in the compact table.
     public string QualityAndSoulText => HasSoulName ? $"{Quality} · {SoulName}" : Quality;
     public int ImageQuality => Source.Quality <= 0 ? 1 : Source.Quality;
@@ -607,31 +613,29 @@ public sealed class LegendaryItemRowViewModel
     public string Strain => Source.Strain?.ToString("N2", CultureInfo.CurrentCulture) ?? UiText.Unknown;
     public string PvPFameGained => Source.PvPFameGained?.ToString("N0", CultureInfo.CurrentCulture) ?? UiText.Unknown;
     public string AttunementSpent => Source.AttunementSpent?.ToString("N0", CultureInfo.CurrentCulture) ?? UiText.Unknown;
-    public string TraitsSummary => Traits.Count == 0 ? "No traits" : string.Join("; ", Traits.Select(trait => $"{trait.Value} {trait.Name}"));
+    public string TraitsSummary => Traits.Count == 0 ? AppText.Get("awakened.details.noTraitsShort") : string.Join("; ", Traits.Select(trait => $"{trait.Value} {trait.Name}"));
     public bool HasTraits => Traits.Count > 0;
-    public string Location => string.IsNullOrWhiteSpace(Source.LocationName) ? UiText.Unknown : Source.LocationName;
+    public string Location => string.IsNullOrWhiteSpace(Source.LocationName) ? UiText.Unknown : AppText.Texts.Place(Source.LocationName);
     public bool HasListing => Listing is not null;
     public bool IsSold => Listing?.Sold == true;
     public bool IsCanceled => Listing?.Canceled == true;
     public bool IsActiveListing => HasListing && !IsSold && !IsCanceled;
     public bool CanChangeSold => HasListing && !IsCanceled;
-    public string SaleState => Listing is null ? UiText.None : IsSold ? "Sold" : IsCanceled ? "Canceled" : "Active";
+    public string SaleState => Listing is null ? UiText.None : IsSold ? AppText.Get("awakened.status.sold") : IsCanceled ? AppText.Get("awakened.status.canceled") : AppText.Get("awakened.status.active");
     public string SaleStatusSummary => Listing is null
-        ? "This item is not currently listed on AFM."
+        ? AppText.Get("awakened.listing.none")
         : IsSold
-            ? "This listing is marked as sold and is no longer active."
+            ? AppText.Get("awakened.listing.sold")
             : IsCanceled
-                ? "This listing was canceled and is no longer active."
-                : "This listing is live on AFM and can receive price updates.";
+                ? AppText.Get("awakened.listing.canceled")
+                : AppText.Get("awakened.listing.live");
     public string SaleActionText => !HasListing
-        ? "List for sale"
+        ? AppText.Get("awakened.action.list")
         : IsActiveListing
-            ? "Update price"
-            : "Relist item";
+            ? AppText.Get("awakened.action.updatePrice")
+            : AppText.Get("awakened.action.relist");
     public bool HasSellOrders => SellOrders.Count > 0;
-    public string SellOrdersHeading => SellOrders.Count == 1
-        ? "Order history · 1 order"
-        : $"Order history · {SellOrders.Count:N0} orders";
+    public string SellOrdersHeading => AppText.Get("awakened.details.orders", ("count", SellOrders.Count));
     public string LatestPrice => Listing is null ? UiText.None : FormatPrice(Listing.LatestPriceSilver);
     public string LastListed => Listing is { } listing
         ? UiFormat.LocalDateTime(listing.LastListedAt.UtcDateTime)
@@ -649,11 +653,11 @@ public sealed class LegendaryItemRowViewModel
         && LegendaryRatingValue is not null
         && !string.IsNullOrWhiteSpace(Source.ItemUniqueName);
 
-    private static string FormatPrice(string value)
+    internal static string FormatPrice(string value)
     {
         return long.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out var price)
-            ? $"{price.ToString("N0", CultureInfo.CurrentCulture)} silver"
-            : $"{value} silver";
+            ? AppText.Get("awakened.details.silver", ("amount", UiFormat.Whole(price)))
+            : AppText.Get("awakened.details.silver", ("amount", value));
     }
 }
 
@@ -667,23 +671,21 @@ public sealed partial class LegendarySellOrderRowViewModel
 
     public LegendarySellOrder Source { get; }
     public bool IsLatest { get; }
-    public string OrderLabel => IsLatest ? "Latest order" : "Previous order";
+    public string OrderLabel => IsLatest ? AppText.Get("awakened.details.latestOrder") : AppText.Get("awakened.details.previousOrder");
     public string ListedAt => UiFormat.LocalDateTime(Source.CreatedAt.UtcDateTime);
-    public string Price => long.TryParse(Source.PriceSilver, NumberStyles.None, CultureInfo.InvariantCulture, out var price)
-        ? $"{price.ToString("N0", CultureInfo.CurrentCulture)} silver"
-        : $"{Source.PriceSilver} silver";
+    public string Price => LegendaryItemRowViewModel.FormatPrice(Source.PriceSilver);
     public string Contact => string.IsNullOrWhiteSpace(Source.DiscordUsername)
         ? Source.InGameName
-        : $"{Source.InGameName} · Discord: {Source.DiscordUsername}";
+        : AppText.Get("awakened.details.contactDiscord", ("name", Source.InGameName), ("discord", Source.DiscordUsername));
     public string DiscordStatus => Source.Discord.Status switch
     {
-        "posted" => "Posted to Discord",
-        "not_linked" => "Discord not linked",
-        "not_member" => "Not in AFM Discord",
-        "rate_limited" => "Discord rate-limited",
-        "failed" => "Discord post failed",
-        "pending" => "Discord post pending",
-        _ => "Discord unavailable"
+        "posted" => AppText.Get("awakened.discord.posted"),
+        "not_linked" => AppText.Get("awakened.discord.notLinked"),
+        "not_member" => AppText.Get("awakened.discord.notMember"),
+        "rate_limited" => AppText.Get("awakened.discord.rateLimited"),
+        "failed" => AppText.Get("awakened.discord.failed"),
+        "pending" => AppText.Get("awakened.discord.pending"),
+        _ => AppText.Get("awakened.discord.unavailable")
     };
     public string? MessageUrl => Source.Discord.MessageUrl;
     public bool HasDiscordPost => !string.IsNullOrWhiteSpace(MessageUrl);
@@ -699,13 +701,13 @@ public sealed class LegendaryTraitRowViewModel
         LegendaryCalculatedValue calculatedValue)
     {
         Id = source.TraitId;
-        Name = string.IsNullOrWhiteSpace(definition?.UsName) ? source.TraitId : definition.UsName;
+        Name = string.IsNullOrWhiteSpace(definition?.Name) ? source.TraitId : definition.Name;
         Value = FormatDisplayValue(calculatedValue.FormattedText);
         RollPercentage = calculatedValue.RollPercentage;
         Rarity = definition?.Rarity.ToLowerInvariant() switch
         {
-            "common" => "Common",
-            "uncommon" => "Uncommon",
+            "common" => AppText.Get("awakened.rarity.common"),
+            "uncommon" => AppText.Get("awakened.rarity.uncommon"),
             _ => string.Empty
         };
     }

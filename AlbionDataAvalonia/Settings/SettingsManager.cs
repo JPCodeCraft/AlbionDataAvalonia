@@ -26,6 +26,27 @@ public class SettingsManager
         this.windowsStartupService = windowsStartupService;
     }
 
+    /// <summary>
+    /// The saved language alone. The tray menu is built before the settings load, which can wait for the network.
+    /// </summary>
+    public static (string App, string ItemNames) ReadSavedLanguages()
+    {
+        try
+        {
+            var path = Path.Combine(AppData.LocalPath, "UserSettings.json");
+            if (!File.Exists(path)) return ("", "");
+            using var document = JsonDocument.Parse(File.ReadAllText(path));
+            return (Read(nameof(UserSettings.Language)), Read(nameof(UserSettings.ItemNamesLanguage)));
+
+            string Read(string name) => document.RootElement.TryGetProperty(name, out var language) ? language.GetString() ?? "" : "";
+        }
+        catch (Exception ex)
+        {
+            Log.Warning(ex, "Could not read the saved language; following the computer's.");
+            return ("", "");
+        }
+    }
+
     public async Task InitializeSettings()
     {
         LoadUserSettings();
@@ -95,6 +116,10 @@ public class SettingsManager
             return false;
         }
 
+        // Before there could be several streamer views, one set of settings stood for the only window.
+        var hasStreamerViews = HasJsonProperty(json, nameof(UserSettings.StreamerViews));
+        if (!hasStreamerViews) settings.StreamerViews = [StreamerViewSettings.FromSingleWindow(json)];
+
         UserSettings.UpdateFrom(settings);
 
         if (!hasStartupWindowMode)
@@ -104,7 +129,7 @@ public class SettingsManager
                 : StartupWindowMode.ShowMainWindow;
         }
 
-        return !hasStartupWindowMode;
+        return !hasStartupWindowMode || !hasStreamerViews;
     }
 
     private static bool HasJsonProperty(string json, string propertyName)

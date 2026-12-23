@@ -1,5 +1,6 @@
 using AlbionDataAvalonia.Activity;
 using AlbionDataAvalonia.Activity.Models;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Ui;
 using CommunityToolkit.Mvvm.ComponentModel;
 using System;
@@ -16,15 +17,19 @@ public partial class ActivityFilterState : ObservableObject
     private bool changingVisibility;
 
     public IReadOnlyList<Option<ActivityScope>> ScopeOptions { get; } =
-        [new(ActivityScope.Personal, "Personal"), new(ActivityScope.Party, "Party")];
+        [new(ActivityScope.Personal, AppText.Get("activity.scope.personal")), new(ActivityScope.Party, AppText.Get("activity.scope.party"))];
+    // Everyone adds the pickups the game shows of strangers nearby (gathering stays yours and your party's), so over a
+    // long period it comes to far more than a party's take.
     public IReadOnlyList<Option<ActivityScope>> LootScopeOptions { get; } =
-        [new(ActivityScope.Personal, "Personal"), new(ActivityScope.Party, "Party"), new(ActivityScope.AllObserved, "Everyone")];
+        [new(ActivityScope.Personal, AppText.Get("activity.scope.personal"), AppText.Get("activity.scope.personalTip")),
+         new(ActivityScope.Party, AppText.Get("activity.scope.party"), AppText.Get("activity.scope.partyTip")),
+         new(ActivityScope.AllObserved, AppText.Get("activity.scope.everyone"), AppText.Get("activity.scope.everyoneTip"))];
     // Gathering includes fishing and older saves' mixed totals, as the Gathered totals do.
     public IReadOnlyList<Option<ActivityItemSources>> ItemSourceOptions { get; } =
-        [new(ActivityItemSources.All, "All items"), new(ActivityItemSources.Loot, "Loot"),
-         new(ActivityItemSources.Gathering | ActivityItemSources.Fishing | ActivityItemSources.LegacyMixed, "Gathering")];
+        [new(ActivityItemSources.All, AppText.Get("activity.items.all")), new(ActivityItemSources.Loot, AppText.Get("activity.items.loot")),
+         new(ActivityItemSources.Gathering | ActivityItemSources.Fishing | ActivityItemSources.LegacyMixed, AppText.Get("activity.items.gathering"))];
 
-    [ObservableProperty] private Option<ActivityScope> selectedScope = new(ActivityScope.Personal, "Personal");
+    [ObservableProperty] private Option<ActivityScope> selectedScope = new(ActivityScope.Personal, AppText.Get("activity.scope.personal"));
     [ObservableProperty] private bool showAllActivities = true;
     // Gathering covers fishing too; the chart and timeline never split them.
     [ObservableProperty] private bool showGathering;
@@ -37,6 +42,9 @@ public partial class ActivityFilterState : ObservableObject
     public event Action? CategoriesChanged;
 
     public ActivityScope Scope => SelectedScope.Value;
+
+    /// <summary>The loot scope for the page's scope. The lists give the same scopes different tips, so their options differ.</summary>
+    internal Option<ActivityScope> LootScopeFor(Option<ActivityScope> scope) => UiOptions.Find(LootScopeOptions, scope.Value);
 
     public ActivityCategories VisibleCategories => ShowAllActivities ? ActivityCategories.All :
         (ShowGathering ? ActivityCategories.Gathering | ActivityCategories.Fishing : ActivityCategories.None)

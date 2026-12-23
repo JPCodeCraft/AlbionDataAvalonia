@@ -11,6 +11,9 @@ namespace AlbionDataAvalonia.Activity;
 
 public sealed record ActivityPlaySessionHeader(ActivityPlaySession PlaySession, IReadOnlyList<ActivitySession> Runs);
 
+/// <summary>A deleted run and the time it had, which comes off its play session.</summary>
+internal sealed record DeletedRun(Guid Id, Guid? PlaySessionId, double Seconds);
+
 public sealed partial class ActivityPersistence
 {
     // Play sessions interrupted by the app stopping or the game closing. The same character back within
@@ -35,6 +38,26 @@ public sealed partial class ActivityPersistence
             return new ActivityPlaySessionHeader(playSession, runs);
         }, cancellationToken);
 
+    /// <summary>
+    /// A character's saved play sessions that end after a time, for the length of a period such as today. Like History,
+    /// it leaves out sessions without runs.
+    /// </summary>
+    public Task<IReadOnlyList<ActivityPlaySession>> GetPlaySessionsSinceAsync(ActivityOwner owner, DateTime fromUtc,
+        CancellationToken cancellationToken = default) => ReadAsync<IReadOnlyList<ActivityPlaySession>>(async ct =>
+        {
+            var pending = CapturePendingRead().Accepted.OfType<PlaySessionCommand>().Select(x => x.Value).ToArray();
+            await using var context = contextFactory();
+            var query = context.ActivityPlaySessions.AsNoTracking().Where(x => x.Server == owner.Server &&
+                (x.EndedAtUtc ?? x.LastActivityAtUtc) > fromUtc && context.ActivitySessions.Any(s => s.PlaySessionId == x.Id));
+            query = owner.CharacterId.Length > 0 ? query.Where(x => x.CharacterId == owner.CharacterId) : query.Where(x => x.CharacterName == owner.CharacterName);
+            var result = await query.ToDictionaryAsync(x => x.Id, ct);
+            // A session that just ended may still be waiting to be saved.
+            foreach (var value in pending)
+                if (value.Server == owner.Server && (owner.CharacterId.Length > 0 ? value.CharacterId == owner.CharacterId : value.CharacterName == owner.CharacterName) &&
+                    (!result.TryGetValue(value.Id, out var saved) || value.Revision > saved.Revision)) result[value.Id] = value;
+            return result.Values.ToArray();
+        }, cancellationToken);
+
     /// <summary>Takes this character's interrupted play session when it is back within the idle limit.</summary>
     internal ActivityPlaySession? TakeRecentPlaySession(ActivityOwner owner, DateTime nowUtc)
     {
@@ -56,6 +79,20 @@ public sealed partial class ActivityPersistence
         {
             recentPlaySessions.RemoveAll(x => x.Id == playSession.Id);
             recentPlaySessions.Add(playSession);
+        }
+    }
+
+    // After a deletion, an interrupted play session continues as what is left of it, or not at all when it is gone (null).
+    private void UpdateRecentPlaySessions(IReadOnlyDictionary<Guid, ActivityPlaySession?> refreshed)
+    {
+        lock (recentPlaySessions)
+        {
+            for (var index = recentPlaySessions.Count - 1; index >= 0; index--)
+            {
+                if (!refreshed.TryGetValue(recentPlaySessions[index].Id, out var left)) continue;
+                if (left is null) recentPlaySessions.RemoveAt(index);
+                else recentPlaySessions[index] = left;
+            }
         }
     }
 
@@ -207,27 +244,34 @@ public sealed partial class ActivityPersistence
         context.ChangeTracker.Clear();
     }
 
-    // After runs are deleted, closed play sessions take their bounds from the runs left,
-    // and a play session left without runs is removed. The open one belongs to the tracker.
-    private static async Task RefreshPlaySessionsAsync(LocalContext context, IEnumerable<Guid> playSessionIds,
-        CommittedChanges changes, CancellationToken cancellationToken)
+    private static async Task<DeletedRun[]> ReadRunsToDeleteAsync(IQueryable<ActivitySession> runs, CancellationToken cancellationToken) =>
+        (await runs.AsNoTracking().ToArrayAsync(cancellationToken))
+            .Select(x => new DeletedRun(x.Id, x.PlaySessionId, ActivityProjection.GetDurationSeconds(x))).ToArray();
+
+    // After runs are deleted, closed play sessions lose their time and take their bounds from the runs left,
+    // and a play session left without runs is removed (null in the result). The open one belongs to the tracker.
+    private static async Task<IReadOnlyDictionary<Guid, ActivityPlaySession?>> RefreshPlaySessionsAsync(LocalContext context,
+        IEnumerable<DeletedRun> deletedRuns, CommittedChanges changes, CancellationToken cancellationToken)
     {
-        foreach (var id in playSessionIds.Distinct().ToArray())
+        var refreshed = new Dictionary<Guid, ActivityPlaySession?>();
+        foreach (var deleted in deletedRuns.Where(x => x.PlaySessionId is not null).GroupBy(x => x.PlaySessionId!.Value))
         {
-            var playSession = await context.ActivityPlaySessions.FindAsync([id], cancellationToken);
+            var playSession = await context.ActivityPlaySessions.FindAsync([deleted.Key], cancellationToken);
             if (playSession is null || playSession.State == ActivityState.Open) continue;
-            var runs = await context.ActivitySessions.AsNoTracking().Where(x => x.PlaySessionId == id).ToArrayAsync(cancellationToken);
-            if (runs.Length == 0) { context.ActivityPlaySessions.Remove(playSession); continue; }
-            context.Entry(playSession).CurrentValues.SetValues(playSession with
+            var runs = await context.ActivitySessions.AsNoTracking().Where(x => x.PlaySessionId == deleted.Key).ToArrayAsync(cancellationToken);
+            if (runs.Length == 0)
             {
-                Revision = playSession.Revision + 1,
-                StartedAtUtc = runs.Min(x => x.StartedAtUtc),
-                EndedAtUtc = runs.Max(x => x.ClosedAtUtc ?? x.LastObservedAtUtc),
-                LastActivityAtUtc = runs.Max(x => x.LastRelevantAtUtc)
-            });
+                context.ActivityPlaySessions.Remove(playSession);
+                refreshed[deleted.Key] = null;
+                continue;
+            }
+            var left = ActivityPlaySessionProjection.WithoutRuns(playSession, runs, deleted.Sum(x => x.Seconds));
+            context.Entry(playSession).CurrentValues.SetValues(left);
+            refreshed[deleted.Key] = left;
         }
         changes.Include(context);
         await context.SaveChangesAsync(cancellationToken);
+        return refreshed;
     }
 
     private async Task ExecuteDeletePlaySessionAsync(DeletePlaySessionCommand command, CancellationToken cancellationToken)
@@ -235,7 +279,8 @@ public sealed partial class ActivityPersistence
         await using var context = contextFactory();
         await using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
         var changes = new CommittedChanges();
-        var runIds = await context.ActivitySessions.Where(x => x.PlaySessionId == command.Id).Select(x => x.Id).ToArrayAsync(cancellationToken);
+        var runs = await ReadRunsToDeleteAsync(context.ActivitySessions.Where(x => x.PlaySessionId == command.Id), cancellationToken);
+        var runIds = runs.Select(x => x.Id).ToArray();
         changes.PlaySessions.Add(command.Id);
         foreach (var id in runIds) changes.Sessions.Add(id);
         changes.Items = await context.ActivityEvents.AnyAsync(x => x.SessionId != null && runIds.Contains(x.SessionId.Value) &&
@@ -249,10 +294,12 @@ public sealed partial class ActivityPersistence
             foreach (var id in runIds) deletedSessions.Add(id);
             Interlocked.Increment(ref readVersion);
         }
+        // The character's return must not bring the deleted play session back.
+        UpdateRecentPlaySessions(new Dictionary<Guid, ActivityPlaySession?> { [command.Id] = null });
         NotifyCommitted(changes);
-        foreach (var id in runIds)
+        foreach (var run in runs)
         {
-            try { SessionDeleted?.Invoke(id); } catch { }
+            try { SessionDeleted?.Invoke(run); } catch { }
         }
     }
 

@@ -4,8 +4,8 @@
         xmlns:views="clr-namespace:AlbionDataAvalonia.Views"
         x:Class="AlbionDataAvalonia.Views.ActivityStreamerWindow"
         x:DataType="vm:ActivityStreamerViewModel"
-        Title="AFM Streamer" Icon="/Assets/logo.ico"
-        Width="330" MinWidth="220" SizeToContent="Height" CanResize="True"
+        Title="{Binding WindowTitle}" Icon="/Assets/logo.ico"
+        Width="330" MinWidth="90" SizeToContent="Height" CanResize="True"
         WindowStartupLocation="CenterScreen"
         Classes="AppPage UiStreamerBackdrop" Classes.ChromaKey="{Binding UseChromaKey}">
     <views:ActivityStreamerView />

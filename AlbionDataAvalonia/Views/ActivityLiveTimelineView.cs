@@ -1,3 +1,4 @@
+using AlbionDataAvalonia.Localization;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -61,20 +62,21 @@ public sealed class ActivityLiveTimelineView : UserControl
     };
     private readonly SegmentedSelector mode = new()
     {
-        ItemsSource = new[] { new Option<ActivityTimelineChartMode>(ActivityTimelineChartMode.Combat, "Combat"),
-            new(ActivityTimelineChartMode.Gathering, "Gathering"), new(ActivityTimelineChartMode.Fame, "Fame") },
+        ItemsSource = new[] { new Option<ActivityTimelineChartMode>(ActivityTimelineChartMode.Combat, AppText.Get("chart.mode.combat")),
+            new(ActivityTimelineChartMode.Gathering, AppText.Get("chart.mode.gathering")), new(ActivityTimelineChartMode.Fame, AppText.Get("chart.mode.fame")) },
         SelectedIndex = 0
     };
     private readonly SegmentedSelector direction = new()
     {
-        ItemsSource = new[] { new Option<bool>(false, "Dealt"), new Option<bool>(true, "Received") },
+        ItemsSource = new[] { new Option<bool>(false, AppText.Get("chart.dealt")), new Option<bool>(true, AppText.Get("chart.received")) },
         SelectedIndex = 0
     };
     private readonly ComboBox window = new()
     {
         Name = "ActivityTimelineWindow",
-        ItemsSource = new[] { new Option<int>(5, "5 min"), new Option<int>(15, "15 min"),
-            new Option<int>(30, "30 min"), new Option<int>(60, "1 h"), new Option<int>(120, "2 h") },
+        ItemsSource = new[] { 5, 15, 30, 60, 120 }.Select(minutes => new Option<int>(minutes, minutes < 60
+            ? AppText.Get("chart.minutes", ("count", minutes))
+            : AppText.Get("chart.hours", ("count", minutes / 60)))).ToArray(),
         SelectedIndex = 0,
         Width = 108,
         Height = 32,
@@ -95,9 +97,9 @@ public sealed class ActivityLiveTimelineView : UserControl
     private readonly Stopwatch sinceSnapshot = new();
     private readonly Stopwatch replayClock = new();
     private readonly Stopwatch sinceReplayRequest = new();
-    private readonly Button playReplay = ReplayButton("Replay", "ActivityReplayPlay");
-    private readonly Button overviewReplay = ReplayButton("Overview", "ActivityReplayOverview");
-    private readonly Button restartReplay = ReplayButton("Restart", "ActivityReplayRestart");
+    private readonly Button playReplay = ReplayButton(AppText.Get("chart.replay"), "ActivityReplayPlay");
+    private readonly Button overviewReplay = ReplayButton(AppText.Get("chart.overview"), "ActivityReplayOverview");
+    private readonly Button restartReplay = ReplayButton(AppText.Get("chart.restart"), "ActivityReplayRestart");
     private readonly ComboBox replaySpeedSelector = new()
     {
         Name = "ActivityReplaySpeed",
@@ -109,9 +111,9 @@ public sealed class ActivityLiveTimelineView : UserControl
     };
     private readonly Slider replaySeek = new() { Name = "ActivityReplaySeek", Minimum = 0, Maximum = 1, IsEnabled = false, MinWidth = 120 };
     private readonly TextBlock replayPosition = new() { Classes = { "UiLabel" }, VerticalAlignment = VerticalAlignment.Center, MinWidth = 105, TextAlignment = TextAlignment.Right };
-    private readonly Grid replaySeekRow = new() { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 10 };
-    private readonly StackPanel replayControls = new() { Spacing = 5, IsVisible = false };
-    private readonly Grid heading = new() { ColumnDefinitions = new ColumnDefinitions("*,Auto") };
+    private readonly Grid replaySeekRow = new() { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 10, IsVisible = false };
+    private readonly WrapPanel replayActions = new() { IsVisible = false };
+    private readonly ActionRow heading = new() { Spacing = 0 };
     private readonly Border frame = new() { Classes = { "UiCard" } };
     private ActivityLiveTimelineSnapshot? latest;
     private ActivityLiveTimelineSnapshot? replayFrame;
@@ -151,7 +153,7 @@ public sealed class ActivityLiveTimelineView : UserControl
         {
             if (window.SelectedItem is Option<int> option) SetCurrentValue(WindowMinutesProperty, option.Value);
         };
-        ToolTip.SetTip(window, "Chart time range");
+        ToolTip.SetTip(window, AppText.Get("chart.rangeTip"));
         playReplay.Click += (_, _) => ToggleReplay();
         overviewReplay.Click += (_, _) => ResetReplay();
         restartReplay.Click += (_, _) => StartReplay();
@@ -161,7 +163,7 @@ public sealed class ActivityLiveTimelineView : UserControl
             replaySpeed = (replaySpeedSelector.SelectedItem as Option<double>)?.Value ?? 1;
             UpdateReplayClock();
         };
-        ToolTip.SetTip(replaySpeedSelector, "Playback speed");
+        ToolTip.SetTip(replaySpeedSelector, AppText.Get("chart.speedTip"));
         replaySeek.PropertyChanged += (_, change) =>
         {
             if (change.Property != Slider.ValueProperty || updatingReplayPosition || !replayMode || latest == null) return;
@@ -179,7 +181,6 @@ public sealed class ActivityLiveTimelineView : UserControl
         replaySeek.AddHandler(PointerReleasedEvent, (_, _) => FinishSeeking(), RoutingStrategies.Bubble, handledEventsToo: true);
         replaySeek.PointerCaptureLost += (_, _) => FinishSeeking();
         replaySeek.KeyUp += (_, _) => RequestReplayWindow(true);
-        var replayActions = new WrapPanel { Orientation = Orientation.Horizontal };
         replayActions.Children.Add(playReplay);
         replayActions.Children.Add(overviewReplay);
         replayActions.Children.Add(restartReplay);
@@ -187,26 +188,25 @@ public sealed class ActivityLiveTimelineView : UserControl
         replaySeekRow.Children.Add(replaySeek);
         replaySeekRow.Children.Add(replayPosition);
         Grid.SetColumn(replayPosition, 1);
-        replayControls.Children.Add(replayActions);
-        replayControls.Children.Add(replaySeekRow);
         var headingContent = new WrapPanel { Orientation = Orientation.Horizontal };
         headingContent.Children.Add(new StackPanel
         {
             Spacing = 3,
             Margin = new Thickness(0, 0, 24, 8),
-            Width = 160,
+            Width = 190,
             Children = { titleText, stateText }
         });
         var actions = new WrapPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
         mode.Margin = new Thickness(0, 0, 8, 8);
         direction.Margin = new Thickness(0, 0, 12, 8);
         window.Margin = new Thickness(12, 0, 0, 8);
+        replayActions.Margin = new Thickness(0, 0, 0, 8);
         actions.Children.Add(mode);
         actions.Children.Add(direction);
         headingContent.Children.Add(actions);
         heading.Children.Add(headingContent);
-        heading.Children.Add(window);
-        Grid.SetColumn(window, 1);
+        // How much time shows, or the replay, on the right. They move under the heading when there is no room.
+        heading.Children.Add(new WrapPanel { ItemsAlignment = WrapPanelItemsAlignment.End, Children = { replayActions, window } });
 
         // The tooltip shares the chart's host rather than its clipped drawing surface. Keeping
         // the entire overlay out of hit testing lets pointer movement continue through it.
@@ -214,7 +214,7 @@ public sealed class ActivityLiveTimelineView : UserControl
         UiPalette.Bind(tooltipPanel, Border.BorderBrushProperty, "UiBorderStrongBrush");
         tooltipLayer.Children.Add(tooltipPanel);
         var chartHost = new Grid { ClipToBounds = false, Children = { canvas, tooltipLayer } };
-        frame.Child = new StackPanel { Spacing = 6, Children = { heading, replayControls, legends, chartHost } };
+        frame.Child = new StackPanel { Spacing = 6, Children = { heading, replaySeekRow, legends, chartHost } };
         Content = frame;
         canvas.InspectionChanged += ShowTooltip;
         canvas.EncounterSelected += id => { if (OpenEncounterCommand?.CanExecute(id) == true) OpenEncounterCommand.Execute(id); };
@@ -310,7 +310,7 @@ public sealed class ActivityLiveTimelineView : UserControl
         direction.IsVisible = ChartMode == ActivityTimelineChartMode.Combat;
         legends.Children.Clear();
         foreach (var series in canvas.ModeSeries)
-            legends.Children.Add(Legend(series, ChartMode == ActivityTimelineChartMode.Gathering ? " / sec" : ""));
+            legends.Children.Add(Legend(series, ChartMode == ActivityTimelineChartMode.Gathering ? AppText.Get("chart.perSecond", ("label", series.Label)) : series.Label));
         RefreshDisplay();
     }
 
@@ -486,8 +486,9 @@ public sealed class ActivityLiveTimelineView : UserControl
             foreach (var entry in entries.Take(TooltipEntriesShown)) rows.Children.Add(TooltipEntry(entry));
             content.Children.Add(rows);
             if (entries.Count > TooltipEntriesShown)
-                content.Children.Add(TooltipLine("and " + UiFormat.Count(entries.Count - TooltipEntriesShown,
-                    entries[0].Icon == ActivityTooltipIcon.Mob ? "more mob" : "more item"), true));
+                content.Children.Add(TooltipLine(entries[0].Icon == ActivityTooltipIcon.Mob
+                    ? AppText.Get("chart.moreMobs", ("count", entries.Count - TooltipEntriesShown))
+                    : AppText.Get("chart.moreItems", ("count", entries.Count - TooltipEntriesShown)), true));
         }
         foreach (var line in tooltip.Lines) content.Children.Add(TooltipLine(line, entries.Count > 0));
         tooltipPanel.Child = content;
@@ -519,7 +520,7 @@ public sealed class ActivityLiveTimelineView : UserControl
         }
         var name = new TextBlock
         {
-            Text = mob ? entry.Name : $"{entry.Name}{(entry.Quality > 1 ? $" ({ItemQuality.Format(entry.Quality)})" : "")} ×{UiFormat.Whole(entry.Count)}",
+            Text = mob ? entry.Name : $"{entry.Name}{(entry.Quality > 1 ? $" ({UiText.Quality(entry.Quality)})" : "")} ×{UiFormat.Whole(entry.Count)}",
             FontSize = ChartDrawing.TooltipLineSize,
             TextTrimming = TextTrimming.CharacterEllipsis,
             VerticalAlignment = VerticalAlignment.Center
@@ -561,18 +562,18 @@ public sealed class ActivityLiveTimelineView : UserControl
         canvas.IsReplay = replayMode;
         canvas.InvalidateVisual();
         window.IsVisible = IsRolling && ShowWindowSelector || replayMode && ShowReplayControls;
-        replayControls.IsVisible = ShowReplayControls && !IsRolling;
+        replayActions.IsVisible = ShowReplayControls && !IsRolling;
         playReplay.IsEnabled = CanReplay;
         overviewReplay.IsVisible = replayMode;
         overviewReplay.IsEnabled = replayMode;
         restartReplay.IsVisible = replayMode;
         restartReplay.IsEnabled = replayMode && CanReplay;
-        replaySeekRow.IsVisible = replayMode;
+        replaySeekRow.IsVisible = replayMode && replayActions.IsVisible;
         replaySpeedSelector.IsEnabled = CanReplay;
         replaySeek.IsEnabled = replayMode && CanReplay;
         var cursor = replayMode ? ReplayCursorUtc() : latest?.WindowStartUtc ?? default;
         var finished = replayMode && cursor >= latest!.WindowEndUtc;
-        playReplay.Content = !replayMode || finished ? "Replay" : replayPlaying ? "Pause" : "Play";
+        playReplay.Content = !replayMode || finished ? AppText.Get("chart.replay") : replayPlaying ? AppText.Get("chart.pause") : AppText.Get("chart.play");
         updatingReplayPosition = true;
         try
         {
@@ -583,21 +584,26 @@ public sealed class ActivityLiveTimelineView : UserControl
             replayPosition.Text = UiFormat.Duration(elapsed) + " / " + UiFormat.Duration(total);
         }
         finally { updatingReplayPosition = false; }
-        var windowTitle = WindowMinutes switch { 60 => "Last hour", 120 => "Last 2 hours", _ => $"Last {WindowMinutes} minutes" };
-        titleText.Text = replayMode ? "Session replay" : string.IsNullOrWhiteSpace(Title) ? IsRolling ? windowTitle : "Activity over time" : Title;
-        stateText.Text = latest?.HasContext != true ? "Waiting for activity" : IsRolling
-            ? "Live"
-            : replayMode ? $"{UiFormat.LocalTime(cursor)} · " + (finished ? "Finished" : replayPlaying ? "Playing" : "Paused")
+        var windowTitle = WindowMinutes switch
+        {
+            60 => AppText.Get("chart.title.lastHour"),
+            120 => AppText.Get("chart.title.lastHours", ("count", 2)),
+            _ => AppText.Get("chart.title.lastMinutes", ("count", WindowMinutes))
+        };
+        titleText.Text = replayMode ? AppText.Get("chart.title.replay") : string.IsNullOrWhiteSpace(Title) ? IsRolling ? windowTitle : AppText.Get("chart.title.history") : Title;
+        stateText.Text = latest?.HasContext != true ? AppText.Get("chart.state.waiting") : IsRolling
+            ? AppText.Get("chart.state.live")
+            : replayMode ? $"{UiFormat.LocalTime(cursor)} · " + (finished ? AppText.Get("chart.state.finished") : replayPlaying ? AppText.Get("chart.state.playing") : AppText.Get("chart.state.paused"))
             : $"{UiFormat.LocalTime(latest.WindowStartUtc)} – {UiFormat.LocalTime(latest.WindowEndUtc)}";
-        if (latest?.IsPartial == true && IsRolling) stateText.Text += " · Some activity missing";
+        if (latest?.IsPartial == true && IsRolling) stateText.Text += UiText.Separator + AppText.Get("chart.state.missing");
         var warnings = new List<string>();
-        if (latest?.IsPartial == true) warnings.Add("Some activity may be missing.");
-        if (latest?.IsTruncated == true) warnings.Add("Some events are hidden when the chart is busy.");
+        if (latest?.IsPartial == true) warnings.Add(AppText.Get("chart.partial"));
+        if (latest?.IsTruncated == true) warnings.Add(AppText.Get("chart.truncated"));
         ToolTip.SetTip(stateText, warnings.Count > 0 ? string.Join("\n", warnings) : null);
     }
 
     // The same legend toggle as the map: a dot in the series color, faded while the series is hidden.
-    private ToggleButton Legend(ActivityLiveTimelineCanvas.Series series, string suffix)
+    private ToggleButton Legend(ActivityLiveTimelineCanvas.Series series, string label)
     {
         var toggle = new ToggleButton
         {
@@ -610,11 +616,11 @@ public sealed class ActivityLiveTimelineView : UserControl
                 Children =
                 {
                     new Ellipse { Width = 8, Height = 8, Fill = UiPalette.Brush(series.Color), VerticalAlignment = VerticalAlignment.Center },
-                    new TextBlock { Text = series.Label + suffix, VerticalAlignment = VerticalAlignment.Center }
+                    new TextBlock { Text = label, VerticalAlignment = VerticalAlignment.Center }
                 }
             }
         };
-        ToolTip.SetTip(toggle, $"Show or hide {series.Label.ToLowerInvariant()}");
+        ToolTip.SetTip(toggle, series.ToggleTip);
         toggle.IsCheckedChanged += (_, _) =>
         {
             if (toggle.IsChecked == true) canvas.HiddenSeries.Remove(series.Label);

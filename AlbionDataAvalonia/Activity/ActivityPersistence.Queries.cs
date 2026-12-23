@@ -1,3 +1,4 @@
+using AFMDataClient.Core.Localization;
 using AlbionDataAvalonia.Activity.Models;
 using AlbionDataAvalonia.DB;
 using Microsoft.EntityFrameworkCore;
@@ -353,10 +354,19 @@ public sealed partial class ActivityPersistence
         if (filter.SessionKind is { } sessionKind)
             query = query.Where(x => x.SessionId != null && context.ActivitySessions.Any(s => s.Id == x.SessionId && s.Kind == sessionKind));
         if (!string.IsNullOrWhiteSpace(filter.Search))
+        {
+            // Names are saved in English, so a search in the player's language also looks for the items and mobs it names.
+            var items = GameNames.Current.FindItems(filter.Search);
+            var mobs = GameNames.Current.FindMobs(filter.Search);
             query = query.Where(x => x.SourceName.Contains(filter.Search) || x.TargetName.Contains(filter.Search) ||
                 x.ItemName.Contains(filter.Search) || (x.ItemUniqueName != null && x.ItemUniqueName.Contains(filter.Search)) ||
+                x.ItemUniqueName != null && EF.Parameter(items).Contains(x.ItemUniqueName) ||
+                x.TargetKind == ActivityActorKind.Mob && EF.Parameter(mobs).Contains(x.TargetName) ||
+                x.SourceKind == ActivityActorKind.Mob && EF.Parameter(mobs).Contains(x.SourceName) ||
+                x.LootSourceKind == "Mob" && EF.Parameter(mobs).Contains(x.LootSourceName) ||
                 x.LootSourceName.Contains(filter.Search) || x.SourceGuild.Contains(filter.Search) || x.SourceAlliance.Contains(filter.Search) ||
                 x.TargetGuild.Contains(filter.Search) || x.TargetAlliance.Contains(filter.Search));
+        }
         // Location, gaps and party changes are context for every scope.
         if (filter.Scope == ActivityScope.Personal)
             query = query.Where(x => x.SourceRelationship == ActorRelationship.Self || x.TargetRelationship == ActorRelationship.Self ||
@@ -611,7 +621,8 @@ public sealed partial class ActivityPersistence
             {
                 x.Amount,
                 Spell = ActivityDatabaseFunctions.JsonLong(x.DetailsJson, "$.SpellIndex"),
-                Other = otherIsTarget ? x.TargetName : x.SourceName
+                Other = otherIsTarget ? x.TargetName : x.SourceName,
+                OtherKind = otherIsTarget ? x.TargetKind : x.SourceKind
             }).FirstAsync(cancellationToken);
             // One row per second keeps the read small; the peaks follow the live meter's rule.
             var seconds = await events.GroupBy(x => (long)(ActivityDatabaseFunctions.JulianDay(x.CapturedAtUtc) * 86400))
@@ -621,7 +632,8 @@ public sealed partial class ActivityPersistence
             // Hits without a spell number, or with none above zero, are auto attacks.
             return new ActivityCombatDetail(
                 spells.GroupBy(x => SpellNumber(x.Spell)).Select(g => new ActivitySpellTotal(g.Key, g.Sum(x => x.Amount), g.Sum(x => x.Hits), g.Max(x => x.Biggest))).ToArray(),
-                biggest.Amount, SpellNumber(biggest.Spell), biggest.Other, peak.Peak5, peak.Peak10);
+                biggest.Amount, SpellNumber(biggest.Spell), biggest.Other, peak.Peak5, peak.Peak10,
+                BiggestOtherIsMob: biggest.OtherKind == ActivityActorKind.Mob);
         }
 
         static int SpellNumber(long? spell) => spell is > 0 and <= int.MaxValue ? (int)spell.Value : 0;

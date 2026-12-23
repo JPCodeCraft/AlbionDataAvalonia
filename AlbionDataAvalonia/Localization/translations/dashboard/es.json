@@ -1,0 +1,50 @@
+{
+  "detecting": "Detectando…",
+  "server": "SERVIDOR",
+  "character": "PERSONAJE",
+  "location": "UBICACIÓN",
+  "premium": {
+    "yes": "Premium",
+    "no": "Sin Premium",
+    "unknown": "Premium desconocido"
+  },
+  "encrypted": {
+    "title": "Las órdenes de mercado están cifradas ahora mismo",
+    "text": "El cliente no puede leer las órdenes de compra y venta, así que no puede subirlas. Lo demás se sigue registrando.",
+    "link": "Novedades en el Discord de AFM"
+  },
+  "unrecognized": {
+    "title": "Zona no reconocida",
+    "text": "Las subidas de mercado se pausan hasta que llegues a una ciudad u otra zona conocida."
+  },
+  "uploads": {
+    "public": "PÚBLICO · AODP",
+    "private": "PRIVADO · AFM",
+    "sinceStart": "subidas desde el inicio",
+    "failed": "Fallidas: {count}",
+    "privateMode": "modo privado activado",
+    "signIn": "Inicia sesión para subir specs, datos de tu isla y órdenes privadas.",
+    "details": "Detalles de las subidas",
+    "offers": "Órdenes de venta",
+    "requests": "Órdenes de compra",
+    "gold": "Historiales del oro",
+    "monthly": "Historiales mensuales",
+    "weekly": "Historiales semanales",
+    "daily": "Historiales diarios",
+    "bandit": "Eventos de bandidos",
+    "festivities": "Festividades",
+    "specs": "Specs",
+    "multipliers": "Multiplicadores globales",
+    "emv": "Valores estimados de mercado",
+    "islands": "Subidas de islas",
+    "islandsHint": "Subidas correctas de datos de islas, parcelas y cosechas desde que se abrió el cliente."
+  },
+  "copyDiagnostics": "Copiar diagnóstico",
+  "copied": "Copiado",
+  "copyFailed": "No se pudo copiar",
+  "copyDiagnosticsHint": "Copia un informe de tu configuración, adaptadores, subidas y avisos recientes para pegarlo en el Discord de AFM. No incluye tu personaje, gremio, correo, dirección IP ni rutas de archivos.",
+  "copying": "Copiando…",
+  "uploading": "Subiendo {running} · {waiting} en cola",
+  "idle": "Sin subidas en curso",
+  "startLater": "Las subidas empiezan en cuanto se te detecte"
+}

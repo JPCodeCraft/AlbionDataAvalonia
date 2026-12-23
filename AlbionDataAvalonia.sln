@@ -21,6 +21,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{D9C0DA2B-43C
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AFMDataClient.Core", "shared\AFMDataClientCore\src\AFMDataClient.Core\AFMDataClient.Core.csproj", "{4E534620-2B54-40CC-9462-27578F6EFDA1}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AlbionDataAvalonia.Tests", "AlbionDataAvalonia.Tests\AlbionDataAvalonia.Tests.csproj", "{C081FB3E-570B-4062-9187-3244342887EB}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -155,6 +157,26 @@ Global
 		{4E534620-2B54-40CC-9462-27578F6EFDA1}.Release|x64.Build.0 = Release|Any CPU
 		{4E534620-2B54-40CC-9462-27578F6EFDA1}.Release|x86.ActiveCfg = Release|Any CPU
 		{4E534620-2B54-40CC-9462-27578F6EFDA1}.Release|x86.Build.0 = Release|Any CPU
+		{C081FB3E-570B-4062-9187-3244342887EB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C081FB3E-570B-4062-9187-3244342887EB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C081FB3E-570B-4062-9187-3244342887EB}.Debug|ARM.ActiveCfg = Debug|Any CPU
+		{C081FB3E-570B-4062-9187-3244342887EB}.Debug|ARM.Build.0 = Debug|Any CPU
+		{C081FB3E-570B-4062-9187-3244342887EB}.Debug|ARM64.ActiveCfg = Debug|Any CPU
+		{C081FB3E-570B-4062-9187-3244342887EB}.Debug|ARM64.Build.0 = Debug|Any CPU
+		{C081FB3E-570B-4062-9187-3244342887EB}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{C081FB3E-570B-4062-9187-3244342887EB}.Debug|x64.Build.0 = Debug|Any CPU
+		{C081FB3E-570B-4062-9187-3244342887EB}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{C081FB3E-570B-4062-9187-3244342887EB}.Debug|x86.Build.0 = Debug|Any CPU
+		{C081FB3E-570B-4062-9187-3244342887EB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C081FB3E-570B-4062-9187-3244342887EB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C081FB3E-570B-4062-9187-3244342887EB}.Release|ARM.ActiveCfg = Release|Any CPU
+		{C081FB3E-570B-4062-9187-3244342887EB}.Release|ARM.Build.0 = Release|Any CPU
+		{C081FB3E-570B-4062-9187-3244342887EB}.Release|ARM64.ActiveCfg = Release|Any CPU
+		{C081FB3E-570B-4062-9187-3244342887EB}.Release|ARM64.Build.0 = Release|Any CPU
+		{C081FB3E-570B-4062-9187-3244342887EB}.Release|x64.ActiveCfg = Release|Any CPU
+		{C081FB3E-570B-4062-9187-3244342887EB}.Release|x64.Build.0 = Release|Any CPU
+		{C081FB3E-570B-4062-9187-3244342887EB}.Release|x86.ActiveCfg = Release|Any CPU
+		{C081FB3E-570B-4062-9187-3244342887EB}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

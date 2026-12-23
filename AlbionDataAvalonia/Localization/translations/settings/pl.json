@@ -1,0 +1,304 @@
+{
+  "general": {
+    "tab": "Ogólne",
+    "language": {
+      "caption": "JĘZYK",
+      "sameComputer": "Jak na tym komputerze: {language}",
+      "restartHint": "Uruchom klienta ponownie, żeby zmienić język na: {language}.",
+      "restart": "Uruchom ponownie"
+    },
+    "updates": {
+      "caption": "AKTUALIZACJE",
+      "channel": "Kanał aktualizacji",
+      "stable": "Stabilny",
+      "beta": "Beta",
+      "stableHint": "Tylko stabilne wersje.",
+      "betaHint": "Wersje beta wychodzą pierwsze i mogą mieć błędy."
+    },
+    "startup": {
+      "caption": "URUCHAMIANIE",
+      "whenStarts": "Po uruchomieniu klienta",
+      "whenStartsHint": "Klient odczytuje dane w każdym trybie.",
+      "showWindow": "Pokaż okno",
+      "minimize": "Zminimalizuj do paska zadań",
+      "hideInTray": "Ukryj w zasobniku",
+      "withWindows": "Uruchamiaj z Windows",
+      "withWindowsHint": "Otwiera AFM Data Client po zalogowaniu do Windows."
+    },
+    "window": {
+      "caption": "PRZYCISKI OKNA",
+      "minimizeToTray": "Minimalizacja ukrywa w zasobniku",
+      "minimizeToTrayHint": "Okno znika z paska zadań. Otworzysz je ponownie ikoną w zasobniku.",
+      "closeToTray": "Zamknięcie ukrywa w zasobniku",
+      "closeToTrayHint": "Klient działa dalej. Zamkniesz go z menu ikony w zasobniku."
+    }
+  },
+  "uploads": {
+    "tab": "Wysyłanie i udostępnianie",
+    "signedOut": "Nie zalogowano. Dane rynkowe trafiają do Albion Online Data Project. Zaloguj się, żeby używać trybu prywatnego, udostępniania i funkcji konta AFM.",
+    "orders": {
+      "caption": "ZLECENIA RYNKOWE",
+      "public": "Publiczne",
+      "publicHint": "Zlecenia kupna i sprzedaży trafiają do Albion Online Data Project, gdzie może ich używać każda strona i każdy arkusz.",
+      "private": "Tryb prywatny",
+      "privateHint": "Zlecenia trafiają tylko do AFM, do twojego flippera i narzędzi cenowych na stronie. Historia rynku, ceny złota, Ataki Bandytów i dzienne premie zostają publiczne."
+    },
+    "sharing": {
+      "caption": "UDOSTĘPNIANIE W TRYBIE PRYWATNYM",
+      "users": "Udostępniaj innym użytkownikom AFM",
+      "usersHint": "Inni użytkownicy AFM mogą korzystać z twoich zleceń we flipperze i narzędziach cenowych. Nie trafiają one do AODP.",
+      "friends": "Udostępniaj znajomym",
+      "friendsHint": "Maksymalnie pięć osób, gdy dodacie się nawzajem. Znajomi: {count} / {max}",
+      "friendInput": "ID użytkownika, e-mail lub nazwa w AFM",
+      "friendInputName": "Znajomy do dodania",
+      "add": "Dodaj",
+      "remove": "Usuń z udostępniania",
+      "yourId": "Znajomi dodają cię przez twoje ID",
+      "copyId": "Kopiuj swoje ID użytkownika",
+      "turnOffNote": "Wyłączenie zatrzymuje nowe udostępnianie. Udostępnione już podsumowania wygasają w ciągu dwóch dni.",
+      "status": {
+        "signIn": "Zaloguj się, żeby zarządzać prywatnym udostępnianiem.",
+        "limit": "{max, plural, one {Możesz udostępniać maksymalnie # znajomemu.} few {Możesz udostępniać maksymalnie # znajomym.} many {Możesz udostępniać maksymalnie # znajomym.} other {Możesz udostępniać maksymalnie # znajomym.}}",
+        "saving": "Zapisywanie listy…",
+        "saveFailed": "Nie udało się zapisać listy znajomych. Spróbuj ponownie za chwilę.",
+        "saved": "Zaktualizowano listę.",
+        "loadFailed": "Nie udało się wczytać ustawień prywatnego udostępniania.",
+        "loaded": "Wczytano ustawienia prywatnego udostępniania.",
+        "notAdded": "{count, plural, one {Nie udało się dodać: {entries}. Sprawdź ID użytkownika, e-mail lub nazwę w AFM. Jeśli wpis jest niejednoznaczny, użyj e-maila.} few {Nie udało się dodać: {entries}. Sprawdź ID użytkowników, e-maile lub nazwy w AFM. Przy niejednoznacznych wpisach użyj e-maila.} many {Nie udało się dodać: {entries}. Sprawdź ID użytkowników, e-maile lub nazwy w AFM. Przy niejednoznacznych wpisach użyj e-maila.} other {Nie udało się dodać: {entries}. Sprawdź ID użytkowników, e-maile lub nazwy w AFM. Przy niejednoznacznych wpisach użyj e-maila.}}"
+      }
+    },
+    "account": {
+      "caption": "KONTO AFM",
+      "specs": "Wysyłaj specjalizacje postaci",
+      "specsHint": "Twoje specjalizacje pojawiają się na stronie AFM.",
+      "island": "Tracker wysp",
+      "islandHint": "Śledzi działki na wyspie i zbiory dla twojego konta AFM. Po ponownym włączeniu wyjdź z wyspy i wejdź na nią jeszcze raz."
+    },
+    "speed": {
+      "caption": "SZYBKOŚĆ WYSYŁANIA",
+      "parallelUploads": "Równoległe wysyłanie",
+      "parallelUploadsHint": "Więcej wysyłań naraz szybciej opróżnia kolejkę, ale mocniej obciąża procesor obliczeniami proof-of-work, których wymaga każde z nich."
+    }
+  },
+  "trackers": {
+    "tab": "Śledzenie",
+    "activity": {
+      "caption": "AKTYWNOŚĆ",
+      "record": "Zapisuj aktywność",
+      "recordHint": "Zapisuje walkę, zbieractwo, łowienie ryb i łupy w lokalnych sesjach.",
+      "decimals": "Miejsca dziesiętne w skrótach liczb",
+      "decimalsHint": "Srebro, Sława, obrażenia i liczba przedmiotów w Aktywności, np. {example}. Setki mają o jedno mniej: {hundredsExample}.",
+      "sessions": "Jak działają sesje",
+      "sessionsText": "Walka, zbieractwo, łowienie ryb i łupy zapisują się razem w lokalnych sesjach. Sesja zaczyna się, gdy wychodzisz z miasta, Rest, miasta portalowego lub kryjówki do otwartego świata, lochu albo Mgieł, albo gdy klikniesz Zacznij sesję na stronie Aktywność. Nic, co robisz w mieście, jej nie zaczyna. Jej czas płynie, dopóki nie klikniesz Zakończ sesję, nie zmienisz postaci, nie wyłączysz zapisu albo nie przestaniesz się ruszać na 30 minut. Wyjście z gry lub zamknięcie aplikacji wstrzymuje sesję, a powrót w ciągu 30 minut ją wznawia. Każdy loch, wizyta w Mgłach albo odcinek otwartego świata to wyprawa w tej sesji, liczona od wejścia. Zapisy zostają, dopóki nie usuniesz ich w Ustawienia › Dane i kopie zapasowe.",
+      "partyText": "Filtry drużyny zmieniają tylko to, co widać. Przy włączonym zapisie zapisują się wszystkie zauważone podniesienia łupów."
+    },
+    "status": {
+      "kept": "Zapisana aktywność zostaje, dopóki jej nie usuniesz.",
+      "enabled": "Zapis włączony.",
+      "disabled": "Zapis wyłączony. Zapisana historia jest nadal dostępna.",
+      "suspended": "Zapis wstrzymany: baza danych nie nadąża. Przyjęte zdarzenia czekają na zapis.",
+      "captureStopped": "Odczyt zatrzymany.",
+      "waiting": "Czekam na potwierdzenie postaci i mapy. Klient nadal widzi łupy w pobliżu.",
+      "encounter": "Zapisuję starcie i aktywność sesji.",
+      "session": "Zapisuję aktywność sesji.",
+      "ready": "Gotowe. Sesja zacznie się, gdy wyjdziesz z miasta lub klikniesz Zacznij sesję."
+    },
+    "awakened": {
+      "caption": "PRZEBUDZONE PRZEDMIOTY",
+      "track": "Śledź przebudzone przedmioty",
+      "trackHint": "Wykrywa i zapisuje przebudzone przedmioty. Wyłączenie zachowuje dotychczasowe zapisy."
+    }
+  },
+  "streamer": {
+    "tab": "Streamer",
+    "intro": "Do trzech kompaktowych okien z twoimi liczbami. Dodaj każde jako źródło okna w swoim programie do streamowania.",
+    "view": "Widok streamera",
+    "viewTab": "Widok {number} · {period}",
+    "addView": "Dodaj widok",
+    "removeView": "Usuń widok {number}",
+    "counts": {
+      "caption": "CO LICZY",
+      "period": "Okres",
+      "hoursName": "Godziny",
+      "hours": "godz.",
+      "startNow": "Zacznij teraz",
+      "startOver": "Zacznij od nowa",
+      "label": "Etykieta",
+      "labelHint": "Widoczna przy liczbach. Zostaw puste, jeśli jej nie chcesz.",
+      "party": "Sumy drużyny",
+      "partyHint": "Pokazuje liczby drużyny zamiast twoich. W rozmiarach Mały, Średni i Duży możesz to też przełączać w samym oknie."
+    },
+    "periods": {
+      "currentRun": "Obecna wyprawa",
+      "thisRun": "Ta wyprawa",
+      "session": "Sesja",
+      "lastXHours": "Ostatnie X godzin",
+      "lastHours": "{hours, plural, one {Ostatnia # godzina} few {Ostatnie # godziny} many {Ostatnie # godzin} other {Ostatnie # godziny}}",
+      "today": "Dziś",
+      "stream": "Ten stream"
+    },
+    "periodHints": {
+      "currentRun": "Wyprawa, na której jesteś, np. jeden loch lub wizyta w Mgłach.",
+      "session": "Twoja obecna sesja, jak na stronie Aktywność.",
+      "lastHours": "{hours, plural, one {Sumuje twoje sesje z ostatniej # godziny.} few {Sumuje twoje sesje z ostatnich # godzin.} many {Sumuje twoje sesje z ostatnich # godzin.} other {Sumuje twoje sesje z ostatnich # godziny.}}",
+      "today": "Sumuje twoje sesje od północy twojego czasu.",
+      "streamSince": "Liczy od {time}. Zacznij od nowa liczy od teraz.",
+      "stream": "Liczy od chwili, gdy klikniesz Zacznij teraz."
+    },
+    "layout": {
+      "caption": "UKŁAD",
+      "size": "Rozmiar",
+      "sizeName": "Rozmiar okna streamera",
+      "silver": "Sumy srebra",
+      "combat": "Walka",
+      "gathering": "Zbieractwo",
+      "fame": "Sława",
+      "chart": "Wykres",
+      "chartShows": "Wykres pokazuje",
+      "chartHint": "Widoczny w rozmiarach Średni i Duży.",
+      "green": "Zielone tło",
+      "greenHint": "Do kluczowania koloru (chroma key) w programie do streamowania."
+    },
+    "sizes": {
+      "mini": "Mini",
+      "oneLine": "Jedna linia",
+      "small": "Mały",
+      "medium": "Średni",
+      "large": "Duży"
+    },
+    "sizeHints": {
+      "mini": "Tylko czas, łączne srebro i srebro na godzinę, w trzech liniach.",
+      "oneLine": "Tylko czas, łączne srebro i srebro na godzinę, obok siebie.",
+      "small": "Tylko główne liczby, bez wykresu.",
+      "medium": "Liczby i wykres.",
+      "large": "Dodaje szczegółowe zestawienia i nazwę wyprawy."
+    },
+    "openWindow": "Otwórz okno streamera",
+    "closeWindow": "Zamknij okno streamera",
+    "openView": "Otwórz widok {number}",
+    "closeView": "Zamknij widok {number}",
+    "reopenHint": "Jeśli zostawisz go otwartego, otworzy się przy starcie klienta."
+  },
+  "data": {
+    "tab": "Dane i kopie zapasowe",
+    "storage": {
+      "caption": "MIEJSCE NA DYSKU",
+      "refresh": "Odśwież",
+      "measuring": "Mierzenie…",
+      "failed": "Nie udało się zmierzyć bazy danych",
+      "database": "Baza danych {size}",
+      "backups": "Kopie zapasowe {size}",
+      "backupsEstimated": "Kopie zapasowe {size} · rozmiary szacunkowe",
+      "other": "Inne"
+    },
+    "types": {
+      "activity": "Aktywność",
+      "trades": "Transakcje",
+      "mails": "Poczta rynkowa",
+      "awakenedItems": "Przebudzone przedmioty"
+    },
+    "typesInSentence": {
+      "activity": "aktywność",
+      "trades": "transakcje",
+      "mails": "poczta rynkowa",
+      "awakenedItems": "przebudzone przedmioty"
+    },
+    "counts": {
+      "activity": "{sessions, plural, one {# sesja} few {# sesje} many {# sesji} other {# sesji}} · {events, plural, one {# zdarzenie} few {# zdarzenia} many {# zdarzeń} other {# zdarzenia}}",
+      "trades": "{count, plural, one {# transakcja} few {# transakcje} many {# transakcji} other {# transakcji}}",
+      "mails": "{count, plural, one {# wiadomość} few {# wiadomości} many {# wiadomości} other {# wiadomości}}",
+      "awakenedItems": "{count, plural, one {# przedmiot} few {# przedmioty} many {# przedmiotów} other {# przedmiotu}}"
+    },
+    "ages": {
+      "days30": "30 dni",
+      "days90": "90 dni",
+      "months6": "6 miesięcy",
+      "year1": "1 rok",
+      "everything": "Wszystko"
+    },
+    "agesInSentence": {
+      "days30": "sprzed ponad 30 dni",
+      "days90": "sprzed ponad 90 dni",
+      "months6": "sprzed ponad 6 miesięcy",
+      "year1": "sprzed ponad roku"
+    },
+    "cleanup": {
+      "caption": "CZYSZCZENIE",
+      "outsideParty": "Także łupy podniesione przez graczy spoza drużyny, niezależnie od wieku",
+      "olderThan": "Starsze niż",
+      "olderThanName": "Usuń zapisy starsze niż",
+      "compact": "Potem zmniejsz bazę",
+      "compactTip": "Zapisuje plik bazy danych od nowa, żeby zajmował mniej miejsca. Zapis aktywności na chwilę się wstrzyma.",
+      "deleteButton": "Usuń…",
+      "select": "Zaznacz, co usunąć.",
+      "checking": "Sprawdzanie…",
+      "checkFailed": "Nie udało się sprawdzić zapisanych danych. Spróbuj ponownie.",
+      "nothing": "Nie ma nic do usunięcia.",
+      "nothingOlder": "Nie ma do usunięcia nic {age}.",
+      "removesAll": "Usuwa wszystkie zapisy: {types}.",
+      "removesOlder": "Usuwa zapisy {age}: {types}.",
+      "frees": "Zwolni około {size}.",
+      "freesCompacted": "Zwolni około {size} po zmniejszeniu bazy.",
+      "confirmTitle": "Usunąć zapisane dane?",
+      "confirm": "Trwale usunąć {list} na wszystkich postaciach i serwerach? Tego nie da się cofnąć.",
+      "confirmKeepsSession": "Trwale usunąć {list} na wszystkich postaciach i serwerach? Obecna sesja aktywności zostanie. Tego nie da się cofnąć.",
+      "confirmActivity": "{sessions, plural, one {# sesję aktywności} few {# sesje aktywności} many {# sesji aktywności} other {# sesji aktywności}} i {events, plural, one {# zdarzenie} few {# zdarzenia} many {# zdarzeń} other {# zdarzenia}}",
+      "confirmTrades": "{count, plural, one {# transakcję} few {# transakcje} many {# transakcji} other {# transakcji}}",
+      "confirmMails": "{count, plural, one {# wiadomość rynkową} few {# wiadomości rynkowe} many {# wiadomości rynkowych} other {# wiadomości rynkowej}}",
+      "confirmAwakenedItems": "{count, plural, one {# przebudzony przedmiot} few {# przebudzone przedmioty} many {# przebudzonych przedmiotów} other {# przebudzonego przedmiotu}}",
+      "confirmAnd": "{list} i {last}",
+      "deleting": "Usuwanie…",
+      "deletingCompacting": "Usuwanie i zmniejszanie bazy. To może potrwać minutę…",
+      "deleted": "{count, plural, one {Usunięto # zapis.} few {Usunięto # zapisy.} many {Usunięto # zapisów.} other {Usunięto # zapisu.}}",
+      "deletedCompacted": "{count, plural, one {Usunięto # zapis i zmniejszono bazę danych.} few {Usunięto # zapisy i zmniejszono bazę danych.} many {Usunięto # zapisów i zmniejszono bazę danych.} other {Usunięto # zapisu i zmniejszono bazę danych.}}",
+      "failed": "Czyszczenie przerwało się w połowie. Sprawdź poniżej, co zostało, i spróbuj ponownie."
+    },
+    "backups": {
+      "caption": "KOPIE ZAPASOWE",
+      "automatic": "Automatycznie, co 24 godziny",
+      "automaticHint": "Zachowuje trzy najnowsze oraz kopie sprzed około 5, 10 i 15 dni. Kopie zawierają twoją historię, ale nie logowanie, więc po przywróceniu zaloguj się ponownie.",
+      "restore": "Jak przywrócić kopię zapasową",
+      "restoreStep1": "1. Zamknij AFM z zasobnika systemowego i upewnij się, że już nie działa.",
+      "restoreStep2": "2. Zrób na wszelki wypadek kopię folderu danych podanego poniżej.",
+      "restoreStep3": "3. Rozpakuj wybrany plik ZIP z kopią. Zawiera on afmdataclient.db.",
+      "restoreStep4": "4. Przenieś z folderu danych w inne miejsce afmdataclient.db oraz pliki afmdataclient.db-wal i afmdataclient.db-shm, jeśli tam są.",
+      "restoreStep5": "5. Skopiuj rozpakowany afmdataclient.db do folderu danych.",
+      "restoreStep6": "6. Uruchom AFM, sprawdź przywróconą historię i zaloguj się ponownie."
+    },
+    "folder": {
+      "caption": "FOLDER DANYCH",
+      "history": "Baza danych historii",
+      "open": "Otwórz folder"
+    }
+  },
+  "about": {
+    "tab": "O aplikacji",
+    "version": {
+      "caption": "WERSJA",
+      "updatesWindows": "Aktualizacje pobierają się same i instalują przy następnym uruchomieniu klienta. Aktualizuj teraz instaluje je od razu.",
+      "updatesOther": "Zobaczysz powiadomienie, gdy aktualizacja będzie gotowa."
+    },
+    "links": {
+      "caption": "LINKI",
+      "discord": "Discord AFM"
+    },
+    "diagnostics": {
+      "caption": "DIAGNOSTYKA",
+      "mode": "Tryb diagnostyczny",
+      "modeHint": "Zapisuje każdy pakiet używany przez klienta w osobnym pliku do zgłaszania błędów. Pliki są usuwane po 2 dniach. Tryb wyłącza się po ponownym uruchomieniu klienta.",
+      "recording": "Zapisywanie pakietów"
+    },
+    "pow": {
+      "title": "Wydajność proof-of-work",
+      "summary": "Ostatnie obliczenia: {count} z {max}. Przydatne przy zgłaszaniu wolnego wysyłania.",
+      "latest": "Najnowsze:",
+      "average": "Średnia:",
+      "median": "Mediana:",
+      "percentile95": "95. percentyl:",
+      "min": "Min.:",
+      "max": "Maks.:",
+      "stdDev": "Odch. std.:",
+      "samples": "Próbki:"
+    }
+  }
+}

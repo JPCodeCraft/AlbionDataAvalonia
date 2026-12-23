@@ -1,5 +1,7 @@
 using AFMDataClient.Core;
+using AFMDataClient.Core.Localization;
 using AlbionDataAvalonia.Auth.Services;
+using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Locations;
 using AlbionDataAvalonia.Maps;
 using AlbionDataAvalonia.Network;
@@ -135,14 +137,14 @@ public sealed class DiagnosticsReport
         string uptime;
         try
         {
-            uptime = $"up {UiFormat.Duration(DateTime.Now - process.StartTime)}";
+            uptime = $"up {AppText.English.Duration(DateTime.Now - process.StartTime)}";
         }
         catch (Exception error) when (error is InvalidOperationException or NotSupportedException or System.ComponentModel.Win32Exception)
         {
             uptime = "uptime unknown";
         }
 
-        text.AppendLine(Join($"AFM Data Client {ClientUpdater.GetVersion() ?? UiText.Unknown}", channel, uptime,
+        text.AppendLine(Join($"AFM Data Client {ClientUpdater.GetVersion() ?? "Unknown"}", channel, uptime,
             $"copied {now.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)} UTC"));
         text.AppendLine(Join($"{RuntimeInformation.OSDescription.Trim()} {RuntimeInformation.OSArchitecture}",
             $"run as administrator: {YesNo(Environment.IsPrivilegedProcess)}"));
@@ -160,7 +162,7 @@ public sealed class DiagnosticsReport
         var restarts = $"restarts: {capture.RestartCount}";
         if (capture.LastRestart is { } last)
         {
-            restarts += $", last {UiFormat.TimeAgo(last.Utc, now)}: {last.Reason}";
+            restarts += $", last {UiFormat.TimeAgo(AppText.English, last.Utc, now)}: {last.Reason}";
         }
 
         text.AppendLine(Indent + Join($"Filter: {settings.AppSettings.PacketFilterPortText}", restarts));
@@ -194,7 +196,7 @@ public sealed class DiagnosticsReport
         var lastPacket = player.LastPacketTime;
         text.AppendLine(Indent + (lastPacket == DateTime.MinValue
             ? "Traffic: none yet"
-            : $"Traffic: last packet {UiFormat.Duration(now - lastPacket)} ago over {DescribeTransport(capture.Transport)}"));
+            : $"Traffic: last packet {AppText.English.Duration(now - lastPacket)} ago over {DescribeTransport(capture.Transport)}"));
 
         if (capture.UnknownServerIps.Count > 0)
         {
@@ -238,7 +240,7 @@ public sealed class DiagnosticsReport
     private static void AppendFailure(StringBuilder text, string destination, UploadFailure? failure, DateTime now)
     {
         if (failure is null) return;
-        text.AppendLine($"{Indent}Last {destination} failure: {Join(failure.Kind, failure.Reason, UiFormat.TimeAgo(failure.Utc, now))}");
+        text.AppendLine($"{Indent}Last {destination} failure: {Join(failure.Kind, failure.Reason, UiFormat.TimeAgo(AppText.English, failure.Utc, now))}");
     }
 
     private void AppendData(StringBuilder text, DateTime now)
@@ -249,10 +251,10 @@ public sealed class DiagnosticsReport
         text.AppendLine(Indent + Join($"App settings: {(settings.AppSettingsFromCdn ? "CDN" : "built-in defaults")}",
             $"reference data: {DescribeReferenceData()}", $"map data: {mapData}"));
         text.AppendLine(Indent + (ClientUpdater.LastCheck is { } check
-            ? $"Update check: {check.Summary}, {UiFormat.TimeAgo(check.CheckedUtc, now)}"
+            ? $"Update check: {check.Summary}, {UiFormat.TimeAgo(AppText.English, check.CheckedUtc, now)}"
             : "Update check: not run yet")
             + (ClientUpdater.ReadyUpdate is { } ready
-                ? $"; {ready.Version} downloaded {UiFormat.TimeAgo(ready.DownloadedUtc, now)}, waiting for Update now or a restart"
+                ? $"; {ready.Version} downloaded {UiFormat.TimeAgo(AppText.English, ready.DownloadedUtc, now)}, waiting for Update now or a restart"
                 : string.Empty));
     }
 
@@ -274,7 +276,7 @@ public sealed class DiagnosticsReport
         text.AppendLine("App");
         text.AppendLine(Indent + Join($"CPU {cpuPercent.ToString("0.0", CultureInfo.CurrentCulture)}%",
             $"memory {UiFormat.Bytes(Environment.WorkingSet)}", $"database {DescribeDatabaseSize()}"));
-        text.AppendLine(Indent + Join($"Map window: {(mapWindow.IsOpen ? "open" : "closed")}", $"streamer: {(streamerWindow.IsOpen ? "open" : "closed")}",
+        text.AppendLine(Indent + Join($"Map window: {(mapWindow.IsOpen ? "open" : "closed")}", $"streamer: {streamerWindow.OpenCount} of {user.StreamerViews.Count} open",
             $"activity recording: {OnOff(user.ActivityRecordingEnabled)}", $"diagnostics mode: {OnOff(packetDiagnostics.IsEnabled)}"));
     }
 
@@ -289,7 +291,7 @@ public sealed class DiagnosticsReport
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException)
         {
-            return UiText.Unknown;
+            return "Unknown";
         }
     }
 
@@ -312,7 +314,7 @@ public sealed class DiagnosticsReport
         var shown = 0;
         foreach (var (latest, count) in kinds.Take(MaxWarningKinds))
         {
-            var prefix = $"{Indent}×{count} {UiFormat.TimeAgo(latest.Timestamp.UtcDateTime, now)}: ";
+            var prefix = $"{Indent}×{count} {UiFormat.TimeAgo(AppText.English, latest.Timestamp.UtcDateTime, now)}: ";
             var line = Shorten(prefix + scrubber.Scrub(RenderProblem(latest)), MaxWarningLineLength);
             var reserve = Environment.NewLine.Length + Fence.Length + 40;
             if (text.Length + line.Length + reserve > MaxLength) break;
@@ -363,7 +365,7 @@ public sealed class DiagnosticsReport
         GameTrafficTransport.IPv6Nat64 => "IPv6 (NAT64)",
         GameTrafficTransport.IPv4MappedIPv6 => "IPv4-mapped IPv6",
         GameTrafficTransport.IPv6 => "IPv6",
-        _ => UiText.Unknown
+        _ => "Unknown"
     };
 
     private static string Shorten(string value, int maxLength, bool ellipsis = true) =>

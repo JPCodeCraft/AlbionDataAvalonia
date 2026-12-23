@@ -42,7 +42,7 @@
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Avalonia.Desktop" Version="11.3.10" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
     <ProjectReference Include="..\AlbionDataAvalonia\AlbionDataAvalonia.csproj" />
   </ItemGroup>
   <Target Name="PostBuild" AfterTargets="Publish">

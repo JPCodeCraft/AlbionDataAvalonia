@@ -1,0 +1,50 @@
+{
+  "detecting": "Algılanıyor…",
+  "server": "SUNUCU",
+  "character": "KARAKTER",
+  "location": "KONUM",
+  "premium": {
+    "yes": "Premium",
+    "no": "Premium yok",
+    "unknown": "Premium bilinmiyor"
+  },
+  "encrypted": {
+    "title": "Pazar emirleri şu anda şifreli",
+    "text": "Client alım ve satış emirlerini okuyamadığı için yükleyemiyor. Diğer takipler devam ediyor.",
+    "link": "Gelişmeler AFM Discord'unda"
+  },
+  "unrecognized": {
+    "title": "Tanınmayan bölge",
+    "text": "Bir şehre veya bilinen başka bir bölgeye ulaşana kadar pazar yüklemeleri duraklar."
+  },
+  "uploads": {
+    "public": "HERKESE AÇIK · AODP",
+    "private": "GİZLİ · AFM",
+    "sinceStart": "yükleme, açılıştan beri",
+    "failed": "{count} başarısız",
+    "privateMode": "gizli mod açık",
+    "signIn": "Uzmanlıkları, ada verilerini ve gizli emirleri yüklemek için giriş yap.",
+    "details": "Yükleme ayrıntıları",
+    "offers": "Satış emirleri",
+    "requests": "Alım emirleri",
+    "gold": "Altın geçmişi",
+    "monthly": "Aylık geçmiş",
+    "weekly": "Haftalık geçmiş",
+    "daily": "Günlük geçmiş",
+    "bandit": "Haydut saldırıları",
+    "festivities": "Şenlikler",
+    "specs": "Uzmanlıklar",
+    "multipliers": "Genel çarpanlar",
+    "emv": "Tahminî piyasa değerleri",
+    "islands": "Ada yüklemeleri",
+    "islandsHint": "Client açıldığından beri başarıyla yüklenen ada, arsa ve çiftlik hasadı verileri."
+  },
+  "copyDiagnostics": "Tanılamayı kopyala",
+  "copied": "Kopyalandı",
+  "copyFailed": "Kopyalanamadı",
+  "copyDiagnosticsHint": "AFM Discord'una yapıştırman için kurulumunun, bağdaştırıcılarının, yüklemelerinin ve son uyarıların bir raporunu kopyalar. Karakterin, loncan, e-postan, IP adresin ve dosya yolların rapora girmez.",
+  "copying": "Kopyalanıyor…",
+  "uploading": "Yükleniyor: {running} · Bekleyen: {waiting}",
+  "idle": "Yükleme yok",
+  "startLater": "Karakterin algılanınca yüklemeler başlar"
+}

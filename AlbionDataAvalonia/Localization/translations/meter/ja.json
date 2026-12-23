@@ -1,0 +1,93 @@
+{
+  "title": "ダメージメーター",
+  "windowTitle": "AFMダメージメーター",
+  "metricName": "メーターの表示内容",
+  "rangeName": "メーターの集計開始",
+  "rangeTip": "「この戦闘」は、7秒間戦闘がないと終わります。「リセット後」は「メーターをリセット」を押してからの集計で、途中に休止がある長い戦闘に向いています。",
+  "metric": {
+    "damage": "ダメージ",
+    "healing": "回復",
+    "damageTaken": "被ダメージ"
+  },
+  "range": {
+    "fight": "この戦闘",
+    "sinceReset": "リセット後"
+  },
+  "allTargets": "すべての対象",
+  "target": "対象",
+  "targetTip": "ワールドボスなど、1体のモブに与えたヒットと、そのモブから受けたヒットだけを数えます",
+  "fightTime": "戦闘時間",
+  "fightTimeTip": "パーティーの戦闘時間です。全員の攻撃、回復、被弾を数え、7秒を超える休止は除きます",
+  "reset": "メーターをリセット",
+  "resetShort": "リセット",
+  "resetTip": "ここから新しく集計します。このページとメーターのウィンドウの両方に反映されます。何も削除されません。",
+  "resetWindowTip": "ここから新しく集計します。何も削除されません。",
+  "copyTip": "ここに表示中のトップ5を、ゲームのチャットに貼れる1行でコピーします",
+  "popOutTip": "メーターを別ウィンドウで開きます",
+  "player": "プレイヤー",
+  "you": "自分",
+  "share": "割合",
+  "dps": "DPS",
+  "hps": "HPS",
+  "takenPerSecond": "1秒あたりの被ダメージ",
+  "takenRate": "被ダメ/秒",
+  "overheal": "オーバーヒール",
+  "large": "大",
+  "compact": "コンパクト",
+  "sizeTip": "「大」は全員と選択項目を表示し、「コンパクト」はトップ5と自分を表示します",
+  "spellsTip": "このプレイヤーの呪文の表示を切り替え",
+  "footnote": "プレイヤーをクリックすると呪文が見られます。戦闘時間は、各プレイヤー自身の攻撃、回復、被弾を数えます。7秒を超える休止は含みません。",
+  "totals": {
+    "damage": "パーティー：ダメージ{amount} · {rate} DPS · {players}",
+    "healing": "パーティー：回復{amount} · {rate} HPS · {players}",
+    "damageTaken": "パーティー：被ダメージ{amount} · {rate}被ダメ/秒 · {players}"
+  },
+  "youRank": "自分：{rank}位 · {share}",
+  "empty": {
+    "fight": "まだ戦闘がありません。自分かパーティーが攻撃するか、攻撃を受けると表示されます。",
+    "reset": "{time}のリセット後の記録はありません。",
+    "none": "戦闘の記録はまだありません。",
+    "target": "{target}へのヒットはまだありません。"
+  },
+  "spells": {
+    "damage": {
+      "title": "{player} · 呪文別ダメージ",
+      "empty": "{player}のダメージの記録はありません。",
+      "hit": "最大ヒット",
+      "best5": "最高の5秒",
+      "best10": "最高の10秒",
+      "best5Tip": "ダメージが最も多かった5秒間の、1秒あたりの量",
+      "best10Tip": "ダメージが最も多かった10秒間の、1秒あたりの量"
+    },
+    "healing": {
+      "title": "{player} · 呪文別回復",
+      "empty": "{player}の回復の記録はありません。",
+      "hit": "最大回復",
+      "best5": "最高の5秒",
+      "best10": "最高の10秒",
+      "best5Tip": "回復が最も多かった5秒間の、1秒あたりの量",
+      "best10Tip": "回復が最も多かった10秒間の、1秒あたりの量"
+    },
+    "damageTaken": {
+      "title": "{player} · 呪文別被ダメージ",
+      "empty": "{player}の被ダメージの記録はありません。",
+      "hit": "最大の被弾",
+      "best5": "最悪の5秒",
+      "best10": "最悪の10秒",
+      "best5Tip": "被ダメージが最も多かった5秒間の、1秒あたりの量",
+      "best10Tip": "被ダメージが最も多かった10秒間の、1秒あたりの量"
+    },
+    "hitTip": "1回で最も大きかった値",
+    "on": "{spell} → {target}",
+    "from": "{spell}（{source}）",
+    "others": "{count, plural, other {その他の呪文#個}}",
+    "other": "その他の呪文",
+    "unknown": "呪文{number}",
+    "autoAttack": "通常攻撃",
+    "ofHealing": "回復の{percent}",
+    "overhealTip": "体力が減っていない対象に入った余分な回復です。このバージョンから記録しているため、古いセッションでは0と表示されます。",
+    "average": "平均{amount}",
+    "max": "最大{amount}",
+    "hide": "隠す"
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "general": {
+    "tab": "一般",
+    "language": {
+      "caption": "言語",
+      "sameComputer": "このパソコンと同じ：{language}",
+      "restartHint": "クライアントを再起動すると{language}で表示されます。",
+      "restart": "今すぐ再起動"
+    },
+    "updates": {
+      "caption": "アップデート",
+      "channel": "更新チャンネル",
+      "stable": "安定版",
+      "beta": "ベータ版",
+      "stableHint": "安定版だけを受け取ります。",
+      "betaHint": "ベータ版は先に届きますが、不具合があるかもしれません。"
+    },
+    "startup": {
+      "caption": "起動",
+      "whenStarts": "クライアントの起動時",
+      "whenStartsHint": "どの設定でもキャプチャは続きます。",
+      "showWindow": "ウィンドウを表示",
+      "minimize": "タスクバーに最小化",
+      "hideInTray": "トレイに隠す",
+      "withWindows": "Windowsと同時に起動",
+      "withWindowsHint": "Windowsにサインインすると、AFM Data Clientを開きます。"
+    },
+    "window": {
+      "caption": "ウィンドウのボタン",
+      "minimizeToTray": "最小化でトレイに隠す",
+      "minimizeToTrayHint": "ウィンドウがタスクバーから消えます。トレイアイコンからもう一度開けます。",
+      "closeToTray": "閉じるボタンでトレイに隠す",
+      "closeToTrayHint": "クライアントは動き続けます。終了するにはトレイアイコンのメニューを使います。"
+    }
+  },
+  "uploads": {
+    "tab": "アップロードと共有",
+    "signedOut": "サインインしていません。市場データはAlbion Online Data Projectにアップロードされます。プライベートモード、共有、AFMアカウントの機能を使うにはサインインしてください。",
+    "orders": {
+      "caption": "市場の注文",
+      "public": "公開",
+      "publicHint": "購入注文と売り注文はAlbion Online Data Projectに送られ、どのサイトやシートでも使えます。",
+      "private": "プライベートモード",
+      "privateHint": "注文はAFMだけに送られ、自分のフリッパーとサイトの価格ツールで使えます。市場履歴、ゴールドの価格、山賊の襲撃、デイリーボーナスは公開のままです。"
+    },
+    "sharing": {
+      "caption": "プライベートモードでの共有",
+      "users": "ほかのAFMユーザーと共有",
+      "usersHint": "ほかのAFMユーザーが、フリッパーと価格ツールであなたの注文を使えます。AODPには送られません。",
+      "friends": "フレンドと共有",
+      "friendsHint": "お互いに追加すると、最大5人と共有できます。フレンド：{count} / {max}人",
+      "friendInput": "ユーザーID、メールアドレス、AFMユーザー名",
+      "friendInputName": "追加するフレンド",
+      "add": "追加",
+      "remove": "共有から外す",
+      "yourId": "フレンドはこのIDであなたを追加できます",
+      "copyId": "ユーザーIDをコピー",
+      "turnOffNote": "共有をオフにすると、新しい共有アップロードが止まります。共有済みの要約は2日以内に期限が切れます。",
+      "status": {
+        "signIn": "非公開の共有を管理するにはサインインしてください。",
+        "limit": "{max, plural, other {共有できるフレンドは#人までです。}}",
+        "saving": "共有リストを保存中…",
+        "saveFailed": "フレンドのリストを保存できませんでした。少し待ってからもう一度お試しください。",
+        "saved": "共有リストを更新しました。",
+        "loadFailed": "非公開の共有設定を読み込めませんでした。",
+        "loaded": "非公開の共有設定を読み込みました。",
+        "notAdded": "{count, plural, other {追加できませんでした：{entries}。ユーザーID、メールアドレス、AFMユーザー名を確認してください。同じ名前の人が複数いる場合は、メールアドレスを使ってください。}}"
+      }
+    },
+    "account": {
+      "caption": "AFMアカウント",
+      "specs": "キャラクターのスペックをアップロード",
+      "specsHint": "スペックがAFMのサイトに表示されます。",
+      "island": "島トラッカー",
+      "islandHint": "AFMアカウント用に、島の区画と農業の収穫を記録します。オンに戻したら、一度島を出て入り直してください。"
+    },
+    "speed": {
+      "caption": "アップロード速度",
+      "parallelUploads": "同時アップロード数",
+      "parallelUploadsHint": "増やすと待ち時間が短くなりますが、アップロードごとに必要なproof-of-workの計算でCPUを多く使います。"
+    }
+  },
+  "trackers": {
+    "tab": "トラッカー",
+    "activity": {
+      "caption": "アクティビティ",
+      "record": "アクティビティを記録",
+      "recordHint": "戦闘、採集、釣り、戦利品をこのパソコンのセッションに保存します。",
+      "decimals": "短い数字の小数桁",
+      "decimalsHint": "アクティビティのシルバー、名声、ダメージ、アイテム数に使います（例：{example}）。3桁の数字は1桁少なくなります：{hundredsExample}。",
+      "sessions": "セッションの仕組み",
+      "sessionsText": "戦闘、採集、釣り、戦利品は、このパソコンのセッションにまとめて保存されます。セッションは、都市、レスト、ポータル街、隠れ家を出てオープンワールド、ダンジョン、霧に向かったとき、またはアクティビティページで「セッション開始」を押したときに始まります。街の中で何かをしても始まりません。「セッション終了」を押すか、キャラクターを切り替えるか、記録をオフにするか、30分間動かないと終わります。ゲームをやめるかアプリを閉じると一時停止し、30分以内に戻れば続きから再開します。ダンジョン、霧の訪問、オープンワールドの区間はそれぞれ、入った時点から1つのランになります。記録は、設定 › データとバックアップで削除するまで残ります。",
+      "partyText": "パーティーのフィルターで変わるのは表示だけです。記録がオンの間は、確認できた戦利品の取得をすべて記録します。"
+    },
+    "status": {
+      "kept": "保存したアクティビティは、自分で削除するまで残ります。",
+      "enabled": "記録がオンになりました。",
+      "disabled": "記録がオフになりました。保存した履歴は引き続き見られます。",
+      "suspended": "データベースの処理が追いつかないため、記録を中断しています。受け取ったイベントは保存待ちです。",
+      "captureStopped": "キャプチャが停止しました。",
+      "waiting": "キャラクターとマップの確認を待っています。近くの戦利品は引き続き検知できます。",
+      "encounter": "エンカウントとセッションを記録中です。",
+      "session": "セッションを記録中です。",
+      "ready": "準備完了です。街を出るか「セッション開始」を押すと、セッションが始まります。"
+    },
+    "awakened": {
+      "caption": "覚醒アイテム",
+      "track": "覚醒アイテムを記録",
+      "trackHint": "覚醒アイテムを検出して保存します。オフにしても、これまでの記録は残ります。"
+    }
+  },
+  "streamer": {
+    "tab": "配信",
+    "intro": "自分の数値を表示するコンパクトなウィンドウを3つまで開けます。配信ソフトで、それぞれをウィンドウソースとしてキャプチャしてください。",
+    "view": "配信ビュー",
+    "viewTab": "ビュー{number} · {period}",
+    "addView": "ビューを追加",
+    "removeView": "ビュー{number}を削除",
+    "counts": {
+      "caption": "集計する内容",
+      "period": "期間",
+      "hoursName": "時間数",
+      "hours": "時間",
+      "startNow": "今すぐ開始",
+      "startOver": "最初から",
+      "label": "ラベル",
+      "labelHint": "数値と一緒に表示されます。不要なら空のままにしてください。",
+      "party": "パーティーの合計",
+      "partyHint": "自分の数値の代わりにパーティーの数値を表示します。サイズが小、中、大のときは、ウィンドウ上でも切り替えられます。"
+    },
+    "periods": {
+      "currentRun": "現在のラン",
+      "thisRun": "このラン",
+      "session": "セッション",
+      "lastXHours": "過去X時間",
+      "lastHours": "{hours, plural, other {過去#時間}}",
+      "today": "今日",
+      "stream": "この配信"
+    },
+    "periodHints": {
+      "currentRun": "ダンジョン1つや霧の訪問1回など、今いるランです。",
+      "session": "アクティビティページと同じ、現在のセッションです。",
+      "lastHours": "{hours, plural, other {過去#時間のセッションを合計します。}}",
+      "today": "自分の地域の午前0時からのセッションを合計します。",
+      "streamSince": "{time}から集計中です。「最初から」を押すと、そこから集計し直します。",
+      "stream": "「今すぐ開始」を押したときから集計します。"
+    },
+    "layout": {
+      "caption": "レイアウト",
+      "size": "サイズ",
+      "sizeName": "配信ビューのサイズ",
+      "silver": "シルバーの合計",
+      "combat": "戦闘",
+      "gathering": "採集",
+      "fame": "名声",
+      "chart": "チャート",
+      "chartShows": "チャートの内容",
+      "chartHint": "サイズが中と大のときに表示されます。",
+      "green": "緑の背景",
+      "greenHint": "配信ソフトのクロマキー用です。"
+    },
+    "sizes": {
+      "mini": "ミニ",
+      "oneLine": "1行",
+      "small": "小",
+      "medium": "中",
+      "large": "大"
+    },
+    "sizeHints": {
+      "mini": "時間、合計シルバー、1時間あたりのシルバーだけを3行で表示します。",
+      "oneLine": "時間、合計シルバー、1時間あたりのシルバーだけを横並びで表示します。",
+      "small": "主な数値だけを表示し、チャートはありません。",
+      "medium": "数値とチャートを表示します。",
+      "large": "内訳とランの名前も表示します。"
+    },
+    "openWindow": "配信ウィンドウを開く",
+    "closeWindow": "配信ウィンドウを閉じる",
+    "openView": "ビュー{number}を開く",
+    "closeView": "ビュー{number}を閉じる",
+    "reopenHint": "開いたままにしておくと、次の起動時にも開きます。"
+  },
+  "data": {
+    "tab": "データとバックアップ",
+    "storage": {
+      "caption": "保存容量",
+      "refresh": "更新",
+      "measuring": "計測中…",
+      "failed": "データベースの容量を計測できませんでした",
+      "database": "データベース {size}",
+      "backups": "バックアップ {size}",
+      "backupsEstimated": "バックアップ {size} · 容量は推定値",
+      "other": "その他"
+    },
+    "types": {
+      "activity": "アクティビティ",
+      "trades": "取引",
+      "mails": "メールの記録",
+      "awakenedItems": "覚醒アイテム"
+    },
+    "typesInSentence": {
+      "activity": "アクティビティ",
+      "trades": "取引",
+      "mails": "メールの記録",
+      "awakenedItems": "覚醒アイテム"
+    },
+    "counts": {
+      "activity": "{sessions, plural, other {セッション#件}} · {events, plural, other {イベント#件}}",
+      "trades": "{count, plural, other {取引#件}}",
+      "mails": "{count, plural, other {メール#件}}",
+      "awakenedItems": "{count, plural, other {アイテム#件}}"
+    },
+    "ages": {
+      "days30": "30日",
+      "days90": "90日",
+      "months6": "6か月",
+      "year1": "1年",
+      "everything": "すべて"
+    },
+    "agesInSentence": {
+      "days30": "30日より古い",
+      "days90": "90日より古い",
+      "months6": "6か月より古い",
+      "year1": "1年より古い"
+    },
+    "cleanup": {
+      "caption": "データの整理",
+      "outsideParty": "パーティー外の人が取得した戦利品も、古さに関係なく削除",
+      "olderThan": "次より古いもの",
+      "olderThanName": "次より古い記録を削除",
+      "compact": "削除後に圧縮",
+      "compactTip": "データベースファイルを書き直して小さくします。実行中は記録が少しの間止まります。",
+      "deleteButton": "削除…",
+      "select": "削除するものを選んでください。",
+      "checking": "確認中…",
+      "checkFailed": "保存データを確認できませんでした。もう一度お試しください。",
+      "nothing": "削除するものはありません。",
+      "nothingOlder": "{age}記録はありません。",
+      "removesAll": "すべての記録を削除します（{types}）。",
+      "removesOlder": "{age}記録を削除します（{types}）。",
+      "frees": "約{size}の空きができます。",
+      "freesCompacted": "データベースの圧縮後、約{size}の空きができます。",
+      "confirmTitle": "保存データを削除しますか？",
+      "confirm": "すべてのキャラクターとサーバーから{list}を完全に削除しますか？元に戻すことはできません。",
+      "confirmKeepsSession": "すべてのキャラクターとサーバーから{list}を完全に削除しますか？現在のセッションは残ります。元に戻すことはできません。",
+      "confirmActivity": "{sessions, plural, other {アクティビティのセッション#件}}と{events, plural, other {イベント#件}}",
+      "confirmTrades": "{count, plural, other {取引#件}}",
+      "confirmMails": "{count, plural, other {メールの記録#件}}",
+      "confirmAwakenedItems": "{count, plural, other {覚醒アイテム#件}}",
+      "confirmAnd": "{list}、{last}",
+      "deleting": "削除中…",
+      "deletingCompacting": "削除と圧縮をしています。1分ほどかかることがあります…",
+      "deleted": "{count, plural, other {記録#件を削除しました。}}",
+      "deletedCompacted": "{count, plural, other {記録#件を削除し、データベースを圧縮しました。}}",
+      "failed": "整理が途中で失敗しました。残っているものを下で確認して、もう一度お試しください。"
+    },
+    "backups": {
+      "caption": "バックアップ",
+      "automatic": "24時間ごとに自動",
+      "automaticHint": "最新の3つと、約5日前、10日前、15日前のものを残します。履歴は含まれますがサインイン情報は含まれないため、復元したらもう一度サインインしてください。",
+      "restore": "バックアップを復元する方法",
+      "restoreStep1": "1. システムトレイからAFMを終了し、動いていないことを確認します。",
+      "restoreStep2": "2. 下のデータフォルダーのコピーを念のため作っておきます。",
+      "restoreStep3": "3. 選んだバックアップのZIPを展開します。中にafmdataclient.dbがあります。",
+      "restoreStep4": "4. データフォルダーのafmdataclient.dbを別の場所に移します。afmdataclient.db-walやafmdataclient.db-shmがあれば、それも移します。",
+      "restoreStep5": "5. 展開したafmdataclient.dbをデータフォルダーにコピーします。",
+      "restoreStep6": "6. AFMを起動し、復元された履歴を確認して、もう一度サインインします。"
+    },
+    "folder": {
+      "caption": "データフォルダー",
+      "history": "履歴データベース",
+      "open": "フォルダーを開く"
+    }
+  },
+  "about": {
+    "tab": "アプリ情報",
+    "version": {
+      "caption": "バージョン",
+      "updatesWindows": "アップデートは自動でダウンロードされ、次にクライアントを起動したときにインストールされます。「今すぐアップデート」を押すと、すぐにインストールします。",
+      "updatesOther": "アップデートの準備ができるとお知らせが表示されます。"
+    },
+    "links": {
+      "caption": "リンク",
+      "discord": "AFM Discord"
+    },
+    "diagnostics": {
+      "caption": "診断",
+      "mode": "診断モード",
+      "modeHint": "不具合の報告用に、クライアントが使うすべてのパケットを別のファイルに書き込みます。ファイルは2日後に削除されます。クライアントを再起動するとオフになります。",
+      "recording": "パケットを記録中"
+    },
+    "pow": {
+      "title": "Proof-of-workの処理速度",
+      "summary": "直近{max}回のうち{count}回分の計算です。アップロードが遅いと報告するときに役立ちます。",
+      "latest": "最新：",
+      "average": "平均：",
+      "median": "中央値：",
+      "percentile95": "95パーセンタイル：",
+      "min": "最小：",
+      "max": "最大：",
+      "stdDev": "標準偏差：",
+      "samples": "サンプル数："
+    }
+  }
+}

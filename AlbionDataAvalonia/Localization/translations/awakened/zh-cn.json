@@ -1,0 +1,207 @@
+{
+  "filters": {
+    "search": "搜索",
+    "server": "服务器",
+    "ownership": "归属",
+    "attunedToMe": "与我协调",
+    "saleStatus": "出售状态"
+  },
+  "attunedToMeHint": "协调者：{name} · {server}",
+  "attunedToMeUnknown": "请进入游戏以识别你的角色。",
+  "refresh": "刷新",
+  "deleteSelected": "删除所选…",
+  "table": {
+    "server": "服务器",
+    "item": "物品",
+    "attunedTo": "协调者",
+    "rating": "评级",
+    "strain": "压力",
+    "pvpFame": "PvP 声望",
+    "attunementSpent": "已花费协调点数",
+    "lastSeen": "最后看到",
+    "saleStatus": "出售状态"
+  },
+  "status": {
+    "active": "出售中",
+    "sold": "已售出",
+    "canceled": "已取消",
+    "notListed": "未挂售"
+  },
+  "empty": {
+    "failed": "无法加载觉醒物品。",
+    "none": "没有记录到觉醒物品",
+    "noMatch": "没有匹配的物品",
+    "select": "选择一件物品查看详情。"
+  },
+  "loadFailed": "无法加载觉醒物品。当前列表没有变化。请点击“刷新”重试。",
+  "refreshFailed": "无法刷新觉醒物品。请点击“刷新”重试。",
+  "delete": {
+    "title": "删除{count, plural, other {觉醒物品}}？",
+    "heading": "删除 {count, plural, other {# 件觉醒物品}}？",
+    "text": "将删除 {count, plural, other {# 件觉醒物品}}，删除后无法在应用中恢复。",
+    "done": "已删除 {count, plural, other {# 件觉醒物品}}。"
+  },
+  "details": {
+    "calculator": "在计算器中查看",
+    "listing": "出售信息",
+    "currentPrice": "当前价格",
+    "lastListed": "最近挂售",
+    "markSold": "标记为已售出",
+    "cancelListing": "取消出售",
+    "noOrders": "没有出售记录。",
+    "contact": "联系方式",
+    "openDiscordPost": "打开 Discord 帖子",
+    "traits": "特性",
+    "noTraits": "没有特性。",
+    "noTraitsShort": "没有特性",
+    "stats": "觉醒属性",
+    "pvpFameGained": "获得的 PvP 声望",
+    "attunement": "协调",
+    "other": "其他详情",
+    "crafter": "工匠",
+    "location": "地点",
+    "firstSeen": "首次看到",
+    "itemId": "物品 ID",
+    "latestOrder": "最近一次挂售",
+    "previousOrder": "之前的挂售",
+    "orders": "挂售历史 · {count, plural, other {# 次}}",
+    "silver": "{amount} 银币",
+    "contactDiscord": "{name} · Discord：{discord}"
+  },
+  "rarity": {
+    "common": "普通",
+    "uncommon": "罕见"
+  },
+  "listing": {
+    "none": "此物品目前没有在 AFM 上挂售。",
+    "sold": "此出售信息已标记为售出，不再有效。",
+    "canceled": "此出售信息已取消，不再有效。",
+    "live": "此出售信息正在 AFM 上展示，可以更新价格。"
+  },
+  "action": {
+    "list": "挂售",
+    "updatePrice": "更新价格",
+    "relist": "重新挂售"
+  },
+  "discord": {
+    "posted": "已发布到 Discord",
+    "notLinked": "未关联 Discord",
+    "notMember": "未加入 AFM Discord",
+    "rateLimited": "Discord 限制发帖频率",
+    "failed": "Discord 发布失败",
+    "pending": "等待发布到 Discord",
+    "unavailable": "Discord 不可用"
+  },
+  "ready": {
+    "select": "选择一件数据完整的觉醒物品来挂售。",
+    "missing": "此物品缺少挂售所需的数据。",
+    "signIn": "登录 AFM 后即可挂售觉醒物品。",
+    "sold": "此物品在 AFM 上的出售信息已标记为售出。",
+    "canceled": "此物品在 AFM 上的出售信息已取消。",
+    "listed": "此物品正在 AFM 上挂售。",
+    "ready": "此物品可以在 AFM 上挂售。"
+  },
+  "result": {
+    "selectFirst": "请先选择一件觉醒物品。",
+    "signInToList": "挂售觉醒物品前，请先登录 AFM。",
+    "signInToUpdate": "更新觉醒物品的出售信息前，请先登录 AFM。",
+    "noListing": "此物品没有出售信息。",
+    "noActiveListing": "此物品没有有效的出售信息。",
+    "listing": "正在挂售觉醒物品...",
+    "markingSold": "正在将觉醒物品标记为已售出...",
+    "markingAvailable": "正在将觉醒物品标记为可购买...",
+    "canceling": "正在取消觉醒物品的出售...",
+    "discordRetry": "{time}后可以再次尝试发布到 Discord。",
+    "noSoul": "此物品缺少觉醒数据。",
+    "noRating": "无法计算此物品的传奇评级。",
+    "emptyResponse": "服务器没有返回出售信息。",
+    "noContact": "无法连接 AFM 觉醒物品出售服务。",
+    "requestFailed": "觉醒物品出售请求失败（{status}）。",
+    "posted": "觉醒物品已在 AFM 上挂售，并发布到 Discord。",
+    "notLinked": "觉醒物品已在 AFM 上挂售，但没有发布到 Discord。请确认你的 AFM 账号已关联 Discord，并且你已加入 AFM Discord 服务器。",
+    "notMember": "觉醒物品已在 AFM 上挂售，但没有发布到 Discord。请确认与 AFM 关联的 Discord 账号已加入 AFM Discord 服务器。",
+    "rateLimited": "觉醒物品已在 AFM 上挂售。Discord 限制了发帖频率，公告没有发布。",
+    "discordFailed": "觉醒物品已在 AFM 上挂售，但 Discord 公告发布失败。",
+    "discordPending": "觉醒物品已在 AFM 上挂售。Discord 公告正在等待发布。",
+    "discordUnavailable": "觉醒物品已在 AFM 上挂售。目前无法发布到 Discord。",
+    "markedSold": "觉醒物品已标记为售出。",
+    "listingCanceled": "已取消觉醒物品的出售。",
+    "markedAvailable": "觉醒物品已标记为可购买。"
+  },
+  "sale": {
+    "price": "要价",
+    "priceName": "要价（银币）",
+    "silver": "银币",
+    "contact": "游戏内联系人",
+    "contactHint": "Albion 角色名称",
+    "checkAccount": "查看 AFM 账号",
+    "openDiscord": "打开 AFM Discord",
+    "title": {
+      "list": "挂售觉醒物品",
+      "update": "更新觉醒物品的出售信息",
+      "relist": "重新挂售觉醒物品"
+    },
+    "preview": {
+      "list": "挂售预览",
+      "update": "价格更新预览",
+      "relist": "重新挂售预览"
+    },
+    "website": {
+      "list": "AFM 网站：将会挂售",
+      "update": "AFM 网站：将会更新价格",
+      "relist": "AFM 网站：将会重新挂售"
+    },
+    "where": "此出售信息会出现在哪里",
+    "discordAuto": "Discord：AFM 会尝试自动发帖",
+    "discordAutoHelp": "想自动发布到 Discord，请确认你的 AFM 账号已关联 Discord，并且你已加入 AFM Discord 服务器。",
+    "discordSetupHelp": "想在以后自动发布到 Discord，请确认你的 AFM 账号已关联 Discord，并且你已加入 AFM Discord 服务器。",
+    "running": {
+      "list": "正在发布…",
+      "update": "正在更新…",
+      "relist": "正在重新挂售…"
+    },
+    "badPrice": "请输入正整数的银币价格，最多 18 位。",
+    "badName": "请输入游戏内角色名称，最多 100 个字符。",
+    "failed": "无法发布出售信息。请重试。",
+    "doneTitle": {
+      "list": "觉醒物品已挂售",
+      "update": "觉醒物品的出售信息已更新",
+      "relist": "觉醒物品已重新挂售"
+    },
+    "doneNow": {
+      "list": "刚刚挂售",
+      "update": "刚刚更新",
+      "relist": "刚刚重新挂售"
+    },
+    "doneDelivery": {
+      "list": "出售信息已发布",
+      "update": "出售信息已更新",
+      "relist": "物品已重新挂售"
+    },
+    "doneWebsite": {
+      "list": "AFM 网站：已发布",
+      "update": "AFM 网站：价格已更新",
+      "relist": "AFM 网站：已重新挂售"
+    },
+    "discord": {
+      "posted": "Discord：已发布",
+      "postedHelp": "此出售信息已在 AFM 网站和 Discord 上展示。",
+      "notLinked": "Discord：未发布。请确认你的 AFM 账号已关联 Discord。",
+      "notMember": "Discord：未发布。请确认与 AFM 关联的 Discord 账号已加入 AFM Discord 服务器。",
+      "rateLimited": "Discord：发帖频率受限，此出售信息暂时只在网站上展示。",
+      "rateLimitedHelp": "Discord 限制了发帖频率。AFM 网站上的出售信息仍然有效。",
+      "failed": "Discord：发布失败，此出售信息只在网站上展示。",
+      "failedHelp": "AFM 网站上已挂售成功，但 Discord 公告发布失败。",
+      "pending": "Discord：等待发布",
+      "pendingHelp": "出售信息已在 AFM 网站上展示，Discord 发布仍在处理中。",
+      "unknown": "Discord：无法确认是否已发布，此出售信息只在网站上展示。",
+      "notPosted": "Discord：未发布"
+    },
+    "notUpdated": "未更新",
+    "notPosted": "未发布",
+    "websiteUnchanged": "AFM 网站：现有出售信息没有变化",
+    "websiteNotPosted": "AFM 网站：未发布",
+    "unchangedHelp": "现有出售信息没有变化。请解决问题后重试。",
+    "notPostedHelp": "没有发布任何内容。请解决问题后重试。"
+  }
+}
