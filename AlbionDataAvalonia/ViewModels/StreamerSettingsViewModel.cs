@@ -86,6 +86,7 @@ public sealed partial class StreamerSettingsViewModel : ViewModelBase
         added.Period = new[] { StreamerPeriod.Today, StreamerPeriod.Stream, StreamerPeriod.CurrentRun }.First(x => views.All(view => view.Period != x));
         added.Label = DefaultLabel(added.Period, added.LastHours);
         settings.StreamerViews = [.. views, added];
+        LabelFirstView(settings);
         SelectedTab = Tabs.First(tab => tab.View == added);
     }
 
@@ -131,10 +132,11 @@ public sealed partial class StreamerSettingsViewModel : ViewModelBase
     private static string StartText(DateTime startedAtUtc) => UiFormat.ToLocal(startedAtUtc).Date == DateTime.Today
         ? UiFormat.LocalShortTime(startedAtUtc) : UiFormat.LocalDateTime(startedAtUtc);
 
-    // A label the player didn't write follows the period.
+    // A label the player didn't write or clear follows the period.
     private void ChangePeriod(StreamerPeriod period, int lastHours)
     {
-        var followsPeriod = View.Label == DefaultLabel(View.Period, View.LastHours);
+        if (period == View.Period && lastHours == View.LastHours) return;
+        var followsPeriod = HasNoLabelYet(View) || View.Label == DefaultLabel(View.Period, View.LastHours);
         View.LastHours = lastHours;
         View.Period = period;
         if (followsPeriod) View.Label = DefaultLabel(period, lastHours);
@@ -155,6 +157,15 @@ public sealed partial class StreamerSettingsViewModel : ViewModelBase
 
     private static string DefaultLabelKey(StreamerPeriod period) =>
         period == StreamerPeriod.CurrentRun ? "settings.streamer.periods.thisRun" : PeriodKey(period);
+
+    private static bool HasNoLabelYet(StreamerViewSettings view) => view is { Id: 1, Label.Length: 0, LabelCleared: false };
+
+    /// <summary>The first view starts without a label, which is enough for a single window. Next to others it gets one, to tell them apart.</summary>
+    internal static void LabelFirstView(UserSettings settings)
+    {
+        var first = settings.StreamerViews[0];
+        if (settings.StreamerViews.Count > 1 && HasNoLabelYet(first)) first.Label = DefaultLabel(first.Period, first.LastHours);
+    }
 
     /// <summary>
     /// Labels are saved as text, so one the player didn't write is still in the language of the last start. Puts those

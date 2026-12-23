@@ -304,7 +304,9 @@ public sealed partial class ActivityStreamerViewModel : ViewModelBase, IDisposab
             // The session's time runs on the clock from its start, less any time away.
             end = ActivityPlaySessionProjection.End(context.PlaySession!, nowUtc);
             seconds = ActivityPlaySessionProjection.Seconds(fromUtc, end, context.PlaySession!.AwaySeconds);
-            named = time => AppText.Get("streamer.session", ("time", time));
+            // The label above can already say Session.
+            var labelSaysSession = View.Label == StreamerSettingsViewModel.PeriodName(StreamerPeriod.Session, View.LastHours);
+            named = time => AppText.Get(labelSaysSession ? "streamer.played" : "streamer.session", ("time", time));
         }
         var combatSeconds = ActivityPeriodProjection.GetRates(snapshot, fromUtc, end).CombatDurationSeconds;
         Summary = new(snapshot.Summary, ActivityProjection.GetRates(snapshot.Summary, seconds, combatSeconds), true);

@@ -34,7 +34,14 @@ public sealed partial class StreamerViewSettings : ObservableObject
 
     // A short text above the numbers, such as "Today"; empty shows none.
     private string label = "";
-    public string Label { get => label; set => SetProperty(ref label, value ?? ""); }
+    public string Label
+    {
+        get => label;
+        set { if (SetProperty(ref label, value ?? "")) LabelCleared = label.Length == 0; }
+    }
+
+    // The player emptied the label, so it stays empty when the period changes. The first view also starts without one.
+    [ObservableProperty] private bool labelCleared;
 
     // The window shows only the sections chosen here.
     [ObservableProperty] private bool showSilver = true;

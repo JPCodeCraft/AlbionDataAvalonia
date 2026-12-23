@@ -166,6 +166,7 @@ public partial class App : Application
         var settings = services.GetRequiredService<SettingsManager>();
         await settings.InitializeSettings();
         StreamerSettingsViewModel.TranslateDefaultLabels(settings.UserSettings);
+        StreamerSettingsViewModel.LabelFirstView(settings.UserSettings);
         // Subscribed before the view models, so they already format with the new decimals when they hear of a change.
         UiFormat.CompactDecimals = settings.UserSettings.NumberDecimals;
         settings.UserSettings.PropertyChanged += (_, e) =>
