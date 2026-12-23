@@ -453,10 +453,10 @@
                                             <DataGridTemplateColumn Header="{l:T activity.table.quantity}" SortMemberPath="Quantity">
                                                 <DataGridTemplateColumn.CellTemplate>
                                                     <DataTemplate x:DataType="vm:ActivityLootTotalRow">
-                                                        <StackPanel Orientation="Horizontal" Spacing="5" Margin="12,0" VerticalAlignment="Center" Background="Transparent" ToolTip.Tip="{Binding QuantityDetails}">
+                                                        <controls:CellRow Spacing="5" Margin="12,0" VerticalAlignment="Center" Background="Transparent" ToolTip.Tip="{Binding QuantityDetails}">
                                                             <TextBlock Text="{Binding QuantityText}" VerticalAlignment="Center" />
                                                             <PathIcon Data="{StaticResource ActivityTrashIcon}" Width="10" Height="10" VerticalAlignment="Center" Foreground="{DynamicResource UiDangerTextBrush}" IsVisible="{Binding HasTrashed}" />
-                                                        </StackPanel>
+                                                        </controls:CellRow>
                                                     </DataTemplate>
                                                 </DataGridTemplateColumn.CellTemplate>
                                             </DataGridTemplateColumn>

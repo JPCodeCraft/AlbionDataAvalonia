@@ -59,13 +59,13 @@
                     <DataGridTemplateColumn Header="{l:T meter.player}" Width="*" MinWidth="180" SortMemberPath="Name">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate x:DataType="vm:ActivityMeterRow">
-                                <StackPanel Orientation="Horizontal" Spacing="8" Margin="12,0" VerticalAlignment="Center" ToolTip.Tip="{Binding WeaponName}">
+                                <controls:CellRow Spacing="8" Margin="12,0" VerticalAlignment="Center" ToolTip.Tip="{Binding WeaponName}">
                                     <Image Width="28" Height="28" Stretch="Uniform" items:LazyItemImage.ItemUniqueName="{Binding Weapon}" />
                                     <TextBlock Text="{Binding Name}" Classes.UiAccent="{Binding IsYou}" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                                     <Border Classes="UiBadge Accent" IsVisible="{Binding IsYou}">
                                         <TextBlock Text="{l:T meter.you}" Classes="UiFine" />
                                     </Border>
-                                </StackPanel>
+                                </controls:CellRow>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>

@@ -69,11 +69,11 @@
                 <DataGridTemplateColumn Header="{l:T trades.table.amount}" CanUserSort="True" SortMemberPath="Amount">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate x:DataType="vm:TradeRowViewModel">
-                            <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <controls:CellRow Spacing="6" HorizontalAlignment="Right" VerticalAlignment="Center">
                                 <TextBlock Text="{Binding Amount, Converter={x:Static views:UiValueConverters.WholeNumber}}" Classes="TableNumber" />
                                 <TextBlock Text="{Binding OrderAmountFormatted}" Classes="UiLabel" VerticalAlignment="Center"
                                            IsVisible="{Binding IsPartialOrder}" ToolTip.Tip="{l:T trades.ofOrderTip}" />
-                            </StackPanel>
+                            </controls:CellRow>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
