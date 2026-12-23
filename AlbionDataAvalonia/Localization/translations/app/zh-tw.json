@@ -46,6 +46,18 @@
     "signedOutHint": "仍可公開上傳到 AODP。",
     "signIn": "登入",
     "signInHint": "使用 Google 登入，即可把市場訂單私密傳送到 AFM、上傳專精並追蹤你的島嶼。",
+    "signInWithGoogle": "使用 Google 登入",
+    "notNow": "以後再說",
+    "cardTitle": "登入 AFM，解鎖更多功能",
+    "cardText": "用 Google 帳號即可免費登入。",
+    "benefits": {
+      "loot": "戰利品價值",
+      "lootText": "遊戲尚未估價的戰利品，會以 AFM 的價格計算。",
+      "orders": "私密市場訂單",
+      "ordersText": "在轉賣工具和價格工具中使用你的訂單，無需公開。",
+      "specs": "你的專精和島嶼",
+      "specsText": "你的專精會顯示在 AFM 網站上，還能追蹤島嶼地塊。"
+    },
     "signOut": "登出",
     "openBrowser": "重新開啟瀏覽器",
     "copyLink": "複製登入連結",

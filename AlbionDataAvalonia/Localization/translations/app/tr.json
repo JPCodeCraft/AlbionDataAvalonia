@@ -46,6 +46,18 @@
     "signedOutHint": "AODP'ye herkese açık yüklemeler yine çalışır.",
     "signIn": "Giriş yap",
     "signInHint": "Pazar emirlerini AFM'ye gizli göndermek, uzmanlıklarını yüklemek ve adanı takip etmek için Google ile giriş yap.",
+    "signInWithGoogle": "Google ile giriş yap",
+    "notNow": "Şimdi değil",
+    "cardTitle": "AFM'den daha fazlasını almak için giriş yap",
+    "cardText": "Google hesabınla ücretsiz.",
+    "benefits": {
+      "loot": "Loot değeri",
+      "lootText": "Oyunun henüz değer biçmediği loot için AFM fiyatları.",
+      "orders": "Gizli pazar emirleri",
+      "ordersText": "Emirlerin herkese açılmadan flipper'da ve fiyat araçlarında.",
+      "specs": "Uzmanlıkların ve adan",
+      "specsText": "Uzmanlıkların AFM sitesinde görünür, ada arsaların takip edilir."
+    },
     "signOut": "Çıkış yap",
     "openBrowser": "Tarayıcıyı tekrar aç",
     "copyLink": "Giriş bağlantısını kopyala",

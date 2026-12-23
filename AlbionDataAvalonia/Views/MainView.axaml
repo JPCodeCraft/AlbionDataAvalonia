@@ -30,8 +30,18 @@
                 <StackPanel Grid.Row="2" Margin="0,0,0,10">
                     <controls:NavItem Icon="{StaticResource UiIconSettings}" Text="{l:T app.pages.settings}" Classes.Active="{Binding IsSettingsSelected}" Command="{Binding ShowSettingsCommand}" />
                     <controls:NavItem Icon="{StaticResource UiIconLogs}" Text="{l:T app.pages.logs}" Classes.Active="{Binding IsLogsSelected}" Command="{Binding ShowLogsCommand}" />
+                    <!-- Signed out: one click opens the browser to sign in, and the panel shows what to do meanwhile. -->
+                    <controls:NavItem x:Name="SignInButton" Classes="SignIn" Margin="6,8,6,0" IsVisible="{Binding !UserLoggedIn}"
+                                      Icon="{StaticResource UiIconUser}" Text="{l:T app.account.signIn}"
+                                      Command="{Binding LoginCommand}" ToolTip.Tip="{Binding AccountTooltip}">
+                        <Button.Flyout>
+                            <Flyout Placement="RightEdgeAlignedBottom">
+                                <views:AccountPanel DataContext="{Binding #SignInButton.((vm:MainViewModel)DataContext)}" />
+                            </Flyout>
+                        </Button.Flyout>
+                    </controls:NavItem>
                     <!-- Who is signed in, by initials only, because players stream this window. The upload switches are in its flyout. -->
-                    <Button x:Name="AccountButton" Classes="UiAccount" HorizontalAlignment="Center" Margin="0,8,0,0"
+                    <Button x:Name="AccountButton" Classes="UiAccount" HorizontalAlignment="Center" Margin="0,8,0,0" IsVisible="{Binding UserLoggedIn}"
                             ToolTip.Tip="{Binding AccountTooltip}" AutomationProperties.Name="{Binding AccountTooltip}">
                         <Button.Flyout>
                             <Flyout Placement="RightEdgeAlignedBottom">
@@ -39,20 +49,11 @@
                             </Flyout>
                         </Button.Flyout>
                         <Panel>
-                            <Border Classes="UiAvatar" Classes.SignedIn="{Binding UserLoggedIn}">
-                                <Panel>
-                                    <controls:LineIcon Data="{StaticResource UiIconUser}" IsVisible="{Binding !UserLoggedIn}" />
-                                    <TextBlock Text="{Binding AccountInitials}" IsVisible="{Binding UserLoggedIn}" />
-                                </Panel>
+                            <Border Classes="UiAvatar SignedIn">
+                                <TextBlock Text="{Binding AccountInitials}" />
                             </Border>
                             <!-- Private mode is on. -->
-                            <Border Classes="UiAvatarMark">
-                                <Border.IsVisible>
-                                    <MultiBinding Converter="{x:Static BoolConverters.And}">
-                                        <Binding Path="UserLoggedIn" />
-                                        <Binding Path="UploadToAfmOnly" />
-                                    </MultiBinding>
-                                </Border.IsVisible>
+                            <Border Classes="UiAvatarMark" IsVisible="{Binding UploadToAfmOnly}">
                                 <controls:LineIcon Data="{StaticResource UiIconLock}" Width="9" Height="9" Stroke="2.6" />
                             </Border>
                         </Panel>

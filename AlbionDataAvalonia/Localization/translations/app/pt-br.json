@@ -46,6 +46,18 @@
     "signedOutHint": "Os envios públicos para o AODP funcionam mesmo assim.",
     "signIn": "Entrar",
     "signInHint": "Entre com o Google para mandar pedidos do mercado em privado para o AFM, enviar specs e acompanhar a sua ilha.",
+    "signInWithGoogle": "Entrar com o Google",
+    "notNow": "Agora não",
+    "cardTitle": "Entre para aproveitar mais o AFM",
+    "cardText": "É grátis com a sua conta Google.",
+    "benefits": {
+      "loot": "Valor do loot",
+      "lootText": "Preços do AFM para o loot que o jogo ainda não avaliou.",
+      "orders": "Pedidos de mercado privados",
+      "ordersText": "Seus pedidos no flipper e nas ferramentas de preço, sem ficarem públicos.",
+      "specs": "Suas specs e sua ilha",
+      "specsText": "Suas specs aparecem no site do AFM e os lotes da sua ilha são acompanhados."
+    },
     "signOut": "Sair",
     "openBrowser": "Abrir o navegador de novo",
     "copyLink": "Copiar link de entrada",

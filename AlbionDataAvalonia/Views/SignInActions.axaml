@@ -1,0 +1,20 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:AlbionDataAvalonia.Localization"
+             xmlns:vm="clr-namespace:AlbionDataAvalonia.ViewModels"
+             x:Class="AlbionDataAvalonia.Views.SignInActions"
+             x:DataType="vm:MainViewModel">
+    <!-- The sign-in button, and what to do while the browser is open for it. -->
+    <StackPanel Spacing="8">
+        <TextBlock Classes="UiFine" IsVisible="{Binding ShowLoginStatus}" Text="{Binding LoginStatus}" />
+        <Button Classes="UiAction UiPrimary" IsVisible="{Binding !IsLoginPending}" HorizontalAlignment="Stretch"
+                Command="{Binding LoginCommand}" Content="{l:T app.account.signInWithGoogle}" ToolTip.Tip="{l:T app.account.signInHint}" />
+        <StackPanel IsVisible="{Binding IsLoginPending}" Spacing="6">
+            <Button Classes="UiAction" HorizontalAlignment="Stretch" IsEnabled="{Binding HasLoginAuthorizationUrl}"
+                    Command="{Binding OpenLoginBrowserCommand}" Content="{l:T app.account.openBrowser}" />
+            <Button Classes="UiAction" HorizontalAlignment="Stretch" IsEnabled="{Binding HasLoginAuthorizationUrl}"
+                    Command="{Binding CopyLoginLinkCommand}" Content="{l:T app.account.copyLink}" />
+            <Button Classes="UiAction" HorizontalAlignment="Stretch" Command="{Binding CancelLoginCommand}" Content="{l:T shared.actions.cancel}" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

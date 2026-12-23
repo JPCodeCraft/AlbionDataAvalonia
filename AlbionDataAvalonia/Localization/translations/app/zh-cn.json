@@ -46,6 +46,18 @@
     "signedOutHint": "仍可公开上传到 AODP。",
     "signIn": "登录",
     "signInHint": "使用 Google 登录，即可把市场订单私密发送到 AFM、上传专精并追踪你的岛屿。",
+    "signInWithGoogle": "使用 Google 登录",
+    "notNow": "以后再说",
+    "cardTitle": "登录 AFM，解锁更多功能",
+    "cardText": "用 Google 账号即可免费登录。",
+    "benefits": {
+      "loot": "战利品价值",
+      "lootText": "游戏还没有估价的战利品，会按 AFM 的价格计算。",
+      "orders": "私密市场订单",
+      "ordersText": "在倒卖工具和价格工具中使用你的订单，无需公开。",
+      "specs": "你的专精和岛屿",
+      "specsText": "你的专精会显示在 AFM 网站上，还能追踪岛屿地块。"
+    },
     "signOut": "退出登录",
     "openBrowser": "重新打开浏览器",
     "copyLink": "复制登录链接",

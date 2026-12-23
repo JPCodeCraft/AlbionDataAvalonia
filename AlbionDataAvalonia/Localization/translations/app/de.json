@@ -46,6 +46,18 @@
     "signedOutHint": "Öffentliche Uploads zu AODP laufen trotzdem.",
     "signIn": "Anmelden",
     "signInHint": "Melde dich mit Google an, um Marktorders privat an AFM zu senden, Specs hochzuladen und deine Insel zu verfolgen.",
+    "signInWithGoogle": "Mit Google anmelden",
+    "notNow": "Nicht jetzt",
+    "cardTitle": "Melde dich an und hol mehr aus AFM heraus",
+    "cardText": "Kostenlos mit deinem Google-Konto.",
+    "benefits": {
+      "loot": "Lootwerte",
+      "lootText": "Preise von AFM für Loot, den das Spiel noch nicht bewertet hat.",
+      "orders": "Private Marktorders",
+      "ordersText": "Deine Orders im Flipper und in den Preistools, ohne dass sie öffentlich sind.",
+      "specs": "Deine Specs und deine Insel",
+      "specsText": "Deine Specs erscheinen auf der AFM-Website und deine Inselparzellen werden erfasst."
+    },
     "signOut": "Abmelden",
     "openBrowser": "Browser erneut öffnen",
     "copyLink": "Anmeldelink kopieren",

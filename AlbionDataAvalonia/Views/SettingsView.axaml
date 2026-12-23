@@ -86,7 +86,9 @@
                 <controls:ReadableColumn>
                     <StackPanel Classes="Page">
                         <controls:InfoBanner IsVisible="{Binding !IsUserLoggedIn}"
-                                             Message="{l:T settings.uploads.signedOut}" />
+                                             Message="{l:T settings.uploads.signedOut}">
+                            <views:SignInActions MinWidth="180" DataContext="{Binding $parent[views:MainView].((vm:MainViewModel)DataContext)}" />
+                        </controls:InfoBanner>
 
                         <controls:SettingsGroup Header="{l:T settings.uploads.orders.caption}">
                             <controls:SettingsRow>

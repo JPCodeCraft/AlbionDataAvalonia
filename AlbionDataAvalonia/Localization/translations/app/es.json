@@ -46,6 +46,18 @@
     "signedOutHint": "Las subidas públicas a AODP siguen funcionando.",
     "signIn": "Iniciar sesión",
     "signInHint": "Inicia sesión con Google para enviar órdenes de mercado en privado a AFM, subir tus specs y seguir tu isla.",
+    "signInWithGoogle": "Iniciar sesión con Google",
+    "notNow": "Ahora no",
+    "cardTitle": "Inicia sesión y sácale más partido a AFM",
+    "cardText": "Gratis con tu cuenta de Google.",
+    "benefits": {
+      "loot": "Valor del loot",
+      "lootText": "Precios de AFM para el loot que el juego aún no ha valorado.",
+      "orders": "Órdenes de mercado privadas",
+      "ordersText": "Tus órdenes en el flipper y las herramientas de precios, sin hacerlas públicas.",
+      "specs": "Tus specs y tu isla",
+      "specsText": "Tus specs aparecen en el sitio de AFM y se registran las parcelas de tu isla."
+    },
     "signOut": "Cerrar sesión",
     "openBrowser": "Abrir el navegador otra vez",
     "copyLink": "Copiar enlace de acceso",

@@ -46,6 +46,18 @@
     "signedOutHint": "Public uploads to AODP still work.",
     "signIn": "Sign in",
     "signInHint": "Sign in with Google to send market orders privately to AFM, upload specs and track your island.",
+    "signInWithGoogle": "Sign in with Google",
+    "notNow": "Not now",
+    "cardTitle": "Sign in to get more from AFM",
+    "cardText": "Free with your Google account.",
+    "benefits": {
+      "loot": "Loot values",
+      "lootText": "Prices from AFM for loot the game hasn’t valued.",
+      "orders": "Private market orders",
+      "ordersText": "Your orders in the flipper and price tools, without making them public.",
+      "specs": "Your specs and island",
+      "specsText": "Your specs appear on the AFM website and your island plots are tracked."
+    },
     "signOut": "Sign out",
     "openBrowser": "Open browser again",
     "copyLink": "Copy sign-in link",

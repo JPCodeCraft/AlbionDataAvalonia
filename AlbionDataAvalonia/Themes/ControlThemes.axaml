@@ -649,6 +649,18 @@
                 <Setter Property="IsVisible" Value="True" />
             </Style>
         </Style>
+        <!-- Signed out: the one gold button of the rail. -->
+        <Style Selector="^.SignIn">
+            <Setter Property="Background" Value="{DynamicResource UiPrimaryBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource UiOnAccentBrush}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="{DynamicResource UiAccentHoverBrush}" />
+            </Style>
+            <Style Selector="^:pressed">
+                <Setter Property="Background" Value="{DynamicResource UiAccentPressedBrush}" />
+            </Style>
+        </Style>
         <Style Selector="^:focus-visible /template/ Border#PART_Back">
             <Setter Property="BorderBrush" Value="{DynamicResource UiFocusBrush}" />
             <Setter Property="BorderThickness" Value="2" />

@@ -46,6 +46,18 @@
     "signedOutHint": "Les envois publics vers l’AODP fonctionnent toujours.",
     "signIn": "Se connecter",
     "signInHint": "Connectez-vous avec Google pour envoyer vos ordres du marché à AFM en privé, envoyer vos specs et suivre votre île.",
+    "signInWithGoogle": "Se connecter avec Google",
+    "notNow": "Pas maintenant",
+    "cardTitle": "Connectez-vous pour mieux profiter d’AFM",
+    "cardText": "Gratuit avec votre compte Google.",
+    "benefits": {
+      "loot": "Valeur du loot",
+      "lootText": "Les prix d’AFM pour le loot que le jeu n’a pas encore évalué.",
+      "orders": "Ordres du marché privés",
+      "ordersText": "Vos ordres dans le flipper et les outils de prix, sans les rendre publics.",
+      "specs": "Vos specs et votre île",
+      "specsText": "Vos specs apparaissent sur le site d’AFM et les parcelles de votre île sont suivies."
+    },
     "signOut": "Se déconnecter",
     "openBrowser": "Rouvrir le navigateur",
     "copyLink": "Copier le lien de connexion",

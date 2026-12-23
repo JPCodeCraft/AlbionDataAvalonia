@@ -46,6 +46,18 @@
     "signedOutHint": "AODP 공개 업로드는 그대로 작동합니다.",
     "signIn": "로그인",
     "signInHint": "Google로 로그인하면 시장 요청서를 AFM에 비공개로 보내고, 스펙을 업로드하고, 섬을 추적할 수 있습니다.",
+    "signInWithGoogle": "Google로 로그인",
+    "notNow": "나중에",
+    "cardTitle": "로그인하고 AFM을 더 알차게 쓰세요",
+    "cardText": "Google 계정만 있으면 무료입니다.",
+    "benefits": {
+      "loot": "전리품 가치",
+      "lootText": "게임에서 아직 가치가 매겨지지 않은 전리품에 AFM 가격을 씁니다.",
+      "orders": "비공개 시장 요청서",
+      "ordersText": "내 요청서를 공개하지 않고 플리퍼와 가격 도구에서 쓸 수 있습니다.",
+      "specs": "내 스펙과 섬",
+      "specsText": "내 스펙이 AFM 웹사이트에 표시되고 섬 공터가 추적됩니다."
+    },
     "signOut": "로그아웃",
     "openBrowser": "브라우저 다시 열기",
     "copyLink": "로그인 링크 복사",

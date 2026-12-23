@@ -46,6 +46,18 @@
     "signedOutHint": "Publiczne wysyłanie do AODP nadal działa.",
     "signIn": "Zaloguj się",
     "signInHint": "Zaloguj się przez Google, żeby prywatnie wysyłać zlecenia rynkowe do AFM, przesyłać specjalizacje i śledzić swoją wyspę.",
+    "signInWithGoogle": "Zaloguj się przez Google",
+    "notNow": "Nie teraz",
+    "cardTitle": "Zaloguj się i wyciągnij z AFM więcej",
+    "cardText": "Za darmo z kontem Google.",
+    "benefits": {
+      "loot": "Wartość łupów",
+      "lootText": "Ceny z AFM dla łupów, których gra jeszcze nie wyceniła.",
+      "orders": "Prywatne zlecenia rynkowe",
+      "ordersText": "Twoje zlecenia we flipperze i narzędziach cenowych, bez upubliczniania ich.",
+      "specs": "Twoje specjalizacje i wyspa",
+      "specsText": "Twoje specjalizacje pojawiają się na stronie AFM, a działki na wyspie są śledzone."
+    },
     "signOut": "Wyloguj się",
     "openBrowser": "Otwórz przeglądarkę ponownie",
     "copyLink": "Kopiuj link do logowania",

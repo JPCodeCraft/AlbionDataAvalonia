@@ -46,6 +46,18 @@
     "signedOutHint": "Gli invii pubblici ad AODP funzionano lo stesso.",
     "signIn": "Accedi",
     "signInHint": "Accedi con Google per inviare gli ordini di mercato ad AFM in privato, inviare le tue spec e seguire la tua isola.",
+    "signInWithGoogle": "Accedi con Google",
+    "notNow": "Non ora",
+    "cardTitle": "Accedi per ottenere di più da AFM",
+    "cardText": "Gratis con il tuo account Google.",
+    "benefits": {
+      "loot": "Valore del bottino",
+      "lootText": "I prezzi di AFM per il bottino a cui il gioco non ha ancora dato un valore.",
+      "orders": "Ordini di mercato privati",
+      "ordersText": "I tuoi ordini nel flipper e negli strumenti di prezzo, senza renderli pubblici.",
+      "specs": "Le tue spec e la tua isola",
+      "specsText": "Le tue spec compaiono sul sito AFM e i lotti della tua isola vengono registrati."
+    },
     "signOut": "Esci",
     "openBrowser": "Riapri il browser",
     "copyLink": "Copia link di accesso",

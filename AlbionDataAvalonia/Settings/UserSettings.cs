@@ -319,6 +319,19 @@ public class UserSettings : INotifyPropertyChanged
         }
     }
 
+    // The player chose Not now on the Main tab's sign-in card. It comes back after they have signed in and out again.
+    private bool signInCardHidden;
+    public bool SignInCardHidden
+    {
+        get => signInCardHidden;
+        set
+        {
+            if (signInCardHidden == value) return;
+            signInCardHidden = value;
+            OnPropertyChanged(nameof(SignInCardHidden));
+        }
+    }
+
     // The language the streamer views' own labels are saved in. Empty is English, from before there were others.
     private string streamerLabelLanguage = "";
     public string StreamerLabelLanguage

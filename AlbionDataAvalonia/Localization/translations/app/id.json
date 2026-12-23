@@ -46,6 +46,18 @@
     "signedOutHint": "Unggahan publik ke AODP tetap jalan.",
     "signIn": "Masuk",
     "signInHint": "Masuk dengan Google untuk mengirim pesanan pasar secara privat ke AFM, mengunggah spesialisasi, dan melacak pulaumu.",
+    "signInWithGoogle": "Masuk dengan Google",
+    "notNow": "Nanti saja",
+    "cardTitle": "Masuk untuk dapat lebih banyak dari AFM",
+    "cardText": "Gratis dengan akun Google-mu.",
+    "benefits": {
+      "loot": "Nilai loot",
+      "lootText": "Harga dari AFM untuk loot yang belum diberi nilai oleh game.",
+      "orders": "Pesanan pasar privat",
+      "ordersText": "Pesananmu di flipper dan tool harga, tanpa menjadikannya publik.",
+      "specs": "Spesialisasi dan pulaumu",
+      "specsText": "Spesialisasimu muncul di situs web AFM dan petak pulaumu dilacak."
+    },
     "signOut": "Keluar",
     "openBrowser": "Buka browser lagi",
     "copyLink": "Salin tautan masuk",

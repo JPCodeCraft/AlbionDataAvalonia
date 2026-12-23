@@ -7,6 +7,7 @@
 	xmlns:vm="clr-namespace:AlbionDataAvalonia.ViewModels"
 	xmlns:ui="using:AlbionDataAvalonia.Ui"
 	xmlns:controls="using:AlbionDataAvalonia.Views.Controls"
+	xmlns:views="using:AlbionDataAvalonia.Views"
 	xmlns:l="using:AlbionDataAvalonia.Localization"
 	d:DesignHeight="600"
 	d:DesignWidth="860"
@@ -119,6 +120,37 @@
 						<Button Classes="UiAction UiGhost" Content="{l:T shared.actions.ok}" Command="{Binding DismissLanguageNoteCommand}" />
 					</StackPanel>
 				</controls:InfoBanner>
+
+				<!-- What signing in gives, until the player signs in or says Not now. -->
+				<Border Classes="UiCard" BorderBrush="{DynamicResource UiAccentEdgeBrush}" Padding="16,14" IsVisible="{Binding ShowsSignInCard}">
+					<Grid ColumnDefinitions="*,Auto" ColumnSpacing="24">
+						<StackPanel Spacing="12">
+							<StackPanel Spacing="2">
+								<TextBlock Classes="UiSectionTitle" Text="{l:T app.account.cardTitle}" TextWrapping="Wrap" />
+								<TextBlock Classes="UiLabel" Text="{l:T app.account.cardText}" />
+							</StackPanel>
+							<Grid ColumnDefinitions="*,*,*" ColumnSpacing="16">
+								<StackPanel Spacing="2">
+									<TextBlock Classes="UiAccent" FontWeight="SemiBold" TextWrapping="Wrap" Text="{l:T app.account.benefits.loot}" />
+									<TextBlock Classes="UiLabel" Text="{l:T app.account.benefits.lootText}" />
+								</StackPanel>
+								<StackPanel Grid.Column="1" Spacing="2">
+									<TextBlock Classes="UiAccent" FontWeight="SemiBold" TextWrapping="Wrap" Text="{l:T app.account.benefits.orders}" />
+									<TextBlock Classes="UiLabel" Text="{l:T app.account.benefits.ordersText}" />
+								</StackPanel>
+								<StackPanel Grid.Column="2" Spacing="2">
+									<TextBlock Classes="UiAccent" FontWeight="SemiBold" TextWrapping="Wrap" Text="{l:T app.account.benefits.specs}" />
+									<TextBlock Classes="UiLabel" Text="{l:T app.account.benefits.specsText}" />
+								</StackPanel>
+							</Grid>
+						</StackPanel>
+						<StackPanel Grid.Column="1" MinWidth="180" MaxWidth="230" Spacing="6" VerticalAlignment="Center">
+							<views:SignInActions />
+							<Button Classes="UiAction UiGhost" HorizontalAlignment="Stretch" IsVisible="{Binding !IsLoginPending}"
+									Content="{l:T app.account.notNow}" Command="{Binding HideSignInCardCommand}" />
+						</StackPanel>
+					</Grid>
+				</Border>
 
 				<!--  SETUP: shown until the client knows the server, character and location  -->
 				<StackPanel IsVisible="{Binding !Setup.ShowReadyView}" Spacing="12">

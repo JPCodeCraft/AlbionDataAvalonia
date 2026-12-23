@@ -46,6 +46,18 @@
     "signedOutHint": "AODPへの公開アップロードはこのままでも動きます。",
     "signIn": "サインイン",
     "signInHint": "Googleでサインインすると、市場の注文を非公開でAFMに送ったり、スペックをアップロードしたり、島を記録したりできます。",
+    "signInWithGoogle": "Googleでサインイン",
+    "notNow": "今はしない",
+    "cardTitle": "サインインしてAFMをもっと活用しよう",
+    "cardText": "Googleアカウントがあれば無料です。",
+    "benefits": {
+      "loot": "戦利品の価値",
+      "lootText": "ゲーム内でまだ価値がついていない戦利品に、AFMの価格を使います。",
+      "orders": "非公開の市場注文",
+      "ordersText": "自分の注文を公開せずに、フリッパーや価格ツールで使えます。",
+      "specs": "スペックと島",
+      "specsText": "スペックがAFMのサイトに表示され、島の区画も記録されます。"
+    },
     "signOut": "サインアウト",
     "openBrowser": "ブラウザをもう一度開く",
     "copyLink": "サインイン用リンクをコピー",

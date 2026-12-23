@@ -218,7 +218,7 @@ public partial class MainViewModel : ViewModelBase
     [NotifyPropertyChangedFor(nameof(AccountInitials))]
     private FirebaseAuthResponse? firebaseUser = null;
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(AccountTooltip))]
+    [NotifyPropertyChangedFor(nameof(AccountTooltip), nameof(ShowsSignInCard))]
     private bool userLoggedIn = false;
 
     [ObservableProperty]
@@ -279,6 +279,7 @@ public partial class MainViewModel : ViewModelBase
         Setup.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(SetupStatusViewModel.IsReady)) UpdateUploadStatus();
+            else if (e.PropertyName == nameof(SetupStatusViewModel.HeroIsBlocked)) OnPropertyChanged(nameof(ShowsSignInCard));
         };
         UploadToAfmOnly = _settingsManager.UserSettings.UploadToAfmOnly;
         ContributeToPublic = _settingsManager.UserSettings.ContributeToPublic;
@@ -383,7 +384,8 @@ public partial class MainViewModel : ViewModelBase
             or nameof(UserSettings.ShareWithFriends)
             or nameof(UserSettings.NumberDecimals)
             or nameof(UserSettings.Language)
-            or nameof(UserSettings.LanguageNoteSeen)))
+            or nameof(UserSettings.LanguageNoteSeen)
+            or nameof(UserSettings.SignInCardHidden)))
         {
             return;
         }
@@ -393,6 +395,12 @@ public partial class MainViewModel : ViewModelBase
         if (e.PropertyName is nameof(UserSettings.Language) or nameof(UserSettings.LanguageNoteSeen))
         {
             OnPropertyChanged(nameof(ShowsLanguageNote));
+            return;
+        }
+
+        if (e.PropertyName == nameof(UserSettings.SignInCardHidden))
+        {
+            OnPropertyChanged(nameof(ShowsSignInCard));
             return;
         }
 
@@ -420,6 +428,7 @@ public partial class MainViewModel : ViewModelBase
 
         FirebaseUser = user;
         UserLoggedIn = user is not null;
+        if (UserLoggedIn) UserSettings.SignInCardHidden = false;
     }
 
     // Upload results arrive on uploader threads.
@@ -588,6 +597,12 @@ public partial class MainViewModel : ViewModelBase
     public bool ShowsLanguageNote => UserSettings is { Language: "", LanguageNoteSeen: false } && AppText.Language != AppLanguages.English;
     public string LanguageNoteTitle => AppText.Get("shared.language.noteTitle", ("language", AppText.Language.NativeName));
     public string LanguageNoteText => AppText.Get("shared.language.noteText", ("settings", AppText.Get("app.pages.settings")));
+
+    /// <summary>The Main tab's card on what signing in gives. A setup step that blocks the client comes first.</summary>
+    public bool ShowsSignInCard => !UserLoggedIn && !Setup.HeroIsBlocked && UserSettings is { SignInCardHidden: false };
+
+    [RelayCommand]
+    private void HideSignInCard() => UserSettings.SignInCardHidden = true;
 
     [RelayCommand]
     private void DismissLanguageNote() => _settingsManager.UserSettings.LanguageNoteSeen = true;

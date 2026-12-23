@@ -2,6 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:l="using:AlbionDataAvalonia.Localization"
              xmlns:vm="clr-namespace:AlbionDataAvalonia.ViewModels"
+             xmlns:views="clr-namespace:AlbionDataAvalonia.Views"
              xmlns:controls="using:AlbionDataAvalonia.Views.Controls"
              x:Class="AlbionDataAvalonia.Views.AccountPanel"
              x:DataType="vm:MainViewModel" Classes="AppPage" Width="280">
@@ -21,33 +22,7 @@
                 </StackPanel>
             </Grid>
 
-            <TextBlock Classes="UiFine"
-                IsVisible="{Binding ShowLoginStatus}"
-                Text="{Binding LoginStatus}"
-                Margin="0,0,0,8" />
-
-            <Button Classes="UiPrimary"
-                IsVisible="{Binding !IsLoginPending}"
-                HorizontalAlignment="Stretch"
-                HorizontalContentAlignment="Center"
-                Command="{Binding LoginCommand}"
-                ToolTip.Tip="{l:T app.account.signInHint}">
-                <TextBlock Text="{l:T app.account.signIn}" TextAlignment="Center" />
-            </Button>
-
-            <StackPanel IsVisible="{Binding IsLoginPending}" Spacing="5">
-                <Button HorizontalAlignment="Stretch"
-                    IsEnabled="{Binding HasLoginAuthorizationUrl}"
-                    Command="{Binding OpenLoginBrowserCommand}"
-                    Content="{l:T app.account.openBrowser}" />
-                <Button HorizontalAlignment="Stretch"
-                    IsEnabled="{Binding HasLoginAuthorizationUrl}"
-                    Command="{Binding CopyLoginLinkCommand}"
-                    Content="{l:T app.account.copyLink}" />
-                <Button HorizontalAlignment="Stretch"
-                    Command="{Binding CancelLoginCommand}"
-                    Content="{l:T shared.actions.cancel}" />
-            </StackPanel>
+            <views:SignInActions />
         </StackPanel>
 
         <!-- User Account Section (when logged in) -->
