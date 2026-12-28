@@ -1,0 +1,46 @@
+name: Hotkey test
+
+# Presses the End session hotkey in the real app on Windows and macOS. It publishes nothing.
+on:
+  push:
+    branches: [claude/project-thread-n4xxwl]
+
+permissions:
+  contents: read
+
+jobs:
+  press:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - run: dotnet build -c Release tools/hotkey-test/HotkeyTest.csproj | tail -3
+      - name: Press the keys
+        working-directory: tools/hotkey-test
+        run: |
+          bin/Release/net10.0/PowBench.Tests > app.log 2>&1 & app=$!
+          for i in $(seq 240); do grep -aq "^DONE\|^FAILED" results.txt 2>/dev/null && break; sleep 0.5; done
+          if [ "$RUNNER_OS" = macOS ]; then screencapture -x screen.png; else powershell -Command "Add-Type -AssemblyName System.Windows.Forms,System.Drawing; \$b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds; \$i=New-Object System.Drawing.Bitmap \$b.Width,\$b.Height; [System.Drawing.Graphics]::FromImage(\$i).CopyFromScreen(0,0,0,0,\$b.Size); \$i.Save('screen.png')"; fi
+          cat results.txt; grep -a "WRN\|ERR" app.log | tail -20
+          kill $app || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.os }}
+          path: |
+            tools/hotkey-test/results.txt
+            tools/hotkey-test/app.log
+            tools/hotkey-test/screen.png
+          retention-days: 3
