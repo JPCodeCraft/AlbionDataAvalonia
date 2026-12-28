@@ -94,6 +94,16 @@ reach AODP. Verify history/gold/bandit/festivities uploads remain public. Check 
 Sharing field on a narrow window, and add/remove friends by all three identifiers.
 These UI/capture checks require a signed-in client and live game traffic.
 
+## End session hotkey
+
+`EndSessionHotkeyService` keeps the hotkey chosen in Settings › Trackers registered with the system through `SystemHotkey`, and ends the session without the question when it is pressed. Each system reports only that one combination, so don't replace this with a keyboard hook: a hook sees everything the player types, needs the Accessibility permission on macOS and looks like a key logger next to a game. Nothing is sent to the game and nothing shows over it; the sound is the only sign.
+
+- **Windows:** `RegisterHotKey` on a thread of its own, by the key's virtual code. Windows refuses a combination another program has.
+- **macOS:** Carbon's `RegisterEventHotKey`, by the key's place on the keyboard. macOS doesn't say when another program uses the same keys.
+- **Linux:** `XGrabKey` on a connection of its own, also by place. On Wayland the grab only sees keys that go to XWayland windows, so it works while the game has the focus and not over the desktop's own windows.
+
+The system takes the keys away from every other program, so `Hotkey.From` asks for Ctrl or Alt with any key that types. The hotkey is released while the settings button waits for new keys.
+
 ## Languages
 
 The app starts in the language chosen in Settings › General, or the computer's (`AppText.Use` in `App.Initialize`). XAML and view models read each text once, when a screen is built, so another language needs a restart. Restart now closes the app like Exit and starts it again with `AFM_RESTARTED_FROM` set to the closing process's ID: the new copy waits for that process to end, because two copies with the same name would stop each other, and always shows its window.

@@ -1,5 +1,6 @@
 namespace AlbionDataAvalonia.Settings;
 
+using AlbionDataAvalonia.Hotkeys;
 using Serilog;
 using Serilog.Events;
 using System;
@@ -258,6 +259,20 @@ public class UserSettings : INotifyPropertyChanged
             activityRecordingEnabled = value;
             OnPropertyChanged(nameof(ActivityRecordingEnabled));
             Log.Information("Activity recording enabled set to {ActivityRecordingEnabled}", activityRecordingEnabled);
+        }
+    }
+
+    // Ends the session from inside the game; none until the player chooses one.
+    private Hotkey? endSessionHotkey;
+    public Hotkey? EndSessionHotkey
+    {
+        get => endSessionHotkey;
+        set
+        {
+            if (endSessionHotkey == value) return;
+            endSessionHotkey = value;
+            OnPropertyChanged(nameof(EndSessionHotkey));
+            Log.Information("End session hotkey set to {Hotkey}", value?.ToString() ?? "none");
         }
     }
 

@@ -2,6 +2,7 @@ using AFMDataClient.Core.Localization;
 using AlbionDataAvalonia.Auth.Services;
 using AlbionDataAvalonia.Activity;
 using AlbionDataAvalonia.DB;
+using AlbionDataAvalonia.Hotkeys;
 using AlbionDataAvalonia.Legendary;
 using AlbionDataAvalonia.Items;
 using AlbionDataAvalonia.Items.Services;
@@ -343,6 +344,7 @@ public partial class App : Application
             services.GetRequiredService<ActivityStreamerWindowService>().RestoreIfOpen();
             services.GetRequiredService<ActivityMapWindowService>().RestoreIfOpen();
             services.GetRequiredService<ActivityMeterWindowService>().RestoreIfOpen();
+            services.GetRequiredService<EndSessionHotkeyService>().Start();
             Log.Information("Startup initialization completed in {ElapsedMilliseconds} ms", startupStopwatch.ElapsedMilliseconds);
             _ = ReleaseStartupMemoryAsync();
         }
@@ -672,6 +674,7 @@ public static class ServiceCollectionExtensions
         collection.AddSingleton<LegendaryDefinitionsService>();
         collection.AddSingleton<LegendaryItemTrackerService>();
         collection.AddSingleton<LegendarySaleService>();
+        collection.AddSingleton<EndSessionHotkeyService>();
         collection.AddSingleton<WindowsStartupService>();
         collection.AddSingleton<DatabaseBackupService>();
         collection.AddSingleton<DataCleanupService>();

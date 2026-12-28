@@ -216,6 +216,19 @@
                                 <controls:SegmentedSelector ItemsSource="{Binding NumberDecimalOptions}" SelectedItem="{Binding SelectedNumberDecimals, Mode=TwoWay}"
                                                             AutomationProperties.Name="{l:T settings.trackers.activity.decimals}" />
                             </controls:SettingsRow>
+                            <controls:SettingsRow Title="{l:T settings.trackers.activity.hotkey}" Hint="{Binding SessionHotkey.Text}">
+                                <StackPanel Orientation="Horizontal" Spacing="4">
+                                    <Button Classes="UiIcon UiGhost" IsVisible="{Binding SessionHotkey.CanRemove}" Command="{Binding SessionHotkey.RemoveCommand}"
+                                            ToolTip.Tip="{l:T settings.trackers.activity.hotkeyRemove}"
+                                            AutomationProperties.Name="{l:T settings.trackers.activity.hotkeyRemove}">
+                                        <PathIcon Width="10" Height="10"
+                                                  Data="M 1,0 L 5,4 L 9,0 L 10,1 L 6,5 L 10,9 L 9,10 L 5,6 L 1,10 L 0,9 L 4,5 L 0,1 Z" />
+                                    </Button>
+                                    <controls:HotkeyButton Classes="UiAction" Hotkey="{Binding SessionHotkey.Hotkey}" IsRecording="{Binding SessionHotkey.IsRecording}"
+                                                           EmptyText="{l:T settings.trackers.activity.hotkeySet}"
+                                                           RecordingText="{l:T settings.trackers.activity.hotkeyPress}" />
+                                </StackPanel>
+                            </controls:SettingsRow>
                             <controls:SettingsRow>
                                 <Expander Classes="Plain" Header="{l:T settings.trackers.activity.sessions}" IsExpanded="False"
                                           HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">

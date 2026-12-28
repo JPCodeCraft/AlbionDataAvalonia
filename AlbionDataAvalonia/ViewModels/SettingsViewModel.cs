@@ -11,6 +11,7 @@ using AlbionDataAvalonia.Activity;
 using AlbionDataAvalonia.Auth.Models;
 using AlbionDataAvalonia.Auth.Services;
 using AlbionDataAvalonia.DB;
+using AlbionDataAvalonia.Hotkeys;
 using AlbionDataAvalonia.Localization;
 using AlbionDataAvalonia.Logging;
 using AlbionDataAvalonia.Network.Models;
@@ -94,6 +95,9 @@ public partial class SettingsViewModel : ViewModelBase
     /// <summary>The Streamer tab.</summary>
     public StreamerSettingsViewModel Streamer { get; }
 
+    /// <summary>The End session hotkey on the Trackers tab.</summary>
+    public EndSessionHotkeyViewModel SessionHotkey { get; }
+
     /// <summary>The Update now button in Settings › About.</summary>
     public ClientUpdateViewModel Update { get; }
 
@@ -101,6 +105,7 @@ public partial class SettingsViewModel : ViewModelBase
     {
         UserSettings = new UserSettings();
         Streamer = new StreamerSettingsViewModel(UserSettings, null);
+        SessionHotkey = new EndSessionHotkeyViewModel(UserSettings, null);
         Update = new ClientUpdateViewModel();
     }
 
@@ -116,7 +121,8 @@ public partial class SettingsViewModel : ViewModelBase
         PacketDiagnostics? packetDiagnostics = null,
         IDialogService? dialogs = null,
         IClipboardService? clipboard = null,
-        ClientUpdateViewModel? clientUpdate = null)
+        ClientUpdateViewModel? clientUpdate = null,
+        EndSessionHotkeyService? sessionHotkey = null)
     {
         Update = clientUpdate ?? new ClientUpdateViewModel();
         _settingsManager = settingsManager;
@@ -126,6 +132,7 @@ public partial class SettingsViewModel : ViewModelBase
         Sharing = new PrivateSharingViewModel(afmUploader, clipboard);
         this.databaseBackupService = databaseBackupService;
         Streamer = new StreamerSettingsViewModel(settingsManager.UserSettings, streamerWindow);
+        SessionHotkey = new EndSessionHotkeyViewModel(settingsManager.UserSettings, sessionHotkey);
         this.dataCleanup = dataCleanup;
         this.packetDiagnostics = packetDiagnostics;
         this.dialogs = dialogs;

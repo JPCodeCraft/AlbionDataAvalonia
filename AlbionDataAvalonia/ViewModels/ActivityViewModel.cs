@@ -317,6 +317,14 @@ public partial class ActivityViewModel : ViewModelBase, IDisposable
             EndCurrentSession(id);
     }
 
+    /// <summary>Ends the running session, if there is one, for the hotkey: a player in the game wouldn't see the question.</summary>
+    public bool EndSessionWithoutAsking()
+    {
+        if (Tracker?.CurrentPlaySessionId is not { } id) return false;
+        EndCurrentSession(id);
+        return true;
+    }
+
     public void EndCurrentSession(Guid? expectedPlaySessionId)
     {
         Tracker?.EndSession(expectedPlaySessionId);
