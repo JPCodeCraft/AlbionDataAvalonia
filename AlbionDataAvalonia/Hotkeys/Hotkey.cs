@@ -67,7 +67,7 @@ internal static class HotkeyCodes
         _ => 0
     };
 
-    /// <summary>X11's key codes (evdev's plus 8) and Carbon's virtual key codes. Macs have no Insert, Pause, Scroll Lock or F21 to F24.</summary>
+    /// <summary>X11's key codes (evdev's plus 8) and Carbon's virtual key codes. Macs have no Insert, Pause, Scroll Lock or F20 to F24.</summary>
     public static readonly IReadOnlyDictionary<PhysicalKey, Place> Places = new (PhysicalKey Key, int X11, uint? Mac)[]
     {
         (PhysicalKey.A, 38, 0x00), (PhysicalKey.B, 56, 0x0B), (PhysicalKey.C, 54, 0x08), (PhysicalKey.D, 40, 0x02),
@@ -84,7 +84,7 @@ internal static class HotkeyCodes
         (PhysicalKey.F7, 73, 0x62), (PhysicalKey.F8, 74, 0x64), (PhysicalKey.F9, 75, 0x65), (PhysicalKey.F10, 76, 0x6D),
         (PhysicalKey.F11, 95, 0x67), (PhysicalKey.F12, 96, 0x6F), (PhysicalKey.F13, 191, 0x69), (PhysicalKey.F14, 192, 0x6B),
         (PhysicalKey.F15, 193, 0x71), (PhysicalKey.F16, 194, 0x6A), (PhysicalKey.F17, 195, 0x40), (PhysicalKey.F18, 196, 0x4F),
-        (PhysicalKey.F19, 197, 0x50), (PhysicalKey.F20, 198, 0x5A), (PhysicalKey.F21, 199, null), (PhysicalKey.F22, 200, null),
+        (PhysicalKey.F19, 197, 0x50), (PhysicalKey.F20, 198, null), (PhysicalKey.F21, 199, null), (PhysicalKey.F22, 200, null),
         (PhysicalKey.F23, 201, null), (PhysicalKey.F24, 202, null), (PhysicalKey.NumPad0, 90, 0x52), (PhysicalKey.NumPad1, 87, 0x53),
         (PhysicalKey.NumPad2, 88, 0x54), (PhysicalKey.NumPad3, 89, 0x55), (PhysicalKey.NumPad4, 83, 0x56),
         (PhysicalKey.NumPad5, 84, 0x57), (PhysicalKey.NumPad6, 85, 0x58), (PhysicalKey.NumPad7, 79, 0x59),
