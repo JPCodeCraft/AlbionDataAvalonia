@@ -19,7 +19,7 @@ namespace AlbionDataAvalonia.Views
 
         protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
         {
-            (DataContext as SettingsViewModel)?.Streamer.SetVisible(false);
+            Left();
             base.OnDetachedFromVisualTree(e);
         }
 
@@ -29,7 +29,14 @@ namespace AlbionDataAvalonia.Views
             base.OnPropertyChanged(change);
             if (change.Property != IsVisibleProperty || VisualRoot is null) return;
             if (IsVisible) Shown();
-            else (DataContext as SettingsViewModel)?.Streamer.SetVisible(false);
+            else Left();
+        }
+
+        private void Left()
+        {
+            if (DataContext is not SettingsViewModel vm) return;
+            vm.Streamer.SetVisible(false);
+            vm.SessionHotkey.IsRecording = false;
         }
 
         private void Shown()
