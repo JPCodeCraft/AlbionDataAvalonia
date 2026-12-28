@@ -65,6 +65,8 @@ _ = Task.Run(async () =>
         {
             var key = physical.ToQwertyKey();
             if (mac && place.Mac is null || !mac && key == Key.F12) continue;
+            // Ctrl with F1 to F8 moves the Mac's keyboard focus to the menu bar and the like.
+            if (mac) with = place.Mac < 0x33 ? KeyModifiers.Control | KeyModifiers.Shift : KeyModifiers.Meta | KeyModifiers.Alt | KeyModifiers.Control;
             var code = mac ? place.Mac!.Value : HotkeyCodes.Windows(key);
             count++;
             var hotkey = await Record(code, with);
