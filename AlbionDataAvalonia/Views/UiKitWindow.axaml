@@ -139,6 +139,9 @@
                     <controls:SettingsRow Title="With a choice">
                         <controls:SegmentedSelector ItemsSource="{Binding Choices}" SelectedIndex="1" />
                     </controls:SettingsRow>
+                    <controls:SettingsRow Title="With a hotkey">
+                        <controls:HotkeyButton Classes="UiAction" EmptyText="HotkeyButton" RecordingText="IsRecording" />
+                    </controls:SettingsRow>
                 </controls:SettingsGroup>
                 <WrapPanel>
                     <controls:StatTile Classes="Card" Label="StatTile Card" Value="23.3k" Detail="84.0M / hour" Width="220" Margin="0,0,8,8" />

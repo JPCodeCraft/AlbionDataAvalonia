@@ -127,6 +127,8 @@ static class Keys
         }
         ulong flags = (modifiers.HasFlag(KeyModifiers.Control) ? 1ul << 18 : 0) | (modifiers.HasFlag(KeyModifiers.Shift) ? 1ul << 17 : 0)
             | (modifiers.HasFlag(KeyModifiers.Alt) ? 1ul << 19 : 0) | (modifiers.HasFlag(KeyModifiers.Meta) ? 1ul << 20 : 0);
+        // Real keyboards mark function and navigation keys with fn, and macOS only matches their hotkeys with it.
+        if (HotkeyCodes.Places.Any(x => x.Value.Mac == code && (x.Key.ToString() is ['F', _, ..] || x.Key is PhysicalKey.Home or PhysicalKey.End or PhysicalKey.PageUp or PhysicalKey.PageDown or PhysicalKey.Delete))) flags |= 1ul << 23;
         foreach (var down in new[] { true, false })
         {
             var e = CGEventCreateKeyboardEvent(0, (ushort)code, down); CGEventSetFlags(e, flags); CGEventPost(0, e); CFRelease(e);

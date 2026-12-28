@@ -161,6 +161,8 @@ The **Activity** page records what you do in the game: damage and healing, fame,
 
 Your activity is saved in sessions. A session starts when you leave a city, Rest, portal town or hideout for the open world, a dungeon or the Mists, or when you press **Start session** on the Activity page. Nothing you do in town, like crafting, farming or trading, starts one. Its time runs until you press **End session**, switch character, turn recording off, or stop moving for 30 minutes. Leaving the game or closing the client pauses it, and it continues if you're back within 30 minutes.
 
+To end a session without leaving the game, set an **End session hotkey** in **Settings › Trackers**. It ends the session right away, with a short sound, and your next activity outside town starts a new one.
+
 Each dungeon, Mists visit or stretch of open world is a **run** inside the session, from when you enter it, and each fight is an **encounter**.
 
 **Personal** shows only you. **Party** adds the people in your party.
