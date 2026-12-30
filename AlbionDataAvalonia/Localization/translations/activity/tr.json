@@ -34,7 +34,7 @@
     "everyone": "Herkes",
     "personalTip": "Karakterinin aldıkları veya topladıkları",
     "partyTip": "Senin ve grup üyelerinin aldıkları veya topladıkları",
-    "everyoneTip": "Grubunda olmayanlar dahil, yakınındaki tüm oyuncuların aldığı loot"
+    "everyoneTip": "Bilinmeyen oyuncular ve grubunun dışındakiler dahil, yakınında alınan loot."
   },
   "windows": {
     "meter": "Ölçer",
@@ -290,7 +290,9 @@
     "more": "Daha fazla yükle",
     "none": "Alınan loot yok.",
     "nothing": "Gösterilecek eşya yok.",
-    "nothingHint": "Kayıt açıkken lootladığın veya topladığın eşyalar burada görünür. Burada bir şeyler olmalıysa yukarıdaki filtreleri kontrol et."
+    "nothingHint": "Kayıt açıkken lootladığın veya topladığın eşyalar burada görünür. Burada bir şeyler olmalıysa yukarıdaki filtreleri kontrol et.",
+    "inferred": "Eşya kayboldu ama kimin aldığı bilinmiyor. Yalnızca “Herkes” toplamına dahil edilir.",
+    "unknownHint": "Bilinmeyen oyuncuların aldığı lootu dahil etmek için Geçmiş › Loot veya Eşyalar bölümünde “Herkes”i seç."
   },
   "gathered": {
     "totalEmv": "Toplam EMV",

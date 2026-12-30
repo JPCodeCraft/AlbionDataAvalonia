@@ -34,7 +34,7 @@
     "everyone": "Tutti",
     "personalTip": "Ciò che il tuo personaggio ha lootato o raccolto",
     "partyTip": "Ciò che tu e i membri del tuo gruppo avete lootato o raccolto",
-    "everyoneTip": "Il bottino preso da ogni giocatore vicino a te, anche fuori dal tuo gruppo"
+    "everyoneTip": "Bottino raccolto nelle vicinanze, anche da giocatori sconosciuti o esterni al tuo gruppo."
   },
   "windows": {
     "meter": "Meter",
@@ -290,7 +290,9 @@
     "more": "Carica altri",
     "none": "Nessun bottino.",
     "nothing": "Nessun oggetto da mostrare.",
-    "nothingHint": "Qui compaiono gli oggetti che looti o raccogli durante la registrazione. Se te ne aspettavi qualcuno, controlla i filtri qui sopra."
+    "nothingHint": "Qui compaiono gli oggetti che looti o raccogli durante la registrazione. Se te ne aspettavi qualcuno, controlla i filtri qui sopra.",
+    "inferred": "L’oggetto è scomparso e non si sa chi l’abbia raccolto. Viene conteggiato solo nei totali di “Tutti”.",
+    "unknownHint": "Per includere il bottino dei giocatori sconosciuti, seleziona “Tutti” in Cronologia › Bottino o in Oggetti."
   },
   "gathered": {
     "totalEmv": "EMV totale",

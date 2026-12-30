@@ -34,7 +34,7 @@
     "everyone": "Todos",
     "personalTip": "Lo que tu personaje recogió o recolectó",
     "partyTip": "Lo que recogió o recolectó tu grupo, tú incluido",
-    "everyoneTip": "El loot que recogió cada jugador cerca de ti, también los de fuera de tu grupo"
+    "everyoneTip": "Loot recogido cerca de ti, también por jugadores desconocidos o de fuera de tu grupo."
   },
   "windows": {
     "meter": "Medidor",
@@ -290,7 +290,9 @@
     "more": "Cargar más",
     "none": "No se recogió loot.",
     "nothing": "No hay objetos que mostrar.",
-    "nothingHint": "Los objetos que looteas o recolectas con el registro activado aparecen aquí. Si esperabas ver alguno, revisa los filtros de arriba."
+    "nothingHint": "Los objetos que looteas o recolectas con el registro activado aparecen aquí. Si esperabas ver alguno, revisa los filtros de arriba.",
+    "inferred": "El objeto desapareció y se desconoce quién lo recogió. Solo cuenta en los totales de «Todos».",
+    "unknownHint": "Para incluir el loot de jugadores desconocidos, selecciona «Todos» en Historial › Loot o en Objetos."
   },
   "gathered": {
     "totalEmv": "EMV total",

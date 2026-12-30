@@ -34,7 +34,7 @@
     "everyone": "Semua orang",
     "personalTip": "Yang diambil atau dikumpulkan karaktermu",
     "partyTip": "Yang diambil atau dikumpulkan kamu dan anggota party-mu",
-    "everyoneTip": "Loot yang diambil semua pemain di dekatmu, termasuk pemain di luar party-mu"
+    "everyoneTip": "Loot yang diambil di sekitarmu, termasuk oleh pemain yang tidak dikenal atau di luar party-mu."
   },
   "windows": {
     "meter": "Meter",
@@ -290,7 +290,9 @@
     "more": "Muat lagi",
     "none": "Tidak ada loot yang diambil.",
     "nothing": "Tidak ada item untuk ditampilkan.",
-    "nothingHint": "Item yang kamu loot atau kumpulkan selama pencatatan muncul di sini. Kalau ada yang kurang, cek filter di atas."
+    "nothingHint": "Item yang kamu loot atau kumpulkan selama pencatatan muncul di sini. Kalau ada yang kurang, cek filter di atas.",
+    "inferred": "Item hilang, tetapi siapa yang mengambilnya tidak diketahui. Item ini hanya dihitung dalam total “Semua orang”.",
+    "unknownHint": "Untuk menyertakan loot pemain yang tidak dikenal, pilih “Semua orang” di Riwayat › Loot atau Item."
   },
   "gathered": {
     "totalEmv": "Total EMV",

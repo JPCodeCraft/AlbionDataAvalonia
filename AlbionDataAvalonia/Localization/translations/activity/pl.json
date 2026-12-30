@@ -34,7 +34,7 @@
     "everyone": "Wszyscy",
     "personalTip": "Co podniosła lub zebrała twoja postać",
     "partyTip": "Co podnieśliście lub zebraliście ty i twoja drużyna",
-    "everyoneTip": "Łupy podniesione przez wszystkich graczy w pobliżu, także spoza drużyny"
+    "everyoneTip": "Łupy zebrane w pobliżu, także przez nieznanych graczy i osoby spoza drużyny."
   },
   "windows": {
     "meter": "Licznik",
@@ -290,7 +290,9 @@
     "more": "Wczytaj więcej",
     "none": "Brak podniesionych łupów.",
     "nothing": "Brak przedmiotów do pokazania.",
-    "nothingHint": "Tu pojawiają się przedmioty zlootowane lub zebrane przy włączonym zapisie. Jeśli czegoś brakuje, sprawdź filtry powyżej."
+    "nothingHint": "Tu pojawiają się przedmioty zlootowane lub zebrane przy włączonym zapisie. Jeśli czegoś brakuje, sprawdź filtry powyżej.",
+    "inferred": "Przedmiot zniknął i nie wiadomo, kto go zabrał. Wlicza się tylko do sumy w widoku „Wszyscy”.",
+    "unknownHint": "Aby uwzględnić łupy nieznanych graczy, wybierz opcję „Wszyscy” w sekcji Historia › Łupy lub Przedmioty."
   },
   "gathered": {
     "totalEmv": "Łączny EMV",

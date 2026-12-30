@@ -316,6 +316,7 @@ public sealed class ActivityLootRow(ActivityEvent source)
     public string DateTimeText => IsImported
         ? AppText.Get("activity.loot.dateSessionTotal", ("date", UiFormat.LocalDateTime(source.CapturedAtUtc))) : UiFormat.LocalDateTime(source.CapturedAtUtc);
     public string Recipient => ActivityDisplay.ActorName(source.SourceName, source.SourceKind);
+    private bool InferredPickup => source.Kind == ActivityEventKind.Loot && source.Evidence == ActivityEvidence.Inferred;
     public string Guild => source.SourceGuild;
     public string Alliance => source.SourceAlliance;
     // Target affiliation is the looted player's when the loot came from a player.
@@ -357,8 +358,9 @@ public sealed class ActivityLootRow(ActivityEvent source)
         ? AppText.Get("activity.emv.unavailable") : AppText.Get("activity.emv.each", ("emv", EmvName), ("value", UnitValueText)))
         + (source.EstimatedUnitValue is not null && source.Quality is null
             ? "\n" + (IsValuedAsLoot ? AppText.Get("activity.emv.average", ("emv", EmvName)) : AppText.Get("activity.emv.normalQuality")) : "")
-        + (source.Evidence != ActivityEvidence.Confirmed ? "\n" + AppText.Get("activity.emv.notIncluded") : ""), ItemUniqueName, ImageQuality);
-    public string RecipientDetails => $"{Recipient} · {Relationship}" +
+        + (InferredPickup ? "\n" + AppText.Get("activity.loot.inferred")
+            : source.Evidence != ActivityEvidence.Confirmed ? "\n" + AppText.Get("activity.emv.notIncluded") : ""), ItemUniqueName, ImageQuality);
+    public string RecipientDetails => InferredPickup ? AppText.Get("activity.loot.inferred") : $"{Recipient} · {Relationship}" +
         (string.IsNullOrWhiteSpace(Guild) ? "" : "\n" + AppText.Get("activity.loot.guild", ("name", Guild))) +
         (string.IsNullOrWhiteSpace(Alliance) ? "" : "\n" + AppText.Get("activity.loot.alliance", ("name", Alliance)));
     public string ContextDetails => Location;
@@ -426,7 +428,7 @@ public sealed class ActivityEventRow(ActivityEvent source)
         ActivityEventKind.Healing => AppText.Get("activity.event.healing"),
         _ => source.Kind.ToString()
     };
-    public string Source => string.IsNullOrWhiteSpace(source.SourceName) && source.Kind is not (ActivityEventKind.Damage or ActivityEventKind.Healing or ActivityEventKind.PlayerKilled or ActivityEventKind.Death or ActivityEventKind.Knockdown)
+    public string Source => string.IsNullOrWhiteSpace(source.SourceName) && source.Kind is not (ActivityEventKind.Damage or ActivityEventKind.Healing or ActivityEventKind.PlayerKilled or ActivityEventKind.Death or ActivityEventKind.Knockdown or ActivityEventKind.Loot)
         ? "" : ActivityDisplay.ActorName(source.SourceName, source.SourceKind);
     public string Target => source.Kind is ActivityEventKind.Damage or ActivityEventKind.Healing or ActivityEventKind.MobKilled or ActivityEventKind.PlayerKilled or ActivityEventKind.Death or ActivityEventKind.Knockdown
         ? ActivityDisplay.ActorName(source.TargetName, source.TargetKind) : "";

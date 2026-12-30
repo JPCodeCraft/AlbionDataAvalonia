@@ -191,6 +191,8 @@ Fight time is each player's own: the seconds they hit, healed or were hit, witho
 
 **History** lists every saved session with its zones, length and silver. Pick one to see the same totals, then choose a run to see only that part. The tabs below break the session down into charts, loot (each pickup, or grouped by item), gathering (fishing included), mobs, players, the maps you visited, encounters, your party and a timeline. **Players** lists each player's share, damage, DPS, fight time and healing, for all targets or one mob, and **Copy for chat** does the same as on Current for the session, run or fight you picked. Click a player there to see their spells for that session, as on the damage meter. Overheal is counted for fights recorded after the update that added it; older sessions show 0.
 
+To review shared chest loot, open **Loot** and choose **Everyone**. This includes items the client saw disappear from a chest even when it couldn't identify the looter. Choose **Export loot… → AFM CSV**, then open [Loot Logger](https://albionfreemarket.com/loot-logger) and add the file and the guild chest log. A unique deposit can match an unknown pickup. The depositor and the looter can be different people.
+
 Ctrl-click or Shift-click sessions to combine them, and use **Delete session…** to remove one.
 
 ![Activity over time for a session](docs/screenshots/activity-chart.png)

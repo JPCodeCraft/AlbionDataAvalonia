@@ -34,7 +34,7 @@
     "everyone": "Todos",
     "personalTip": "O que o seu personagem pegou ou coletou",
     "partyTip": "O que você e os membros do seu grupo pegaram ou coletaram",
-    "everyoneTip": "O loot pego por cada jogador perto de você, até por quem é de fora do seu grupo"
+    "everyoneTip": "Loot coletado perto de você, inclusive por jogadores desconhecidos ou de fora do grupo."
   },
   "windows": {
     "meter": "Medidor",
@@ -290,7 +290,9 @@
     "more": "Carregar mais",
     "none": "Nenhum loot pego.",
     "nothing": "Nenhum item para mostrar.",
-    "nothingHint": "Os itens que você loota ou coleta com o registro ligado aparecem aqui. Se você esperava algum, confira os filtros acima."
+    "nothingHint": "Os itens que você loota ou coleta com o registro ligado aparecem aqui. Se você esperava algum, confira os filtros acima.",
+    "inferred": "O item desapareceu e não sabemos quem o pegou. Ele só entra nos totais de “Todos”.",
+    "unknownHint": "Para incluir o loot de jogadores desconhecidos, selecione “Todos” em Histórico › Loot ou em Itens."
   },
   "gathered": {
     "totalEmv": "EMV total",

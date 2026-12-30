@@ -216,18 +216,15 @@ internal sealed class ActivityActorContext(PartyTrackerService party, MobsServic
         return member is null ? ActorRelationship.Unknown : member.IsLocalPlayer ? ActorRelationship.Self : ActorRelationship.Party;
     }
 
-    // Loot chest updates list the players allowed to take restricted items. One
-    // known member, or one non-local member, identifies who emptied a type entry.
+    // Resolve only a single possible recipient. A missing or unnamed roster
+    // member is still a possible looter, even when we know everyone else.
     public string? PartyRecipientName(IReadOnlyCollection<Guid> playerGuids)
     {
-        var members = party.CurrentSnapshot.Members;
-        var matched = playerGuids.Select(guid => members.FirstOrDefault(member => member.UserGuid == guid))
-            .Where(member => member is not null && !string.IsNullOrWhiteSpace(member.Name)
-                && !string.Equals(member.Name, "Not set", StringComparison.OrdinalIgnoreCase))
-            .DistinctBy(member => member!.UserGuid).ToArray();
-        if (matched.Length == 1) return matched[0]!.Name;
-        var others = matched.Where(member => !member!.IsLocalPlayer).ToArray();
-        return others.Length == 1 ? others[0]!.Name : null;
+        if (playerGuids.Count != 1) return null;
+        var guid = playerGuids.Single();
+        var name = party.CurrentSnapshot.Members.FirstOrDefault(member => member.UserGuid == guid)?.Name;
+        return string.IsNullOrWhiteSpace(name) || string.Equals(name, "Unknown", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(name, "Not set", StringComparison.OrdinalIgnoreCase) ? null : name;
     }
 
     private sealed record Entity(Guid Lifetime, Guid? CharacterId, string Name, string Guild,

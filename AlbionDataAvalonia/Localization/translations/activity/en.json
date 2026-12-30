@@ -34,7 +34,7 @@
     "everyone": "Everyone",
     "personalTip": "What your character picked up or gathered",
     "partyTip": "What you and your party members picked up or gathered",
-    "everyoneTip": "Loot picked up by every player near you, including players outside your party"
+    "everyoneTip": "Nearby pickups, including loot taken by unknown players or players outside your party."
   },
   "windows": {
     "meter": "Meter",
@@ -290,7 +290,9 @@
     "more": "Load more",
     "none": "No loot picked up.",
     "nothing": "No items to show.",
-    "nothingHint": "Items you loot or gather while recording appear here. If you expected some, check the filters above."
+    "nothingHint": "Items you loot or gather while recording appear here. If you expected some, check the filters above.",
+    "inferred": "The item disappeared, but the looter is unknown. It counts only in Everyone totals.",
+    "unknownHint": "To include loot taken by unknown players, select Everyone in History › Loot or Items."
   },
   "gathered": {
     "totalEmv": "Total EMV",

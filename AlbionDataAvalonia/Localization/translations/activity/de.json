@@ -34,7 +34,7 @@
     "everyone": "Alle",
     "personalTip": "Was dein Charakter aufgehoben oder gesammelt hat",
     "partyTip": "Was du und deine Gruppe aufgehoben oder gesammelt habt",
-    "everyoneTip": "Loot von allen Spielern in deiner Nähe, auch außerhalb deiner Gruppe"
+    "everyoneTip": "Loot in deiner Nähe, auch von unbekannten Spielern und Spielern außerhalb deiner Gruppe."
   },
   "windows": {
     "meter": "Meter",
@@ -290,7 +290,9 @@
     "more": "Mehr laden",
     "none": "Kein Loot aufgehoben.",
     "nothing": "Keine Gegenstände.",
-    "nothingHint": "Hier erscheint, was du während der Aufzeichnung lootest oder sammelst. Fehlt etwas, prüfe die Filter oben."
+    "nothingHint": "Hier erscheint, was du während der Aufzeichnung lootest oder sammelst. Fehlt etwas, prüfe die Filter oben.",
+    "inferred": "Der Gegenstand ist verschwunden. Wer ihn genommen hat, ist unbekannt. Er zählt nur unter „Alle“.",
+    "unknownHint": "Wähle unter „Verlauf › Loot“ oder „Gegenstände“ die Option „Alle“, um auch Loot von unbekannten Spielern zu sehen."
   },
   "gathered": {
     "totalEmv": "EMV gesamt",

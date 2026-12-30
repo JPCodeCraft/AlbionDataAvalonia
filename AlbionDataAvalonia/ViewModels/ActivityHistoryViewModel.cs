@@ -91,7 +91,9 @@ public partial class ActivityHistoryViewModel : ObservableObject, IDisposable
     [ObservableProperty] private ActivityDetailHeader detail = ActivityDetailHeader.Empty;
     [ObservableProperty] private ActivitySummaryPresentation detailSummary = ActivitySummaryPresentation.Empty;
     // Whose loot and gathering the Loot and Gathering tabs show.
-    [ObservableProperty] private Option<ActivityScope> selectedSessionLootScope = null!;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(EmptyLootHint))]
+    private Option<ActivityScope> selectedSessionLootScope = null!;
     [ObservableProperty] private ObservableCollection<ActivitySessionRow> sessions = new();
     [ObservableProperty] private ObservableCollection<ActivityEncounterRow> encounters = new();
     // The Players, Mobs, grouped Loot and Party tables reload on every refresh while a session records. Each keeps
@@ -120,7 +122,9 @@ public partial class ActivityHistoryViewModel : ObservableObject, IDisposable
     [ObservableProperty] private bool hasNoSessionResources;
     [ObservableProperty] private ActivitySessionRow? selectedSession;
     [ObservableProperty] private ActivityEncounterRow? selectedEncounter;
-    [ObservableProperty] private ActivityPlayerRow? selectedPlayer;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(EmptyLootHint))]
+    private ActivityPlayerRow? selectedPlayer;
     // The chosen player's numbers by spell, under the Players table, for the kind picked there.
     [ObservableProperty] private ActivitySpellBreakdown? playerBreakdown;
     [ObservableProperty] private Option<ActivityMeterMetric> selectedBreakdownMetric = BreakdownMetrics[0];
@@ -162,6 +166,8 @@ public partial class ActivityHistoryViewModel : ObservableObject, IDisposable
     public bool HasSessionResources => SessionResources.Count > 0;
     public bool ShowSessionLootList => !GroupSessionLoot && !HasNoSessionLoot;
     public bool ShowSessionLootTotals => GroupSessionLoot && !HasNoSessionLoot;
+    public string? EmptyLootHint => SelectedSessionLootScope.Value != ActivityScope.AllObserved && SelectedPlayer is null
+        ? AppText.Get("activity.loot.unknownHint") : null;
     public bool HasPartyHistory => PartyHistory.Members.Count > 0;
     public bool HasPartyChanges => PartyHistory.Changes.Count > 0;
 

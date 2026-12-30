@@ -34,7 +34,7 @@
     "everyone": "Tous",
     "personalTip": "Ce que votre personnage a ramassé ou récolté",
     "partyTip": "Ce que vous et les membres de votre groupe avez ramassé ou récolté",
-    "everyoneTip": "Le loot ramassé par tous les joueurs proches de vous, même hors de votre groupe"
+    "everyoneTip": "Loot ramassé à proximité, y compris par des joueurs inconnus ou hors de votre groupe."
   },
   "windows": {
     "meter": "Compteur",
@@ -290,7 +290,9 @@
     "more": "Charger plus",
     "none": "Aucun loot ramassé.",
     "nothing": "Aucun objet à afficher.",
-    "nothingHint": "Les objets que vous lootez ou récoltez pendant l’enregistrement s’affichent ici. Si vous en attendiez, vérifiez les filtres ci-dessus."
+    "nothingHint": "Les objets que vous lootez ou récoltez pendant l’enregistrement s’affichent ici. Si vous en attendiez, vérifiez les filtres ci-dessus.",
+    "inferred": "L’objet a disparu sans que l’on sache qui l’a pris. Il est compté uniquement dans les totaux de « Tous ».",
+    "unknownHint": "Pour inclure le loot des joueurs inconnus, sélectionnez « Tous » dans Historique › Loot ou Objets."
   },
   "gathered": {
     "totalEmv": "EMV totale",

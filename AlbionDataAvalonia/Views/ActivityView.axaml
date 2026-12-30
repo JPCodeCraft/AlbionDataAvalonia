@@ -50,9 +50,8 @@
             <controls:ItemCell Classes="Compact" IconSize="28" ItemUniqueName="{Binding ItemUniqueName}" ImageQuality="{Binding ImageQuality}" Title="{Binding ItemName}" Subtitle="{Binding Quality}"
                                ToolTip.Tip="{Binding ItemTip}" />
         </DataTemplate>
-        <!-- History rows show the same item without hover details, one pickup or all of an item's. -->
-        <DataTemplate x:Key="LootItemTemplate" x:DataType="vm:ActivityLootRow">
-            <controls:ItemCell Classes="Compact" IconSize="28" ItemUniqueName="{Binding ItemUniqueName}" ImageQuality="{Binding ImageQuality}" Title="{Binding ItemName}" Subtitle="{Binding Quality}" />
+        <DataTemplate x:Key="LootRecipientTemplate" x:DataType="vm:ActivityLootRow">
+            <TextBlock Text="{Binding Recipient}" Margin="12,0" ToolTip.Tip="{Binding RecipientDetails}" VerticalAlignment="Center" />
         </DataTemplate>
         <DataTemplate x:Key="LootTotalItemTemplate" x:DataType="vm:ActivityLootTotalRow">
             <controls:ItemCell Classes="Compact" IconSize="28" ItemUniqueName="{Binding ItemUniqueName}" ImageQuality="{Binding ImageQuality}" Title="{Binding ItemName}" Subtitle="{Binding Quality}" />
@@ -278,20 +277,14 @@
                         </Expander>
                         <Expander x:Name="CurrentLootPanel" Header="{l:T activity.tabs.loot}" IsExpanded="{Binding IsCurrentLootExpanded, Mode=TwoWay}" HorizontalAlignment="Stretch" Padding="0">
                             <StackPanel Margin="8,8,8,2" Spacing="8">
-                                <controls:EmptyState Classes="Inline" Message="{l:T activity.current.noLoot}" IsVisible="{Binding !HasCurrentLoot}" Margin="4,4,4,8" />
+                                <controls:EmptyState Classes="Inline" Message="{l:T activity.current.noLoot}" Hint="{l:T activity.loot.unknownHint}" IsVisible="{Binding !HasCurrentLoot}" Margin="4,4,4,8" />
                                 <DataGrid ItemsSource="{Binding CurrentLoot}" Classes="Compact LootRows" RowHeight="40" IsVisible="{Binding HasCurrentLoot}" MaxHeight="220">
                                     <DataGrid.Columns>
                                         <DataGridTextColumn Header="{l:T activity.table.time}" Binding="{Binding TimeText}" SortMemberPath="CapturedAtUtc" />
                                         <DataGridTemplateColumn Header="{l:T activity.table.item}" Width="*" MinWidth="200" CellTemplate="{StaticResource LootTemplate}" SortMemberPath="ItemName" />
                                         <DataGridTextColumn Header="{l:T activity.table.quantity}" Binding="{Binding AmountText}" SortMemberPath="Quantity" />
                                         <DataGridTextColumn Header="{l:T activity.table.emv}" Binding="{Binding ValueText}" SortMemberPath="Value" />
-                                        <DataGridTemplateColumn Header="{l:T activity.table.recipient}" MinWidth="110" SortMemberPath="Recipient">
-                                            <DataGridTemplateColumn.CellTemplate>
-                                                <DataTemplate x:DataType="vm:ActivityLootRow">
-                                                    <TextBlock Text="{Binding Recipient}" Margin="12,0" ToolTip.Tip="{Binding RecipientDetails}" VerticalAlignment="Center" />
-                                                </DataTemplate>
-                                            </DataGridTemplateColumn.CellTemplate>
-                                        </DataGridTemplateColumn>
+                                        <DataGridTemplateColumn Header="{l:T activity.table.recipient}" MinWidth="110" CellTemplate="{StaticResource LootRecipientTemplate}" SortMemberPath="Recipient" />
                                         <DataGridTextColumn Header="{l:T activity.table.guild}" Binding="{Binding Guild}" />
                                         <DataGridTextColumn Header="{l:T activity.table.alliance}" Binding="{Binding Alliance}" />
                                         <DataGridTextColumn Header="{l:T activity.table.source}" Binding="{Binding Source}" />
@@ -431,14 +424,14 @@
                                             <views:ActivityLootExportBar Export="{Binding Export}" ExportCommand="{Binding ExportSessionLootCommand}" CanExport="{Binding Detail.CanExportLoot}" ShowLootLoggerLink="True" HorizontalAlignment="Right" />
                                         </WrapPanel>
                                     </controls:ActionRow>
-                                    <controls:EmptyState Classes="Inline" Message="{l:T activity.loot.none}" IsVisible="{Binding HasNoSessionLoot}" />
+                                    <controls:EmptyState Classes="Inline" Message="{l:T activity.loot.none}" Hint="{Binding EmptyLootHint}" IsVisible="{Binding HasNoSessionLoot}" />
                                     <DataGrid ItemsSource="{Binding SessionLoot}" IsVisible="{Binding ShowSessionLootList}" Classes="Compact LootRows" RowHeight="40" Height="{Binding SessionLoot.Count, Converter={x:Static views:ActivityView.HistoryLootTableHeightConverter}}" MaxHeight="{Binding #HistorySessionDetailScroll.Bounds.Height, Converter={x:Static views:ActivityView.HistoryTimelineViewportHeightConverter}}" VerticalScrollBarVisibility="Auto">
                                         <DataGrid.Columns>
                                             <DataGridTextColumn Header="{l:T activity.table.time}" Binding="{Binding TimeText}" SortMemberPath="CapturedAtUtc" />
-                                            <DataGridTemplateColumn Header="{l:T activity.table.item}" Width="*" MinWidth="200" CellTemplate="{StaticResource LootItemTemplate}" SortMemberPath="ItemName" />
+                                            <DataGridTemplateColumn Header="{l:T activity.table.item}" Width="*" MinWidth="200" CellTemplate="{StaticResource LootTemplate}" SortMemberPath="ItemName" />
                                             <DataGridTextColumn Header="{l:T activity.table.quantity}" Binding="{Binding AmountText}" SortMemberPath="Quantity" />
                                             <DataGridTextColumn Header="{l:T activity.table.emv}" Binding="{Binding ValueText}" SortMemberPath="Value" />
-                                            <DataGridTextColumn Header="{l:T activity.table.recipient}" Binding="{Binding Recipient}" MinWidth="110" />
+                                            <DataGridTemplateColumn Header="{l:T activity.table.recipient}" MinWidth="110" CellTemplate="{StaticResource LootRecipientTemplate}" SortMemberPath="Recipient" />
                                             <DataGridTextColumn Header="{l:T activity.table.guild}" Binding="{Binding Guild}" />
                                             <DataGridTextColumn Header="{l:T activity.table.alliance}" Binding="{Binding Alliance}" />
                                             <DataGridTextColumn Header="{l:T activity.table.source}" Binding="{Binding Source}" />
@@ -658,7 +651,7 @@
                             </WrapPanel>
                             <WrapPanel ItemsAlignment="End" ItemSpacing="12" LineSpacing="6" VerticalAlignment="Center" IsVisible="{Binding ShowGlobalLootList}">
                                 <TextBlock Classes="UiLabel" Text="{Binding Export.StatusText}" IsVisible="{Binding Export.HasStatus}" TextWrapping="Wrap" VerticalAlignment="Center" />
-                                <views:ActivityLootExportBar Export="{Binding Export}" ExportCommand="{Binding ExportGlobalLootCommand}" CanExport="{Binding Export.CanStart}" HorizontalAlignment="Right" />
+                                <views:ActivityLootExportBar Export="{Binding Export}" ExportCommand="{Binding ExportGlobalLootCommand}" CanExport="{Binding Export.CanStart}" ShowLootLoggerLink="True" HorizontalAlignment="Right" />
                             </WrapPanel>
                         </controls:ActionRow>
                         <WrapPanel Margin="0,0,0,-8">
@@ -692,17 +685,17 @@
                     <Expander Header="{l:T activity.current.gathered}" IsVisible="{Binding HasGlobalResources}" IsExpanded="False" Padding="0" HorizontalAlignment="Stretch">
                                         <ScrollViewer MinHeight="56" MaxHeight="108" HorizontalScrollBarVisibility="Disabled" Margin="8,8,8,2"><ItemsRepeater ItemsSource="{Binding GlobalResources}" ItemTemplate="{StaticResource ActivityResourceTileTemplate}"><ItemsRepeater.Layout><UniformGridLayout MinItemWidth="236" MinItemHeight="56" ItemsStretch="None" /></ItemsRepeater.Layout></ItemsRepeater></ScrollViewer>
                                     </Expander>
-                    <Expander Header="{l:T activity.tabs.loot}" IsVisible="{Binding ShowGlobalLootList}" IsExpanded="False" Padding="0" HorizontalAlignment="Stretch">
+                    <Expander Header="{l:T activity.tabs.loot}" IsVisible="{Binding ShowGlobalLootList}" IsExpanded="True" Padding="0" HorizontalAlignment="Stretch">
                     <DataGrid ItemsSource="{Binding GlobalLoot}" Classes="Compact LootRows" RowHeight="40" MaxHeight="420">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="{l:T activity.table.time}" Binding="{Binding DateTimeText}" SortMemberPath="CapturedAtUtc" />
                             <DataGridTemplateColumn Header="{l:T activity.table.item}" Width="*" MinWidth="220" CellTemplate="{StaticResource LootTemplate}" SortMemberPath="ItemName" />
                             <DataGridTextColumn Header="{l:T activity.table.quantity}" Binding="{Binding AmountText}" SortMemberPath="Quantity" />
                             <DataGridTextColumn Header="{l:T activity.table.emv}" Binding="{Binding ValueText}" SortMemberPath="Value" />
-                            <DataGridTemplateColumn Header="{l:T activity.table.recipient}" MinWidth="130" SortMemberPath="Recipient"><DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="vm:ActivityLootRow"><TextBlock Text="{Binding Recipient}" Margin="12,0" ToolTip.Tip="{Binding RecipientDetails}" VerticalAlignment="Center" /></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="{l:T activity.table.recipient}" MinWidth="110" CellTemplate="{StaticResource LootRecipientTemplate}" SortMemberPath="Recipient" />
+                            <DataGridTextColumn Header="{l:T activity.table.source}" Binding="{Binding Source}" />
                             <DataGridTextColumn Header="{l:T activity.table.guild}" Binding="{Binding Guild}" />
                             <DataGridTextColumn Header="{l:T activity.table.alliance}" Binding="{Binding Alliance}" />
-                            <DataGridTextColumn Header="{l:T activity.table.source}" Binding="{Binding Source}" />
                             <DataGridTextColumn Header="{l:T activity.table.sourceGuild}" Binding="{Binding LootSourceGuild}" />
                             <DataGridTextColumn Header="{l:T activity.table.sourceAlliance}" Binding="{Binding LootSourceAlliance}" />
                             <DataGridTemplateColumn Header="{l:T activity.table.location}" MinWidth="140" SortMemberPath="Location"><DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="vm:ActivityLootRow"><TextBlock Text="{Binding Location}" ToolTip.Tip="{Binding ContextDetails}" VerticalAlignment="Center" /></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
