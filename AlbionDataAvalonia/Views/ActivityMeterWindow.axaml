@@ -81,34 +81,35 @@
             <Setter Property="BorderBrush" Value="{DynamicResource UiAccentBrush}" />
         </Style>
     </Window.Styles>
-    <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="8" Margin="12">
+    <Grid RowDefinitions="Auto,*,Auto" RowSpacing="8" Margin="12">
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
             <StackPanel Spacing="2">
-                <TextBlock Text="{Binding TitleText}" Classes="UiSectionTitle" TextTrimming="CharacterEllipsis" />
-                <TextBlock Text="{Binding TotalsText}" Classes="UiLabel" TextTrimming="CharacterEllipsis" IsVisible="{Binding IsLarge}" />
-                <TextBlock Text="{Binding YouText}" Classes="UiLabel" IsVisible="{Binding IsCompact}" />
+                <TextBlock Text="{Binding TitleText}" Classes="UiSectionTitle" TextTrimming="CharacterEllipsis" MaxLines="1" ToolTip.Tip="{Binding TitleText}" />
+                <TextBlock Text="{Binding TotalsText}" Classes="UiLabel" TextTrimming="CharacterEllipsis" MaxLines="2" ToolTip.Tip="{Binding TotalsText}" IsVisible="{Binding IsLarge}" />
+                <TextBlock Text="{Binding YouText}" Classes="UiLabel" TextTrimming="CharacterEllipsis" MaxLines="1" ToolTip.Tip="{Binding YouText}" IsVisible="{Binding IsCompact}" />
             </StackPanel>
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center"
                         ToolTip.Tip="{l:T meter.fightTimeTip}">
-                <Ellipse Classes="UiStatusDot" Classes.Ok="{Binding IsFighting}" VerticalAlignment="Center" />
+                <Ellipse Classes="UiStatusDot" Classes.Ok="{Binding IsFighting}" Classes.Warning="{Binding IsPaused}" VerticalAlignment="Center" />
+                <TextBlock Text="{l:T chart.state.paused}" Classes="UiWarning" VerticalAlignment="Center" IsVisible="{Binding IsPaused}" />
                 <TextBlock Text="{Binding ClockText}" Classes="UiValueLarge" />
             </StackPanel>
         </Grid>
-        <!-- Compact keeps only the players; Large has the choices. -->
-        <WrapPanel Grid.Row="1" IsVisible="{Binding IsLarge}">
-            <controls:SegmentedSelector ItemsSource="{Binding MetricOptions}" SelectedItem="{Binding SelectedMetric, Mode=TwoWay}"
-                                        AutomationProperties.Name="{l:T meter.metricName}" Margin="0,0,6,6" />
-            <controls:SegmentedSelector ItemsSource="{Binding RangeOptions}" SelectedItem="{Binding SelectedRange, Mode=TwoWay}"
-                                        AutomationProperties.Name="{l:T meter.rangeName}" Margin="0,0,6,6"
-                                        ToolTip.Tip="{l:T meter.rangeTip}" />
-            <ComboBox ItemsSource="{Binding Targets}" SelectedItem="{Binding SelectedTarget, Mode=TwoWay}" IsVisible="{Binding CanChooseTarget}"
-                      MinWidth="150" MaxWidth="240" Margin="0,0,6,6" AutomationProperties.Name="{l:T meter.target}"
-                      ToolTip.Tip="{l:T meter.targetTip}" />
-        </WrapPanel>
-        <Panel Grid.Row="2">
-            <controls:EmptyState Classes="Inline" Message="{Binding EmptyText}" IsVisible="{Binding !HasRows}" VerticalAlignment="Top" />
-            <ScrollViewer HorizontalScrollBarVisibility="Disabled" IsVisible="{Binding HasRows}">
-                <Panel>
+        <!-- Scroll the choices with the players so Pause and Resume stay reachable even at the smallest size. -->
+        <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Spacing="8">
+                <WrapPanel IsVisible="{Binding IsLarge}">
+                    <controls:SegmentedSelector ItemsSource="{Binding MetricOptions}" SelectedItem="{Binding SelectedMetric, Mode=TwoWay}"
+                                                AutomationProperties.Name="{l:T meter.metricName}" Margin="0,0,6,6" />
+                    <controls:SegmentedSelector ItemsSource="{Binding RangeOptions}" SelectedItem="{Binding SelectedRange, Mode=TwoWay}"
+                                                AutomationProperties.Name="{l:T meter.rangeName}" Margin="0,0,6,6"
+                                                ToolTip.Tip="{l:T meter.rangeTip}" />
+                    <ComboBox ItemsSource="{Binding Targets}" SelectedItem="{Binding SelectedTarget, Mode=TwoWay}" IsVisible="{Binding CanChooseTarget}"
+                              MinWidth="150" MaxWidth="240" Margin="0,0,6,6" AutomationProperties.Name="{l:T meter.target}"
+                              ToolTip.Tip="{l:T meter.targetTip}" />
+                </WrapPanel>
+                <controls:EmptyState Classes="Inline" Message="{Binding EmptyText}" IsVisible="{Binding !HasRows}" />
+                <Panel IsVisible="{Binding HasRows}">
                     <ItemsControl ItemsSource="{Binding Rows}" ItemTemplate="{StaticResource LargeRow}" IsVisible="{Binding IsLarge}">
                         <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="4" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
                     </ItemsControl>
@@ -116,12 +117,14 @@
                         <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="2" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
                     </ItemsControl>
                 </Panel>
-            </ScrollViewer>
-        </Panel>
+            </StackPanel>
+        </ScrollViewer>
         <!-- A normal window, never kept above the game: Sandbox Interactive doesn't allow overlays.
              The buttons wrap under each other when the window is narrow. -->
-        <WrapPanel Grid.Row="3" HorizontalAlignment="Right">
+        <WrapPanel Grid.Row="2" HorizontalAlignment="Right">
             <Button Content="{Binding SizeButtonText}" Command="{Binding ToggleSizeCommand}" Margin="6,0,0,6" ToolTip.Tip="{l:T meter.sizeTip}" />
+            <Button Content="{Binding PauseButtonText}" Command="{Binding TogglePauseCommand}" Classes.UiPrimary="{Binding IsPaused}"
+                    Margin="6,0,0,6" ToolTip.Tip="{l:T meter.pauseTip}" />
             <Button Content="{l:T meter.resetShort}" Command="{Binding ResetMeterCommand}" Margin="6,0,0,6" ToolTip.Tip="{l:T meter.resetWindowTip}" />
             <Button Content="{Binding ChatCopy.Label}" Command="{Binding CopyForChatCommand}" IsVisible="{Binding ChatCopy.IsAvailable}" Margin="6,0,0,6"
                     ToolTip.Tip="{l:T meter.copyTip}" />

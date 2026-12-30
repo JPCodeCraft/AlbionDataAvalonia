@@ -19,6 +19,7 @@ using System.Threading.Tasks;
 using System.ComponentModel;
 using System.Globalization;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace AlbionDataAvalonia.Activity;
 
@@ -642,6 +643,12 @@ public sealed partial class ActivityTrackerService : IDisposable
         headersDirty = true;
     }
 
+    // Keep the common case as small as before. Segment zero also covers hits saved before the meter could pause.
+    private sealed record HealthDetails(double SignedDelta, double? ResultingHealth, string ResultingHealthState,
+        int? SpellIndex, long? SourceObjectId, long TargetObjectId,
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] long Overhealed,
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] int MeterSegment);
+
     private void Health(long? sourceId, long targetId, double delta, PacketFieldState healthState,
         double? resultingHealth, int? spell, long? gameTime, DateTime at, string? origin)
     {
@@ -669,35 +676,19 @@ public sealed partial class ActivityTrackerService : IDisposable
         {
             EncounterId = combat ? encounter?.Id : null,
             Amount = Math.Abs(delta),
-            GameTimestamp = gameTime,
-            // Overhealed is written only when there is some, so other hits stay as small as before.
-            DetailsJson = overheal > 0
-                ? JsonSerializer.Serialize(new
-                {
-                    SignedDelta = delta,
-                    ResultingHealth = resultingHealth,
-                    ResultingHealthState = healthState.ToString(),
-                    SpellIndex = spell,
-                    SourceObjectId = sourceId,
-                    TargetObjectId = targetId,
-                    Overhealed = overheal
-                })
-                : JsonSerializer.Serialize(new
-                {
-                    SignedDelta = delta,
-                    ResultingHealth = resultingHealth,
-                    ResultingHealthState = healthState.ToString(),
-                    SpellIndex = spell,
-                    SourceObjectId = sourceId,
-                    TargetObjectId = targetId
-                })
+            GameTimestamp = gameTime
+        };
+        var segment = combat ? Meter.Observe(observation, spell, overheal) : 0;
+        observation = observation with
+        {
+            DetailsJson = JsonSerializer.Serialize(new HealthDetails(delta, resultingHealth, healthState.ToString(),
+                spell, sourceId, targetId, overheal, segment))
         };
         if (!relevant && mobParticipation.TryGetValue(targetId, out var prior)) observation = observation with { EncounterId = prior.EncounterId };
         Persist(observation);
         if (combat)
         {
             Spells.EnsureLoading();
-            Meter.Observe(observation, spell, overheal);
             if (spell is > 0 && source.Relationship == ActorRelationship.Self && Meter.Weapon(source.Id) is null) FindOwnWeapon(source, spell.Value);
         }
         if (delta < 0 && Tracked(source) && !actors.IsTerminal(targetId)

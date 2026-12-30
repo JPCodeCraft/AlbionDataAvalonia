@@ -74,6 +74,20 @@ public sealed partial class ActivityPersistence
     }
     public Task<IReadOnlyList<ActivityActorTotal>> GetPlayersAsync(ActivityQuery filter, CancellationToken cancellationToken = default) =>
         ReadAsync(ct => GetPlayersCoreAsync(filter, ct), cancellationToken);
+    internal Task<(ActivityMeterSnapshot Snapshot, ActivityPlayerDetail? Detail)> GetMeterAsync(ActivityQuery filter,
+        string? expandedActorId, CancellationToken cancellationToken = default) =>
+        ReadAsync(async ct =>
+        {
+            var query = filter with { MeterOnly = true, Scope = ActivityScope.Party, ActorKey = null };
+            // Full encounter spans would put paused time back into the denominator. Count the same hits as the players.
+            var clock = new ActivityFightClock();
+            var totals = await GetPlayersCoreAsync(query, ct, clock);
+            var targets = await GetCombatTargetsCoreAsync(query, ct);
+            var detail = expandedActorId is null ? null : await GetPlayerDetailCoreAsync(query, expandedActorId, ct);
+            var players = totals.Select(x => new ActivityMeterPlayer(x.ActorId, x.Name, x.Relationship,
+                x.DamageDealt, x.HealingDone, x.DamageReceived, x.FightSeconds, x.Overheal)).ToArray();
+            return (new ActivityMeterSnapshot(clock.Seconds, players, targets), detail);
+        }, cancellationToken);
     public Task<ActivityPlayerDetail> GetPlayerDetailAsync(ActivityQuery filter, string actorId, CancellationToken cancellationToken = default) =>
         ReadAsync(ct => GetPlayerDetailCoreAsync(filter, actorId, ct), cancellationToken);
     public Task<IReadOnlyList<ActivityCombatTarget>> GetCombatTargetsAsync(ActivityQuery filter, CancellationToken cancellationToken = default) =>

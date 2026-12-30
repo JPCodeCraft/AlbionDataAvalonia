@@ -14,6 +14,7 @@ public sealed class ActivityPeakWindow
     private readonly long[] seconds = new long[Long];
     private readonly double[] sums = new double[Long];
     private long newest = long.MinValue;
+    private long segment;
     private double bestShort;
     private double bestLong;
 
@@ -21,8 +22,15 @@ public sealed class ActivityPeakWindow
     public double Peak10 => bestLong / Long;
 
     // Seconds arrive in order; one a little late still counts in the windows it falls in.
-    public void Add(long second, double amount)
+    public void Add(long second, double amount, long meterSegment = 0)
     {
+        if (segment != meterSegment)
+        {
+            // Keep the best rates so far, but never combine hits on opposite sides of Pause.
+            Array.Clear(sums);
+            newest = long.MinValue;
+            segment = meterSegment;
+        }
         if (second > newest) newest = second;
         else if (newest - second >= Long) return;
         var slot = (int)((second % Long + Long) % Long);

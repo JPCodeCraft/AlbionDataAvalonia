@@ -14,16 +14,20 @@ public sealed class ActivityFightClock
     private long first;
     private long last;
     private long closedSeconds;
+    private long segment;
 
-    public double Seconds => started ? closedSeconds + Math.Max(1, last - first) : 0;
+    private long CurrentStretch => started ? Math.Max(1, last - first) : 0;
+    public double Seconds => closedSeconds + CurrentStretch;
 
     public static long SecondOf(DateTime utc) => utc.Ticks / TimeSpan.TicksPerSecond;
 
     // Seconds arrive in order; one a little late still belongs to the stretch it falls in.
-    public void Add(long second)
+    public void Add(long second, long meterSegment = 0)
     {
-        if (!started)
+        if (!started || meterSegment != segment)
         {
+            closedSeconds += CurrentStretch;
+            segment = meterSegment;
             started = true;
             first = last = second;
             return;
@@ -35,7 +39,7 @@ public sealed class ActivityFightClock
         }
         if (second - last > GapSeconds)
         {
-            closedSeconds += Math.Max(1, last - first);
+            closedSeconds += CurrentStretch;
             first = second;
         }
         last = second;

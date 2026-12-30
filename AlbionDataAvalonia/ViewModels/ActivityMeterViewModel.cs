@@ -125,6 +125,7 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
         if (tracker is not null)
         {
             tracker.Meter.WasReset += OnMeterReset;
+            tracker.Meter.PauseChanged += OnPauseChanged;
             tracker.Spells.Loaded += OnSpellsLoaded;
         }
         if (windowSettings is not null)
@@ -161,6 +162,8 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
     }
     public bool IsLarge => !IsCompact;
     public string SizeButtonText => IsCompact ? AppText.Get("meter.large") : AppText.Get("meter.compact");
+    public bool IsPaused => tracker?.Meter.IsPaused == true;
+    public string PauseButtonText => IsPaused ? AppText.Get("meter.resume") : AppText.Get("meter.pause");
     public string FootnoteText => AppText.Get("meter.footnote");
 
     public void Start()
@@ -174,7 +177,7 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
     public void Tick(DateTime nowUtc)
     {
         if (isDisposed || tracker is null) return;
-        IsFighting = tracker.GetCurrentContext().Encounter is not null;
+        IsFighting = !IsPaused && tracker.GetCurrentContext().Encounter is not null;
         var periodChoice = period(nowUtc);
         UpdatePeriodLabel(periodChoice);
         var target = CanChooseTarget ? SelectedTarget?.Value : null;
@@ -231,19 +234,10 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
         periodReadAtUtc = nowUtc;
         try
         {
-            var token = cancellation.Token;
-            var totals = await persistence.GetPlayersAsync(query, token);
-            var targets = await persistence.GetCombatTargetsAsync(query with { CombatTarget = null }, token);
-            var seconds = target is null ? await persistence.GetCombatDurationSecondsAsync(query, token)
-                : totals.Count == 0 ? 0 : totals.Max(x => x.FightSeconds);
-            // The open player's spells are read with the rows, so both show the same hits.
-            var opened = expanded is null ? null : await persistence.GetPlayerDetailAsync(query, expanded, token);
+            var (snapshot, opened) = await persistence.GetMeterAsync(query, expanded, cancellation.Token);
             if (isDisposed) return;
             periodDetail = opened is null ? null : (expanded!, opened);
-            periodSnapshot = new ActivityMeterSnapshot(seconds,
-                totals.Where(x => x.Relationship is ActorRelationship.Self or ActorRelationship.Party)
-                    .Select(x => new ActivityMeterPlayer(x.ActorId, x.Name, x.Relationship, x.DamageDealt, x.HealingDone, x.DamageReceived, x.FightSeconds, x.Overheal))
-                    .ToArray(), targets);
+            periodSnapshot = snapshot;
             periodSnapshotVersion++;
         }
         catch (OperationCanceledException) { return; }
@@ -408,6 +402,17 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
         Refresh();
     }
 
+    private void OnPauseChanged(object? sender, EventArgs args)
+    {
+        if (UiDispatch.Repost(() => OnPauseChanged(sender, args))) return;
+        if (isDisposed) return;
+        OnPropertyChanged(nameof(IsPaused));
+        OnPropertyChanged(nameof(PauseButtonText));
+        Tick(DateTime.UtcNow);
+    }
+
+    [RelayCommand] private void TogglePause() => tracker?.Meter.TogglePause();
+
     // Reset starts a new count from now for the meter here and in the window; nothing is deleted.
     [RelayCommand]
     private void ResetMeter()
@@ -444,6 +449,7 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
         if (tracker is not null)
         {
             tracker.Meter.WasReset -= OnMeterReset;
+            tracker.Meter.PauseChanged -= OnPauseChanged;
             tracker.Spells.Loaded -= OnSpellsLoaded;
         }
         if (Settings is not null) Settings.PropertyChanged -= OnSettingsChanged;

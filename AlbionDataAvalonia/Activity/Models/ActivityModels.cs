@@ -303,6 +303,8 @@ public sealed record ActivityQuery
     public ActivityCategories ShowCategories { get; init; } = ActivityCategories.All;
     // The damage meter's target: only hits on, and from, mobs with this name count, for the players list.
     public string? CombatTarget { get; init; }
+    // The meter skips paused combat. History still shows every hit.
+    internal bool MeterOnly { get; init; }
 }
 
 public sealed record ActivityPage<T>(IReadOnlyList<T> Items, bool HasMore);

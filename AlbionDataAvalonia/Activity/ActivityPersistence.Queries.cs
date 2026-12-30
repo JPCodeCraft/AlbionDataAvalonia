@@ -330,6 +330,10 @@ public sealed partial class ActivityPersistence
                     d.TargetActorId == x.TargetActorId && d.SessionId == x.SessionId && d.CapturedAtUtc <= x.CapturedAtUtc)));
         if (!string.IsNullOrWhiteSpace(filter.Location)) query = query.Where(x => x.LocationName.Contains(filter.Location) || x.RawMapId.Contains(filter.Location));
         if (filter.Kind is { } kind) query = query.Where(x => x.Kind == kind);
+        if (filter.MeterOnly)
+            query = query.Where(x => x.EncounterId != null &&
+                (x.Kind == ActivityEventKind.Damage || x.Kind == ActivityEventKind.Healing) &&
+                (ActivityDatabaseFunctions.JsonLong(x.DetailsJson, "$.MeterSegment") ?? 0) >= 0);
         // Item lists show trashed items beside the pickups they came from; Kind = Loot leaves them out (the loot export).
         if (filter.LootOnly) query = query.Where(x => x.Kind == ActivityEventKind.Loot || x.Kind == ActivityEventKind.Trashed && x.LootSourceKind == "Loot");
         if (filter.ItemsOnly) query = query.Where(x => x.Kind == ActivityEventKind.Loot || x.Kind == ActivityEventKind.Gathered ||
@@ -426,7 +430,8 @@ public sealed partial class ActivityPersistence
             }).SingleOrDefaultAsync(cancellationToken) ?? new();
     }
 
-    private async Task<IReadOnlyList<ActivityActorTotal>> GetPlayersCoreAsync(ActivityQuery filter, CancellationToken cancellationToken = default)
+    private async Task<IReadOnlyList<ActivityActorTotal>> GetPlayersCoreAsync(ActivityQuery filter, CancellationToken cancellationToken,
+        ActivityFightClock? partyClock = null)
     {
         // Rows are already per player, so the personal view still lists each party member's own totals.
         if (filter.Scope == ActivityScope.Personal) filter = filter with { Scope = ActivityScope.Party };
@@ -477,10 +482,10 @@ public sealed partial class ActivityPersistence
                 g.Sum(x => x.DamageDealt), g.Sum(x => x.DamageReceived), g.Sum(x => x.HealingDone), g.Sum(x => x.HealingReceived),
                 Overheal: g.Sum(x => x.Overheal)))
             .OrderByDescending(x => x.DamageDealt + x.HealingDone).Take(250).ToList();
-        var fightSeconds = await GetFightSecondsCoreAsync(dealt, taken, all, cancellationToken);
+        var fightSeconds = await GetFightSecondsCoreAsync(dealt, taken, all, partyClock, cancellationToken);
         for (var i = 0; i < totals.Count; i++)
             if (fightSeconds.TryGetValue(totals[i].ActorId, out var seconds)) totals[i] = totals[i] with { FightSeconds = seconds };
-        if (target is not null) return totals;
+        if (target is not null || filter.MeterOnly) return totals;
         // Earnings use the same evidence rules as the session totals.
         var earnings = await FilterEvents(context, filter).Where(x => x.SourceActorId != null && x.SourceKind == ActivityActorKind.Player &&
                 (all || x.SourceRelationship == ActorRelationship.Self || (party && x.SourceRelationship == ActorRelationship.Party)) &&
@@ -567,21 +572,33 @@ public sealed partial class ActivityPersistence
     // Each player's fight time (see ActivityFightClock) from the seconds they hit, healed or were hit in a fight.
     // One row per player and second keeps the read small even for a long boss fight.
     private static async Task<Dictionary<string, double>> GetFightSecondsCoreAsync(IQueryable<ActivityEvent> dealt,
-        IQueryable<ActivityEvent> taken, bool all, CancellationToken cancellationToken)
+        IQueryable<ActivityEvent> taken, bool all, ActivityFightClock? partyClock, CancellationToken cancellationToken)
     {
+        var meter = partyClock is not null;
         var acted = dealt.Where(x => x.EncounterId != null && x.SourceActorId != null && x.SourceKind == ActivityActorKind.Player &&
                 (all || x.SourceRelationship == ActorRelationship.Self || x.SourceRelationship == ActorRelationship.Party))
-            .Select(x => new { ActorId = x.SourceActorId!, Second = (long)(ActivityDatabaseFunctions.JulianDay(x.CapturedAtUtc) * 86400) });
+            .Select(x => new
+            {
+                ActorId = x.SourceActorId!,
+                Second = (long)(ActivityDatabaseFunctions.JulianDay(x.CapturedAtUtc) * 86400),
+                Segment = meter ? ActivityDatabaseFunctions.JsonLong(x.DetailsJson, "$.MeterSegment") ?? 0 : 0
+            });
         var hit = taken.Where(x => x.EncounterId != null && x.Kind == ActivityEventKind.Damage && x.TargetActorId != null &&
                 x.TargetKind == ActivityActorKind.Player &&
                 (all || x.TargetRelationship == ActorRelationship.Self || x.TargetRelationship == ActorRelationship.Party))
-            .Select(x => new { ActorId = x.TargetActorId!, Second = (long)(ActivityDatabaseFunctions.JulianDay(x.CapturedAtUtc) * 86400) });
+            .Select(x => new
+            {
+                ActorId = x.TargetActorId!,
+                Second = (long)(ActivityDatabaseFunctions.JulianDay(x.CapturedAtUtc) * 86400),
+                Segment = meter ? ActivityDatabaseFunctions.JsonLong(x.DetailsJson, "$.MeterSegment") ?? 0 : 0
+            });
         var rows = await acted.Union(hit).ToListAsync(cancellationToken);
         var clocks = new Dictionary<string, ActivityFightClock>();
-        foreach (var row in rows.OrderBy(x => x.Second))
+        foreach (var row in rows.OrderBy(x => x.Second).ThenBy(x => x.Segment))
         {
             if (!clocks.TryGetValue(row.ActorId, out var clock)) clocks[row.ActorId] = clock = new ActivityFightClock();
-            clock.Add(row.Second);
+            clock.Add(row.Second, row.Segment);
+            partyClock?.Add(row.Second, row.Segment);
         }
         return clocks.ToDictionary(x => x.Key, x => x.Value.Seconds);
     }
@@ -625,10 +642,14 @@ public sealed partial class ActivityPersistence
                 OtherKind = otherIsTarget ? x.TargetKind : x.SourceKind
             }).FirstAsync(cancellationToken);
             // One row per second keeps the read small; the peaks follow the live meter's rule.
-            var seconds = await events.GroupBy(x => (long)(ActivityDatabaseFunctions.JulianDay(x.CapturedAtUtc) * 86400))
-                .Select(g => new { Second = g.Key, Amount = g.Sum(x => x.Amount) }).ToListAsync(cancellationToken);
+            var seconds = await events.GroupBy(x => new
+            {
+                Second = (long)(ActivityDatabaseFunctions.JulianDay(x.CapturedAtUtc) * 86400),
+                Segment = filter.MeterOnly ? ActivityDatabaseFunctions.JsonLong(x.DetailsJson, "$.MeterSegment") ?? 0 : 0
+            }).Select(g => new { g.Key.Second, g.Key.Segment, Amount = g.Sum(x => x.Amount) }).ToListAsync(cancellationToken);
             var peak = new ActivityPeakWindow();
-            foreach (var second in seconds.OrderBy(x => x.Second)) peak.Add(second.Second, second.Amount);
+            foreach (var second in seconds.OrderBy(x => x.Second).ThenBy(x => x.Segment))
+                peak.Add(second.Second, second.Amount, second.Segment);
             // Hits without a spell number, or with none above zero, are auto attacks.
             return new ActivityCombatDetail(
                 spells.GroupBy(x => SpellNumber(x.Spell)).Select(g => new ActivitySpellTotal(g.Key, g.Sum(x => x.Amount), g.Sum(x => x.Hits), g.Max(x => x.Biggest))).ToArray(),

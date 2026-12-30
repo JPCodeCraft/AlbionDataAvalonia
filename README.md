@@ -183,6 +183,8 @@ Fight time is each player's own: the seconds they hit, healed or were hit, witho
 - **Since reset** keeps counting until you press **Reset meter**, for long fights with pauses. Reset starts a new count and deletes nothing.
 - The third choice follows the period above it: the **Session**, the **Current run** or the **Last X hours**.
 
+To skip a boss, press **Pause** before the fight and **Resume** afterward. Both meter windows skip damage, healing and fight time during the pause. Earlier totals stay on the meter. Loot and History keep recording.
+
 **Click a player** to see their damage by spell: each spell's share, hits, average and biggest hit, plus the player's biggest hit and their best 5 and 10 seconds. With **Healing** it lists the heals and how much of the healing was overheal, which is healing that landed on someone with no room for it. Click the player again, or **Hide**, to close it.
 
 **Pop out**, or **Meter** at the top of the page, opens the meter in its own window, a normal window that is never drawn over the game. **Compact** shows only the top 5 and you.

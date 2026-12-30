@@ -42,6 +42,8 @@ public sealed class ActivityDamageMeter
     private Tally sinceReset = new();
     private long version;
     private long weaponVersion;
+    private bool paused;
+    private int segment;
 
     /// <summary>Changes whenever a count changes, so readers can skip unchanged snapshots.</summary>
     public long Version { get { lock (sync) return version; } }
@@ -53,32 +55,48 @@ public sealed class ActivityDamageMeter
     public DateTime? ResetAtUtc { get { lock (sync) return sinceReset.ResetAtUtc; } }
 
     public event EventHandler? WasReset;
+    public event EventHandler? PauseChanged;
+    public bool IsPaused { get { lock (sync) return paused; } }
+
+    public void TogglePause()
+    {
+        lock (sync)
+        {
+            paused = !paused;
+            // Even a short pause breaks every fight clock and peak window at the next hit.
+            if (!paused) segment++;
+        }
+        PauseChanged?.Invoke(this, EventArgs.Empty);
+    }
 
     /// <summary>
     /// Counts one hit or heal. <paramref name="spell"/> is the spell number it names as its cause (none for an auto
     /// attack) and <paramref name="overheal"/> the part of a heal that the target's health had no room for.
+    /// Returns the meter segment to save on the same hit. A negative value skips it only in the meter.
     /// </summary>
-    internal void Observe(ActivityEvent value, int? spell = null, double overheal = 0)
+    internal int Observe(ActivityEvent value, int? spell = null, double overheal = 0)
     {
-        if (value.IsRetracted || value.EncounterId is null || value.Amount <= 0 ||
-            value.Kind is not (ActivityEventKind.Damage or ActivityEventKind.Healing)) return;
         lock (sync)
         {
+            if (paused) return -1;
+            if (value.IsRetracted || value.EncounterId is null || value.Amount <= 0 ||
+                value.Kind is not (ActivityEventKind.Damage or ActivityEventKind.Healing)) return segment;
             var cause = spell is > 0 ? spell.Value : 0;
-            if (fight.EncounterId == value.EncounterId) fight.Add(value, cause, overheal);
+            if (fight.EncounterId == value.EncounterId) fight.Add(value, cause, overheal, segment);
             else
             {
                 // Healing alone opens a fight too (topping up after a boss); it must not clear the last fight's numbers.
                 if (next?.EncounterId != value.EncounterId) next = new Tally { EncounterId = value.EncounterId };
-                next.Add(value, cause, overheal);
+                next.Add(value, cause, overheal, segment);
                 if (next.HasHits || !fight.HasHits)
                 {
                     fight = next;
                     next = null;
                 }
             }
-            sinceReset.Add(value, cause, overheal);
+            sinceReset.Add(value, cause, overheal, segment);
             version++;
+            return segment;
         }
     }
 
@@ -162,7 +180,7 @@ public sealed class ActivityDamageMeter
         public Dictionary<string, TargetTally> Targets { get; } = new(StringComparer.Ordinal);
         public ActivityFightClock Clock { get; } = new();
 
-        public void Add(ActivityEvent value, int spell, double overheal)
+        public void Add(ActivityEvent value, int spell, double overheal, int segment)
         {
             var second = ActivityFightClock.SecondOf(value.CapturedAtUtc);
             var damage = value.Kind == ActivityEventKind.Damage;
@@ -174,35 +192,35 @@ public sealed class ActivityDamageMeter
                 var source = Player(Players, value.SourceActorId!, value.SourceName, value.SourceRelationship);
                 if (!damage)
                 {
-                    source.Healed.Add(second, value.Amount, spell, value.TargetName, value.TargetKind);
+                    source.Healed.Add(second, segment, value.Amount, spell, value.TargetName, value.TargetKind);
                     source.Healed.Overheal += Math.Min(overheal, value.Amount);
                 }
-                else if (!selfDamage) source.Dealt.Add(second, value.Amount, spell, value.TargetName, value.TargetKind);
-                source.Clock.Add(second);
-                Clock.Add(second);
+                else if (!selfDamage) source.Dealt.Add(second, segment, value.Amount, spell, value.TargetName, value.TargetKind);
+                source.Clock.Add(second, segment);
+                Clock.Add(second, segment);
                 if (damage && !selfDamage && value.TargetKind == ActivityActorKind.Mob && value.TargetName.Length > 0)
                 {
                     var target = Target(value.TargetName);
                     target.Damage += value.Amount;
                     var onTarget = Player(target.Players, value.SourceActorId!, value.SourceName, value.SourceRelationship);
-                    onTarget.Dealt.Add(second, value.Amount, spell, value.TargetName, value.TargetKind);
-                    onTarget.Clock.Add(second);
-                    target.Clock.Add(second);
+                    onTarget.Dealt.Add(second, segment, value.Amount, spell, value.TargetName, value.TargetKind);
+                    onTarget.Clock.Add(second, segment);
+                    target.Clock.Add(second, segment);
                 }
             }
             if (damage && IsMember(value.TargetActorId, value.TargetKind, value.TargetRelationship))
             {
                 var hit = Player(Players, value.TargetActorId!, value.TargetName, value.TargetRelationship);
-                hit.Taken.Add(second, value.Amount, spell, value.SourceName, value.SourceKind);
-                hit.Clock.Add(second);
-                Clock.Add(second);
+                hit.Taken.Add(second, segment, value.Amount, spell, value.SourceName, value.SourceKind);
+                hit.Clock.Add(second, segment);
+                Clock.Add(second, segment);
                 if (value.SourceKind == ActivityActorKind.Mob && value.SourceName.Length > 0)
                 {
                     var target = Target(value.SourceName);
                     var fromTarget = Player(target.Players, value.TargetActorId!, value.TargetName, value.TargetRelationship);
-                    fromTarget.Taken.Add(second, value.Amount, spell, value.SourceName, value.SourceKind);
-                    fromTarget.Clock.Add(second);
-                    target.Clock.Add(second);
+                    fromTarget.Taken.Add(second, segment, value.Amount, spell, value.SourceName, value.SourceKind);
+                    fromTarget.Clock.Add(second, segment);
+                    target.Clock.Add(second, segment);
                 }
             }
         }
@@ -254,10 +272,10 @@ public sealed class ActivityDamageMeter
         public double Amount;
         public double Overheal;
 
-        public void Add(long second, double amount, int spell, string other, ActivityActorKind otherKind)
+        public void Add(long second, int segment, double amount, int spell, string other, ActivityActorKind otherKind)
         {
             Amount += amount;
-            peak.Add(second, amount);
+            peak.Add(second, amount, segment);
             if (amount > biggest) (biggest, biggestSpell, biggestOther, biggestOtherIsMob) = (amount, spell, other, otherKind == ActivityActorKind.Mob);
             if (!spells.TryGetValue(spell, out var tally))
             {

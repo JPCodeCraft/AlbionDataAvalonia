@@ -15,12 +15,19 @@
                 <WrapPanel ItemSpacing="14" VerticalAlignment="Center">
                     <TextBlock Classes="UiCaption" Text="{l:T meter.title}" VerticalAlignment="Center" />
                     <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" ToolTip.Tip="{l:T meter.fightTimeTip}">
-                        <Ellipse Classes="UiStatusDot" Classes.Ok="{Binding IsFighting}" VerticalAlignment="Center" />
-                        <TextBlock Text="{l:T meter.fightTime}" Classes="UiLabel" VerticalAlignment="Center" />
+                        <Ellipse Classes="UiStatusDot" Classes.Ok="{Binding IsFighting}" Classes.Warning="{Binding IsPaused}" VerticalAlignment="Center" />
+                        <TextBlock Text="{l:T meter.fightTime}" Classes="UiLabel" VerticalAlignment="Center" IsVisible="{Binding !IsPaused}" />
+                        <TextBlock Text="{l:T chart.state.paused}" Classes="UiWarning" VerticalAlignment="Center" IsVisible="{Binding IsPaused}" />
                         <TextBlock Text="{Binding ClockText}" FontWeight="SemiBold" VerticalAlignment="Center" />
                     </StackPanel>
                 </WrapPanel>
                 <WrapPanel ItemSpacing="2" LineSpacing="4" HorizontalAlignment="Right" Margin="0,-4,-4,0">
+                    <Button Classes="UiTool" Classes.Open="{Binding IsPaused}" Command="{Binding TogglePauseCommand}" ToolTip.Tip="{l:T meter.pauseTip}">
+                        <Panel>
+                            <controls:IconText Icon="{StaticResource UiIconPause}" Text="{l:T meter.pause}" IsVisible="{Binding !IsPaused}" />
+                            <controls:IconText Icon="{StaticResource UiIconPlay}" Text="{l:T meter.resume}" IsVisible="{Binding IsPaused}" />
+                        </Panel>
+                    </Button>
                     <Button Classes="UiTool" Command="{Binding ResetMeterCommand}" ToolTip.Tip="{l:T meter.resetTip}">
                         <controls:IconText Icon="{StaticResource UiIconRefresh}" Text="{l:T meter.reset}" />
                     </Button>
