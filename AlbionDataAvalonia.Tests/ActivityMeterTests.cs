@@ -8,6 +8,7 @@ using AlbionDataAvalonia.Party;
 using AlbionDataAvalonia.Players;
 using AlbionDataAvalonia.Settings;
 using AlbionDataAvalonia.State;
+using AlbionDataAvalonia.ViewModels;
 using Microsoft.EntityFrameworkCore;
 using Xunit;
 
@@ -15,6 +16,69 @@ namespace AlbionDataAvalonia.Tests;
 
 public sealed class ActivityMeterTests
 {
+    [Fact]
+    public void RollingRangeRefreshesWhenHitsExpireWithoutNewCombat()
+    {
+        var start = new DateTime(2026, 12, 30, 10, 1, 0, DateTimeKind.Utc);
+        var interval = TimeSpan.FromSeconds(5);
+        Assert.False(ActivityMeterViewModel.PeriodRefreshDue(TimeSpan.FromSeconds(1), false, start, start.AddSeconds(1)));
+        Assert.True(ActivityMeterViewModel.PeriodRefreshDue(interval, false, start, start + interval));
+        Assert.False(ActivityMeterViewModel.PeriodRefreshDue(interval, false, start, start));
+        Assert.True(ActivityMeterViewModel.PeriodRefreshDue(interval, true, start, start));
+    }
+
+    [Fact]
+    public async Task SavedFightSecondsAndPeaksMatchLiveAtWholeSecondBoundaries()
+    {
+        var path = Path.Combine(Path.GetTempPath(), $"afm-test-{Guid.NewGuid():N}.db");
+        try
+        {
+            // The Julian day for this exact minute rounds down when converted to seconds.
+            // Rounding the last hit up to the next millisecond would also split the five-second peak.
+            var start = new DateTime(2026, 12, 30, 10, 1, 0, DateTimeKind.Utc);
+            var session = new ActivitySession { Id = Guid.NewGuid(), StartedAtUtc = start };
+            var fight = new ActivityEncounter { Id = Guid.NewGuid(), SessionId = session.Id, StartedAtUtc = start };
+            var hit = new ActivityEvent
+            {
+                SessionId = session.Id,
+                EncounterId = fight.Id,
+                Kind = ActivityEventKind.Damage,
+                Amount = 100,
+                SourceActorId = "player",
+                SourceName = "Archer",
+                SourceKind = ActivityActorKind.Player,
+                SourceRelationship = ActorRelationship.Party,
+                TargetActorId = "mob",
+                TargetKind = ActivityActorKind.Mob
+            };
+            var live = new ActivityDamageMeter();
+            await using (var context = new TestContext(path))
+            {
+                await context.Database.EnsureCreatedAsync();
+                context.ActivitySessions.Add(session);
+                context.ActivityEncounters.Add(fight);
+                foreach (var at in new[] { start, start.AddSeconds(7), start.AddSeconds(12).AddTicks(-1) })
+                {
+                    var value = hit with { Id = Guid.NewGuid(), CapturedAtUtc = at };
+                    live.Observe(value);
+                    context.ActivityEvents.Add(value);
+                }
+                await context.SaveChangesAsync();
+            }
+            await using var persistence = new ActivityPersistence(() => new TestContext(path));
+            var query = new ActivityQuery { SessionId = session.Id };
+            var (saved, detail) = await persistence.GetMeterAsync(query, "player");
+            var snapshot = live.Snapshot(ActivityMeterSpan.SinceReset);
+            Assert.Equal(11, saved.PartySeconds);
+            Assert.Equal(snapshot.PartySeconds, saved.PartySeconds);
+            Assert.Equal(Assert.Single(snapshot.Players), Assert.Single(saved.Players));
+            Assert.Equal(40, detail!.Damage.Peak5);
+            Assert.Equal(live.Detail(ActivityMeterSpan.SinceReset, "player")!.Damage.Peak5, detail.Damage.Peak5);
+            Assert.Equal(11, Assert.Single(await persistence.GetPlayersAsync(query)).FightSeconds);
+        }
+        finally { File.Delete(path); }
+    }
+
     [Fact]
     public void EvenAShortPauseBreaksFightTimeAndPeakWindows()
     {

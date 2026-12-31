@@ -87,6 +87,7 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
     private bool applyingSelection;
     private long periodReadVersion = -1;
     private DateTime periodReadAtUtc;
+    private DateTime? periodReadFromUtc;
     private ActivityMeterSnapshot periodSnapshot = ActivityMeterSnapshot.Empty;
     private long periodSnapshotVersion;
     private bool readingPeriod;
@@ -220,18 +221,18 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
             periodSnapshotVersion++;
             return;
         }
-        // A time range moves every second, so its start and end are left out of what decides when to read again:
-        // the period (its label tells "Last 3 hours" from "Last 12 hours"), the target, the open player and new hits do.
+        // A rolling range moves every second. Throttle its reads while still letting old hits expire during idle time.
         var query = choice.Query with { Scope = ActivityScope.Party, ActorKey = null, CombatTarget = target };
         var expanded = expandedActorId;
         var key = (query with { FromUtc = null, ToUtc = null }, choice.Label, expanded);
         var version = tracker.CurrentReadVersion;
-        if (key == periodKey && (version == periodReadVersion || nowUtc - periodReadAtUtc < PeriodReadInterval)) return;
+        if (key == periodKey && !PeriodRefreshDue(nowUtc - periodReadAtUtc, version != periodReadVersion, periodReadFromUtc, query.FromUtc)) return;
         readingPeriod = true;
         // Stamped before reading, so a read that fails is tried again after the interval, not on every tick.
         periodKey = key;
         periodReadVersion = version;
         periodReadAtUtc = nowUtc;
+        periodReadFromUtc = query.FromUtc;
         try
         {
             var (snapshot, opened) = await persistence.GetMeterAsync(query, expanded, cancellation.Token);
@@ -251,6 +252,9 @@ public sealed partial class ActivityMeterViewModel : ObservableObject, IDisposab
         // Shows the result; a choice made while this was reading starts its own read.
         if (!isDisposed && Range == ActivityMeterRange.Period) Tick(DateTime.UtcNow);
     }
+
+    internal static bool PeriodRefreshDue(TimeSpan elapsed, bool dataChanged, DateTime? previousStart, DateTime? start) =>
+        elapsed >= PeriodReadInterval && (dataChanged || previousStart != start);
 
     private void Show(ActivityMeterSnapshot snapshot, long version, string rangeLabel, string? target, Func<string, ActivityPlayerDetail?> detailOf)
     {

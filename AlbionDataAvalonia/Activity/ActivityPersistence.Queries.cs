@@ -580,7 +580,7 @@ public sealed partial class ActivityPersistence
             .Select(x => new
             {
                 ActorId = x.SourceActorId!,
-                Second = (long)(ActivityDatabaseFunctions.JulianDay(x.CapturedAtUtc) * 86400),
+                Second = ActivityDatabaseFunctions.UnixSecond(x.CapturedAtUtc.ToString().Substring(0, 19)),
                 Segment = meter ? ActivityDatabaseFunctions.JsonLong(x.DetailsJson, "$.MeterSegment") ?? 0 : 0
             });
         var hit = taken.Where(x => x.EncounterId != null && x.Kind == ActivityEventKind.Damage && x.TargetActorId != null &&
@@ -589,7 +589,7 @@ public sealed partial class ActivityPersistence
             .Select(x => new
             {
                 ActorId = x.TargetActorId!,
-                Second = (long)(ActivityDatabaseFunctions.JulianDay(x.CapturedAtUtc) * 86400),
+                Second = ActivityDatabaseFunctions.UnixSecond(x.CapturedAtUtc.ToString().Substring(0, 19)),
                 Segment = meter ? ActivityDatabaseFunctions.JsonLong(x.DetailsJson, "$.MeterSegment") ?? 0 : 0
             });
         var rows = await acted.Union(hit).ToListAsync(cancellationToken);
@@ -644,7 +644,7 @@ public sealed partial class ActivityPersistence
             // One row per second keeps the read small; the peaks follow the live meter's rule.
             var seconds = await events.GroupBy(x => new
             {
-                Second = (long)(ActivityDatabaseFunctions.JulianDay(x.CapturedAtUtc) * 86400),
+                Second = ActivityDatabaseFunctions.UnixSecond(x.CapturedAtUtc.ToString().Substring(0, 19)),
                 Segment = filter.MeterOnly ? ActivityDatabaseFunctions.JsonLong(x.DetailsJson, "$.MeterSegment") ?? 0 : 0
             }).Select(g => new { g.Key.Second, g.Key.Segment, Amount = g.Sum(x => x.Amount) }).ToListAsync(cancellationToken);
             var peak = new ActivityPeakWindow();
@@ -877,6 +877,9 @@ public sealed partial class ActivityPersistence
 public static class ActivityDatabaseFunctions
 {
     public static double JulianDay(DateTime value) => throw new InvalidOperationException("This function is translated to SQLite julianday().");
+    // SQLite stores UTC dates as yyyy-MM-dd HH:mm:ss[.fffffff]. Pass just the first 19 characters so
+    // sub-millisecond fractions never round up, and use integer seconds to avoid floating-point drift at a 7s gap.
+    public static long UnixSecond(string timestamp) => throw new InvalidOperationException("This function is translated to SQLite unixepoch().");
     public static long? JsonLong(string json, string path)
     {
         try
