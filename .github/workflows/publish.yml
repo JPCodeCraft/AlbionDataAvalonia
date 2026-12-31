@@ -223,6 +223,17 @@ jobs:
           dotnet publish ./AlbionDataAvalonia.Desktop/AlbionDataAvalonia.Desktop.csproj --configuration Release
           dotnet publish ./AlbionDataAvalonia.Desktop.Linux/AlbionDataAvalonia.Desktop.Linux.csproj --configuration Release
 
+      - name: Check the Linux installer before publishing
+        shell: bash
+        run: |
+          # MSBuild on Windows adds a trailing CRLF when writing the beta download URL.
+          installer=./AlbionDataAvalonia.Desktop.Linux/bin/Release/net10.0/linux-x64/publish/AFMDataClient_Linux64_Installer.sh
+          sed -i 's/\r$//' "$installer"
+          bash -n "$installer"
+          if [[ "$RELEASE_CHANNEL" == beta ]]; then
+            grep -Fq "releases/download/$RELEASE_TAG/" "$installer"
+          fi
+
       - name: Download macOS artifact (x64)
         uses: actions/download-artifact@v4
         with:
