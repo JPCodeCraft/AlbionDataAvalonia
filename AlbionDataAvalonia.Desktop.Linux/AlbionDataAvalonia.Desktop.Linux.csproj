@@ -48,12 +48,17 @@
   </ItemGroup>
   <Target Name="PostBuild" AfterTargets="Publish">
     <PropertyGroup>
-      <PublishOutput>
-        $(ProjectDir)bin/$(Configuration)/$(TargetFramework)/$(RuntimeIdentifier)/publish</PublishOutput>
+      <PublishOutput>$([MSBuild]::NormalizePath('$(ProjectDir)', '$(PublishDir)'))</PublishOutput>
+      <!-- GitHub's latest/download always points to stable. The release job supplies the exact beta tag. -->
+      <InstallerName>AFMDataClient_Linux64_Installer.sh</InstallerName>
+      <InstallerSource>$(ProjectDir)install/$(InstallerName)</InstallerSource>
     </PropertyGroup>
-    <Copy SourceFiles="$(ProjectDir)install/AFMDataClient_Linux64_Installer.sh" DestinationFolder="$(PublishOutput)" />
+    <Copy SourceFiles="$(InstallerSource)" DestinationFolder="$(PublishOutput)" Condition="'$(RELEASE_CHANNEL)' != 'beta'" />
+    <Error Condition="'$(RELEASE_CHANNEL)' == 'beta' and !$([System.Text.RegularExpressions.Regex]::IsMatch('$(RELEASE_TAG)', '^v[.][0-9]+([.][0-9]+){3}-beta$'))" Text="Missing or invalid Linux beta release tag." />
+    <WriteLinesToFile Condition="'$(RELEASE_CHANNEL)' == 'beta'" File="$(PublishOutput)/$(InstallerName)" Overwrite="true"
+                      Lines="$([System.IO.File]::ReadAllText('$(InstallerSource)').Replace('releases/latest/download/', 'releases/download/$(RELEASE_TAG)/'))" />
     <Copy SourceFiles="$(ProjectDir)install/AFMDataClient_Linux64_Uninstaller.sh" DestinationFolder="$(PublishOutput)" />
-    <Exec Command="chmod +x $(PublishOutput)/AFMDataClient_Linux64_Installer.sh" Condition=" '$(OS)' == 'Unix' " />
-    <Exec Command="chmod +x $(PublishOutput)/AFMDataClient_Linux64_Uninstaller.sh" Condition=" '$(OS)' == 'Unix' " />
+    <Exec Command="chmod +x &quot;$(PublishOutput)/$(InstallerName)&quot;" Condition=" '$(OS)' == 'Unix' " />
+    <Exec Command="chmod +x &quot;$(PublishOutput)/AFMDataClient_Linux64_Uninstaller.sh&quot;" Condition=" '$(OS)' == 'Unix' " />
   </Target>
 </Project>

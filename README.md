@@ -66,7 +66,7 @@ The installer gives the client permission to capture packets and adds it to your
 curl -s https://api.github.com/repos/JPCodeCraft/AlbionDataAvalonia/releases/latest | jq -r '.assets[] | select(.name == "AFMDataClient_Linux64_Uninstaller.sh") | .browser_download_url' | xargs curl -L -o uninstaller.sh && sed -i 's/\r$//' uninstaller.sh && chmod +x uninstaller.sh && ./uninstaller.sh && rm uninstaller.sh
 ```
 
-> The Linux version doesn't update itself. Run the installer again to update. It has had limited testing, so feedback and contributions are welcome.
+> Linux doesn’t update itself. For stable updates, run the stable installer again. For a beta, download the installer attached to the [beta release](https://github.com/JPCodeCraft/AlbionDataAvalonia/releases) you want. Each beta installer installs that version.
 
 ### macOS
 
