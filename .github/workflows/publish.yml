@@ -2,11 +2,6 @@ name: Build and Release
 
 on:
   workflow_dispatch:
-    inputs:
-      installer_only:
-        description: "Restore only the missing 0.64.3.0 beta Linux installer"
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -16,32 +11,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  restore-linux-installer:
-    if: inputs.installer_only && github.ref_name == 'beta'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Rebuild the missing installer from the published tag
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          repo="repos/$GITHUB_REPOSITORY"
-          tag=v.0.64.3.0-beta
-          sha=24377397fa9f047870bfa1939e768318a7108ca7
-          asset=AFMDataClient_Linux64_Installer.sh
-          test "$(gh api "$repo/git/ref/tags/$tag" --jq .object.sha)" = "$sha"
-          gh api "$repo/releases/tags/$tag" | jq -e --arg name "$asset" '
-            .id == 504738439 and .prerelease and (.draft | not) and
-            (.assets | length) == 5 and all(.assets[]; .name != $name)'
-          gh api "$repo/contents/AlbionDataAvalonia.Desktop.Linux/install/$asset?ref=$sha" \
-            -H "Accept: application/vnd.github.raw+json" > "$asset"
-          sed -i "s|releases/latest/download/|releases/download/$tag/|g;s/\r$//" "$asset"
-          echo "955ce9d451b508eed47a217b0cb4880b6bb84ed277d26bd8c1839eb99b00a40a  $asset" | sha256sum --check
-          bash -n "$asset"
-          gh release upload "$tag" "$asset" --repo "$GITHUB_REPOSITORY"
-
   build-macos:
-    if: ${{ !inputs.installer_only }}
     runs-on: macos-latest
 
     steps:
