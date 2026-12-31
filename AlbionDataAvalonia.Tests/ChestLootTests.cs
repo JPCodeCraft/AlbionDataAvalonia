@@ -98,13 +98,14 @@ public sealed class ChestLootTests : IAsyncLifetime
         Assert.All(loot, x => Assert.Equal(ActivityEvidence.Inferred, x.Evidence));
     }
 
-    [Fact]
-    public async Task TwoIdenticalReservedStacksAreTwoPickupsEvenWithOneBroadcast()
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    [InlineData(2)]
+    public async Task TwoIdenticalReservedStacksAreTwoPickupsEvenWithOneBroadcast(int removedBeforeBroadcast)
     {
         Update([member], [member]);
-        tracker.Observe(new OtherGrabbedLootEvent(new() { [1] = "Chest", [2] = "Healer", [4] = Item, [5] = 1 }));
-        RemoveType();
-        RemoveType();
+        RemovePairWithBroadcast(removedBeforeBroadcast);
 
         var loot = await persistence.GetLootExportSnapshotAsync(everyone);
         Assert.Equal(2, loot.Count);
@@ -128,21 +129,73 @@ public sealed class ChestLootTests : IAsyncLifetime
         Assert.Equal("Healer", Assert.Single(loot, x => x.LootSourceKind == "Mob").SourceName);
     }
 
-    [Fact]
-    public async Task LateBroadcastNamesOnlyOneOfTwoIdenticalPublicPickups()
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    [InlineData(2)]
+    public async Task BroadcastNamesOnlyOneOfTwoIdenticalPublicPickups(int removedBeforeBroadcast)
     {
         Update([], []);
         foreach (var id in new long[] { 70, 71 })
             tracker.Observe(new NewSimpleItemEvent(new() { [0] = id, [1] = Item, [2] = 1, [7] = 3 }));
         Open(70, 71);
-        RemoveType();
-        tracker.Observe(new OtherGrabbedLootEvent(new() { [1] = "Chest", [2] = "Healer", [4] = Item, [5] = 1 }));
-        RemoveType();
+        RemovePairWithBroadcast(removedBeforeBroadcast);
+        tracker.Observe(new DetachItemContainerEvent(new() { [0] = container.ToByteArray() }));
+        Update([], [], state: 8);
 
         var loot = await persistence.GetLootExportSnapshotAsync(everyone);
         Assert.Equal(2, loot.Count);
         Assert.Single(loot, x => x.Evidence == ActivityEvidence.Inferred);
         Assert.Equal(3, Assert.Single(loot, x => x.SourceName == "Healer").Quality);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task BroadcastDoesNotChooseBetweenDifferentChestsOrQualities(bool otherChest)
+    {
+        Update([], []);
+        tracker.Observe(new NewSimpleItemEvent(new() { [0] = 70L, [1] = Item, [2] = 1, [7] = 3 }));
+        tracker.Observe(new NewSimpleItemEvent(new() { [0] = 71L, [1] = Item, [2] = 1, [7] = otherChest ? 3 : 4 }));
+        if (otherChest)
+        {
+            Open(70);
+            tracker.Observe(new AttachItemContainerEvent(new() { [0] = Chest + 1, [1] = Guid.NewGuid().ToByteArray(), [3] = new long[] { 71 } }));
+        }
+        else Open(70, 71);
+        RemoveType();
+        RemoveType(otherChest ? Chest + 1 : Chest);
+        Broadcast();
+
+        var loot = await persistence.GetLootExportSnapshotAsync(everyone);
+        Assert.Equal(2, loot.Count(x => x.Evidence == ActivityEvidence.Inferred));
+        Assert.Null(Assert.Single(loot, x => x.SourceName == "Healer").Quality);
+    }
+
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(false, true)]
+    [InlineData(true, false)]
+    [InlineData(true, true)]
+    public async Task BroadcastWithoutSourceKeepsTheChestNameAndStack(bool broadcastFirst, bool missingSource)
+    {
+        tracker.Observe(new NewLootChestEvent(new() { [0] = Chest, [3] = "Raid Chest" }));
+        tracker.Observe(new NewSimpleItemEvent(new() { [0] = 70L, [1] = Item, [2] = 4, [7] = 3 }));
+        Open(70);
+        var fields = new Dictionary<byte, object> { [2] = "Healer", [4] = Item, [5] = 4 };
+        if (!missingSource) fields[1] = "";
+        if (broadcastFirst) tracker.Observe(new OtherGrabbedLootEvent(fields));
+        tracker.Observe(new PartyLootItemTypesRemovedEvent(new() { [0] = Chest, [1] = new[] { Item }, [4] = new[] { 4 } }));
+        if (!broadcastFirst) tracker.Observe(new OtherGrabbedLootEvent(fields));
+        tracker.Observe(new DetachItemContainerEvent(new() { [0] = container.ToByteArray() }));
+        Open();
+
+        var pickup = Assert.Single(await persistence.GetLootExportSnapshotAsync(everyone));
+        Assert.Equal("Healer", pickup.SourceName);
+        Assert.Equal("Chest", pickup.LootSourceKind);
+        Assert.Equal("Raid Chest", pickup.LootSourceName);
+        Assert.Equal(4, pickup.Quantity);
+        Assert.Equal(3, pickup.Quality);
     }
 
     [Fact]
@@ -173,8 +226,18 @@ public sealed class ChestLootTests : IAsyncLifetime
     private void Update(Guid[] eligible, Guid[] remaining, int state = 1) =>
         tracker.Observe(new UpdateLootChestEvent(new() { [0] = Chest, [1] = state, [3] = eligible, [5] = remaining }));
 
-    private void RemoveType() =>
-        tracker.Observe(new PartyLootItemTypesRemovedEvent(new() { [0] = Chest, [1] = new[] { Item } }));
+    private void RemovePairWithBroadcast(int removedBeforeBroadcast)
+    {
+        for (var i = 0; i < removedBeforeBroadcast; i++) RemoveType();
+        Broadcast();
+        for (var i = removedBeforeBroadcast; i < 2; i++) RemoveType();
+    }
+
+    private void Broadcast() =>
+        tracker.Observe(new OtherGrabbedLootEvent(new() { [1] = "Chest", [2] = "Healer", [4] = Item, [5] = 1 }));
+
+    private void RemoveType(long chest = Chest) =>
+        tracker.Observe(new PartyLootItemTypesRemovedEvent(new() { [0] = chest, [1] = new[] { Item } }));
 
     private sealed class TestContext(string path) : LocalContext
     {

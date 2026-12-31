@@ -577,7 +577,17 @@ internal sealed partial class ActivityLootCollector : IDisposable
         // The removal may describe a pickup already recorded from this chest, by anyone.
         if (RemovalExplanation(source, itemId, quantity, null, at) is { } explained)
         {
-            explained.RemovalMatched = true;
+            Item? stack = null;
+            // A broadcast can arrive before the type removal. Link its visible stack now so an empty
+            // chest or a reopen cannot count the same disappearance again. Never guess between qualities.
+            if (explained.IsBroadcast && explained.ObjectId is null)
+            {
+                var stacks = SourceItems(sourceId, itemId, at).Where(x => x.Quantity == quantity).ToArray();
+                if (stacks.Length > 0 && stacks.All(x => x.Quality == stacks[0].Quality) &&
+                    (explained.Event.Quality is null || explained.Event.Quality == stacks[0].Quality))
+                    stack = stacks[0];
+            }
+            LinkRemoval(explained, source, stack?.ObjectId, stack, at);
             return;
         }
         // Our own pending request for this item type is the removal; the transfer or the
@@ -598,7 +608,8 @@ internal sealed partial class ActivityLootCollector : IDisposable
             }
             return;
         }
-        var item = SourceItem(sourceId, itemId, quantity, at);
+        var item = SourceItems(sourceId, itemId, at).OrderByDescending(x => x.Quantity == quantity)
+            .ThenByDescending(x => x.LastSeen).FirstOrDefault();
         var objectId = item?.ObjectId;
         // A stack reserved for another member has no object; the ledger still knows its quality.
         var reservedForOthers = item is null && partyChests.IsReserved(sourceId, itemId);
@@ -618,13 +629,11 @@ internal sealed partial class ActivityLootCollector : IDisposable
         else AmbiguousRemoval(sourceId, itemId, quantity, at, origin, objectId, item);
     }
 
-    // Type-only removals omit object IDs; prefer a known stack of that item with the removed amount.
     // Only a shared view can hold another player's stack; our private view holds our own loot.
-    private Item? SourceItem(long sourceId, int itemId, long quantity, DateTime at) => items.Values
+    private IEnumerable<Item> SourceItems(long sourceId, int itemId, DateTime at) => items.Values
         .Where(x => x.Id == itemId && x.ObjectId > 0 && at - x.LastSeen <= MetadataLifetime && !WasRecorded(x.ObjectId, at)
             && membership.TryGetValue(x.ObjectId, out var bound) && containers.TryGetValue(bound, out var container)
-            && container.SourceId == sourceId && container.IsPublic)
-        .OrderByDescending(x => x.Quantity == quantity).ThenByDescending(x => x.LastSeen).FirstOrDefault();
+            && container.SourceId == sourceId && container.IsPublic);
 
     // Absent amounts mean one item; a single amount applies to every listed type.
     private static long IndexedAmount(IReadOnlyList<int> amounts, int index)
@@ -645,11 +654,7 @@ internal sealed partial class ActivityLootCollector : IDisposable
         {
             // A broadcast or exact transfer already recorded this pickup; the chest view can add its quality.
             existing.Matched = true;
-            existing.RemovalMatched = true;
-            existing.ObjectId ??= objectId;
-            if (item is not null && Enrich(existing.Event, item) is var enriched && enriched != existing.Event)
-                existing.Event = tracker.AmendLoot(enriched with { Revision = existing.Event.Revision + 1 });
-            MarkRecorded(objectId, at);
+            LinkRemoval(existing, source, objectId, item, at);
             return;
         }
         var observation = Describe(ActivityTrackerService.WithSource(tracker.Stamp(ActivityEventKind.Loot, at, origin), recipient) with
@@ -723,7 +728,7 @@ internal sealed partial class ActivityLootCollector : IDisposable
             ?? MatchAnySource(x => (x.IsBroadcast || x.IsAttributed) && CompatibleSources(x.Event.LootSourceKind, candidate.Source.Kind), item.Id, quantity, candidate.Actor.Id, at);
         if (matching is not null && (matching.IsBroadcast || matching.IsAttributed))
         {
-            var amended = Enrich(matching.Event, item) with
+            var amended = Enrich(WithKnownSource(matching.Event, candidate.Source.Kind, candidate.Source.Name), item) with
             {
                 Revision = matching.Event.Revision + 1,
                 DetailsJson = JsonSerializer.Serialize(new
@@ -735,6 +740,7 @@ internal sealed partial class ActivityLootCollector : IDisposable
                 })
             };
             matching.Event = tracker.AmendLoot(amended);
+            matching.SourceId ??= candidate.Source.Id;
             matching.ObjectId = item.ObjectId;
             matching.Matched = true;
             SupersedeInferred(item.ObjectId);
@@ -817,18 +823,18 @@ internal sealed partial class ActivityLootCollector : IDisposable
             if (confirmed is not null) confirmed.Matched = true;
             return;
         }
-        var previous = MatchRecent(packet.SourceName, packet.ItemId, amount, picker.Id, at)
-            ?? MatchAnySource(x => !x.IsBroadcast && CompatibleSources(x.Event.LootSourceKind, sourceKind), packet.ItemId, amount, picker.Id, at);
-        if (previous is not null && !previous.IsBroadcast)
+        var candidatesForBroadcast = recent.Where(x => !x.IsBroadcast && !x.Matched && x.Event.ItemId == packet.ItemId
+            && CompatibleSources(x.Event.LootSourceKind, sourceKind)
+            && x.Event.Quantity == amount && Math.Abs((at - x.At).TotalSeconds) <= 3).ToArray();
+        var known = candidatesForBroadcast.Where(x => x.Event.SourceActorId == picker.Id).ToArray();
+        var previous = BroadcastMatch(known.Length > 0 ? known :
+            candidatesForBroadcast.Where(x => x.Event.Evidence == ActivityEvidence.Inferred).ToArray(), packet.SourceName);
+        if (previous is not null && previous.Event.Evidence != ActivityEvidence.Inferred)
         {
             previous.Matched = true;
             return; // Supplementary view of an already recorded transfer or party allocation.
         }
-        var removals = recent.Where(x => x.Event.Evidence == ActivityEvidence.Inferred && x.Event.ItemId == packet.ItemId
-            && CompatibleSources(x.Event.LootSourceKind, sourceKind)
-            && x.Event.Quantity == amount && Math.Abs((at - x.At).TotalSeconds) <= 3).ToArray();
-        if (removals.Length > 1) removals = removals.Where(x => x.Event.LootSourceName == packet.SourceName).ToArray();
-        var removal = removals.Length == 1 ? removals[0] : null;
+        var removal = previous;
         var descriptor = itemNames.GetItemById(packet.ItemId);
         var observation = ActivityTrackerService.WithSource(tracker.Stamp(ActivityEventKind.Loot, at,
             ActivityTrackerService.Origin(packet, "PickupBroadcast")), picker) with
@@ -847,7 +853,9 @@ internal sealed partial class ActivityLootCollector : IDisposable
         {
             tracker.RetractLoot(removal.Event.Id, removal.Event.Revision + 1);
             recent.Remove(removal);
-            observation = observation with { Quality = removal.Event.Quality };
+            observation = WithKnownSource(observation, removal.Event.LootSourceKind, removal.Event.LootSourceName)
+                with
+            { Quality = removal.Event.Quality };
             if (removal.ObjectId is { } id && GetItem(id, at) is { } stack && stack.Id == packet.ItemId)
                 observation = Enrich(observation, stack);
             MarkRecorded(removal.ObjectId, at);
@@ -855,6 +863,22 @@ internal sealed partial class ActivityLootCollector : IDisposable
         observation = tracker.RecordLoot(observation);
         recent.Add(new RecentPickup(observation, removal?.ObjectId, at, true)
         { SourceId = removal?.SourceId, RemovalMatched = removal is not null });
+    }
+
+    // The same player (or unknown), item and quantity can occur several times before the first
+    // broadcast. Consume one interchangeable stack at a time, never across chests or qualities.
+    private static RecentPickup? BroadcastMatch(RecentPickup[] matches, string sourceName)
+    {
+        if (matches.Length == 0) return null;
+        if (matches.Length > 1 && !string.IsNullOrWhiteSpace(sourceName))
+        {
+            var exact = matches.Where(x => x.Event.LootSourceName == sourceName).ToArray();
+            if (exact.Length > 0) matches = exact;
+        }
+        var first = matches[0];
+        if (matches.Length == 1) return first;
+        return first.SourceId is > 0 && matches.All(x => x.Event.LootSourceKind == "Chest" &&
+            x.SourceId == first.SourceId && x.Event.Quality == first.Event.Quality) ? first : null;
     }
 
     private RecentPickup? MatchRecent(string source, int item, long quantity, string actor, DateTime at)
@@ -882,9 +906,7 @@ internal sealed partial class ActivityLootCollector : IDisposable
         // A broadcast or recorded pickup of the same stack already names who took it.
         if (RemovalExplanation(source, itemId, quantity, objectId, at) is { } explained)
         {
-            explained.RemovalMatched = true;
-            explained.ObjectId ??= objectId;
-            MarkRecorded(objectId, at);
+            LinkRemoval(explained, source, objectId, item, at);
             return;
         }
         var observation = Describe((original ?? tracker.Stamp(ActivityEventKind.Loot, at, origin)) with
@@ -905,6 +927,23 @@ internal sealed partial class ActivityLootCollector : IDisposable
         observation = tracker.RecordLoot(observation);
         recent.Add(new RecentPickup(observation, objectId, at, false) { SourceId = sourceId });
         MarkRecorded(objectId, at, inferred: true);
+    }
+
+    // Broadcasts may omit the source. Keep the known chest on the one exported pickup in either packet order.
+    private static ActivityEvent WithKnownSource(ActivityEvent pickup, string kind, string name) =>
+        pickup.LootSourceKind is "" or "Unknown" && kind is not ("" or "Unknown")
+            ? pickup with { LootSourceKind = kind, LootSourceName = name } : pickup;
+
+    private void LinkRemoval(RecentPickup pickup, Source source, long? objectId, Item? item, DateTime at)
+    {
+        pickup.RemovalMatched = true;
+        pickup.SourceId ??= source.Id;
+        pickup.ObjectId ??= objectId;
+        var enriched = WithKnownSource(pickup.Event, source.Kind, source.Name);
+        if (item is not null) enriched = Enrich(enriched, item);
+        if (enriched != pickup.Event)
+            pickup.Event = tracker.AmendLoot(enriched with { Revision = pickup.Event.Revision + 1 });
+        MarkRecorded(objectId, at);
     }
 
     // One unmatched pickup of the same item and amount within the window explains a source
@@ -1183,7 +1222,7 @@ internal sealed partial class ActivityLootCollector : IDisposable
         public ActivityEvent Event { get; set; } = observation; public long? ObjectId { get; set; } = objectId; public DateTime At { get; } = at;
         public bool IsBroadcast { get; } = isBroadcast; public bool IsAttributed { get; init; }
         public bool Matched { get; set; }
-        public long? SourceId { get; init; }
+        public long? SourceId { get; set; }
         public bool RemovalMatched { get; set; }
     }
 }
